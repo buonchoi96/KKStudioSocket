@@ -349,3 +349,5 @@ Authoritative revision 27 final continuous regression: rev27-final-full, 54 scri
 - Native Exit must be verified in an isolated runner-owned process via -FocusNativeExit, including process exit code and listener closure before cleanup. Never infer exit success from a WebSocket acknowledgement, or count a cleanup kill as native exit PASS.
 
 - Native System palette ownership requires exact SampleColor.actUpdateColor target, method and per-open delegate identity; title text is localization-sensitive. Verify native canvas, renderer/model/swatch; use native reactive close only for adapter-owned palette. Preserve RGB-only alpha semantics. Treat source callback inventories as source mapping, not functional coverage.
+
+- Native Sound tests use only stock catalog clips, verify actual AudioSource progress and stop, restore selection/repeat/expansion. Never enable hidden controls to manufacture a PASS or load user external audio; ENV/Outside native pause callbacks are no-ops. Native Config audio tests snapshot and restore system.xml and voice.xml in addition to existing preferences, and verify actual SoundData identity and effective gain.

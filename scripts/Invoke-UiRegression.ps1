@@ -17,6 +17,7 @@ param(
     [switch]$FocusNative,
     [switch]$FocusNativeIntegration,
     [switch]$FocusNativeSystem,
+    [switch]$FocusNativeSound,
     [switch]$FocusNativeExit,
     [ValidateRange(90,300)][int]$TestTimeoutSeconds=90,
     [ValidateRange(30,360)][int]$StartupTimeoutSeconds=180
@@ -44,7 +45,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File build.ps1 deploy Release
 if($LASTEXITCODE -ne 0){throw 'Build/deploy failed'}
 $backup=Join-Path $root ('bin\ui-regression-pretest-'+(Get-Date -Format yyyyMMdd-HHmmssfff))
 New-Item -ItemType Directory -Path $backup -Force|Out-Null
-$paths=@('BepInEx\cache\KK_QuickAccessBox.cache','BepInEx\cache\KK_QuickAccessBox.recents','BepInEx\cache\KK_QuickAccessBox.faves','BepInEx\cache\KK_QuickAccessBox.blacklist','BepInEx\config\KK_QuickAccessBox.cfg','BepInEx\config\com.joan6694.illusionplugins.nodesconstraints.cfg','BepInEx\config\com.joan6694.illusionplugins.timeline.cfg','BepInEx\config\com.deathweasel.bepinex.materialeditor.cfg','BepInEx\config\com.gebo.BepInEx.StudioSceneInitialCamera.cfg','BepInEx\config\com.gebo.BepInEx.StudioSceneNavigation.cfg','UserData\studio\option.xml','UserData\studio\work.dat','BepInEx\config\com.bepis.bepinex.configurationmanager.cfg','BepInEx\config\MarC0.FPSCounter.cfg','BepInEx\config\RendererEditor.cfg','BepInEx\config\keelhauled.studioaddonlite.cfg','BepInEx\config\com.deathweasel.bepinex.studiocustommasking.cfg','BepInEx\cache\StudioSceneNavigation.LastLoadedScene.data','BepInEx\config\com.gebo.BepInEx.StudioSceneNavigation.LastLoadedScene.data','UserData\studio\StudioSceneNavigation.LastLoadedScene.data','BepInEx\config\marco.FolderBrowser.cfg','BepInEx\config\com.bepis.bepinex.screenshotmanager.cfg')
+$paths=@('BepInEx\cache\KK_QuickAccessBox.cache','BepInEx\cache\KK_QuickAccessBox.recents','BepInEx\cache\KK_QuickAccessBox.faves','BepInEx\cache\KK_QuickAccessBox.blacklist','BepInEx\config\KK_QuickAccessBox.cfg','BepInEx\config\com.joan6694.illusionplugins.nodesconstraints.cfg','BepInEx\config\com.joan6694.illusionplugins.timeline.cfg','BepInEx\config\com.deathweasel.bepinex.materialeditor.cfg','BepInEx\config\com.gebo.BepInEx.StudioSceneInitialCamera.cfg','BepInEx\config\com.gebo.BepInEx.StudioSceneNavigation.cfg','UserData\config\system.xml','UserData\config\voice.xml','UserData\studio\option.xml','UserData\studio\work.dat','BepInEx\config\com.bepis.bepinex.configurationmanager.cfg','BepInEx\config\MarC0.FPSCounter.cfg','BepInEx\config\RendererEditor.cfg','BepInEx\config\keelhauled.studioaddonlite.cfg','BepInEx\config\com.deathweasel.bepinex.studiocustommasking.cfg','BepInEx\cache\StudioSceneNavigation.LastLoadedScene.data','BepInEx\config\com.gebo.BepInEx.StudioSceneNavigation.LastLoadedScene.data','UserData\studio\StudioSceneNavigation.LastLoadedScene.data','BepInEx\config\marco.FolderBrowser.cfg','BepInEx\config\com.bepis.bepinex.screenshotmanager.cfg')
 $rows=@(foreach($rel in $paths){
     $target=Join-Path $game $rel
     $present=Test-Path -LiteralPath $target
@@ -190,7 +191,7 @@ try{
         if(Get-NetTCPConnection -LocalPort 8765 -State Listen -ErrorAction SilentlyContinue){throw 'Listener remains after native exit'}
         '{"test":"native_exit_confirm_process_exit","status":"PASS","exitCode":0,"portListening":false}' | Set-Content (Join-Path $evidence "$EvidencePrefix-native-exit-terminal.jsonl") -Encoding UTF8
         Write-Host 'native-exit-terminal PASS assertions=1'
-    }elseif($FocusNativeSystem){Run-Test 'native-system' @('tests\native_system_ui.py');Run-Test 'native-system-advanced' @('tests\native_system_advanced.py')}elseif($FocusNativeIntegration){
+    }elseif($FocusNativeSound){Run-Test 'native-sound' @('tests\native_sound_ui.py');Run-Test 'native-config-audio' @('tests\native_config_audio.py')}elseif($FocusNativeSystem){Run-Test 'native-system' @('tests\native_system_ui.py');Run-Test 'native-system-advanced' @('tests\native_system_advanced.py')}elseif($FocusNativeIntegration){
         Run-Test 'gebo-config' @('tests\gebo_scene_config.py')
         Run-Test 'browser-folders-nested' @('tests\browser_folders_nested.py',$navFixtureDir)
         Run-Test 'native-scene-init' @('tests\native_scene_init.py')
@@ -218,6 +219,8 @@ try{
     Run-Test 'native-scene-delete' @('tests\native_scene_delete.py',$nativeFixtureDir);Run-Test 'native-scene-browser' @('tests\native_scene_browser.py',$nativeFixtureDir)
     Run-Test 'native-system' @('tests\native_system_ui.py')
     Run-Test 'native-system-advanced' @('tests\native_system_advanced.py')
+    Run-Test 'native-sound' @('tests\native_sound_ui.py')
+    Run-Test 'native-config-audio' @('tests\native_config_audio.py')
     Run-Test 'native-hierarchy' @('tests\native_workspace_hierarchy.py')
     Run-Test 'native-lighting' @('tests\native_lighting_ui.py')
     Run-Test 'custom-masking' @('tests\studio_custom_masking_ui.py')

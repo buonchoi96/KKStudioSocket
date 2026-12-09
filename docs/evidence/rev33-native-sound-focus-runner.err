@@ -1,0 +1,6 @@
+native-sound failed (1)
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:156 char:64
++ ... ntent $out;Get-Content $err;throw "$name failed ($($proc.ExitCode))"}
++                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (native-sound failed (1):String) [], RuntimeException
+    + FullyQualifiedErrorId : native-sound failed (1)
