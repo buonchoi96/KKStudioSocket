@@ -16,6 +16,7 @@ param(
     [switch]$FocusConfig,
     [switch]$FocusNative,
     [switch]$FocusNativeIntegration,
+    [switch]$FocusNativeToolbar,
     [switch]$FocusNativeSystem,
     [switch]$FocusNativeSound,
     [switch]$FocusNativeOptionLight,
@@ -262,7 +263,7 @@ try{
         if(Get-NetTCPConnection -LocalPort 8765 -State Listen -ErrorAction SilentlyContinue){throw 'Listener remains after native exit'}
         '{"test":"native_exit_confirm_process_exit","status":"PASS","exitCode":0,"portListening":false}' | Set-Content (Join-Path $evidence "$EvidencePrefix-native-exit-terminal.jsonl") -Encoding UTF8
         Write-Host 'native-exit-terminal PASS assertions=1'
-    }elseif($FocusMaterialCharacter){Run-Test 'material-character-scope' @('tests\material_editor_character_scope.py',$cardFixtureId,$fixtureDir,$game);Run-Test 'material' @('tests\material_editor_ui.py')}elseif($FocusNativeCharacterStatus){Run-Test 'native-character-status' @('tests\native_character_status.py',$cardFixtureId,$fixtureDir,$game)}elseif($FocusNativeCharacter){Run-Test 'native-character-browser' @('tests\native_character_browser.py',$cardFixtureId,$fixtureDir,$game)}elseif($FocusNativeMedia){Run-Test 'native-add-media' @('tests\native_add_media.py',$mediaFixtureName);Run-Test 'native-add-catalog' @('tests\native_add_catalog.py')}elseif($FocusNativeAdd){Run-Test 'native-add-catalog' @('tests\native_add_catalog.py')}elseif($FocusNativeRouteEdit){Run-Test 'native-route-edit' @('tests\native_route_edit.py');Run-Test 'native-route-playback' @('tests\native_route_playback.py')}elseif($FocusNativeOptionNested){Run-Test 'native-option-nested' @('tests\native_option_nested.py')}elseif($FocusNativeOptionLight){Run-Test 'native-option-light' @('tests\native_option_light.py');Run-Test 'native-config-colors' @('tests\native_config_colors.py')}elseif($FocusNativeSound){Run-Test 'native-sound' @('tests\native_sound_ui.py');Run-Test 'native-config-audio' @('tests\native_config_audio.py')}elseif($FocusNativeSystem){Run-Test 'native-system' @('tests\native_system_ui.py');Run-Test 'native-system-advanced' @('tests\native_system_advanced.py')}elseif($FocusNativeIntegration){
+    }elseif($FocusMaterialCharacter){Run-Test 'material-character-scope' @('tests\material_editor_character_scope.py',$cardFixtureId,$fixtureDir,$game);Run-Test 'material' @('tests\material_editor_ui.py')}elseif($FocusNativeCharacterStatus){Run-Test 'native-character-status' @('tests\native_character_status.py',$cardFixtureId,$fixtureDir,$game)}elseif($FocusNativeCharacter){Run-Test 'native-character-browser' @('tests\native_character_browser.py',$cardFixtureId,$fixtureDir,$game)}elseif($FocusNativeMedia){Run-Test 'native-add-media' @('tests\native_add_media.py',$mediaFixtureName);Run-Test 'native-add-catalog' @('tests\native_add_catalog.py')}elseif($FocusNativeAdd){Run-Test 'native-add-catalog' @('tests\native_add_catalog.py')}elseif($FocusNativeRouteEdit){Run-Test 'native-route-edit' @('tests\native_route_edit.py');Run-Test 'native-route-playback' @('tests\native_route_playback.py')}elseif($FocusNativeOptionNested){Run-Test 'native-option-nested' @('tests\native_option_nested.py')}elseif($FocusNativeOptionLight){Run-Test 'native-option-light' @('tests\native_option_light.py');Run-Test 'native-config-colors' @('tests\native_config_colors.py')}elseif($FocusNativeSound){Run-Test 'native-sound' @('tests\native_sound_ui.py');Run-Test 'native-config-audio' @('tests\native_config_audio.py')}elseif($FocusNativeSystem){Run-Test 'native-system' @('tests\native_system_ui.py');Run-Test 'native-system-advanced' @('tests\native_system_advanced.py')}elseif($FocusNativeToolbar){Run-Test 'native-workspace-toolbar' @('tests\native_workspace_toolbar.py');Run-Test 'native-hierarchy' @('tests\native_workspace_hierarchy.py')}elseif($FocusNativeIntegration){
         Run-Test 'gebo-config' @('tests\gebo_scene_config.py')
         Run-Test 'browser-folders-nested' @('tests\browser_folders_nested.py',$navFixtureDir)
         Run-Test 'native-scene-init' @('tests\native_scene_init.py')
@@ -302,6 +303,7 @@ try{
     Run-Test 'native-add-catalog' @('tests\native_add_catalog.py')
     Run-Test 'native-add-media' @('tests\native_add_media.py',$mediaFixtureName)
     Run-Test 'native-hierarchy' @('tests\native_workspace_hierarchy.py')
+    Run-Test 'native-workspace-toolbar' @('tests\native_workspace_toolbar.py')
     Run-Test 'native-lighting' @('tests\native_lighting_ui.py')
     Run-Test 'custom-masking' @('tests\studio_custom_masking_ui.py')
     Run-Test 'light-manager' @('tests\light_manager_ui.py')

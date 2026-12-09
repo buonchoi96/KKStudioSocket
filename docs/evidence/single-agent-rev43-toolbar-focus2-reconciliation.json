@@ -1,0 +1,16 @@
+﻿{
+    "session":  "single-agent-rev43-toolbar-focus2",
+    "runnerPid":  24356,
+    "startTicks":  "639324396293172661",
+    "ticket":  "1c764d01ca51435ebce9bf81efb0428e",
+    "matchingLiveProcesses":  0,
+    "listenerCount":  0,
+    "exactRestorationRows":  24,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "runtimeMatchedErrors":  0,
+    "unityMatchedExceptions":  0,
+    "outcome":  "reconciled-terminal-failure",
+    "authorization":  "Single-agent operator objective, own completed runner",
+    "utc":  "2026-12-09T19:03:13.1660587Z"
+}

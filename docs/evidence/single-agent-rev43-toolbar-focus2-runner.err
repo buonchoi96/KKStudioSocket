@@ -1,0 +1,7 @@
+native-workspace-toolbar failed (1)
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:187 char:9
++         throw $message
++         ~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (native-workspace-toolbar failed (1):String) [], RuntimeException
+    + FullyQualifiedErrorId : native-workspace-toolbar failed (1)
+ 

@@ -1,0 +1,35 @@
+Studio FIFO acquired: single-agent-rev43-toolbar-focus3 (PID 25936)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+{"test": "native_toolbar_inventory", "status": "OBSERVED", "data": {"objectIds": [], "guideIds": [], "visible": true, "buttons": [{"option": "parent", "row": 201756, "name": "Button Parent", "bound": true, "enabled": false, "supported": true}, {"option": "remove", "row": 201410, "name": "Button Remove", "bound": true, "enabled": false, "supported": true}, {"option": "copy", "row": 204202, "name": "Button Copy", "bound": true, "enabled": false, "supported": true}, {"option": "duplicate", "row": 201362, "name": "Button Duplicate", "bound": true, "enabled": false, "supported": true}, {"option": "delete", "row": 205646, "name": "Button Delete", "bound": true, "enabled": false, "supported": true}, {"option": "close", "row": 202486, "name": "Button Close", "bound": true, "enabled": true, "supported": false}]}}
+{"test": "native_toolbar_parent", "status": "PASS"}
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\native_workspace_toolbar.py", line 105, in <module>
+    if __name__=="__main__":asyncio.run(main())
+                            ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_workspace_toolbar.py", line 82, in main
+    await cleared();passed("native_toolbar_remove")
+    ^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_workspace_toolbar.py", line 46, in cleared
+    assert not s["objectIds"] and not s["guideIds"],s
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'objectIds': [], 'guideIds': [1], 'visible': True, 'buttons': [{'option': 'parent', 'row': 201756, 'name': 'Button Parent', 'bound': True, 'enabled': False, 'supported': True}, {'option': 'remove', 'row': 201410, 'name': 'Button Remove', 'bound': True, 'enabled': False, 'supported': True}, {'option': 'copy', 'row': 204202, 'name': 'Button Copy', 'bound': True, 'enabled': False, 'supported': True}, {'option': 'duplicate', 'row': 201362, 'name': 'Button Duplicate', 'bound': True, 'enabled': False, 'supported': True}, {'option': 'delete', 'row': 205646, 'name': 'Button Delete', 'bound': True, 'enabled': False, 'supported': True}, {'option': 'close', 'row': 202486, 'name': 'Button Close', 'bound': True, 'enabled': True, 'supported': False}]}
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+Restored 24 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261210-020433012
+WARNING: Studio FIFO owner retained for single-agent-rev43-toolbar-focus3; do not clear automatically. Inspect runner 
+evidence and process identity.

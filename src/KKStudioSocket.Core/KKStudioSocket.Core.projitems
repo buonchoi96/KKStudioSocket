@@ -29,6 +29,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeLightingUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\LightManagerUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeWorkspaceUiAdapter.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\NativeWorkspaceUiAdapter.Toolbar.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeCharacterStatusUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeSceneUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeSystemUiAdapter.cs" />

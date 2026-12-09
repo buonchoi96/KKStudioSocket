@@ -12,7 +12,7 @@ using KKStudioSocket.Models.Requests;
 namespace KKStudioSocket.UI
 {
     // Native root tabs and bounded tree selection. No simulated keyboard/mouse input.
-    internal sealed class NativeWorkspaceUiAdapter : IUiAdapter
+    internal sealed partial class NativeWorkspaceUiAdapter : IUiAdapter
     {
         private const BindingFlags I=BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;
         private static readonly string[] Tabs={"add","manipulate","sound","system"};
@@ -190,12 +190,24 @@ namespace KKStudioSocket.UI
 
         public object Describe()
         {
-            try{StudioInstance();Entries(Root());return new{id=Id,available=true,actions=new[]{"menu","setTab","selection","select","clearSelection","readNode","setExpanded","setVisible","renameFolder","setParent","initState","openInit","resolveInit"}};}
+            try{StudioInstance();Entries(Root());return new{id=Id,available=true,actions=new[]{"menu","setTab","selection","select","clearSelection","readNode","setExpanded","setVisible","renameFolder","setParent","initState","openInit","resolveInit"}.Concat(ToolbarActions()).ToArray()};}
             catch(UiCommandException e){return new{id=Id,available=false,code=e.Code};}
+        }
+        private static string[] ToolbarActions()
+        {
+#if KK
+            return new[]{"toolbarState","invokeToolbar"};
+#else
+            return new string[0];
+#endif
         }
         public object Execute(UiCommand cmd)
         {
             var s=StudioInstance();var tree=s.m_TreeNodeCtrl;
+#if KK
+            if(cmd.action=="toolbarState")return ToolbarState();
+            if(cmd.action=="invokeToolbar")return InvokeToolbar(cmd);
+#endif
             if(cmd.action=="initState")return InitState();
             if(cmd.action=="openInit")return OpenInit(cmd);
             if(cmd.action=="resolveInit")return ResolveInit(cmd);
