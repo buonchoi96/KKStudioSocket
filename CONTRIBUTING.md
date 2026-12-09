@@ -323,3 +323,7 @@ rev23-full: 51 scripts / 562 PASS groups, zero matched diagnostics; final narrow
 ### Revision 24 regression
 
 Authoritative rev24-final-full: 51 scripts / 572 PASS groups, zero matched diagnostics. Rotation/scale smoothing extends native position lifecycle; verifies actual timer and intermediate guide movement, native save/load, and zero-duration reset. 26 generated private snapshot cap. QuickAccessBox printItemInfo invokes actual context Button and observes exact native Message event. FocusQuickAccess diagnostic runs smoke and existing QuickAccessBox/scroll scripts. StartupTimeoutSeconds is bounded 30..360 (default 180); retry 300 seconds for slow startup only. 125 scene hashes and 21 file states preserved. Do not claim exceptional startup guard branches exercised.
+
+### Revision 25 regression
+
+Authoritative rev25-final-full: 51 scripts / 575 PASS groups, zero matched diagnostics. QuickAccessBox toolbar uses actual KKAPI click subject and icon readback; Add menu uses actual native Button callback; geometry uses exact native overlay draggable RectTransform with screen-bound checks and exact restoration. The geometry test does not claim resize or restart persistence. 125 scene hashes, 21 file states and 26 private fixture snapshots verified. Startup guards remain installed-only.

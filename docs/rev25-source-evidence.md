@@ -1,0 +1,29 @@
+﻿# Revision 25 source and runtime evidence
+
+## Reconciliation after timed-out goal reply
+
+The prior report was revoked. On entry, local HEAD was 44bc6f4b18b040811bee02a0cdf1cd3046191f67, working tree clean and no live Studio process or rev25 evidence. Rev24 remained the authoritative checkpoint. No uncertain operations replayed.
+
+## Native QuickAccessBox toolbar and Add menu
+
+Pinned sources: https://github.com/ManlyMarco/QuickAccessBox/blob/2695d6fcb577f7b29e4b69cb69d1da505994a2de/Shared_QuickAccessBox/UI/InterfaceManager.cs and https://github.com/IllusionMods/IllusionModdingAPI/blob/85f1a1362aa1f6c20b4c2075ed0a63e2a4a36657/src/Shared.CharaStudio/Studio/UI/Toolbars/SimpleToolbarToggle.cs plus SimpleToolbarButton.cs and ToolbarControlBase.cs in the same directory. Installed Cecil confirms KKAPI 1.48.1.0 SimpleToolbarToggle.Toggled (BehaviorSubject<bool>), SimpleToolbarButton.OnClicked (Subject<PointerEventData.InputButton>), native left-click subscriber flipping Toggled.Value and native visual subscriber setting actual image color green/white. QuickAccessBox 3.4.1 installed ABI confirms _toolbarIcon and Visible setter activating native canvas, publishing toggle and selecting search input.
+
+toolbarState reads actual native control, owner, ID, Unity button visibility/interactability, toggle state, window/canvas active state and icon color. setToolbarOpen invokes the exact native left-click subject only when the requested boolean differs; validates all native readbacks. Does not call generic Button.onClick for this control, synthesize mouse events or write a second toggle state. Focus rev25-toolbar-focus: 3 scripts / 26 PASS groups (QuickAccessBox 18), verified green/open and white/closed, idempotent open, actual focus. 125 scene hashes unchanged, 21 states restored, zero diagnostics, backup bin/ui-regression-pretest-20261209-104406500.
+
+Add menu source creates the exact QuickSearchBoxBtn clone under native Add Content with onClick toggling Visible. addMenuState and setAddMenuOpen read/execute this native Button; require active/interactable, requested boolean, actual visible/toggle readback. Test selects native Add tab, rejects closed menu and missing boolean, restores original root menu.
+
+## Window geometry
+
+Pinned source: https://github.com/ManlyMarco/QuickAccessBox/blob/2695d6fcb577f7b29e4b69cb69d1da505994a2de/Shared_QuickAccessBox/UI/MovableWindow.cs. Installed Cecil confirms native OnDrag uses the exact toDrag RectTransform position, _pointerDownCalled guard, mouse position and drag delta. Native InterfaceManager registers draggable main root with preventCameraControl=false and stores offsetMin on disposal. No native resize control established by this source. windowGeometry reads actual overlay rect world bounds, screen dimensions, native position, sizeDelta and scale. moveWindow sets exact native pivot in screen pixels rather than synthesizing mouse motion, requires open window, one matching idle MovableWindow and proposed bounds inside screen; restores prior position if readback fails. Test checks actual bounds translate without changing size or scale, rejects off-screen movement, and restores original geometry. Resize and persistence across process restart remain separate.
+
+## Verified rev25-expanded-focus
+
+3 scripts / 28 PASS groups (smoke 2, QuickAccessBox 20, scroll 6), all stderr empty, zero matched BepInEx/Unity diagnostics. Native toolbar green/open and white/closed; native Add menu toggles the exact visible button and original tab restored; window pivot moved from [266.853333,330.666656] to [286.853333,330.666656] with translated actual bounds, unchanged native size/scale, close/reopen position retention and exact original pivot restored. Off-screen and closed-window mutations rejected. 125 unchanged scene hashes and 21 specified states restored, backup bin/ui-regression-pretest-20261209-104731496. Studio closed, port free. Final full regression follows.
+
+## Authoritative rev25-final-full
+
+Final binary: 51 scripts / 575 PASS groups, all stderr empty, zero matched BepInEx and Unity diagnostics. All four previously exercised compatibility guards observed. QuickAccessBox 20 groups confirmed again, including native toolbar, Add menu and exact rect movement. 125 unchanged user scene hashes, 21 specified states restored, 26 private native snapshots; backup bin/ui-regression-pretest-20261209-104913695. Studio closed, port free, runner-owned navigation fixture removed. Final KK DLL SHA256 5D69EC6F2F75A09515022C6D2DF987ED1B85098374CB1FA5ED6EE4260B209E4A; isolated JSON SHA256 82EA58EB6FC1B542E7956AA89782864AC8A30846619698F6943B383247AF3FD1. Coverage 654 PASS (+3), 60 UNIMPLEMENTED, 11 IMPLEMENTED_UNVERIFIED, 209 UNMAPPED summaries; QuickAccessBox 32 PASS, NodesConstraints 81 PASS. Both startup readiness guards installed but their exceptional branches not observed. No third-party upgrade or complete denominator.
+
+## Next scoped source investigation
+
+QuickAccessBox ItemGrouping.cs at pinned commit 2695d6fcb577f7b29e4b69cb69d1da505994a2de implements AddMod by enumerating the entire native ItemInfoLoader.ItemList and adding every NewCacheId for an exact GUID. RemoveMod removes that whole dictionary key, including cached IDs no longer in the live catalog. A safe next adapter should require nonempty exact mod GUID, bounded native catalog membership, exact current grouping membership (including stale keys), and explicit restoration in test fixtures. Do not treat a stock item with empty GUID as a mod-wide fixture. Native search and selection are distinct from spawning; no new spawn claim. Source: https://github.com/ManlyMarco/QuickAccessBox/blob/2695d6fcb577f7b29e4b69cb69d1da505994a2de/Shared_QuickAccessBox/ItemGrouping.cs . A repository-name search for StudioSelectNewObjectOnCopy returned no results; existing community-release unresolved status remains unchanged.

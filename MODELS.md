@@ -578,6 +578,10 @@ Exactly one live selected keyframe with its editor open is required. Mutations r
 
 ### QuickAccessBox adapter (version 3.4.1)
 
+toolbarState reads the exact owned KKAPI 1.48.1 toolbar button, toggle value, native canvas/window state, visibility/interactability and RGBA icon color. setToolbarOpen accepts boolean value and invokes the native left-click subject only when state differs; requires the actual active/interactable button and verifies all native readbacks. addMenuState reads QuickSearchBoxBtn in the native Add menu. setAddMenuOpen accepts boolean value and invokes that actual visible/interactable Button callback; select the Add tab using nativeWorkspace.setTab first. Both actions work while QuickAccessBox is closed.
+
+windowGeometry requires an open QuickAccessBox window and returns pivot=[x,y] in overlay screen pixels, sizeDelta and scale in native rect units, bounds=[minX,minY,maxX,maxY] in screen pixels, and screen=[width,height]. moveWindow uses vector=[x,y] for the absolute pivot, not a delta. It operates on the exact idle native draggable RectTransform, rejects proposed off-screen bounds and verifies position/unchanged size. No resize or restart persistence guarantee; no pointer simulation.
+
 printItemInfo requires an itemKey from the current results and an open native context menu for that exact item. It invokes the unique visible native Print item info Button callback, observes the exact synchronous native BepInEx Message event, and returns itemKey, description (native text, at most 4096 characters) and logged=true. It does not spawn an item, generate a substitute log, or collect unrelated messages. Closed, stale and mismatched selections are rejected.
 
 adapter="quickAccessBox" targets the exact live KK_QuickAccessBox instance, with version/type/readiness guards. The existing native window, input and virtual list are used; no duplicated search index or simulated input.

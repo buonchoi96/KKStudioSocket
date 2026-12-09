@@ -17,7 +17,7 @@ namespace KKStudioSocket.UI
     {
         private const string Guid = "KK_QuickAccessBox";
         private const BindingFlags Flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
-        private static readonly string[] Actions = { "state", "open", "close", "search", "filter", "results",
+        private static readonly string[] Actions = { "state", "open", "close", "toolbarState", "setToolbarOpen", "addMenuState", "setAddMenuOpen", "windowGeometry", "moveWindow", "search", "filter", "results",
             "focusSearch", "scrollState", "scroll", "selectVisible", "selectFirstVisible", "openContext", "closeContext", "printItemInfo", "setFavorite", "setHidden", "searchCategory", "searchMod", "spawn", "spawnChild", "spawnSibling" };
         public string Id { get { return "quickAccessBox"; } }
 
@@ -54,6 +54,10 @@ namespace KKStudioSocket.UI
             switch (cmd.action)
             {
                 case "state": return State(m, ui);
+                case "toolbarState": return ToolbarState(m,ui);
+                case "setToolbarOpen": return SetToolbarOpen(m,ui,cmd);
+                case "addMenuState": return AddMenuState(m,ui);
+                case "setAddMenuOpen": return SetAddMenuOpen(m,ui,cmd);
                 case "open": Set(m, "ShowBox", true); return State(m, ui);
                 case "close":
                     Call(Field(ui, "_contextMenu"), "SetMenuVisibility", new[] { typeof(bool) }, new object[] { false });
@@ -62,6 +66,8 @@ namespace KKStudioSocket.UI
             if (!(bool)Get(m, "ShowBox")) throw new UiCommandException("window_closed", "Open QuickAccessBox first");
             switch (cmd.action)
             {
+                case "windowGeometry": return WindowGeometry(ui);
+                case "moveWindow": return MoveWindow(ui,cmd);
                 case "search":
                     if (cmd.search == null || cmd.search.Length > 128)
                         throw new UiCommandException("invalid_search", "search must be a string of at most 128 characters");
@@ -126,6 +132,136 @@ namespace KKStudioSocket.UI
             }
         }
 
+        private static object Toolbar(object m,object ui)
+        {
+            var control=Field(ui,"_toolbarIcon");
+            if(control==null||control.GetType().FullName!="KKAPI.Studio.UI.Toolbars.SimpleToolbarToggle"||
+                control.GetType().Assembly.GetName().Version!=new Version(1,48,1,0)||
+                !ReferenceEquals(Get(control,"Owner"),m)||(string)Get(control,"ButtonID")!="Open Window"||
+                (bool)Get(control,"IsDisposed"))
+                throw new UiCommandException("unsupported_layout","Expected exact QuickAccessBox toolbar toggle");
+            return control;
+        }
+        private static object ToolbarState(object m,object ui)
+        {
+            var control=Toolbar(m,ui);
+            var button=Get(control,"ButtonObject") as Button;
+            var canvas=Field(ui,"_canvasRoot") as GameObject;
+            if(button==null||button.image==null||canvas==null)
+                throw new UiCommandException("plugin_not_ready","Native toolbar or canvas unavailable");
+            bool toggled=(bool)Get(Get(control,"Toggled"),"Value");
+            var color=button.image.color;
+            return new { buttonId=(string)Get(control,"ButtonID"), toggled,
+                open=(bool)Get(ui,"Visible"), canvasActive=canvas.activeSelf,
+                visible=button.IsActive(), interactable=button.IsInteractable(),
+                iconColor=new[]{color.r,color.g,color.b,color.a},
+                iconMatches=color==(toggled?Color.green:Color.white) };
+        }
+        private static object SetToolbarOpen(object m,object ui,UiCommand cmd)
+        {
+            if(!cmd.value.HasValue)throw new UiCommandException("invalid_value","Expected boolean value");
+            var control=Toolbar(m,ui);
+            var button=Get(control,"ButtonObject") as Button;
+            var canvas=Field(ui,"_canvasRoot") as GameObject;
+            if(button==null||button.image==null||canvas==null)
+                throw new UiCommandException("plugin_not_ready","Native toolbar or canvas unavailable");
+            if(!button.IsActive()||!button.IsInteractable())
+                throw new UiCommandException("control_disabled","Native toolbar button unavailable");
+            bool before=(bool)Get(Get(control,"Toggled"),"Value");
+            if(before!=(bool)Get(ui,"Visible")||before!=canvas.activeSelf)
+                throw new UiCommandException("unexpected_readback","Native toolbar and window disagree");
+            if(before!=cmd.value.Value)
+            {
+                // KKAPI's actual left-click subject drives its toggle and the plugin's Visible callback.
+                // Button.onClick is not the native click path for this control.
+                Call(Get(control,"OnClicked"),"OnNext",new[]{typeof(PointerEventData.InputButton)},
+                    new object[]{PointerEventData.InputButton.Left});
+            }
+            if((bool)Get(Get(control,"Toggled"),"Value")!=cmd.value.Value||
+                (bool)Get(ui,"Visible")!=cmd.value.Value||canvas.activeSelf!=cmd.value.Value||
+                button.image.color!=(cmd.value.Value?Color.green:Color.white))
+                throw new UiCommandException("unexpected_readback","Native toolbar toggle did not retain requested state");
+            return ToolbarState(m,ui);
+        }
+        private static Button AddMenuButton(object ui)
+        {
+            var go=Field(ui,"_searchMenuButton") as GameObject;
+            if(go==null||go.name!="QuickSearchBoxBtn"||go.transform.parent==null||
+                go.transform.parent.name!="Content")
+                throw new UiCommandException("unsupported_layout","Native Add menu Search button unavailable");
+            var button=go.GetComponent<Button>();
+            if(button==null)throw new UiCommandException("unsupported_layout","Missing native Add menu Button");
+            return button;
+        }
+        private static object AddMenuState(object m,object ui)
+        {
+            var button=AddMenuButton(ui);
+            return new { buttonId=button.gameObject.name, visible=button.IsActive(),
+                interactable=button.IsInteractable(), open=(bool)Get(ui,"Visible"),
+                toggled=(bool)Get(Get(Toolbar(m,ui),"Toggled"),"Value") };
+        }
+        private static object SetAddMenuOpen(object m,object ui,UiCommand cmd)
+        {
+            if(!cmd.value.HasValue)throw new UiCommandException("invalid_value","Expected boolean value");
+            var button=AddMenuButton(ui);
+            if(!button.IsActive()||!button.IsInteractable())
+                throw new UiCommandException("control_disabled","Open the native Add menu first");
+            if((bool)Get(ui,"Visible")!=cmd.value.Value)button.onClick.Invoke();
+            if((bool)Get(ui,"Visible")!=cmd.value.Value||
+                (bool)Get(Get(Toolbar(m,ui),"Toggled"),"Value")!=cmd.value.Value)
+                throw new UiCommandException("unexpected_readback","Native Add menu Search state mismatch");
+            return AddMenuState(m,ui);
+        }
+        private static RectTransform WindowRoot(object ui)
+        {
+            var rt=Field(ui,"_windowRootRt") as RectTransform;
+            var canvasRoot=Field(ui,"_canvasRoot") as GameObject;
+            if(rt==null||canvasRoot==null||rt.name!="MainWindow"||rt.parent!=canvasRoot.transform)
+                throw new UiCommandException("unsupported_layout","Native QuickAccessBox window unavailable");
+            var canvas=rt.GetComponentInParent<Canvas>();
+            if(canvas==null||canvas.renderMode!=RenderMode.ScreenSpaceOverlay)
+                throw new UiCommandException("unsupported_layout","Expected native overlay canvas");
+            return rt;
+        }
+        private static float[] WindowBounds(RectTransform rt)
+        {
+            var corners=new Vector3[4];
+            rt.GetWorldCorners(corners);
+            return new[]{corners.Min(v=>v.x),corners.Min(v=>v.y),corners.Max(v=>v.x),corners.Max(v=>v.y)};
+        }
+        private static object WindowGeometry(object ui)
+        {
+            var rt=WindowRoot(ui);
+            var p=rt.position;var size=rt.sizeDelta;var scale=rt.localScale;
+            return new { pivot=new[]{p.x,p.y}, sizeDelta=new[]{size.x,size.y},
+                scale=new[]{scale.x,scale.y}, bounds=WindowBounds(rt),
+                screen=new[]{Screen.width,Screen.height} };
+        }
+        private static object MoveWindow(object ui,UiCommand cmd)
+        {
+            if(cmd.vector==null||cmd.vector.Length!=2||cmd.vector.Any(v=>float.IsNaN(v)||float.IsInfinity(v)))
+                throw new UiCommandException("invalid_value","Expected finite two-element screen pivot");
+            var rt=WindowRoot(ui);
+            var drags=rt.GetComponents<MonoBehaviour>().Where(c=>c!=null&&c.GetType().FullName=="KK_QuickAccessBox.UI.MovableWindow").Take(2).ToArray();
+            if(drags.Length!=1||!ReferenceEquals(Field(drags[0],"toDrag"),rt)||
+                (bool)Field(drags[0],"_pointerDownCalled")||(bool)Field(drags[0],"preventCameraControl"))
+                throw new UiCommandException("control_disabled","Native movable window unavailable or drag in progress");
+            var before=rt.position;var size=rt.sizeDelta;
+            var bounds=WindowBounds(rt);
+            float dx=cmd.vector[0]-before.x,dy=cmd.vector[1]-before.y;
+            if(bounds[0]+dx<0||bounds[1]+dy<0||bounds[2]+dx>Screen.width||bounds[3]+dy>Screen.height)
+                throw new UiCommandException("invalid_value","Requested window would be outside screen bounds");
+            // Native MovableWindow.OnDrag writes the same transform position.
+            // Do not invoke the mouse-dependent handler or synthesize pointer events.
+            rt.position=new Vector3(cmd.vector[0],cmd.vector[1],before.z);
+            if(Mathf.Abs(rt.position.x-cmd.vector[0])>.05f||Mathf.Abs(rt.position.y-cmd.vector[1])>.05f||
+                rt.sizeDelta!=size)
+            {
+                rt.position=before;
+                throw new UiCommandException("unexpected_readback","Native window geometry mismatch");
+            }
+            return WindowGeometry(ui);
+        }
         private static IList Results(object ui)
         {
             var items = Field(Field(ui, "_simpleVirtualList"), "_items") as IList;

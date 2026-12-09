@@ -1,3 +1,19 @@
+# KKStudioSocket goal checkpoint - revision 25
+
+Overall INCOMPLETE. Reconciled prior timed-out reply: entry local HEAD 44bc6f4b18b040811bee02a0cdf1cd3046191f67, clean tree, no Studio process or rev25 evidence. No uncertain operations replayed. Phase 1 remains 149/202 exact release assembly hashes, 8 sampled variants, 40 unresolved reconciliations, 3 runtime-partial patches, 1 static-only patch and 1 local project. No third-party upgrades. Phases 2-4 incomplete.
+
+Authoritative rev25-final-full on exact final binary: 51 scripts / 575 PASS groups, all stderr empty, zero matched BepInEx/Unity diagnostics. QuickAccessBox 3.4.1 exact KKAPI 1.48.1 toolbar left-click subject toggles actual native canvas/window, native search focus and green/white icon; Add menu QuickSearchBoxBtn invokes actual native Button callback; overlay windowGeometry/moveWindow reads and translates exact idle MovableWindow RectTransform, rejects out-of-screen movement, preserves size and scale, restores original position. Native resize/restart persistence not claimed. Coverage 654 PASS (+3), 60 UNIMPLEMENTED, 11 IMPLEMENTED_UNVERIFIED, 209 UNMAPPED summaries; QuickAccessBox 32 PASS, NodesConstraints 81 PASS. Not a complete denominator.
+
+125 user scene hashes unchanged, 21 specified states restored, 26 private native snapshots; backup bin/ui-regression-pretest-20261209-104913695. Studio closed, port free. Final KK DLL 5D69EC6F2F75A09515022C6D2DF987ED1B85098374CB1FA5ED6EE4260B209E4A; isolated JSON 82EA58EB6FC1B542E7956AA89782864AC8A30846619698F6943B383247AF3FD1. Four prior compatibility hooks exercised. Autosave/KKAPI readiness guards installed-only. Focus rev25-toolbar-focus 3/26 and rev25-expanded-focus 3/28 both clean, authoritative full run supersedes both.
+
+Next: inspect native QuickAccessBox ItemGrouping AddMod/RemoveMod ABI and design bounded exact nonempty mod GUID fixture with current membership (including stale keys) and restoration of exact native grouping entries, then native keyboard navigation/thumbnail observation or other ordinary UI controls. Native resize not established by pinned MovableWindow source; do not claim. Consider NodesConstraints mixed/nested graphs, other BrowserFolders contexts, RendererEditor texture and Configuration Manager typed controls. Continue release reconciliation without downgrade or repeated failed lookups. Preserve 51 scripts, 26 slot cap, 125 scene hashes, 21 file states, existing four exercised plus two installed-only guards and isolated JSON pipeline. Read AGENTS.md; reuse Studio across compatible tests. PASS only on actual runtime evidence.
+
+Evidence: docs/rev25-source-evidence.md, docs/evidence/rev25-final-full-*, docs/evidence/rev25-toolbar-focus-*, docs/evidence/rev25-expanded-focus-*, docs/coverage-matrix.csv, MODELS.md.
+
+Operator workflow: stage tracked and non-ignored untracked project changes, review for secrets/private artifacts, commit and push fork origin/main each turn; never force push. Verify remote HEAD and clean tree before report.
+
+## Historical checkpoints
+
 # KKStudioSocket goal checkpoint - revision 24
 
 Overall INCOMPLETE. Phase 1 remains 149/202 exact release assembly hashes, 8 sampled variants, 40 unresolved reconciliations, 3 runtime-partial compatibility patches, 1 static-only patch and 1 local project. No third-party DLL upgrades. Phases 2-4 incomplete.

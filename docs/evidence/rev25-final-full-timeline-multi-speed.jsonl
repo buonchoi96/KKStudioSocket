@@ -1,0 +1,10 @@
+{"test": "native_speed_value", "status": "PASS", "speed": 0.5}
+{"test": "native_speed_value", "status": "PASS", "speed": 2}
+{"test": "native_playback_under_speed", "status": "PASS", "speed": 0.5, "cursor": 0.183315277, "fov": 31.8331528}
+{"test": "native_playback_under_speed", "status": "PASS", "speed": 2, "cursor": 1.14865112, "fov": 41.48651}
+{"test": "native_multi_key_selection_and_identity_guard", "status": "PASS"}
+{"test": "native_multi_curve_preset", "status": "PASS", "preset": "top", "segmentA": 38.75, "segmentB": 58.75}
+{"test": "native_multi_curve_preset", "status": "PASS", "preset": "bottom", "segmentA": 31.25, "segmentB": 51.25}
+{"test": "native_multi_curve_preset", "status": "PASS", "preset": "line", "segmentA": 35.0, "segmentB": 55.0}
+{"test": "native_multi_selection_clear", "status": "PASS"}
+{"test": "native_speed_multi_fixture_cleanup", "status": "PASS"}

@@ -36,6 +36,65 @@ async def main():
         folder_id=None
         item=None
         try:
+            toolbar=await req("toolbarState")
+            assert toolbar["buttonId"]=="Open Window" and toolbar["visible"] and toolbar["interactable"],toolbar
+            assert toolbar["open"]==toolbar["toggled"]==toolbar["canvasActive"]==initial["open"] and toolbar["iconMatches"],toolbar
+            await req("setToolbarOpen",expect="invalid_value")
+            for desired in (False,True,True,False):
+                t=await req("setToolbarOpen",value=desired)
+                assert t["open"]==t["toggled"]==t["canvasActive"]==desired and t["iconMatches"],t
+                assert t["iconColor"]==([0,1,0,1] if desired else [1,1,1,1]),t
+                assert (await req("state"))["open"]==desired
+                if desired:
+                    assert (await req("state"))["searchFocused"]
+            passed("native_toolbar_open_close",openColor=[0,1,0,1],closedColor=[1,1,1,1])
+            async def native(action,**p):
+                r=await raw(dict(type="ui",adapter="nativeWorkspace",action=action,**p))
+                assert r["type"]=="success",r
+                return r["data"]
+            menu=await native("menu")
+            try:
+                await native("setTab",option="none")
+                assert not (await req("addMenuState"))["visible"]
+                await req("setAddMenuOpen",value=True,expect="control_disabled")
+                await native("setTab",option="add")
+                a=await req("addMenuState")
+                assert a["visible"] and a["interactable"] and not a["open"],a
+                await req("setAddMenuOpen",expect="invalid_value")
+                for desired in (True,True,False):
+                    a=await req("setAddMenuOpen",value=desired)
+                    assert a["open"]==a["toggled"]==desired,a
+                    assert (await req("toolbarState"))["iconMatches"]
+                    assert (await req("state"))["open"]==desired
+                passed("native_add_menu_search_toggle")
+            finally:
+                await native("setTab",option=menu["tab"])
+                assert (await native("menu"))==menu
+            await req("open")
+            g=await req("windowGeometry")
+            original=g["pivot"]
+            def close(a,b):
+                return all(abs(x-y)<.1 for x,y in zip(a,b))
+            bounds=g["bounds"];w,h=g["screen"]
+            assert bounds[0]>=0 and bounds[1]>=0 and bounds[2]<=w and bounds[3]<=h,g
+            dx=20 if w-bounds[2]>=20 else -20
+            assert bounds[0]+dx>=0 and bounds[2]+dx<=w,g
+            target=[original[0]+dx,original[1]]
+            try:
+                await req("moveWindow",vector=[-10000,-10000],expect="invalid_value")
+                assert close((await req("windowGeometry"))["pivot"],original)
+                moved=await req("moveWindow",vector=target)
+                assert close(moved["pivot"],target) and close(moved["sizeDelta"],g["sizeDelta"]) and close(moved["scale"],g["scale"]),moved
+                assert close(moved["bounds"],[bounds[0]+dx,bounds[1],bounds[2]+dx,bounds[3]]),moved
+                await req("close")
+                await req("moveWindow",vector=original,expect="window_closed")
+                await req("open")
+                assert close((await req("windowGeometry"))["pivot"],target)
+                passed("native_window_position",before=original,after=moved["pivot"])
+            finally:
+                await req("open")
+                restored=await req("moveWindow",vector=original)
+                assert close(restored["pivot"],original) and close(restored["bounds"],bounds),restored
             await req("open")
             assert (await req("state"))["open"]
             passed("quick_access_open")
