@@ -1,0 +1,7 @@
+smoke failed (1)
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:128 char:64
++ ... ntent $out;Get-Content $err;throw "$name failed ($($proc.ExitCode))"}
++                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (smoke failed (1):String) [], RuntimeException
+    + FullyQualifiedErrorId : smoke failed (1)
+ 

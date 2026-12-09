@@ -16,7 +16,7 @@ namespace KKStudioSocket.UI
         private const string Guid = "com.joan6694.illusionplugins.nodesconstraints";
         private const BindingFlags I = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
         private const BindingFlags S = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static;
-        private static readonly string[] Actions = { "state", "open", "close", "search", "constraints", "addRootConstraint", "select", "setEnabled", "remove", "readRoot", "draftState", "prepareRootDraft", "setDraftOffset", "setDraftAlias", "addDraft", "updateSelectedDraft", "moveSelected", "advancedState", "setPositionAdvanced", "setChannelAdvanced" };
+        private static readonly string[] Actions = { "state", "open", "close", "search", "constraints", "addRootConstraint", "select", "setEnabled", "remove", "readRoot", "draftState", "prepareRootDraft", "setDraftOffset", "setDraftAlias", "addDraft", "updateSelectedDraft", "moveSelected", "advancedState", "setPositionAdvanced", "setChannelAdvanced", "setDraftLookAt" };
         private static readonly Type[] AddTypes = { typeof(bool), typeof(Transform), typeof(Transform), typeof(bool), typeof(Vector3), typeof(bool), typeof(Quaternion), typeof(bool), typeof(Vector3), typeof(string) };
         public string Id { get { return "nodesConstraints"; } }
 
@@ -77,6 +77,7 @@ namespace KKStudioSocket.UI
                     return AdvancedState(m, cmd.row.HasValue ? Find(m, cmd) : Field(m, "_displayedConstraint"), cmd.category ?? "position");
                 case "setPositionAdvanced": return SetChannelAdvanced(m, cmd, "position");
                 case "setChannelAdvanced": return SetChannelAdvanced(m, cmd, cmd.category);
+                case "setDraftLookAt": return SetDraftLookAt(m, cmd);
                 case "draftState": return DescribeConstraint(m, Field(m, "_displayedConstraint"));
                 case "prepareRootDraft": return PrepareDraft(m, cmd);
                 case "setDraftOffset": return EditDraft(m, cmd, false);
@@ -92,6 +93,7 @@ namespace KKStudioSocket.UI
                 case "setEnabled":
                     if (!cmd.value.HasValue) throw new UiCommandException("invalid_value", "Expected boolean");
                     var enabled = Find(m, cmd);
+                    if(cmd.value.Value && (bool)Field(enabled,"lookAt")) ValidateLookAtGeometry(enabled);
                     if ((bool)Field(enabled, "enabled") != cmd.value.Value)
                         Call(m, "SetConstraintEnabled", new[] { enabled.GetType(), typeof(bool) }, new object[] { enabled, cmd.value.Value });
                     if ((bool)Field(enabled, "enabled") != cmd.value.Value)
@@ -258,6 +260,7 @@ namespace KKStudioSocket.UI
                 End(d,"childTransform")!=Root(cmd.objectId).guideObject.transformTarget||(string)Field(d,"alias")!=cmd.name)
                 throw new UiCommandException("draft_mismatch","Expected exact current draft endpoints and alias");
             BasicDraft(d);
+            if((bool)Field(d,"lookAt"))throw new UiCommandException("unsupported_constraint","Advanced LookAt combinations require separate verification");
             if(!(bool)Field(d,channel))throw new UiCommandException("control_disabled","Draft channel disabled");
             switch(cmd.option)
             {
@@ -280,10 +283,41 @@ namespace KKStudioSocket.UI
             RefreshDraft(m);
             return AdvancedState(m,d,channel);
         }
+        private static void ValidateLookAtMode(object c)
+        {
+            var locks=Field(c,"rotationLocks");
+            if(!(bool)Field(c,"rotation")||(bool)Field(c,"position")||(bool)Field(c,"scale")||
+                (bool)Field(c,"mirrorRotation")||(float)Field(c,"rotationChangeFactor")!=1f||
+                (float)Field(c,"rotationDamp")!=0f||!(bool)Field(locks,"x")||!(bool)Field(locks,"y")||!(bool)Field(locks,"z"))
+                throw new UiCommandException("unsupported_constraint","LookAt requires a rotation-only draft with default advanced rotation controls");
+        }
+        private static void ValidateLookAtGeometry(object c)
+        {
+            var p=End(c,"parentTransform");var ch=End(c,"childTransform");
+            if(p==null||ch==null)throw new UiCommandException("selection_not_ready","Native LookAt endpoints unavailable");
+            var direction=p.position-ch.position;
+            if(float.IsNaN(direction.sqrMagnitude)||float.IsInfinity(direction.sqrMagnitude)||direction.sqrMagnitude<.000001f)
+                throw new UiCommandException("invalid_value","LookAt endpoints must have distinct finite world positions");
+        }
+        private static object SetDraftLookAt(object m,UiCommand cmd)
+        {
+            if(!cmd.value.HasValue)throw new UiCommandException("invalid_value","Expected boolean");
+            var d=Field(m,"_displayedConstraint");
+            if(End(d,"parentTransform")!=Root(cmd.parentId).guideObject.transformTarget||
+                End(d,"childTransform")!=Root(cmd.objectId).guideObject.transformTarget||(string)Field(d,"alias")!=cmd.name)
+                throw new UiCommandException("draft_mismatch","Expected exact current draft endpoints and alias");
+            BasicDraft(d);
+            if(!(bool)Field(d,"rotation"))throw new UiCommandException("control_disabled","Rotation channel disabled");
+            if(cmd.value.Value){ValidateLookAtMode(d);ValidateLookAtGeometry(d);}
+            Write(d,"lookAt",cmd.value.Value);
+            RefreshDraft(m);
+            return DescribeConstraint(m,d);
+        }
         private static void BasicDraft(object c)
         {
-            // Advanced channels are supported; retain guards for unrelated dynamic and smoothing settings.
-            if((bool)Field(c,"lookAt")||(bool)Field(c,"fixDynamicBone")||(bool)Field(c,"freeMove"))
+            // Retain narrow guards for unsupported dynamic, smoothing and mixed LookAt settings.
+            if((bool)Field(c,"lookAt"))ValidateLookAtMode(c);
+            if((bool)Field(c,"fixDynamicBone")||(bool)Field(c,"freeMove"))
                 throw new UiCommandException("unsupported_constraint","Advanced settings require a separate fixture");
             foreach(string channel in Channels)
             {
@@ -384,6 +418,7 @@ namespace KKStudioSocket.UI
             foreach (string channel in Channels)
                 Call(m, "ValidateDisplayed" + char.ToUpperInvariant(channel[0]) + channel.Substring(1) + "Offset", Type.EmptyTypes, new object[0]);
             BasicDraft(d);
+            if((bool)Field(d,"lookAt"))ValidateLookAtGeometry(d);
             ValidateAlias((string)Field(d, "alias"));
             DraftVector(V((Vector3)Field(d, "positionOffset")), false);
             DraftVector(V(((Quaternion)Field(d, "rotationOffset")).eulerAngles), false);

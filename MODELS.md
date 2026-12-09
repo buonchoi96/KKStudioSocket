@@ -752,6 +752,10 @@ selectKeyframesAcrossTracks takes trackIds (1..32 exact supported current IDs) a
 
 groups paginates native root group descriptors (itemKey, name, expanded, direct trackIds, nestedGroups). groupTracks takes unique name and 2..16 supported ungrouped root trackIds. renameGroup takes exact group itemKey/name plus search. setGroupExpanded and setGroupEnabled take boolean value. selectGroupTracks selects all direct native tracks. ungroupTrack takes exact group identity and trackId; native ParentTo(root) auto-prunes empty group. Mutations restricted to flat supported groups; nested/group-order/color/alias workflows pending.
 
+### NodesConstraints rotation-only LookAt
+
+setDraftLookAt takes exact native draft parentId, objectId, name and boolean value. Enable only for a rotation-only independent root draft with default rotation factor/damping/axis/mirror settings and distinct finite world positions. addDraft invokes native AddConstraint with the lookAt flag. Use setDraftOffset for rotation offset; for existing constraints disable and select the exact native row before editing and updateSelectedDraft. Re-enable explicitly. Mixed channels, advanced rotation combinations and coincident endpoints at activation remain guarded. No custom rotation driver is implemented; the native driver and native guide readback are used.
+
 ### NodesConstraints advanced channels
 
 advancedState accepts optional category position/rotation/scale (default position); setChannelAdvanced accepts category and exact draft endpoints/alias, option mirror/factor/damping/axes as in existing setPositionAdvanced. Rotation and position factor 0..4, scale factor 0..2, damping 0..30. Native full AddConstraint and CopyTo retain advanced channel attributes; same-channel disabled updates only. Rotation factor midpoint and scale factor 2 fixtures, mirror/axis/damping. Smoothing, dynamic features, look-at, reset-original flags, complex graphs and advanced rotation/scale persistence remain pending.

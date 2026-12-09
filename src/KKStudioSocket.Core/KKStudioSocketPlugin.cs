@@ -41,6 +41,7 @@ namespace KKStudioSocket
         {
             Logger = base.Logger;
             Logger.LogInfo($"Awaking {Name} v{Version}");
+            UI.StudioStartupReadinessFix.Install();
         }
 
         private void Update()

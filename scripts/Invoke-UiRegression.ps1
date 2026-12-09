@@ -9,7 +9,8 @@ param(
     [switch]$FocusRenderer,
     [switch]$FocusLifetime,
     [switch]$FocusProjectorCatalog,
-    [switch]$ShowStartupDialog
+    [switch]$ShowStartupDialog,
+    [switch]$FocusNodes
 )
 $ErrorActionPreference='Stop'
 if($VerifyNavigationRestart -and -not $FocusGeBo){throw 'Restart diagnostic requires FocusGeBo'}
@@ -75,6 +76,30 @@ namespace KKStudioSocket {
     Write-Host "Accepted existing Unity startup configuration for runner-owned PID $owner"
     return $true
 }
+# Close only the Process object returned by Start-Process. Releasing its handle
+# and allowing a bounded reaping interval avoids a false concurrent-game alarm.
+function Close-OwnedStudio([Diagnostics.Process]$studioProcess) {
+    $ownedId=$null
+    if($null -ne $studioProcess){
+        $ownedId=$studioProcess.Id
+        if(-not $studioProcess.HasExited){
+            if(-not $studioProcess.CloseMainWindow() -or -not $studioProcess.WaitForExit(5000)){
+                if(-not $studioProcess.HasExited){Stop-Process -InputObject $studioProcess -Force}
+                if(-not $studioProcess.WaitForExit(10000)){throw 'Owned Studio process failed to exit'}
+            }
+        }
+        $studioProcess.Dispose()
+    }
+    $watch=[Diagnostics.Stopwatch]::StartNew()
+    while($true){
+        $games=@(Get-Process CharaStudio,Koikatu,'Koikatsu Party' -ErrorAction SilentlyContinue)
+        if($games.Count -eq 0){return}
+        if(@($games|Where-Object {$_.Id -ne $ownedId}).Count -or $watch.ElapsedMilliseconds -ge 5000){
+            throw 'A game process is still open; do not restore concurrently'
+        }
+        Start-Sleep -Milliseconds 250
+    }
+}
 function Run-Test([string]$name,[string[]]$testArgs,[Diagnostics.Process]$studioProcess=$null){
     $out=Join-Path $evidence "$EvidencePrefix-$name.jsonl"
     $err=Join-Path $evidence "$EvidencePrefix-$name.stderr.txt"
@@ -127,13 +152,14 @@ try{
     try{if($ShowStartupDialog){$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -ArgumentList '-show-screen-selector' -WorkingDirectory $game -PassThru}else{$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -WorkingDirectory $game -PassThru}}finally{$env:KKSTUDIOSOCKET_FIXTURE_DIR=$previousFixtureDir;$env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$previousNavFixtureDir}
     $p.Id|Set-Content bin\agent-studio.pid
     Run-Test 'smoke' @('tests\smoke.py') $p
-    if((-not $FocusGeBo -or $FocusSceneSettings) -and -not $FocusAddonLite -and -not $FocusTimeline -and -not $FocusRenderer -and -not $FocusLifetime -and -not $FocusProjectorCatalog){Run-Test 'scene-settings-category' @('tests\scene_settings_category.py')}
+    if((-not $FocusGeBo -or $FocusSceneSettings) -and -not $FocusAddonLite -and -not $FocusTimeline -and -not $FocusRenderer -and -not $FocusLifetime -and -not $FocusProjectorCatalog -and -not $FocusNodes){Run-Test 'scene-settings-category' @('tests\scene_settings_category.py')}
     if($FocusAddonLite){Run-Test 'studio-addon-multi' @('tests\studio_addon_lite_multi.py')}
+    if($FocusNodes){Run-Test 'nodes-lookat' @('tests\nodes_constraints_lookat.py');Run-Test 'nodes-channel' @('tests\nodes_constraints_channel_advanced.py')}
     if($FocusProjectorCatalog){Run-Test 'projector-catalog' @('tests\renderer_projector_catalog.py')}
     if($FocusLifetime){Run-Test 'quickaccess' @('tests\quick_access_box_ui.py');Run-Test 'renderer-editor' @('tests\renderer_editor_ui.py');Run-Test 'renderer-material' @('tests\renderer_editor_material.py');Run-Test 'renderer-enum' @('tests\renderer_editor_enum.py')}
     if($FocusRenderer){Run-Test 'renderer-editor' @('tests\renderer_editor_ui.py');Run-Test 'renderer-material' @('tests\renderer_editor_material.py');Run-Test 'renderer-enum' @('tests\renderer_editor_enum.py')}
     if($FocusTimeline){Run-Test 'timeline-clipboard' @('tests\timeline_clipboard.py');Run-Test 'timeline-nested' @('tests\timeline_nested_groups.py');Run-Test 'timeline-trim' @('tests\timeline_appearance_trim.py');Run-Test 'timeline-persistence' @('tests\timeline_persistence.py')}
-    if(-not $FocusSceneSettings -and -not $FocusAddonLite -and -not $FocusTimeline -and -not $FocusRenderer -and -not $FocusLifetime -and -not $FocusProjectorCatalog){
+    if(-not $FocusSceneSettings -and -not $FocusAddonLite -and -not $FocusTimeline -and -not $FocusRenderer -and -not $FocusLifetime -and -not $FocusProjectorCatalog -and -not $FocusNodes){
     Run-Test 'gebo-config' @('tests\gebo_scene_config.py')
     Run-Test 'browser-folders-nested' @('tests\browser_folders_nested.py',$navFixtureDir)
     if(-not $FocusGeBo){
@@ -167,6 +193,7 @@ try{
     Run-Test 'nodes-advanced' @('tests\nodes_constraints_advanced.py')
     Run-Test 'nodes-channel' @('tests\nodes_constraints_channel_advanced.py')
     Run-Test 'nodes-persistence' @('tests\nodes_constraints_persistence.py')
+    Run-Test 'nodes-lookat' @('tests\nodes_constraints_lookat.py')
     Run-Test 'item-layer' @('tests\item_layer_edit_ui.py')
     Run-Test 'scene-settings-layer' @('tests\scene_settings_layer_persistence.py')
     Run-Test 'renderer-editor' @('tests\renderer_editor_ui.py')
@@ -185,12 +212,8 @@ try{
     if($VerifyNavigationRestart){
         Run-Test 'gebo-camera-navigation' @('tests\gebo_camera_navigation.py','--restart-target',(Join-Path $game 'UserData\studio\StudioSceneNavigation.LastLoadedScene.data'))
         # Close only this runner's first process, preserve the private files and native tracking state for the second.
-        if(-not $p.HasExited){
-            if($p.CloseMainWindow()){
-                if(-not $p.WaitForExit(5000)){Stop-Process -Id $p.Id -Force;$p.WaitForExit(10000)|Out-Null}
-            }else{Stop-Process -Id $p.Id -Force;$p.WaitForExit(10000)|Out-Null}
-        }
-        if(Get-Process CharaStudio,Koikatu,'Koikatsu Party' -ErrorAction SilentlyContinue){throw 'First Studio process still open'}
+        Close-OwnedStudio $p
+        $p=$null
         if(Get-NetTCPConnection -LocalPort 8765 -State Listen -ErrorAction SilentlyContinue){throw 'First Studio port still occupied'}
         $firstLog=Join-Path $game 'BepInEx\LogOutput.log'
         $firstUnity=Join-Path $game 'CharaStudio_Data\output_log.txt'
@@ -211,11 +234,8 @@ try{
     }
     }
 }finally{
-    if($p -ne $null -and -not $p.HasExited){
-        if($p.CloseMainWindow()){
-            if(-not $p.WaitForExit(5000)){Stop-Process -Id $p.Id -Force;$p.WaitForExit(10000)|Out-Null}
-        }else{Stop-Process -Id $p.Id -Force;$p.WaitForExit(10000)|Out-Null}
-    }
+    Close-OwnedStudio $p
+    $p=$null
     $log=Join-Path $game 'BepInEx\LogOutput.log'
     if(Test-Path -LiteralPath $log){
         Get-Content -LiteralPath $log|Where-Object {$_ -match 'Loading \[|Chainloader startup complete|KKStudioSocket|\[Error|\[Fatal|MissingMethodException|TypeLoadException|Could not load'}|

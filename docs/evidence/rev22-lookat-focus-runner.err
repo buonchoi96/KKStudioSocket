@@ -1,0 +1,9 @@
+A game process is still open; preserve backup at F:\Source 
+Projects\KKStudioSocket\bin\ui-regression-pretest-20261209-090711079, do not restore concurrently
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:227 char:88
++ ... lyContinue){throw "A game process is still open; preserve backup at $ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (A game process ...re concurrently:String) [], RuntimeException
+    + FullyQualifiedErrorId : A game process is still open; preserve backup at F:\Source Projects\KKStudioSocket\bin\u 
+   i-regression-pretest-20261209-090711079, do not restore concurrently
+ 

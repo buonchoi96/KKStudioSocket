@@ -1,3 +1,21 @@
+# KKStudioSocket goal checkpoint - revision 22
+
+Overall INCOMPLETE. Phase 1 remains 149/202 exact release assembly hashes, 8 sampled variants, 40 unresolved reconciliations, 3 runtime-partial compatibility patches, 1 static-only patch and 1 local project. No third-party DLL upgrade. Phases 2-4 remain incomplete.
+
+Verified rev22-normal-full: 50 scripts / 547 PASS groups, all stderr empty, zero matched BepInEx/Unity diagnostics. NodesConstraints 1.7 rotation-only LookAt: exact native draft toggle, distinct finite endpoint and default advanced guards, actual +90/+270 guide/tree driver, disabled edit and 20-degree rotation offset, native save/load of disabled constraint, re-enable and restore original rotation, toggle off and remove. Added one private slot (cap 22). Coverage 628 PASS (+5), 62 UNIMPLEMENTED, 11 IMPLEMENTED_UNVERIFIED, 209 UNMAPPED summaries; NodesConstraints 59 PASS. Not a complete denominator; KK runtime only.
+
+Autosave 3.0 pre-config focus and KKAPI 1.48.1 missing-input-module guards use exact installed ABI and run from KK Studio Awake. Both installed in normal runtime, neither exceptional-state branch exercised. Forced startup selector confirmed Play on owned PID but stalled in chainloader before KKStudioSocket and smoke timed out; state restored. Do not claim startup race resolved or repeat forced selector without new evidence. Prior four scoped compatibility hooks still installed and exercised.
+
+Focused LookAt runner initially hit a post-exit process enumeration race; recovered exact 21 states after confirmed exit, removed only known empty nav fixture, 125 scene hashes unchanged. Close-OwnedStudio now disposes owned process handle and permits bounded enumeration reaping without touching other processes. Normal full run cleanup verified. 125 user scene hashes unchanged, 21 specified file states restored, 22 private snapshots; backup bin/ui-regression-pretest-20261209-091503663. Studio closed, port free. KK DLL 825B39D14BBD4499CD77D0CBCD93644A307FA5B2C3D29B9A752938EFFA8E25F8; isolated JSON 82EA58EB6FC1B542E7956AA89782864AC8A30846619698F6943B383247AF3FD1.
+
+Next: extend NodesConstraints reset-original flags using existing independent stock cube fixtures (source confirms SetConstraintEnabled and ResetChild conditionally restore original channel; verify installed ABI and actual readback on disable/remove), then smoothing or other ordinary native controls. Continue BrowserFolders other contexts and RendererEditor texture fixtures, phase 1 release reconciliation without downgrades/repeated failed lookups. Startup guards installed-only; seek safe actual branch evidence, no broad exception suppression. Projector exact modded asset spawn failed in Rev21; do not repeat without new evidence. Preserve 50-script regression, four exercised guards, two installed-only guards, 125 scene hashes, 21 file states, 22 slot cap and isolated JSON pipeline. Read AGENTS.md and reuse Studio across compatible tests. PASS only after native runtime verification.
+
+Evidence: docs/rev22-source-evidence.md, docs/evidence/rev22-normal-full-*, docs/evidence/rev22-full-*, docs/evidence/rev22-lookat-focus-*, docs/coverage-matrix.csv, MODELS.md.
+
+Operator workflow: stage tracked and non-ignored untracked project changes, review for secrets/private artifacts, commit and push fork origin/main each turn; never force push. Verify remote HEAD and clean tree before reporting.
+
+## Historical checkpoints
+
 # KKStudioSocket goal checkpoint - revision 21
 
 Overall INCOMPLETE. Phase 1 remains 149/202 exact release assembly hashes, 8 sampled variants, 40 unresolved reconciliations, 3 runtime-partial compatibility patches, 1 static-only patch and 1 local project. No third-party DLL upgrade. Phases 2-4 remain incomplete.

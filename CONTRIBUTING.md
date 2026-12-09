@@ -311,3 +311,7 @@ Authoritative rev20-full: 48 scripts / 535 PASS groups. One reusable Studio proc
 ### Revision 21 regression
 
 Authoritative rev21-full: 49 scripts / 541 PASS groups, zero matched diagnostics. BrowserFolders nested test creates three empty directories inside the runner-owned exact navigation root, checks ordinary non-reparse identity, returns to native root, closes browser, and removes only the created empty directories. Empty native page=-1/pages=0 is handled without indexing invalid rows. The optional ShowStartupDialog and FocusProjectorCatalog flags are diagnostics only. The projector diagnostic is read-only after failed spawn attempts; do not count fixture cleanup as control coverage. Forced startup confirmation passed smoke but separate third-party startup exceptions remain unresolved.
+
+### Revision 22 regression
+
+Authoritative rev22-normal-full: 50 scripts / 547 PASS groups. Native rotation-only NodesConstraints LookAt driver, disabled selected edit, offset, disabled native persistence and restore/remove verified. 22 generated private snapshot cap; 125 pre-existing scene hashes and 21 file states preserved. Owned process shutdown now disposes its handle and permits at most five seconds of enumeration reaping; any unrelated game process blocks restoration. Autosave 3.0 and KKAPI 1.48.1 startup readiness guards are installed but their exceptional branches were not observed. Forced startup selector diagnostic timed out before KKStudioSocket loaded; do not claim clean forced startup.
