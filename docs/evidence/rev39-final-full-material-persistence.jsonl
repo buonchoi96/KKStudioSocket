@@ -1,0 +1,10 @@
+{"originalTexture": {"material": "m_koi_stu_kihon01_02", "name": "ColorMask", "texture": {"instanceId": 256726, "width": 8, "height": 8}, "overridden": false, "reloadRequired": false}, "alpha": {"objectId": 0, "row": 35, "option": "FloatProperty", "name": "alpha", "material": "m_koi_stu_kihon01_02", "renderer": null}, "color": {"objectId": 0, "row": 25, "option": "ColorProperty", "name": "Color", "material": "m_koi_stu_kihon01_02", "renderer": null}}
+{"test": "fixture_validation", "status": "PASS"}
+{"test": "native_scene_save", "status": "PASS", "slot": "52ad99adc428453d8e3b98336ab8fec6", "sha256": "73F12C5456173AF86B936B49F8F3678C2D118E045B19C5A505C31398128DC98B", "bytes": 8133}
+{"test": "native_scene_load", "status": "PASS", "objectId": 0}
+{"test": "serialized_float", "status": "PASS", "readback": {"row": 35, "kind": "FloatProperty", "name": "alpha", "material": "m_koi_stu_kihon01_02", "value": 0.37, "original": 1.0, "saved": 0.37, "overridden": true}}
+{"test": "serialized_color", "status": "PASS", "readback": {"row": 25, "kind": "ColorProperty", "name": "Color", "material": "m_koi_stu_kihon01_02", "value": [0.199999958, 0.399999976, 0.6, 1.0], "original": [1.0, 1.0, 1.0, 1.0], "saved": [0.2, 0.4, 0.6, 1.0], "overridden": true}}
+{"test": "serialized_texture", "status": "PASS", "readback": {"material": "m_koi_stu_kihon01_02", "name": "ColorMask", "texture": {"instanceId": -144260, "width": 16, "height": 8}, "saved": {"instanceId": -144260, "width": 16, "height": 8}, "overridden": true, "reloadRequired": false}}
+{"test": "texture_reset_restored_after_reload", "status": "PASS", "original": {"instanceId": 256726, "width": 8, "height": 8}, "restored": {"material": "m_koi_stu_kihon01_02", "name": "ColorMask", "texture": {"instanceId": 256726, "width": 8, "height": 8}, "overridden": false, "reloadRequired": false}}
+{"test": "property_reset_persistence", "status": "PASS"}
+{"test": "fixture_scene_cleanup", "status": "PASS"}

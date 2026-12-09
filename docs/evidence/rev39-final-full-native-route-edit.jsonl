@@ -1,0 +1,21 @@
+{"test": "native_route_edit_inventory", "status": "OBSERVED", "state": {"objectId": 0, "name": "\u30eb\u30fc\u30c8", "treeName": "Route", "inputName": "\u30eb\u30fc\u30c8", "nameEnabled": true, "loop": true, "loopToggle": true, "loopEnabled": true, "visibleLine": true, "lineToggle": true, "lineEnabled": true, "lineActive": true, "expectedActive": true, "orient": 0, "orientation": "None", "orientChoices": [{"row": 0, "value": true, "enabled": true, "name": "Toggle Orient None"}, {"row": 1, "value": false, "enabled": true, "name": "Toggle Orient XY"}, {"row": 2, "value": false, "enabled": true, "name": "Toggle Orient Y"}], "color": [0.0, 0.0, 1.0, 1.0], "swatch": [0.0, 0.0, 1.0, 1.0], "renderColor": [0.0, 0.0, 1.0, 1.0], "renderColorCount": 16, "renderColorMatches": true, "colorEnabled": true, "playing": false}}
+{"test": "native_route_name", "status": "PASS"}
+{"test": "native_route_toggle", "status": "PASS", "control": "loop"}
+{"test": "native_route_toggle", "status": "PASS", "control": "visibleLine"}
+{"test": "native_route_orient_setting", "status": "PASS", "row": 0}
+{"test": "native_route_orient_setting", "status": "PASS", "row": 1}
+{"test": "native_route_orient_setting", "status": "PASS", "row": 2}
+{"test": "native_route_color", "status": "PASS", "renderVerified": true}
+{"test": "native_route_point_inventory", "status": "OBSERVED", "state": {"objectId": 9, "parentId": 0, "index": 1, "speed": 2.0, "speedSlider": 2.0, "speedText": "2.0", "min": 0.1, "max": 30.0, "wholeNumbers": false, "sliderEnabled": true, "inputEnabled": true, "ease": 21, "easeRow": 0, "easeEnabled": true, "easeChoices": [{"row": 0, "name": "\u76f4\u7dda\u7684", "value": 21}, {"row": 1, "name": "\u5f90\u3005\u306b\u65e9\u304f", "value": 0}, {"row": 2, "name": "\u5f90\u3005\u306b\u9045\u304f", "value": 1}, {"row": 3, "name": "\u6025\u306b\u65e9\u304f", "value": 6}, {"row": 4, "name": "\u6025\u306b\u9045\u304f", "value": 7}, {"row": 5, "name": "\u30d0\u30a6\u30f3\u30c9", "value": 24}], "connection": 0, "connectionChoices": [{"row": 0, "value": true, "enabled": true, "name": "Toggle Connection Line"}, {"row": 1, "value": false, "enabled": true, "name": "Toggle Connection Curve"}], "link": false, "linkToggle": false, "linkEnabled": true, "effectiveLink": false, "aidActive": false, "linePoints": 5, "playing": false}}
+{"test": "native_route_point_speed", "status": "PASS", "action": "setPointSpeedSlider"}
+{"test": "native_route_point_speed", "status": "PASS", "action": "setPointSpeedInput"}
+{"test": "native_route_point_ease", "status": "PASS", "row": 0}
+{"test": "native_route_point_ease", "status": "PASS", "row": 1}
+{"test": "native_route_point_ease", "status": "PASS", "row": 2}
+{"test": "native_route_point_ease", "status": "PASS", "row": 3}
+{"test": "native_route_point_ease", "status": "PASS", "row": 4}
+{"test": "native_route_point_ease", "status": "PASS", "row": 5}
+{"test": "native_route_point_connection", "status": "PASS", "row": 0, "aidActive": false, "linePoints": 5}
+{"test": "native_route_point_connection", "status": "PASS", "row": 1, "aidActive": true, "linePoints": 165}
+{"test": "native_route_point_link", "status": "PASS", "effective": false}
+{"test": "native_route_edit_cleanup", "status": "PASS"}

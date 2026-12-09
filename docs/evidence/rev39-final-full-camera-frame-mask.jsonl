@@ -1,0 +1,3 @@
+{"test": "native_mask_cache", "status": "PASS", "state": {"remaining": 0, "active": true, "width": 1280, "height": 720, "cameraId": 191140, "frame": 10937}}
+{"test": "native_mask_request_validation", "status": "PASS"}
+{"test": "native_mask_render_countdown", "status": "PASS", "requested": 30, "frameDelta": 31, "samples": [29, 27, 25, 23, 21, 19, 17, 15, 13, 11, 9, 7, 5, 3, 1, 0]}
