@@ -1,0 +1,7 @@
+material-character-scope failed (1)
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:186 char:9
++         throw $message
++         ~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (material-character-scope failed (1):String) [], RuntimeException
+    + FullyQualifiedErrorId : material-character-scope failed (1)
+ 

@@ -177,7 +177,18 @@ async def main():
                         choice = await choice_state()
                         old = choice["current"]
                         candidates = [r["row"] for r in choice["rows"] if r["enabled"] and r["bound"] and r["row"] != old]
-                        assert candidates, choice
+                        if not candidates:
+                            # Do not force a hidden or disabled native control. The runtime
+                            # may legitimately disable this choice for the selected stock card.
+                            assert not any(r["enabled"] for r in choice["rows"]), choice
+                            assert [r["row"] for r in choice["rows"] if r["selected"]] == [old], choice
+                            assert all(r["bound"] for r in choice["rows"]), choice
+                            disabled = next(r["row"] for r in choice["rows"] if r["row"] != old)
+                            await status("setChoice", objectId=actor, option=option, row=disabled, number=old, expect="control_disabled")
+                            assert await choice_state() == choice
+                            passed("native_character_status_choice_disabled_guard", sex=sex, option=option)
+                            # Guard verification is distinct from a successful choice change.
+                            continue
                         assert choice["rows"][old]["enabled"] and choice["rows"][old]["bound"], choice
                         row = candidates[0]
                         await status("setChoice", objectId=actor, option=option, row=row, number=9999, expect="selection_mismatch")

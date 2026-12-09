@@ -1,0 +1,19 @@
+﻿{
+    "session":  "single-agent-material-focus1",
+    "runnerPid":  24408,
+    "startTicks":  "639324369192845529",
+    "ticket":  "30785292e5224b0fbb2bd71d3d170c72",
+    "matchingLiveProcesses":  0,
+    "listenerCount":  0,
+    "exactRestorationRows":  24,
+    "manifestCounts":  [
+                           82,
+                           17,
+                           130
+                       ],
+    "runtimeMatchedErrors":  0,
+    "unityMatchedExceptions":  0,
+    "outcome":  "reconciled-terminal-failure",
+    "authorization":  "Operator revision 3 delegated remaining single-agent error handling and E2E; own completed runner",
+    "utc":  "2026-12-09T18:18:32.4007871Z"
+}

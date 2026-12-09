@@ -1,0 +1,6 @@
+{"test": "native_multi_selection_identity_guard", "status": "PASS"}
+{"test": "native_multi_toggle", "status": "PASS", "items": [{"objectId": 0, "layer": 11, "defaultLayer": 10, "overridden": true, "activeNodes": 4, "layers": [{"layer": 11, "count": 4}], "writable": true}, {"objectId": 35, "layer": 11, "defaultLayer": 10, "overridden": true, "activeNodes": 4, "layers": [{"layer": 11, "count": 4}], "writable": true}]}
+{"test": "native_multi_restore", "status": "PASS"}
+{"test": "native_mixed_layer_toggle_guard", "status": "PASS"}
+{"test": "native_mixed_layer_explicit_set", "status": "PASS"}
+{"test": "native_multi_layer_fixture_cleanup", "status": "PASS"}

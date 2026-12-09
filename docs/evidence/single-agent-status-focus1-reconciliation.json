@@ -1,0 +1,19 @@
+﻿{
+    "session":  "single-agent-status-focus1",
+    "runnerPid":  12544,
+    "startTicks":  "639324361105381487",
+    "ticket":  "8028c5ed289644508fb6eb29eaafd0f1",
+    "matchingLiveProcesses":  0,
+    "listenerCount":  0,
+    "exactRestorationRows":  24,
+    "manifestCounts":  [
+                           82,
+                           17,
+                           130
+                       ],
+    "runtimeMatchedErrors":  0,
+    "unityMatchedExceptions":  0,
+    "outcome":  "reconciled-terminal-failure",
+    "authorization":  "Operator revision 3 delegated remaining single-agent error handling and E2E; own completed runner, no external owner",
+    "utc":  "2026-12-09T18:08:13.4542625Z"
+}

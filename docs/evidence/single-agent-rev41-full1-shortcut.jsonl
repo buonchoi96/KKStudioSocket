@@ -1,0 +1,7 @@
+{"test": "shortcut_discovery_native_readback", "status": "PASS", "mainKey": "U", "modifiers": ["LeftShift"]}
+{"test": "shortcut_set_and_disk_readback", "status": "PASS", "serialized": "F11 + LeftShift + LeftControl"}
+{"test": "shortcut_invalid_values_no_mutation", "status": "PASS"}
+{"test": "shortcut_clear_native", "status": "PASS", "serialized": ""}
+{"test": "shortcut_reset_native", "status": "PASS", "serialized": "U + LeftShift"}
+{"test": "shortcut_original_restored", "status": "PASS"}
+{"test": "shortcut_window_restored", "status": "PASS"}

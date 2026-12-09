@@ -298,6 +298,7 @@ try{
     Run-Test 'native-route-edit' @('tests\native_route_edit.py')
     Run-Test 'native-route-playback' @('tests\native_route_playback.py')
     Run-Test 'native-character-browser' @('tests\native_character_browser.py',$cardFixtureId,$fixtureDir,$game)
+    Run-Test 'native-character-status' @('tests\native_character_status.py',$cardFixtureId,$fixtureDir,$game)
     Run-Test 'native-add-catalog' @('tests\native_add_catalog.py')
     Run-Test 'native-add-media' @('tests\native_add_media.py',$mediaFixtureName)
     Run-Test 'native-hierarchy' @('tests\native_workspace_hierarchy.py')
@@ -322,6 +323,7 @@ try{
     Run-Test 'quickaccess' @('tests\quick_access_box_ui.py')
     Run-Test 'quickaccess-scroll' @('tests\quick_access_box_scroll.py')
     Run-Test 'quickaccess-grouping' @('tests\quick_access_box_mod_grouping.py')
+    Run-Test 'material-character-scope' @('tests\material_editor_character_scope.py',$cardFixtureId,$fixtureDir,$game)
     Run-Test 'material' @('tests\material_editor_ui.py')
     Run-Test 'material-clipboard' @('tests\material_editor_clipboard.py')
     }
@@ -471,10 +473,21 @@ if($studioRunning -or $portListening -or $matchedErrors -ne 0 -or $unityErrors -
         # any owned runtime process or direct descendant is still visible.
         $owned=@($script:runnerTestIds)+@($script:runnerStudioIds)
         $parents=@($PID)+$owned
-        $live=@(Get-CimInstance Win32_Process -ErrorAction Stop | Where-Object {
-            $_.ProcessId -in $owned -or $_.ParentProcessId -in $parents
-        })
-        if($live.Count){throw 'Owned process/child still visible after test failure; preserve FIFO owner'}
+        # Windows can retain process records briefly after WaitForExit. Allow a
+        # bounded drain, but never discard a still-live or ambiguous identity.
+        $drain=[Diagnostics.Stopwatch]::StartNew()
+        do {
+            $live=@(Get-CimInstance Win32_Process -ErrorAction Stop | Where-Object {
+                $_.ProcessId -in $owned -or $_.ParentProcessId -in $parents
+            })
+            if(!$live.Count){break}
+            if($drain.Elapsed.TotalSeconds -ge 10){break}
+            Start-Sleep -Milliseconds 250
+        } while($true)
+        if($live.Count){
+            $live|Select-Object ProcessId,ParentProcessId,Name|ConvertTo-Json|Write-Host
+            throw 'Owned process/child still visible after test failure; preserve FIFO owner'
+        }
         if($restored.Count -ne $rows.Count -or @($restored|Where-Object {-not $_.Restored}).Count){throw 'Exact restoration evidence incomplete'}
         $failureFile=Join-Path $evidence "$EvidencePrefix-terminal-test-failure.json"
         [pscustomobject]@{

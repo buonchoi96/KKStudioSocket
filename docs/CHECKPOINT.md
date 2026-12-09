@@ -1,3 +1,13 @@
+# KKStudioSocket goal checkpoint - revision 41 (full verified)
+
+Overall INCOMPLETE. Entry Rev40 65ee640 plus single-agent focused changes. Reconciled the previous turn's completed runtime without relaunching it. Authoritative `single-agent-rev41-full1`: 71/71 scripts, 905 PASS groups (+54); all 69 Rev40 scripts retained, 30 Browser / 17 Status / 25 Material Character Scope groups. All 71 test stderr files empty. 82 card, 17 media and 130 scene hashes unchanged, 24/24 exact preference/cache states independently rehashed, no matched BepInEx/Unity diagnostics, Studio closed, port free, durable gate owner null. Backup `bin/ui-regression-pretest-20261210-012353385`. Installed/staged KK DLL SHA256 9DB2F7695A7AC9E31436B955140C3DA7E5D97AD6D7FBD47EC2391E6566C54063; isolated JSON SHA256 82EA58EB6FC1B542E7956AA89782864AC8A30846619698F6943B383247AF3FD1.
+
+Coverage: 920 PASS (+10 against Rev40; +7 against entry focused matrix), 139 UNIMPLEMENTED, 44 IMPLEMENTED_UNVERIFIED, 209 UNMAPPED, 1312 total. Native 298 PASS / 82 UNIMPLEMENTED / 32 IMPLEMENTED_UNVERIFIED (412 total). Native Browser verifies exact nonempty item selection Load and homogeneous/mixed batch Change on both stock fixtures. Native Status verifies root, four section toggles, shoe type and disabled coordinate rejection; positive coordinate change remains unverified. Material Editor Character/Clothing/Hair dropdown scopes, row/renderer discovery and search verified; accessory scope absent, character mutations/persistence remain pending. No plugin upgrade or KKS runtime claim. Prior failed runs preserved. See `docs/agent-reports/session-single-agent.md` and focused/full evidence.
+
+Next: remaining native-first work under current operator objective; investigate light catalog ID drift using live exact identities, and other native gaps (Workspace toolbar, sound and Status). Preserve Rev41 baseline and do not claim disabled or absent functionality as PASS.
+
+---
+
 # KKStudioSocket goal checkpoint - revision 40
 
 Overall INCOMPLETE. Entry Rev39 183c62d (69/69 scripts, 845 groups). NativeAdd actual native Load/Change Character for male/female verified with exact live card row and token, explicit confirmation and complete scene IDs. Load currently requires empty tree/guide selection; Change requires exact single compatible target in both selection systems (StudioOptimizations compatibility). Independent characterObjectState verifies actual card/name, OCIChar identity, root/body presence and renderer counts. Native tree selection listener verified for both sexes; mismatched/multiple selections rejected. Stock presets are exact built-in asset bundles, with synthetic thumbnails and fixture names; no personal card preview/load/change. No third-party upgrade or KKS runtime claim.

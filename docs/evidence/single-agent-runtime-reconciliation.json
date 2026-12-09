@@ -1,0 +1,18 @@
+﻿{
+    "session":  "agent-c-character-status-retry1",
+    "runnerPid":  27432,
+    "startTicks":  "639324353217207107",
+    "ticket":  "ef165dc18f6b43eb9bc961711daf8d07",
+    "matchingLiveProcesses":  0,
+    "listenerCount":  0,
+    "exactRestorationRows":  24,
+    "manifestCounts":  [
+                           82,
+                           17,
+                           130
+                       ],
+    "runtimeMatchedErrors":  0,
+    "outcome":  "reconciled-terminal-failure",
+    "authorization":  "Operator revision 3 explicitly resumed after stopping all previous agent sessions",
+    "utc":  "2026-12-09T18:01:10.7737896Z"
+}

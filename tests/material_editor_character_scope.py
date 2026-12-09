@@ -118,9 +118,21 @@ async def main():
                         await asyncio.sleep(.25)
                 else:
                     raise AssertionError("Native fixture did not become selectable")
-                cat = await add("characterCatalog", option=sex, search=fixture_id, limit=10)
-                card = next(x for x in cat["items"] if x["file"] == filename)
-                assert card["selected"] and card["bound"] and card["enabled"], card
+                # Native selection starts a delayed coroutine; observe the live Load
+                # readiness and exact card token before the one mutating request.
+                for _ in range(80):
+                    cat = await add("characterCatalog", option=sex, search=fixture_id, limit=10)
+                    card = next((x for x in cat["items"] if x["file"] == filename), None)
+                    state = cat["state"]
+                    if (card and card["selected"] and card["bound"] and card["enabled"]
+                            and card.get("itemKey") and not state["delayed"] and state["loadEnabled"]
+                            and state["selected"] == card["row"]):
+                        break
+                    await asyncio.sleep(.25)
+                else:
+                    raise AssertionError("Native fixture Load never became ready")
+                selection = await work("selection")
+                assert not selection["objectIds"] and not selection["guideIds"], selection
                 actor = (await add("loadCharacter", option=sex, row=card["row"],
                                    name=card["file"], itemKey=card["itemKey"], number=card["row"],
                                    value=True, objectIds=[x[1] for x in actors]))["objectId"]

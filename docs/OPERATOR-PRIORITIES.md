@@ -1,3 +1,7 @@
+# Revision 3 single-agent objective
+
+Current operator objective takes precedence: (1) remaining native UI coverage; (2) upgrades and dependencies of installed plugins; (3) missing popular open-source plugins and adapters; (4) remaining plugin UI adapters. Complete or verify prepared checkpoint changes before advancing. The earlier subsystem list below is historical prioritization within compatible phases, not permission to skip remaining native gaps.
+
 # Operator priority order (effective after Rev38)
 
 The operator requested that subsequent implementation rounds prioritize the following subsystems in this exact sequence. P0/P1/P2 boundaries were not specified; the initial four-per-tier grouping below is an explicit working assumption, subject to operator correction. Preserve the sequence regardless of grouping.
