@@ -1,0 +1,25 @@
+{"test": "lighting_tweaks_native_startup", "status": "PASS", "state": {"total": 1, "forcePixel": 1, "directionalChara": [{"id": 191156, "name": "Directional Chara", "kind": "Directional", "enabled": true, "renderMode": "ForcePixel", "shadowResolution": 10000, "shadowBias": 0.0075, "shadowStrength": 1.0, "charaDirectional": true}]}}
+{"test": "native_light_catalog_creation", "status": "PASS", "assets": {"Directional": {"objectId": 0, "assetId": 0, "name": "Entire Map", "kind": "Directional", "target": "All", "selected": false, "enabled": true, "intensity": 1.0, "range": 10.0, "spotAngle": 30.0, "color": [1.0, 1.0, 1.0, 1.0], "shadows": "Soft", "renderMode": "Auto", "visible": true, "guideVisible": true, "saved": {"enabled": true, "intensity": 1.0, "range": 10.0, "spotAngle": 30.0, "color": [1.0, 1.0, 1.0, 1.0], "shadow": true, "drawTarget": true}}, "Point": {"objectId": 1, "assetId": 1, "name": "Point Light", "kind": "Point", "target": "All", "selected": false, "enabled": true, "intensity": 1.0, "range": 10.0, "spotAngle": 30.0, "color": [1.0, 1.0, 1.0, 1.0], "shadows": "Soft", "renderMode": "Auto", "visible": true, "guideVisible": true, "saved": {"enabled": true, "intensity": 1.0, "range": 10.0, "spotAngle": 30.0, "color": [1.0, 1.0, 1.0, 1.0], "shadow": true, "drawTarget": true}}, "Spot": {"objectId": 3, "assetId": 2, "name": "Spotlight", "kind": "Spot", "target": "All", "selected": false, "enabled": true, "intensity": 1.0, "range": 10.0, "spotAngle": 30.0, "color": [1.0, 1.0, 1.0, 1.0], "shadows": "Soft", "renderMode": "Auto", "visible": true, "guideVisible": true, "saved": {"enabled": true, "intensity": 1.0, "range": 10.0, "spotAngle": 30.0, "color": [1.0, 1.0, 1.0, 1.0], "shadow": true, "drawTarget": true}}}}
+{"test": "lighting_tweaks_native_reapply", "status": "PASS", "state": {"total": 4, "forcePixel": 4, "directionalChara": [{"id": 191156, "name": "Directional Chara", "kind": "Directional", "enabled": true, "renderMode": "ForcePixel", "shadowResolution": 10000, "shadowBias": 0.0075, "shadowStrength": 1.0, "charaDirectional": true}]}}
+{"test": "native_light_panel_selection", "status": "PASS", "kind": "Directional"}
+{"test": "native_light_scalar_and_reset", "status": "PASS", "kind": "Directional", "control": "intensity", "value": 1.37, "reset": 1.0}
+{"test": "native_light_toggle", "status": "PASS", "kind": "Directional", "control": "enabled"}
+{"test": "native_light_toggle", "status": "PASS", "kind": "Directional", "control": "shadow"}
+{"test": "native_light_toggle", "status": "PASS", "kind": "Directional", "control": "drawTarget"}
+{"test": "native_light_color", "status": "PASS", "kind": "Directional"}
+{"test": "native_light_panel_selection", "status": "PASS", "kind": "Point"}
+{"test": "native_light_scalar_and_reset", "status": "PASS", "kind": "Point", "control": "intensity", "value": 1.37, "reset": 1.0}
+{"test": "native_light_scalar_and_reset", "status": "PASS", "kind": "Point", "control": "range", "value": 12.5, "reset": 30.0}
+{"test": "native_light_toggle", "status": "PASS", "kind": "Point", "control": "enabled"}
+{"test": "native_light_toggle", "status": "PASS", "kind": "Point", "control": "shadow"}
+{"test": "native_light_toggle", "status": "PASS", "kind": "Point", "control": "drawTarget"}
+{"test": "native_light_color", "status": "PASS", "kind": "Point"}
+{"test": "native_light_panel_selection", "status": "PASS", "kind": "Spot"}
+{"test": "native_light_scalar_and_reset", "status": "PASS", "kind": "Spot", "control": "intensity", "value": 1.37, "reset": 1.0}
+{"test": "native_light_scalar_and_reset", "status": "PASS", "kind": "Spot", "control": "range", "value": 12.5, "reset": 30.0}
+{"test": "native_light_scalar_and_reset", "status": "PASS", "kind": "Spot", "control": "spotAngle", "value": 48, "reset": 30.0}
+{"test": "native_light_toggle", "status": "PASS", "kind": "Spot", "control": "enabled"}
+{"test": "native_light_toggle", "status": "PASS", "kind": "Spot", "control": "shadow"}
+{"test": "native_light_toggle", "status": "PASS", "kind": "Spot", "control": "drawTarget"}
+{"test": "native_light_color", "status": "PASS", "kind": "Spot"}
+{"test": "native_lighting_fixture_cleanup", "status": "PASS"}

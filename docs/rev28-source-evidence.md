@@ -1,0 +1,35 @@
+# Revision 28 — native UI inventory and initialize confirmation
+
+## Scope
+
+The operator reordered the goal: native UI first, then installed-plugin release reconciliation, installation of missing popular open-source plugins, and plugin UI adapters. Rev27 remains the last full verified baseline (674 PASS, 603 groups across 54 scripts, 0 matched errors).
+
+## Static ABI and source evidence
+
+- Installed KK Assembly-CSharp SHA256: 902B9A237337B17A64514BDB0D857B460ECE4FB6A57C658375DD32C5FA504C45.
+- `scripts/Inspect-NativeUiFields.ps1` enumerates instance fields from Studio namespace types and nested types, including direct controls and array/List element types. It excludes compiler-generated delegate references and static fields. `docs/native-ui-field-inventory.csv`: 244 fields / 95 declaring types (115 Button, 63 Toggle, 17 Slider, 13 TMP_InputField, 12 InputField, 11 ScrollRect, 5 Dropdown, 4 VoiceNode, 1 each Scrollbar, ThumbnailNode, TMP_Dropdown, Selectable). This is a source/ABI candidate inventory, not a live-control count or a coverage denominator: prefab instances, generated controls, inherited types, other UI frameworks and runtime semantics remain to be enumerated.
+- Native SystemButtonCtrl.OnClickInit hides the palette, assigns Studio.CheckScene.sprite and unityActionYes/unityActionNo, then requests additive StudioCheck. Studio.CheckScene.Awake stores and pauses timeScale; Start binds callbacks through VoiceNode; OnDestroy restores timeScale. OnSelectInitYes unloads and calls Studio.InitScene(true); OnSelectIniteNo unloads.
+- Native SystemButtonCtrl.OnClickSave invokes Studio.SaveScene then opens StudioNotification. Studio.SaveScene preprocesses objects, exports the camera, constructs a timestamped path under UserData/studio/scene, invokes SceneInfo.Save. Production save and native delete confirmation still require explicit path/identity safeguards and isolated runtime verification.
+- GitHub source: [KKAPI SaveLoad hooks, pinned commit](https://github.com/IllusionMods/IllusionModdingAPI/blob/85f1a1362aa1f6c20b4c2075ed0a63e2a4a36657/src/Shared.CharaStudio/Studio/SaveLoad/StudioSaveLoadApi.Hooks.cs). InitScene postfix emits SceneOperationKind.Clear when not loading or importing. Source is corroborative, not a claim of exact byte equivalence with the installed KKAPI.
+- Cecil inspection after diagnostic run established two distinct types: global CheckScene and Studio.CheckScene. The compiled InitDialog and InitState referenced global CheckScene despite the Studio import. This explains zero runtime candidates and null delegates even while StudioCheck was loaded with timeScale=0. The qualified implementation uses global::Studio.CheckScene throughout. Do not retry the unqualified implementation.
+
+## Experimental actions
+
+nativeWorkspace initState/openInit/resolveInit are restricted to the disposable fixture process while unverified. They use native System button callback, actual modal buttons and exact callback owner/method identity; a per-open token is tied to the observed modal instance and reset requires the complete unchanged scene object ID set. No physical mouse/keyboard simulation, arbitrary path, or user scene save. Exact object IDs are not a content hash; concurrent scene modifications with identical IDs are outside this guarantee. The test only uses a stock cube. FocusNative is a standalone diagnostic subset; the existing 54-script full baseline is preserved until the new test passes.
+
+## Runtime attempts
+
+- rev28-native-init-focus: build/deploy and smoke (2 PASS). Native modal loaded, timeScale=0, one stock cube, exact=false. Failed test, not a functional PASS. Runner closed its Studio process, restored 22 exact states, and verified 130 pre-existing scene hashes.
+- rev28-native-init-retry: stored menu reference and modal instance binding; same exact=false failure. 2 smoke PASS; 22 states restored and 130 scene hashes unchanged.
+- rev28-native-init-diagnostic: same failure but diagnostic confirmed zero candidates, storedMenuAlive=true, no delegates on the wrong type. 2 smoke PASS; 22 states restored and 130 scene hashes unchanged. Cecil then confirmed wrong global type binding. All three attempts are retained as failure evidence, not merged with the authoritative Rev27 full regression.
+
+## Qualified focused run and production promotion
+
+- rev28-native-init-qualified: 2 scripts / 6 PASS groups, including four native initialization groups; all stderr empty, 0 matched BepInEx/Unity diagnostics, 130 user scene hashes unchanged and 22 exact states restored. Studio closed and port free. This verified the qualified type, native Yes/No buttons, explicit confirmation and stock cube clear.
+- Subsequent production promotion removed the fixture restriction for these actions, retained diagnostic details only in fixture mode, blocked active KKAPI load/import, and added reference-identity verification of the observed object controller set in addition to exact IDs. New regression groups verify closed System tab and duplicate modal open; omitted boolean, stale token, duplicate and incomplete IDs; native modal/readback; cancel and confirmed clear. No changes to third-party DLLs.
+- Exact staged/installed KK DLL observed during final run: 7AA1653E4F6A5B9D5A9C09B11F261DB0EBD7EC22A9CCF620804A9B63BB646102. Isolated JSON 82EA58EB6FC1B542E7956AA89782864AC8A30846619698F6943B383247AF3FD1. The old experimental descriptions above refer to historical attempts only.
+- The new inventory groups 244 fields into 55 root declaring-type families (docs/native-ui-type-families.csv). A separate grouping avoids conflating field counts with UI instance or functional coverage. Global/Studio name collisions additionally include AssetBundleCheck, CameraControl, ExitScene, GameScreenShot. New adapters must check exact qualified IL types.
+- Native SystemButtonCtrl.OnClickSelect closes the previous CommonInfo CanvasGroup, calls Studio.SaveOption when previous selection index is 2, and toggles requested selection. Native effect wrappers use EffectInfo active and InputCombination slider/input/default button. SceneInfo.Save opens a file stream, writes a native screenshot PNG and scene/plugin data. SceneLoadScene.OnSelectDeleteYes directly deletes listPath[select] and rebuilds browser; this is destructive and must not be exercised on user files. Next work: source-backed production save guard (exact new path and no overwrite) and native browser/load/import independent of GeBo, then System effects and ordinary sound/map/camera/workspace controls. Do not count the broad scene management row as PASS yet.
+
+
+Authoritative final regression rev28-final-full: 55 scripts / 608 PASS groups, all stderr empty, 0 matched BepInEx/Unity diagnostics, 130 user scene hashes unchanged, 22 exact states restored, Studio closed, port free. Native initialization 5 PASS groups. Coverage 679 PASS (+5), 59 UNIMPLEMENTED, 11 IMPLEMENTED_UNVERIFIED, 209 UNMAPPED; native 58 PASS and one broad UNIMPLEMENTED row. Full binary hash as above. Backup bin/ui-regression-pretest-20261209-181354253.

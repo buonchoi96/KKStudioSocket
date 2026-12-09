@@ -1,0 +1,10 @@
+{"test": "native_nested_group_creation", "status": "PASS", "rows": [{"kind": "group", "parentKey": "root", "row": 0, "depth": 0, "itemKey": "1880351746", "name": "Fixture Parent", "expanded": true}, {"kind": "track", "parentKey": "1880351746", "row": 0, "depth": 1, "name": "Camera FOV", "trackId": -1360497416, "writable": true}, {"kind": "track", "parentKey": "1880351746", "row": 1, "depth": 1, "name": "GO Scale (p_koi_stu_cube01_02)", "trackId": 464106879, "writable": true}, {"kind": "group", "parentKey": "1880351746", "row": 2, "depth": 1, "itemKey": "1637774594", "name": "Fixture Transform", "expanded": true}, {"kind": "track", "parentKey": "1637774594", "row": 0, "depth": 2, "name": "GO Position (p_koi_stu_cube01_02)", "trackId": 1547274569, "writable": true}, {"kind": "track", "parentKey": "1637774594", "row": 1, "depth": 2, "name": "GO Rotation (p_koi_stu_cube01_02)", "trackId": 1549122572, "writable": true}]}
+{"test": "native_nested_rename_and_expansion", "status": "PASS"}
+{"test": "native_nested_recursive_selection", "status": "PASS"}
+{"test": "native_recursive_group_enable_disable", "status": "PASS", "transform": {"pos": [2.0, 4.0, 6.0], "rot": [0.0, 20.0, 0.0], "scale": [2.0, 2.0, 2.0]}}
+{"test": "native_group_sibling_order", "status": "PASS"}
+{"test": "native_nested_track_sibling_order", "status": "PASS"}
+{"test": "native_group_reparent_and_cycle_guard", "status": "PASS"}
+{"test": "native_track_reparent_root_nested", "status": "PASS"}
+{"test": "native_nested_empty_group_prune", "status": "PASS"}
+{"test": "native_nested_group_fixture_cleanup", "status": "PASS"}

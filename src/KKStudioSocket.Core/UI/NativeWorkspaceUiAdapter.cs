@@ -2,6 +2,10 @@ using System;
 using System.Linq;
 using System.Reflection;
 using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using KKAPI.Studio.SaveLoad;
 using Studio;
 using KKStudioSocket.Models.Requests;
 
@@ -77,14 +81,124 @@ namespace KKStudioSocket.UI
                 worldPosition=o.guideObject==null||o.guideObject.transformTarget==null?null:new[]{o.guideObject.transformTarget.position.x,o.guideObject.transformTarget.position.y,o.guideObject.transformTarget.position.z},
                 folderName=folder==null?null:folder.name,selected=StudioInstance().treeNodeCtrl.selectNodes.Contains(n)};
         }
+        // Native modal identity and destructive action confirmation are explicit.
+        private static bool InitFixtureEnabled(){return !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("KKSTUDIOSOCKET_FIXTURE_DIR"));}
+        private string _initToken;
+        private int[] _initIds;
+        private ObjectCtrlInfo[] _initObjects;
+        private SystemButtonCtrl _initMenu;
+        private int _initDialogId;
+        private float _initDeadline;
+        private static bool SceneLoaded(string name){return SceneManager.GetSceneByName(name).isLoaded;}
+        private static SystemButtonCtrl SystemMenu()
+        {
+            var all=Resources.FindObjectsOfTypeAll<SystemButtonCtrl>().Where(x=>x!=null&&x.gameObject.activeInHierarchy).ToArray();
+            if(all.Length!=1)throw new UiCommandException("window_closed","Open the native System tab first");
+            return all[0];
+        }
+        private static void CallSystem(SystemButtonCtrl menu,string name)
+        {
+            var m=typeof(SystemButtonCtrl).GetMethod(name,I,null,Type.EmptyTypes,null);
+            if(m==null)throw new UiCommandException("unsupported_layout","Native System callback missing");
+            m.Invoke(menu,null);
+        }
+        private static int[] CurrentIds(){return StudioInstance().dicObjectCtrl.Keys.OrderBy(x=>x).ToArray();}
+        private static bool SameIds(int[] a,int[] b){return a!=null&&b!=null&&a.OrderBy(x=>x).SequenceEqual(b);}
+        private bool SameObjects(int[] ids)
+        {
+            if(!SameIds(_initIds,ids)||_initObjects==null||_initObjects.Length!=ids.Length)return false;
+            var objects=StudioInstance().dicObjectCtrl;
+            for(int i=0;i<ids.Length;i++)
+                if(!object.ReferenceEquals(_initObjects[i],objects[ids[i]]))return false;
+            return true;
+        }
+        private static global::Studio.CheckScene InitDialog(SystemButtonCtrl menu)
+        {
+            if(menu==null||!SceneLoaded("StudioCheck"))return null;
+            var dialogs=Resources.FindObjectsOfTypeAll<global::Studio.CheckScene>().Where(x=>x!=null&&x.gameObject.activeInHierarchy&&x.gameObject.scene.IsValid()).ToArray();
+            if(dialogs.Length!=1)return null;
+            const BindingFlags flags=BindingFlags.Static|BindingFlags.Public|BindingFlags.NonPublic;
+            var yes=typeof(global::Studio.CheckScene).GetField("unityActionYes",flags);
+            var no=typeof(global::Studio.CheckScene).GetField("unityActionNo",flags);
+            if(yes==null||no==null)throw new UiCommandException("unsupported_layout","Native confirmation callbacks missing");
+            var y=yes.GetValue(null) as UnityAction;var n=no.GetValue(null) as UnityAction;
+            if(y==null||n==null||!object.ReferenceEquals(y.Target,menu)||!object.ReferenceEquals(n.Target,menu)||y.Method.Name!="OnSelectInitYes"||n.Method.Name!="OnSelectIniteNo")return null;
+            return dialogs[0];
+        }
+        private static Button DialogButton(global::Studio.CheckScene dialog,bool yes)
+        {
+            var node=Field(dialog,yes?"buttonYes":"buttonNo") as VoiceNode;
+            var button=node==null?null:Field(node,"m_Button") as Button;
+            if(button==null)throw new UiCommandException("unsupported_layout","Native confirmation button missing");
+            return button;
+        }
+        private object InitState()
+        {
+            var loaded=SceneLoaded("StudioCheck");
+            global::Studio.CheckScene dialog=null;
+            if(loaded)
+            {
+                dialog=InitDialog(_initMenu);
+            }
+            if(!loaded&&_initToken!=null&&(_initDialogId!=0||Time.realtimeSinceStartup>_initDeadline))ClearInit();
+            if(dialog!=null&&_initDialogId==0)_initDialogId=dialog.GetInstanceID();
+            bool ready=dialog!=null&&dialog.GetInstanceID()==_initDialogId;
+            var ids=CurrentIds();
+            var candidates=loaded&&InitFixtureEnabled()?Resources.FindObjectsOfTypeAll<global::Studio.CheckScene>().Where(x=>x!=null).ToArray():new global::Studio.CheckScene[0];
+            const BindingFlags flags=BindingFlags.Static|BindingFlags.Public|BindingFlags.NonPublic;
+            var yf=typeof(global::Studio.CheckScene).GetField("unityActionYes",flags);var nf=typeof(global::Studio.CheckScene).GetField("unityActionNo",flags);
+            var y=yf==null?null:yf.GetValue(null) as UnityAction;var n=nf==null?null:nf.GetValue(null) as UnityAction;
+            var diagnostic=loaded&&InitFixtureEnabled()&&!ready?new{candidates=candidates.Select(x=>new{active=x.gameObject.activeInHierarchy,scene=x.gameObject.scene.name,valid=x.gameObject.scene.IsValid(),id=x.GetInstanceID()}).ToArray(),
+                storedMenuAlive=_initMenu!=null,yesMethod=y==null?null:y.Method.Name,noMethod=n==null?null:n.Method.Name,
+                yesDeclaringType=y==null||y.Method.DeclaringType==null?null:y.Method.DeclaringType.FullName,
+                noDeclaringType=n==null||n.Method.DeclaringType==null?null:n.Method.DeclaringType.FullName,
+                yesTargetType=y==null||y.Target==null?null:y.Target.GetType().FullName,
+                noTargetType=n==null||n.Target==null?null:n.Target.GetType().FullName,
+                yesTargetMatches=y!=null&&object.ReferenceEquals(y.Target,_initMenu),noTargetMatches=n!=null&&object.ReferenceEquals(n.Target,_initMenu)}:null;
+            return new{visible=loaded,exact=ready,token=ready?_initToken:null,objectCount=ids.Length,diagnostic,
+                yesEnabled=ready&&DialogButton(dialog,true).IsInteractable(),
+                noEnabled=ready&&DialogButton(dialog,false).IsInteractable(),
+                selectionMatches=ready&&SameObjects(ids),timeScale=Time.timeScale};
+        }
+        private void ClearInit(){_initToken=null;_initIds=null;_initObjects=null;_initMenu=null;_initDialogId=0;_initDeadline=0;}
+        private object OpenInit(UiCommand cmd)
+        {
+            InitState();
+            if(SceneLoaded("StudioCheck")||SceneLoaded("StudioSceneLoad")||SceneLoaded("StudioNotification")||StudioSaveLoadApi.LoadInProgress||StudioSaveLoadApi.ImportInProgress||_initToken!=null)
+                throw new UiCommandException("control_disabled","Native modal already active or pending");
+            var menu=SystemMenu();
+            _initIds=CurrentIds();_initObjects=_initIds.Select(id=>StudioInstance().dicObjectCtrl[id]).ToArray();_initToken=System.Guid.NewGuid().ToString("N");_initMenu=menu;_initDeadline=Time.realtimeSinceStartup+15f;
+            try{CallSystem(menu,"OnClickInit");}
+            catch{ClearInit();throw;}
+            return new{pending=true,objectCount=_initIds.Length};
+        }
+        private object ResolveInit(UiCommand cmd)
+        {
+            if(_initToken==null||cmd.itemKey!=_initToken||!cmd.value.HasValue)
+                throw new UiCommandException("confirmation_required","Use current initState token and an explicit boolean");
+            var dialog=InitDialog(_initMenu);
+            if(dialog==null||_initDialogId==0||dialog.GetInstanceID()!=_initDialogId)throw new UiCommandException("selection_mismatch","Expected exact native initialize confirmation");
+            var ids=CurrentIds();
+            if(cmd.value.Value&&(!SameObjects(ids)||!SameIds(cmd.objectIds,ids)))
+                throw new UiCommandException("selection_mismatch","Confirm with the complete unchanged scene object ID set");
+            var button=DialogButton(dialog,cmd.value.Value);
+            if(!button.gameObject.activeInHierarchy||!button.IsInteractable())throw new UiCommandException("control_disabled","Native confirmation button disabled");
+            button.onClick.Invoke();
+            ClearInit();
+            return new{pending=true,confirmed=cmd.value.Value};
+        }
+
         public object Describe()
         {
-            try{StudioInstance();Entries(Root());return new{id=Id,available=true,actions=new[]{"menu","setTab","selection","select","clearSelection","readNode","setExpanded","setVisible","renameFolder","setParent"}};}
+            try{StudioInstance();Entries(Root());return new{id=Id,available=true,actions=new[]{"menu","setTab","selection","select","clearSelection","readNode","setExpanded","setVisible","renameFolder","setParent","initState","openInit","resolveInit"}};}
             catch(UiCommandException e){return new{id=Id,available=false,code=e.Code};}
         }
         public object Execute(UiCommand cmd)
         {
             var s=StudioInstance();var tree=s.m_TreeNodeCtrl;
+            if(cmd.action=="initState")return InitState();
+            if(cmd.action=="openInit")return OpenInit(cmd);
+            if(cmd.action=="resolveInit")return ResolveInit(cmd);
             if(cmd.action=="menu")return Menu(Root());
             if(cmd.action=="setTab")
             {
