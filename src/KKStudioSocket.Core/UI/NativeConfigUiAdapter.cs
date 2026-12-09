@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Reflection;
 using UnityEngine;
@@ -10,7 +10,7 @@ using KKStudioSocket.Models.Requests;
 namespace KKStudioSocket.UI
 {
     // Native System Config audio controls, mapped by exact SoundData identity.
-    internal sealed class NativeConfigUiAdapter : IUiAdapter
+    internal sealed partial class NativeConfigUiAdapter : IUiAdapter
     {
         public string Id {get{return "nativeConfig";}}
 #if KK
@@ -81,7 +81,7 @@ namespace KKStudioSocket.UI
         public object Describe()
         {
 #if KK
-            return new{id=Id,available=global::Studio.Studio.Instance!=null,actions=new[]{"audio","setAudioEnabled","setAudioVolume"}};
+            return new{id=Id,available=global::Studio.Studio.Instance!=null,actions=new[]{"audio","setAudioEnabled","setAudioVolume","colorState","paletteState","openColor","setColor","closeColor"}};
 #else
             return new{id=Id,available=false,code="unsupported_game"};
 #endif
@@ -89,7 +89,7 @@ namespace KKStudioSocket.UI
         public object Execute(UiCommand cmd)
         {
 #if KK
-            var c=Menu();var rows=Rows(c);
+            var c=Menu();if(IsColorAction(cmd.action))return ExecuteColor(c,cmd);var rows=Rows(c);
             if(cmd.action=="audio")return rows.Select(State).ToArray();
             if(cmd.action!="setAudioEnabled"&&cmd.action!="setAudioVolume")throw new UiCommandException("unknown_action","Unknown native Config action");
             Demand(!Busy());
