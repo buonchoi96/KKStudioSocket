@@ -1,0 +1,263 @@
+param(
+    [Parameter(Mandatory=$true)][string]$GamePath,
+    [ValidatePattern('^[a-zA-Z0-9_-]+$')][string]$EvidencePrefix = 'ui-regression',
+    [switch]$FocusGeBo,
+    [switch]$VerifyNavigationRestart,
+    [switch]$FocusSceneSettings,
+    [switch]$FocusAddonLite,
+    [switch]$FocusTimeline,
+    [switch]$FocusRenderer,
+    [switch]$FocusLifetime
+)
+$ErrorActionPreference='Stop'
+if($VerifyNavigationRestart -and -not $FocusGeBo){throw 'Restart diagnostic requires FocusGeBo'}
+Set-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
+$root=(Get-Location).Path
+$game=(Resolve-Path -LiteralPath $GamePath).Path
+if(Get-Process CharaStudio,Koikatu,'Koikatsu Party' -ErrorAction SilentlyContinue){throw 'Close game processes before the disposable regression'}
+if(Get-NetTCPConnection -LocalPort 8765 -State Listen -ErrorAction SilentlyContinue){throw 'WebSocket port already in use'}
+if(-not (Test-Path -LiteralPath (Join-Path $game 'CharaStudio.exe'))){throw 'CharaStudio.exe not found'}
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File build.ps1 deploy Release kk -GamePath $game
+if($LASTEXITCODE -ne 0){throw 'Build/deploy failed'}
+$backup=Join-Path $root ('bin\ui-regression-pretest-'+(Get-Date -Format yyyyMMdd-HHmmssfff))
+New-Item -ItemType Directory -Path $backup -Force|Out-Null
+$paths=@('BepInEx\cache\KK_QuickAccessBox.cache','BepInEx\cache\KK_QuickAccessBox.recents','BepInEx\cache\KK_QuickAccessBox.faves','BepInEx\cache\KK_QuickAccessBox.blacklist','BepInEx\config\KK_QuickAccessBox.cfg','BepInEx\config\com.joan6694.illusionplugins.nodesconstraints.cfg','BepInEx\config\com.joan6694.illusionplugins.timeline.cfg','BepInEx\config\com.deathweasel.bepinex.materialeditor.cfg','BepInEx\config\com.gebo.BepInEx.StudioSceneInitialCamera.cfg','BepInEx\config\com.gebo.BepInEx.StudioSceneNavigation.cfg','UserData\studio\option.xml','UserData\studio\work.dat','BepInEx\config\com.bepis.bepinex.configurationmanager.cfg','BepInEx\config\MarC0.FPSCounter.cfg','BepInEx\config\RendererEditor.cfg','BepInEx\config\keelhauled.studioaddonlite.cfg','BepInEx\config\com.deathweasel.bepinex.studiocustommasking.cfg','BepInEx\cache\StudioSceneNavigation.LastLoadedScene.data','BepInEx\config\com.gebo.BepInEx.StudioSceneNavigation.LastLoadedScene.data','UserData\studio\StudioSceneNavigation.LastLoadedScene.data','BepInEx\config\marco.FolderBrowser.cfg')
+$rows=@(foreach($rel in $paths){
+    $target=Join-Path $game $rel
+    $present=Test-Path -LiteralPath $target
+    $saved=Join-Path $backup ([IO.Path]::GetFileName($rel))
+    $hash=''
+    if($present){Copy-Item -LiteralPath $target -Destination $saved;$hash=(Get-FileHash -LiteralPath $saved).Hash}
+    [pscustomobject]@{Path=$target;Present=$present;Backup=$saved;SHA256=$hash}
+})
+$rows|Export-Csv (Join-Path $backup 'manifest.csv') -NoTypeInformation -Encoding UTF8
+$python=(Get-Command python -ErrorAction Stop).Source
+$evidence=Join-Path $root 'docs\evidence'
+New-Item -ItemType Directory -Path $evidence -Force|Out-Null
+# Unity occasionally shows its native graphics configuration dialog before startup.
+# Accept the existing configuration only for the exact runner-owned Studio process.
+function Confirm-StudioLaunchDialog([Diagnostics.Process]$studioProcess) {
+    $studioProcess.Refresh()
+    if($studioProcess.HasExited -or $studioProcess.MainWindowTitle -cne 'CharaStudio Configuration' -or $studioProcess.MainWindowHandle -eq [IntPtr]::Zero){return $false}
+    Add-Type -AssemblyName UIAutomationClient
+    Add-Type -AssemblyName UIAutomationTypes
+    if(-not ('KKStudioSocket.RunnerNative' -as [type])){
+        Add-Type -TypeDefinition @"
+using System;
+using System.Runtime.InteropServices;
+namespace KKStudioSocket {
+    public static class RunnerNative {
+        [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+        [DllImport("user32.dll")] public static extern bool IsWindow(IntPtr h);
+        [DllImport("user32.dll")] public static extern IntPtr SendMessageTimeout(IntPtr h, uint msg, IntPtr w, IntPtr l, uint flags, uint timeout, out UIntPtr result);
+    }
+}
+"@
+    }
+    $root=[Windows.Automation.AutomationElement]::FromHandle($studioProcess.MainWindowHandle)
+    if($null -eq $root -or $root.Current.ProcessId -ne $studioProcess.Id){return $false}
+    $condition=New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::NameProperty,'Play!')
+    $buttons=$root.FindAll([Windows.Automation.TreeScope]::Descendants,$condition)
+    if($buttons.Count -ne 1){return $false}
+    $button=$buttons[0]
+    $h=[IntPtr]$button.Current.NativeWindowHandle
+    [uint32]$owner=0
+    if($h -eq [IntPtr]::Zero -or -not $button.Current.IsEnabled -or -not [KKStudioSocket.RunnerNative]::IsWindow($h)){return $false}
+    [void][KKStudioSocket.RunnerNative]::GetWindowThreadProcessId($h,[ref]$owner)
+    if($owner -ne $studioProcess.Id){return $false}
+    [UIntPtr]$result=[UIntPtr]::Zero
+    # BM_CLICK, SMTO_ABORTIFHUNG, two-second bound. No physical input or setting changes.
+    if([KKStudioSocket.RunnerNative]::SendMessageTimeout($h,0x00F5,[IntPtr]::Zero,[IntPtr]::Zero,2,2000,[ref]$result) -eq [IntPtr]::Zero){
+        throw 'Native Studio startup confirmation timed out'
+    }
+    Write-Host "Accepted existing Unity startup configuration for runner-owned PID $owner"
+    return $true
+}
+function Run-Test([string]$name,[string[]]$testArgs,[Diagnostics.Process]$studioProcess=$null){
+    $out=Join-Path $evidence "$EvidencePrefix-$name.jsonl"
+    $err=Join-Path $evidence "$EvidencePrefix-$name.stderr.txt"
+    $argline=@($testArgs[0])+@($testArgs|Select-Object -Skip 1|ForEach-Object {'"'+$_+'"'})
+    $proc=Start-Process -FilePath $python -ArgumentList $argline -NoNewWindow -PassThru -RedirectStandardOutput $out -RedirectStandardError $err
+    $null=$proc.Handle
+    $timeout=if($name -eq 'config'){150000}elseif($name -match '^(restart-)?smoke$'){210000}else{90000}
+    if($name -match '^(restart-)?smoke$' -and $null -ne $studioProcess){
+        $watch=[Diagnostics.Stopwatch]::StartNew()
+        $confirmed=$false
+        try{
+            while(-not $proc.WaitForExit(250) -and $watch.ElapsedMilliseconds -lt $timeout){
+                if(-not $confirmed){$confirmed=Confirm-StudioLaunchDialog $studioProcess}
+            }
+        }catch{
+            if(-not $proc.HasExited){Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue;$proc.WaitForExit(10000)|Out-Null}
+            throw
+        }
+        $done=$proc.HasExited
+    }else{$done=$proc.WaitForExit($timeout)}
+    if(-not $done){
+        Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
+        $proc.WaitForExit(10000)|Out-Null
+        throw "$name timed out"
+    }
+    if($proc.ExitCode -ne 0){Get-Content $out;Get-Content $err;throw "$name failed ($($proc.ExitCode))"}
+    if((Get-Item -LiteralPath $err).Length -ne 0){Get-Content $err;throw "$name produced stderr"}
+    $pass=@(Get-Content $out|ForEach-Object {$_|ConvertFrom-Json}|Where-Object status -eq PASS)
+    if($pass.Count -eq 0){throw "$name produced no verified assertion groups"}
+    Write-Host "$name PASS assertions=$($pass.Count)"
+}
+$fixtureDir=Join-Path $backup 'scene-fixtures'
+New-Item -ItemType Directory -Path $fixtureDir|Out-Null
+$previousFixtureDir=$env:KKSTUDIOSOCKET_FIXTURE_DIR
+function User-SceneManifest {
+    @(Get-ChildItem -LiteralPath (Join-Path $game 'UserData\studio\scene') -Recurse -File | Sort-Object FullName | ForEach-Object {
+        "$($_.FullName)|$($_.Length)|$((Get-FileHash -LiteralPath $_.FullName).Hash)"
+    })
+}
+$sceneBefore=User-SceneManifest
+$sceneBefore|Set-Content (Join-Path $backup 'user-scenes-before.txt') -Encoding UTF8
+$navFixtureDir=Join-Path (Join-Path $game 'UserData\studio\scene') ('KKStudioSocket_Fixture_'+[Guid]::NewGuid().ToString('N'))
+if(Test-Path -LiteralPath $navFixtureDir){throw 'Navigation fixture directory exists'}
+New-Item -ItemType Directory -Path $navFixtureDir|Out-Null
+$previousNavFixtureDir=$env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR
+$p=$null
+try{
+    $env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$navFixtureDir
+    $env:KKSTUDIOSOCKET_FIXTURE_DIR=$fixtureDir
+    try{$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -WorkingDirectory $game -PassThru}finally{$env:KKSTUDIOSOCKET_FIXTURE_DIR=$previousFixtureDir;$env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$previousNavFixtureDir}
+    $p.Id|Set-Content bin\agent-studio.pid
+    Run-Test 'smoke' @('tests\smoke.py') $p
+    if((-not $FocusGeBo -or $FocusSceneSettings) -and -not $FocusAddonLite -and -not $FocusTimeline -and -not $FocusRenderer -and -not $FocusLifetime){Run-Test 'scene-settings-category' @('tests\scene_settings_category.py')}
+    if($FocusAddonLite){Run-Test 'studio-addon-multi' @('tests\studio_addon_lite_multi.py')}
+    if($FocusLifetime){Run-Test 'quickaccess' @('tests\quick_access_box_ui.py');Run-Test 'renderer-editor' @('tests\renderer_editor_ui.py');Run-Test 'renderer-material' @('tests\renderer_editor_material.py');Run-Test 'renderer-enum' @('tests\renderer_editor_enum.py')}
+    if($FocusRenderer){Run-Test 'renderer-editor' @('tests\renderer_editor_ui.py');Run-Test 'renderer-material' @('tests\renderer_editor_material.py');Run-Test 'renderer-enum' @('tests\renderer_editor_enum.py')}
+    if($FocusTimeline){Run-Test 'timeline-clipboard' @('tests\timeline_clipboard.py');Run-Test 'timeline-nested' @('tests\timeline_nested_groups.py');Run-Test 'timeline-trim' @('tests\timeline_appearance_trim.py');Run-Test 'timeline-persistence' @('tests\timeline_persistence.py')}
+    if(-not $FocusSceneSettings -and -not $FocusAddonLite -and -not $FocusTimeline -and -not $FocusRenderer -and -not $FocusLifetime){
+    Run-Test 'gebo-config' @('tests\gebo_scene_config.py')
+    if(-not $FocusGeBo){
+    Run-Test 'native-workspace' @('tests\native_workspace_ui.py')
+    Run-Test 'native-hierarchy' @('tests\native_workspace_hierarchy.py')
+    Run-Test 'native-lighting' @('tests\native_lighting_ui.py')
+    Run-Test 'custom-masking' @('tests\studio_custom_masking_ui.py')
+    Run-Test 'light-manager' @('tests\light_manager_ui.py')
+    Run-Test 'item-layer-multi' @('tests\item_layer_edit_multi.py')
+    Run-Test 'config' @('tests\configuration_manager_ui.py',(Join-Path $game 'BepInEx\config\MarC0.FPSCounter.cfg'))
+    Run-Test 'scalar' @('tests\configuration_manager_scalar.py',(Join-Path $game 'BepInEx\config'))
+    Run-Test 'timeline' @('tests\timeline_ui.py')
+    Run-Test 'transform' @('tests\timeline_root_transform.py')
+    Run-Test 'editor' @('tests\timeline_keyframe_editor.py')
+    Run-Test 'timeline-filter' @('tests\timeline_filter_ui.py')
+    Run-Test 'curve-points' @('tests\timeline_curve_points.py')
+    Run-Test 'timeline-multi-speed' @('tests\timeline_multi_speed.py')
+    Run-Test 'timeline-groups-cross' @('tests\timeline_groups_cross_tracks.py')
+    Run-Test 'timeline-clipboard' @('tests\timeline_clipboard.py')
+    Run-Test 'timeline-nested' @('tests\timeline_nested_groups.py')
+    Run-Test 'timeline-trim' @('tests\timeline_appearance_trim.py')
+    Run-Test 'quickaccess' @('tests\quick_access_box_ui.py')
+    Run-Test 'quickaccess-scroll' @('tests\quick_access_box_scroll.py')
+    Run-Test 'material' @('tests\material_editor_ui.py')
+    Run-Test 'material-clipboard' @('tests\material_editor_clipboard.py')
+    Run-Test 'material-persistence' @('tests\material_editor_persistence.py')
+    Run-Test 'material-persistence-extended' @('tests\material_editor_persistence_extended.py')
+    Run-Test 'material-identity' @('tests\material_editor_identity_persistence.py')
+    Run-Test 'nodes' @('tests\nodes_constraints_ui.py')
+    Run-Test 'nodes-draft' @('tests\nodes_constraints_draft.py')
+    Run-Test 'nodes-advanced' @('tests\nodes_constraints_advanced.py')
+    Run-Test 'nodes-channel' @('tests\nodes_constraints_channel_advanced.py')
+    Run-Test 'nodes-persistence' @('tests\nodes_constraints_persistence.py')
+    Run-Test 'item-layer' @('tests\item_layer_edit_ui.py')
+    Run-Test 'scene-settings-layer' @('tests\scene_settings_layer_persistence.py')
+    Run-Test 'renderer-editor' @('tests\renderer_editor_ui.py')
+    Run-Test 'renderer-material' @('tests\renderer_editor_material.py')
+    Run-Test 'renderer-enum' @('tests\renderer_editor_enum.py')
+    Run-Test 'studio-addon-lite' @('tests\studio_addon_lite_ui.py')
+    Run-Test 'studio-addon-history' @('tests\studio_addon_lite_history.py')
+    Run-Test 'studio-addon-multi' @('tests\studio_addon_lite_multi.py')
+    Run-Test 'camera-frame-mask' @('tests\camera_frame_mask_ui.py')
+    Run-Test 'discovery' @('tests\plugin_discovery.py','docs\evidence\live-plugin-registry.json')
+    Run-Test 'roundtrip' @('tests\scene_roundtrip.py')
+    Run-Test 'native-light-persistence' @('tests\native_lighting_persistence.py')
+    Run-Test 'mask-persistence' @('tests\studio_custom_masking_persistence.py')
+    Run-Test 'timeline-persistence' @('tests\timeline_persistence.py')
+    }
+    if($VerifyNavigationRestart){
+        Run-Test 'gebo-camera-navigation' @('tests\gebo_camera_navigation.py','--restart-target',(Join-Path $game 'UserData\studio\StudioSceneNavigation.LastLoadedScene.data'))
+        # Close only this runner's first process, preserve the private files and native tracking state for the second.
+        if(-not $p.HasExited){
+            if($p.CloseMainWindow()){
+                if(-not $p.WaitForExit(5000)){Stop-Process -Id $p.Id -Force;$p.WaitForExit(10000)|Out-Null}
+            }else{Stop-Process -Id $p.Id -Force;$p.WaitForExit(10000)|Out-Null}
+        }
+        if(Get-Process CharaStudio,Koikatu,'Koikatsu Party' -ErrorAction SilentlyContinue){throw 'First Studio process still open'}
+        if(Get-NetTCPConnection -LocalPort 8765 -State Listen -ErrorAction SilentlyContinue){throw 'First Studio port still occupied'}
+        $firstLog=Join-Path $game 'BepInEx\LogOutput.log'
+        $firstUnity=Join-Path $game 'CharaStudio_Data\output_log.txt'
+        $firstErrors=@(Get-Content $firstLog|Where-Object {$_ -match '\[Error|\[Fatal|MissingMethodException|TypeLoadException|Could not load'})
+        $firstUnityErrors=@(Get-Content $firstUnity|Where-Object {$_ -match '(^|\s)(NullReferenceException|MissingReferenceException|IndexOutOfRangeException|ArgumentException|InvalidOperationException|TypeLoadException|MissingMethodException)(:|\s|$)'})
+        Get-Content $firstLog|Where-Object {$_ -match 'Loading \[|Chainloader startup complete|KKStudioSocket|Studio Scene Navigation|Studio Scene Initial Camera|\[Error|\[Fatal|MissingMethodException|TypeLoadException|Could not load'}|Set-Content (Join-Path $evidence "$EvidencePrefix-session1-runtime.log") -Encoding UTF8
+        $firstUnityErrors|Set-Content (Join-Path $evidence "$EvidencePrefix-session1-unity-exceptions.log") -Encoding UTF8
+        if($firstErrors.Count -ne 0 -or $firstUnityErrors.Count -ne 0){throw "First session errors: $($firstErrors.Count)/$($firstUnityErrors.Count)"}
+        Write-Host 'First session closed; BepInEx/Unity matched errors 0/0'
+        $env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$navFixtureDir
+        $env:KKSTUDIOSOCKET_FIXTURE_DIR=$fixtureDir
+        try{$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -WorkingDirectory $game -PassThru}finally{$env:KKSTUDIOSOCKET_FIXTURE_DIR=$previousFixtureDir;$env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$previousNavFixtureDir}
+        $p.Id|Set-Content bin\agent-studio.pid
+        Run-Test 'restart-smoke' @('tests\smoke.py') $p
+        Run-Test 'gebo-navigation-restart' @('tests\gebo_navigation_restart.py',(Split-Path -Leaf $navFixtureDir))
+    }else{
+        Run-Test 'gebo-camera-navigation' @('tests\gebo_camera_navigation.py')
+    }
+    }
+}finally{
+    if($p -ne $null -and -not $p.HasExited){
+        if($p.CloseMainWindow()){
+            if(-not $p.WaitForExit(5000)){Stop-Process -Id $p.Id -Force;$p.WaitForExit(10000)|Out-Null}
+        }else{Stop-Process -Id $p.Id -Force;$p.WaitForExit(10000)|Out-Null}
+    }
+    $log=Join-Path $game 'BepInEx\LogOutput.log'
+    if(Test-Path -LiteralPath $log){
+        Get-Content -LiteralPath $log|Where-Object {$_ -match 'Loading \[|Chainloader startup complete|KKStudioSocket|\[Error|\[Fatal|MissingMethodException|TypeLoadException|Could not load'}|
+            Set-Content (Join-Path $evidence "$EvidencePrefix-runtime.log") -Encoding UTF8
+    }
+    if(Get-Process CharaStudio,Koikatu,'Koikatsu Party' -ErrorAction SilentlyContinue){throw "A game process is still open; preserve backup at $backup, do not restore concurrently"}
+    $unityLog=Join-Path $game 'CharaStudio_Data\output_log.txt'
+    if(Test-Path -LiteralPath $unityLog){
+        Get-Content -LiteralPath $unityLog | Where-Object {$_ -match '(^|\s)(NullReferenceException|MissingReferenceException|IndexOutOfRangeException|ArgumentException|InvalidOperationException|TypeLoadException|MissingMethodException)(:|\s|$)'} | Set-Content (Join-Path $evidence "$EvidencePrefix-unity-exceptions.log") -Encoding UTF8
+    }
+    $restored=@(foreach($row in $rows){
+        if($row.Present){
+            Copy-Item -LiteralPath $row.Backup -Destination $row.Path -Force
+            if((Get-FileHash -LiteralPath $row.Path).Hash -ne $row.SHA256){throw "Restore hash mismatch: $($row.Path)"}
+        }elseif(Test-Path -LiteralPath $row.Path){Remove-Item -LiteralPath $row.Path -Force}
+        [pscustomobject]@{Path=$row.Path;OriginallyPresent=$row.Present;OriginalSHA256=$row.SHA256;Restored=$true}
+    })
+    $restored|Export-Csv (Join-Path $evidence "$EvidencePrefix-cache-restoration.csv") -NoTypeInformation -Encoding UTF8
+    # Remove only the runner-owned generated fixture PNGs, never arbitrary user files.
+    if(Test-Path -LiteralPath $navFixtureDir){
+        $dir=Get-Item -LiteralPath $navFixtureDir
+        if($dir.Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'Navigation fixture directory became a reparse point'}
+        $files=@(Get-ChildItem -LiteralPath $navFixtureDir -Force)
+        if(@($files|Where-Object {$_.PSIsContainer -or $_.Attributes -band [IO.FileAttributes]::ReparsePoint -or $_.Name -notmatch '^fixture-(0[0-9]|1[0-2])\.png$'}).Count){
+            throw 'Unexpected navigation fixture entries; preserving for inspection'
+        }
+        # Each generated scene must match a hash of one of this process's private native snapshots.
+        $hashes=@(Get-ChildItem -LiteralPath $fixtureDir -File -Filter '*.png'|ForEach-Object {(Get-FileHash -LiteralPath $_.FullName).Hash})
+        foreach($f in $files){if((Get-FileHash -LiteralPath $f.FullName).Hash -notin $hashes){throw "Navigation fixture changed: $($f.Name)"}}
+        foreach($f in $files){Remove-Item -LiteralPath $f.FullName -Force}
+        Remove-Item -LiteralPath $navFixtureDir
+    }
+    $sceneAfter=User-SceneManifest
+    $sceneAfter|Set-Content (Join-Path $backup 'user-scenes-after.txt') -Encoding UTF8
+    if(($sceneBefore -join '|') -cne ($sceneAfter -join '|')){throw 'User scene file manifest changed unexpectedly; inspect manifests'}
+    Write-Host "Unchanged user scene hashes: $($sceneAfter.Count)"
+    Write-Host "Restored $($restored.Count) exact preference/cache file states; backup: $backup"
+}
+$studioRunning=[bool](Get-Process CharaStudio -ErrorAction SilentlyContinue)
+$portListening=[bool](Get-NetTCPConnection -LocalPort 8765 -State Listen -ErrorAction SilentlyContinue)
+$matchedErrors=@(Get-Content (Join-Path $evidence "$EvidencePrefix-runtime.log")|Where-Object {$_ -match '\[Error|\[Fatal|MissingMethodException|TypeLoadException|Could not load'}).Count
+$unityErrors=@(Get-Content (Join-Path $evidence "$EvidencePrefix-unity-exceptions.log") -ErrorAction SilentlyContinue).Count
+'Studio running: '+$studioRunning
+'Port listening: '+$portListening
+'Matched errors: '+$matchedErrors
+'Unity matched exceptions: '+$unityErrors
+if($studioRunning -or $portListening -or $matchedErrors -ne 0 -or $unityErrors -ne 0){
+    throw 'Regression failed runtime diagnostics or process cleanup'
+}

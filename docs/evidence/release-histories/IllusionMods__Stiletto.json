@@ -1,0 +1,64 @@
+﻿{
+    "Repo":  "IllusionMods/Stiletto",
+    "FetchedUtc":  "2026-12-08T19:27:31.6959088Z",
+    "Complete":  true,
+    "Releases":  [
+                     {
+                         "Tag":  "2.4.2",
+                         "Published":  "2024-01-15T10:52:25Z",
+                         "Url":  "https://github.com/IllusionMods/Stiletto/releases/tag/2.4.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "KKS_Stiletto.dll",
+                                            "size":  93696,
+                                            "browser_download_url":  "https://github.com/IllusionMods/Stiletto/releases/download/2.4.2/KKS_Stiletto.dll",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_Stiletto.dll",
+                                            "size":  93184,
+                                            "browser_download_url":  "https://github.com/IllusionMods/Stiletto/releases/download/2.4.2/KK_Stiletto.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "2.4.1",
+                         "Published":  "2024-01-05T12:17:19Z",
+                         "Url":  "https://github.com/IllusionMods/Stiletto/releases/tag/2.4.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "KKS_Stiletto.dll",
+                                            "size":  91648,
+                                            "browser_download_url":  "https://github.com/IllusionMods/Stiletto/releases/download/2.4.1/KKS_Stiletto.dll",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_Stiletto.dll",
+                                            "size":  91136,
+                                            "browser_download_url":  "https://github.com/IllusionMods/Stiletto/releases/download/2.4.1/KK_Stiletto.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "2.4.0",
+                         "Published":  "2024-01-04T19:18:40Z",
+                         "Url":  "https://github.com/IllusionMods/Stiletto/releases/tag/2.4.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KKS_Stiletto.dll",
+                                            "size":  91136,
+                                            "browser_download_url":  "https://github.com/IllusionMods/Stiletto/releases/download/2.4.0/KKS_Stiletto.dll",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_Stiletto.dll",
+                                            "size":  90624,
+                                            "browser_download_url":  "https://github.com/IllusionMods/Stiletto/releases/download/2.4.0/KK_Stiletto.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     }
+                 ]
+}

@@ -1,0 +1,9 @@
+{"test": "native_empty_clipboard_and_clear", "status": "PASS"}
+{"test": "native_cross_track_clipboard_copy", "status": "PASS", "items": [{"trackId": -1360497416, "time": 0.0, "writable": true, "value": 30.0, "quarter": 0.4375, "curvePoints": 2}, {"trackId": -1625721015, "time": 0.0, "writable": true, "value": [1.0, 2.0, 3.0], "quarter": 0.4375, "curvePoints": 2}, {"trackId": -1360497416, "time": 2.0, "writable": true, "value": 50.0, "quarter": 0.4375, "curvePoints": 2}, {"trackId": -1625721015, "time": 2.0, "writable": true, "value": [5.0, 6.0, 7.0], "quarter": 0.4375, "curvePoints": 2}]}
+{"test": "native_clipboard_collision_and_duration_guards", "status": "PASS"}
+{"test": "native_clipboard_paste_interpolation", "status": "PASS", "fov": 38.75, "position": [2.75, 3.75, 4.75]}
+{"test": "native_clipboard_independent_curve_clone", "status": "PASS"}
+{"test": "native_cross_track_cut_paste", "status": "PASS", "keys": [{"trackId": -1360497416, "time": 6.0, "writable": true, "curvePoints": 2, "quarter": 0.4375, "midpoint": 0.75}, {"trackId": -1625721015, "time": 6.0, "writable": true, "curvePoints": 2, "quarter": 0.4375, "midpoint": 0.75}, {"trackId": -1360497416, "time": 8.0, "writable": true, "curvePoints": 2, "quarter": 0.4375, "midpoint": 0.75}, {"trackId": -1625721015, "time": 8.0, "writable": true, "curvePoints": 2, "quarter": 0.4375, "midpoint": 0.75}]}
+{"test": "native_cut_last_keys_retains_tracks", "status": "PASS"}
+{"test": "native_clipboard_stale_parent_guard", "status": "PASS"}
+{"test": "native_clipboard_fixture_cleanup", "status": "PASS"}

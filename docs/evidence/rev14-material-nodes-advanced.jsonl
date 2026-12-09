@@ -1,0 +1,7 @@
+{"test": "rotation_scale_draft_update", "status": "PASS", "mode": "rotation", "readback": [0.0, 60.0000076, 0.0], "updated": [0, 75, 0]}
+{"test": "rotation_scale_draft_update", "status": "PASS", "mode": "scale", "readback": [3.0, 4.0, 5.0], "updated": [4, 4, 4]}
+{"test": "advanced_position_native_driver", "status": "PASS", "mode": "factor", "readback": [7.0, 8.0, 9.0]}
+{"test": "advanced_position_native_driver", "status": "PASS", "mode": "mirror", "readback": [-2.0, -1.0, 0.0]}
+{"test": "advanced_position_native_driver", "status": "PASS", "mode": "axes", "readback": [4.0, -1.0, 6.0]}
+{"test": "advanced_position_native_driver", "status": "PASS", "mode": "damping", "readback": [3.98052144, 4.98052263, 5.98052263]}
+{"test": "advanced_fixture_cleanup", "status": "PASS"}

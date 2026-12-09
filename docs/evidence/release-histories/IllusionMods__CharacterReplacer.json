@@ -1,0 +1,246 @@
+﻿{
+    "Repo":  "IllusionMods/CharacterReplacer",
+    "FetchedUtc":  "2026-12-08T19:40:38.8666898Z",
+    "Complete":  true,
+    "Releases":  [
+                     {
+                         "Tag":  "1.7",
+                         "Published":  "2025-02-24T22:40:16Z",
+                         "Url":  "https://github.com/IllusionMods/CharacterReplacer/releases/tag/1.7",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_CharacterReplacer_v1.7.zip",
+                                            "size":  6663,
+                                            "browser_download_url":  "https://github.com/IllusionMods/CharacterReplacer/releases/download/1.7/AI_CharacterReplacer_v1.7.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "EC_CharacterReplacer_v1.7.zip",
+                                            "size":  6549,
+                                            "browser_download_url":  "https://github.com/IllusionMods/CharacterReplacer/releases/download/1.7/EC_CharacterReplacer_v1.7.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_CharacterReplacer_v1.7.zip",
+                                            "size":  6626,
+                                            "browser_download_url":  "https://github.com/IllusionMods/CharacterReplacer/releases/download/1.7/HS2_CharacterReplacer_v1.7.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_CharacterReplacer_v1.7.zip",
+                                            "size":  6526,
+                                            "browser_download_url":  "https://github.com/IllusionMods/CharacterReplacer/releases/download/1.7/KKS_CharacterReplacer_v1.7.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_CharacterReplacer_v1.7.zip",
+                                            "size":  6761,
+                                            "browser_download_url":  "https://github.com/IllusionMods/CharacterReplacer/releases/download/1.7/KK_CharacterReplacer_v1.7.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "1.6.3",
+                         "Published":  "2021-08-26T19:54:33Z",
+                         "Url":  "https://github.com/IllusionMods/CharacterReplacer/releases/tag/1.6.3",
+                         "Assets":  [
+                                        {
+                                            "name":  "AIGirl_CharacterReplacer.v1.6.3.zip",
+                                            "size":  6292,
+                                            "browser_download_url":  "https://github.com/IllusionMods/CharacterReplacer/releases/download/1.6.3/AIGirl_CharacterReplacer.v1.6.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "EmotionCreators_CharacterReplacer.v1.6.3.zip",
+                                            "size":  6187,
+                                            "browser_download_url":  "https://github.com/IllusionMods/CharacterReplacer/releases/download/1.6.3/EmotionCreators_CharacterReplacer.v1.6.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HoneySelect2_CharacterReplacer.v1.6.3.zip",
+                                            "size":  6262,
+                                            "browser_download_url":  "https://github.com/IllusionMods/CharacterReplacer/releases/download/1.6.3/HoneySelect2_CharacterReplacer.v1.6.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KoikatsuSunshine_CharacterReplacer.v1.6.3.zip",
+                                            "size":  6173,
+                                            "browser_download_url":  "https://github.com/IllusionMods/CharacterReplacer/releases/download/1.6.3/KoikatsuSunshine_CharacterReplacer.v1.6.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "Koikatsu_CharacterReplacer.v1.6.3.zip",
+                                            "size":  6375,
+                                            "browser_download_url":  "https://github.com/IllusionMods/CharacterReplacer/releases/download/1.6.3/Koikatsu_CharacterReplacer.v1.6.3.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "1.6.2",
+                         "Published":  "2020-01-06T22:36:42Z",
+                         "Url":  "https://github.com/IllusionMods/CharacterReplacer/releases/tag/1.6.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "AIGirl_CharacterReplacer.v1.6.2.zip",
+                                            "size":  6302,
+                                            "browser_download_url":  "https://github.com/IllusionMods/CharacterReplacer/releases/download/1.6.2/AIGirl_CharacterReplacer.v1.6.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "EmotionCreators_CharacterReplacer.v1.6.2.zip",
+                                            "size":  6149,
+                                            "browser_download_url":  "https://github.com/IllusionMods/CharacterReplacer/releases/download/1.6.2/EmotionCreators_CharacterReplacer.v1.6.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HoneySelect2_CharacterReplacer.v1.6.2.zip",
+                                            "size":  6239,
+                                            "browser_download_url":  "https://github.com/IllusionMods/CharacterReplacer/releases/download/1.6.2/HoneySelect2_CharacterReplacer.v1.6.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "Koikatsu_CharacterReplacer.v1.6.2.zip",
+                                            "size":  6362,
+                                            "browser_download_url":  "https://github.com/IllusionMods/CharacterReplacer/releases/download/1.6.2/Koikatsu_CharacterReplacer.v1.6.2.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "1.6.1",
+                         "Published":  "2020-01-03T06:30:09Z",
+                         "Url":  "https://github.com/IllusionMods/CharacterReplacer/releases/tag/1.6.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "AIGirl_CharacterReplacer.v1.6.1.zip",
+                                            "size":  6263,
+                                            "browser_download_url":  "https://github.com/IllusionMods/CharacterReplacer/releases/download/1.6.1/AIGirl_CharacterReplacer.v1.6.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "EmotionCreators_CharacterReplacer.v1.6.1.zip",
+                                            "size":  6019,
+                                            "browser_download_url":  "https://github.com/IllusionMods/CharacterReplacer/releases/download/1.6.1/EmotionCreators_CharacterReplacer.v1.6.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "Koikatsu_CharacterReplacer.v1.6.1.zip",
+                                            "size":  6230,
+                                            "browser_download_url":  "https://github.com/IllusionMods/CharacterReplacer/releases/download/1.6.1/Koikatsu_CharacterReplacer.v1.6.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "1.6",
+                         "Published":  "2020-01-02T21:02:34Z",
+                         "Url":  "https://github.com/IllusionMods/CharacterReplacer/releases/tag/1.6",
+                         "Assets":  [
+                                        {
+                                            "name":  "AIGirl_CharacterReplacer.v1.6.zip",
+                                            "size":  6254,
+                                            "browser_download_url":  "https://github.com/IllusionMods/CharacterReplacer/releases/download/1.6/AIGirl_CharacterReplacer.v1.6.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "EmotionCreators_CharacterReplacer.v1.6.zip",
+                                            "size":  6012,
+                                            "browser_download_url":  "https://github.com/IllusionMods/CharacterReplacer/releases/download/1.6/EmotionCreators_CharacterReplacer.v1.6.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "Koikatsu_CharacterReplacer.v1.6.zip",
+                                            "size":  6228,
+                                            "browser_download_url":  "https://github.com/IllusionMods/CharacterReplacer/releases/download/1.6/Koikatsu_CharacterReplacer.v1.6.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "1.5",
+                         "Published":  "2019-11-12T03:06:13Z",
+                         "Url":  "https://github.com/IllusionMods/CharacterReplacer/releases/tag/1.5",
+                         "Assets":  [
+                                        {
+                                            "name":  "AIGirl_MerchantReplacer.v1.5.zip",
+                                            "size":  5584,
+                                            "browser_download_url":  "https://github.com/IllusionMods/CharacterReplacer/releases/download/1.5/AIGirl_MerchantReplacer.v1.5.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "Koikatsu_JannieReplacer.v1.5.zip",
+                                            "size":  5852,
+                                            "browser_download_url":  "https://github.com/IllusionMods/CharacterReplacer/releases/download/1.5/Koikatsu_JannieReplacer.v1.5.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "1.4",
+                         "Published":  "2019-07-05T13:13:28Z",
+                         "Url":  "https://github.com/IllusionMods/CharacterReplacer/releases/tag/1.4",
+                         "Assets":  [
+                                        {
+                                            "name":  "JannieReplacer.dll",
+                                            "size":  10240,
+                                            "browser_download_url":  "https://github.com/IllusionMods/CharacterReplacer/releases/download/1.4/JannieReplacer.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "1.3",
+                         "Published":  "2019-06-23T11:32:58Z",
+                         "Url":  "https://github.com/IllusionMods/CharacterReplacer/releases/tag/1.3",
+                         "Assets":  [
+                                        {
+                                            "name":  "JannieReplacer.dll",
+                                            "size":  9728,
+                                            "browser_download_url":  "https://github.com/IllusionMods/CharacterReplacer/releases/download/1.3/JannieReplacer.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "1.2",
+                         "Published":  "2019-06-12T21:19:28Z",
+                         "Url":  "https://github.com/IllusionMods/CharacterReplacer/releases/tag/1.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "JannieReplacer.dll",
+                                            "size":  9728,
+                                            "browser_download_url":  "https://github.com/IllusionMods/CharacterReplacer/releases/download/1.2/JannieReplacer.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.1",
+                         "Published":  "2019-05-29T20:43:19Z",
+                         "Url":  "https://github.com/IllusionMods/CharacterReplacer/releases/tag/v1.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "JannieReplacer.dll",
+                                            "size":  9728,
+                                            "browser_download_url":  "https://github.com/IllusionMods/CharacterReplacer/releases/download/v1.1/JannieReplacer.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v.1.1.1",
+                         "Published":  "2019-05-29T21:28:58Z",
+                         "Url":  "https://github.com/IllusionMods/CharacterReplacer/releases/tag/v.1.1.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "JannieReplacer.dll",
+                                            "size":  9728,
+                                            "browser_download_url":  "https://github.com/IllusionMods/CharacterReplacer/releases/download/v.1.1.1/JannieReplacer.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     }
+                 ]
+}

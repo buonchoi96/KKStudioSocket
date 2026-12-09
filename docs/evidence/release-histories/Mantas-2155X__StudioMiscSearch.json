@@ -1,0 +1,57 @@
+﻿{
+    "Repo":  "Mantas-2155X/StudioMiscSearch",
+    "FetchedUtc":  "2026-12-08T19:40:33.5763588Z",
+    "Complete":  true,
+    "Releases":  [
+                     {
+                         "Tag":  "v1.2.0",
+                         "Published":  "2021-11-12T17:01:12Z",
+                         "Url":  "https://github.com/Mantas-2155X/StudioMiscSearch/releases/tag/v1.2.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_StudioMiscSearch.zip",
+                                            "size":  5139,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioMiscSearch/releases/download/v1.2.0/AI_StudioMiscSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_StudioMiscSearch.zip",
+                                            "size":  5144,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioMiscSearch/releases/download/v1.2.0/HS2_StudioMiscSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_StudioMiscSearch.zip",
+                                            "size":  5197,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioMiscSearch/releases/download/v1.2.0/KKS_StudioMiscSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioMiscSearch.zip",
+                                            "size":  5130,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioMiscSearch/releases/download/v1.2.0/KK_StudioMiscSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "PH_StudioMiscSearch.zip",
+                                            "size":  5136,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioMiscSearch/releases/download/v1.2.0/PH_StudioMiscSearch.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.0.0",
+                         "Published":  "2021-08-04T12:03:36Z",
+                         "Url":  "https://github.com/Mantas-2155X/StudioMiscSearch/releases/tag/v1.0.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "HS2_StudioMiscSearch.zip",
+                                            "size":  5138,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioMiscSearch/releases/download/v1.0.0/HS2_StudioMiscSearch.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     }
+                 ]
+}

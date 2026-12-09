@@ -1,0 +1,833 @@
+﻿{
+    "Repo":  "IllusionMods/AnimationLoader",
+    "FetchedUtc":  "2026-12-08T19:27:29.5415108Z",
+    "Complete":  true,
+    "Releases":  [
+                     {
+                         "Tag":  "v1.1.3.4",
+                         "Published":  "2024-03-17T04:09:43Z",
+                         "Url":  "https://github.com/IllusionMods/AnimationLoader/releases/tag/v1.1.3.4",
+                         "Assets":  [
+                                        {
+                                            "name":  "AnimationLoader-1.1.3.4.tar.gz.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.4/AnimationLoader-1.1.3.4.tar.gz.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader-1.1.3.4.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.4/AnimationLoader-1.1.3.4.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.KoikatsuSunshine_v1.1.3.4.zip",
+                                            "size":  55050,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.4/AnimationLoader.KoikatsuSunshine_v1.1.3.4.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.KoikatsuSunshine_v1.1.3.4.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.4/AnimationLoader.KoikatsuSunshine_v1.1.3.4.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.Koikatu_v1.1.3.4.zip",
+                                            "size":  51603,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.4/AnimationLoader.Koikatu_v1.1.3.4.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.Koikatu_v1.1.3.4.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.4/AnimationLoader.Koikatu_v1.1.3.4.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animation.Bundles.v3.3-Update.from.3.2.1.zip",
+                                            "size":  299851765,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.4/KPlug.Animation.Bundles.v3.3-Update.from.3.2.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animation.Bundles.v3.3-Update.from.3.2.1.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.4/KPlug.Animation.Bundles.v3.3-Update.from.3.2.1.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animation.Bundles.v3.3.zip",
+                                            "size":  1195726322,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.4/KPlug.Animation.Bundles.v3.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animation.Bundles.v3.3.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.4/KPlug.Animation.Bundles.v3.3.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animations.v1.5.3.zip",
+                                            "size":  8407,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.4/KPlug.Animations.v1.5.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animations.v1.5.3.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.4/KPlug.Animations.v1.5.3.zip.asc",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.1.3.3.1",
+                         "Published":  "2023-08-15T18:44:37Z",
+                         "Url":  "https://github.com/IllusionMods/AnimationLoader/releases/tag/v1.1.3.3.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "KPlug.Animations.Bundle.Fix.v3.2.1.zip",
+                                            "size":  45997228,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.3.1/KPlug.Animations.Bundle.Fix.v3.2.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animations.Bundle.Fix.v3.2.1.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.3.1/KPlug.Animations.Bundle.Fix.v3.2.1.zip.asc",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.1.3.3",
+                         "Published":  "2023-08-11T00:00:21Z",
+                         "Url":  "https://github.com/IllusionMods/AnimationLoader/releases/tag/v1.1.3.3",
+                         "Assets":  [
+                                        {
+                                            "name":  "AnimationLoader.KoikatsuSunshine_v1.1.3.3.zip",
+                                            "size":  52139,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.3/AnimationLoader.KoikatsuSunshine_v1.1.3.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.KoikatsuSunshine_v1.1.3.3.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.3/AnimationLoader.KoikatsuSunshine_v1.1.3.3.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.Koikatu_v1.1.3.3.zip",
+                                            "size":  48410,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.3/AnimationLoader.Koikatu_v1.1.3.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.Koikatu_v1.1.3.3.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.3/AnimationLoader.Koikatu_v1.1.3.3.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animations.v1.5.2.zip",
+                                            "size":  8253,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.3/KPlug.Animations.v1.5.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animations.v1.5.2.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.3/KPlug.Animations.v1.5.2.zip.asc",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.1.3.2",
+                         "Published":  "2023-08-03T22:20:40Z",
+                         "Url":  "https://github.com/IllusionMods/AnimationLoader/releases/tag/v1.1.3.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "AnimationLoader.KoikatsuSunshine_v1.1.3.2.zip",
+                                            "size":  51503,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.2/AnimationLoader.KoikatsuSunshine_v1.1.3.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.KoikatsuSunshine_v1.1.3.2.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.2/AnimationLoader.KoikatsuSunshine_v1.1.3.2.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.Koikatu_v1.1.3.2.zip",
+                                            "size":  47733,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.2/AnimationLoader.Koikatu_v1.1.3.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.Koikatu_v1.1.3.2.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.2/AnimationLoader.Koikatu_v1.1.3.2.zip.asc",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.1.3.1",
+                         "Published":  "2023-07-27T18:08:33Z",
+                         "Url":  "https://github.com/IllusionMods/AnimationLoader/releases/tag/v1.1.3.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "AnimationLoader-1.1.3.1.tar.gz.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.1/AnimationLoader-1.1.3.1.tar.gz.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader-1.1.3.1.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.1/AnimationLoader-1.1.3.1.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.KoikatsuSunshine_v1.1.3.1.zip",
+                                            "size":  51459,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.1/AnimationLoader.KoikatsuSunshine_v1.1.3.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.KoikatsuSunshine_v1.1.3.1.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.1/AnimationLoader.KoikatsuSunshine_v1.1.3.1.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.Koikatu_v1.1.3.1.zip",
+                                            "size":  47701,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.1/AnimationLoader.Koikatu_v1.1.3.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.Koikatu_v1.1.3.1.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.1/AnimationLoader.Koikatu_v1.1.3.1.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animations.Bundle.v3.2-Update.from.3.1.zip",
+                                            "size":  299562343,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.1/KPlug.Animations.Bundle.v3.2-Update.from.3.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animations.Bundle.v3.2-Update.from.3.1.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.1/KPlug.Animations.Bundle.v3.2-Update.from.3.1.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animations.Bundles.v3.2-Full.zip",
+                                            "size":  1447129916,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.1/KPlug.Animations.Bundles.v3.2-Full.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animations.Bundles.v3.2-Full.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.1/KPlug.Animations.Bundles.v3.2-Full.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animations.v1.5.1.zip",
+                                            "size":  8256,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.1/KPlug.Animations.v1.5.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animations.v1.5.1.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.1/KPlug.Animations.v1.5.1.zip.asc",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.1.3.0",
+                         "Published":  "2023-02-12T06:30:38Z",
+                         "Url":  "https://github.com/IllusionMods/AnimationLoader/releases/tag/v1.1.3.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "AnimationLoader-1.1.3.0.tar.gz.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.0/AnimationLoader-1.1.3.0.tar.gz.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader-1.1.3.0.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.0/AnimationLoader-1.1.3.0.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.KoikatsuSunshine_v1.1.3.zip",
+                                            "size":  42985,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.0/AnimationLoader.KoikatsuSunshine_v1.1.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.KoikatsuSunshine_v1.1.3.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.0/AnimationLoader.KoikatsuSunshine_v1.1.3.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.Koikatu_v1.1.3.zip",
+                                            "size":  39642,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.0/AnimationLoader.Koikatu_v1.1.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.Koikatu_v1.1.3.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.0/AnimationLoader.Koikatu_v1.1.3.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animation.Bundles.v3.1-Full.zip",
+                                            "size":  1054862981,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.0/KPlug.Animation.Bundles.v3.1-Full.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animation.Bundles.v3.1-Full.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.0/KPlug.Animation.Bundles.v3.1-Full.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animation.Bundles.v3.1-Update.from.3.0.1.zip",
+                                            "size":  257528071,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.0/KPlug.Animation.Bundles.v3.1-Update.from.3.0.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animation.Bundles.v3.1-Update.from.3.0.1.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.0/KPlug.Animation.Bundles.v3.1-Update.from.3.0.1.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animations.v1.5.zip",
+                                            "size":  8547,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.0/KPlug.Animations.v1.5.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animations.v1.5.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.3.0/KPlug.Animations.v1.5.zip.asc",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.1.2.2",
+                         "Published":  "2022-06-17T11:57:00Z",
+                         "Url":  "https://github.com/IllusionMods/AnimationLoader/releases/tag/v1.1.2.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "AnimationLoader.KoikatsuSunshine_v1.1.2.2.zip",
+                                            "size":  40609,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.2.2/AnimationLoader.KoikatsuSunshine_v1.1.2.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.KoikatsuSunshine_v1.1.2.2.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.2.2/AnimationLoader.KoikatsuSunshine_v1.1.2.2.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.Koikatu_v1.1.2.2.zip",
+                                            "size":  37341,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.2.2/AnimationLoader.Koikatu_v1.1.2.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.Koikatu_v1.1.2.2.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.2.2/AnimationLoader.Koikatu_v1.1.2.2.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animation.Bundles.v3.0.1.zip",
+                                            "size":  944811279,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.2.2/KPlug.Animation.Bundles.v3.0.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animations.v1.4.1.zip",
+                                            "size":  8856,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.2.2/KPlug.Animations.v1.4.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animations.v1.4.1.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.2.2/KPlug.Animations.v1.4.1.zip.asc",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.1.2.1",
+                         "Published":  "2022-06-17T08:39:51Z",
+                         "Url":  "https://github.com/IllusionMods/AnimationLoader/releases/tag/v1.1.2.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "AnimationLoader.KoikatsuSunshine_v1.1.2.1.zip",
+                                            "size":  40561,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.2.1/AnimationLoader.KoikatsuSunshine_v1.1.2.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.KoikatsuSunshine_v1.1.2.1.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.2.1/AnimationLoader.KoikatsuSunshine_v1.1.2.1.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.Koikatu_v1.1.2.1.zip",
+                                            "size":  37263,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.2.1/AnimationLoader.Koikatu_v1.1.2.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.Koikatu_v1.1.2.1.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.2.1/AnimationLoader.Koikatu_v1.1.2.1.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animations.v1.4.1.zip",
+                                            "size":  8856,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.2.1/KPlug.Animations.v1.4.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animations.v1.4.1.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.2.1/KPlug.Animations.v1.4.1.zip.asc",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.1.2.0",
+                         "Published":  "2022-06-17T01:08:08Z",
+                         "Url":  "https://github.com/IllusionMods/AnimationLoader/releases/tag/v1.1.2.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "AnimationLoader-1.1.2.0.tar.gz.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.2.0/AnimationLoader-1.1.2.0.tar.gz.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader-1.1.2.0.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.2.0/AnimationLoader-1.1.2.0.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.KoikatsuSunshine_v1.1.2.zip",
+                                            "size":  40474,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.2.0/AnimationLoader.KoikatsuSunshine_v1.1.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.KoikatsuSunshine_v1.1.2.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.2.0/AnimationLoader.KoikatsuSunshine_v1.1.2.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.Koikatu_v1.1.2.zip",
+                                            "size":  37144,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.2.0/AnimationLoader.Koikatu_v1.1.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.Koikatu_v1.1.2.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.2.0/AnimationLoader.Koikatu_v1.1.2.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animation.Bundles.v3.0.zip",
+                                            "size":  944803810,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.2.0/KPlug.Animation.Bundles.v3.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animation.Bundles.v3.0.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.2.0/KPlug.Animation.Bundles.v3.0.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animations.v1.4.0.zip",
+                                            "size":  8854,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.2.0/KPlug.Animations.v1.4.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animations.v1.4.0.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.2.0/KPlug.Animations.v1.4.0.zip.asc",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.1.1.3",
+                         "Published":  "2022-04-21T07:10:31Z",
+                         "Url":  "https://github.com/IllusionMods/AnimationLoader/releases/tag/v1.1.1.3",
+                         "Assets":  [
+                                        {
+                                            "name":  "AnimationLoader-1.1.1.3.tar.gz.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.1.3/AnimationLoader-1.1.1.3.tar.gz.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader-1.1.1.3.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.1.3/AnimationLoader-1.1.1.3.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.KoikatsuSunshine_v1.1.1.3.zip",
+                                            "size":  39073,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.1.3/AnimationLoader.KoikatsuSunshine_v1.1.1.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.KoikatsuSunshine_v1.1.1.3.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.1.3/AnimationLoader.KoikatsuSunshine_v1.1.1.3.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.Koikatu_v1.1.1.3.zip",
+                                            "size":  35993,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.1.3/AnimationLoader.Koikatu_v1.1.1.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.Koikatu_v1.1.1.3.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.1.3/AnimationLoader.Koikatu_v1.1.1.3.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animations.v1.3.6.zip",
+                                            "size":  7739,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.1.3/KPlug.Animations.v1.3.6.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animations.v1.3.6.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.1.3/KPlug.Animations.v1.3.6.zip.asc",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.1.1.1",
+                         "Published":  "2022-02-12T21:17:18Z",
+                         "Url":  "https://github.com/IllusionMods/AnimationLoader/releases/tag/v1.1.1.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "AnimationLoader.KoikatsuSunshine_v1.1.1.1.zip",
+                                            "size":  36801,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.1.1/AnimationLoader.KoikatsuSunshine_v1.1.1.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.KoikatsuSunshine_v1.1.1.1.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.1.1/AnimationLoader.KoikatsuSunshine_v1.1.1.1.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.Koikatu_v1.1.1.1.zip",
+                                            "size":  34902,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.1.1/AnimationLoader.Koikatu_v1.1.1.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.Koikatu_v1.1.1.1.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.1.1/AnimationLoader.Koikatu_v1.1.1.1.zip.asc",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.1.1.0",
+                         "Published":  "2022-02-12T01:09:01Z",
+                         "Url":  "https://github.com/IllusionMods/AnimationLoader/releases/tag/v1.1.1.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "AnimationLoader-1.1.1.0.tar.gz.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.1.0/AnimationLoader-1.1.1.0.tar.gz.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader-1.1.1.0.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.1.0/AnimationLoader-1.1.1.0.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.KoikatsuSunshine_v1.1.1.zip",
+                                            "size":  36631,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.1.0/AnimationLoader.KoikatsuSunshine_v1.1.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.KoikatsuSunshine_v1.1.1.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.1.0/AnimationLoader.KoikatsuSunshine_v1.1.1.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.Koikatu_v1.1.1.zip",
+                                            "size":  34871,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.1.0/AnimationLoader.Koikatu_v1.1.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.Koikatu_v1.1.1.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.1.0/AnimationLoader.Koikatu_v1.1.1.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animation.Bundles.v2.9.0.zip",
+                                            "size":  826395201,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.1.0/KPlug.Animation.Bundles.v2.9.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animation.Bundles.v2.9.0.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.1.0/KPlug.Animation.Bundles.v2.9.0.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animations.v1.3.5.zip",
+                                            "size":  7153,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.1.0/KPlug.Animations.v1.3.5.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animations.v1.3.5.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/v1.1.1.0/KPlug.Animations.v1.3.5.zip.asc",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "1.1.0",
+                         "Published":  "2021-12-26T03:39:21Z",
+                         "Url":  "https://github.com/IllusionMods/AnimationLoader/releases/tag/1.1.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "AnimationLoader-1.1.0.tar.gz.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/1.1.0/AnimationLoader-1.1.0.tar.gz.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader-1.1.0.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/1.1.0/AnimationLoader-1.1.0.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.KoikatsuSunshine.v1.1.0.zip",
+                                            "size":  23072,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/1.1.0/AnimationLoader.KoikatsuSunshine.v1.1.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.KoikatsuSunshine.v1.1.0.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/1.1.0/AnimationLoader.KoikatsuSunshine.v1.1.0.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.Koikatu.v1.1.0.zip",
+                                            "size":  24675,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/1.1.0/AnimationLoader.Koikatu.v1.1.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AnimationLoader.Koikatu.v1.1.0.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/1.1.0/AnimationLoader.Koikatu.v1.1.0.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animation.Bundles.v2.8.3.zip",
+                                            "size":  696605995,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/1.1.0/KPlug.Animation.Bundles.v2.8.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animation.Bundles.v2.8.3.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/1.1.0/KPlug.Animation.Bundles.v2.8.3.zip.asc",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animations.v1.3.1.zip",
+                                            "size":  5890,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/1.1.0/KPlug.Animations.v1.3.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KPlug.Animations.v1.3.1.zip.asc",
+                                            "size":  833,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/1.1.0/KPlug.Animations.v1.3.1.zip.asc",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "1.0.8",
+                         "Published":  "2021-06-24T15:41:54Z",
+                         "Url":  "https://github.com/IllusionMods/AnimationLoader/releases/tag/1.0.8",
+                         "Assets":  [
+                                        {
+                                            "name":  "AnimationLoader.Koikatu.dll",
+                                            "size":  32256,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/1.0.8/AnimationLoader.Koikatu.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "1.0.7",
+                         "Published":  "2021-06-17T18:49:07Z",
+                         "Url":  "https://github.com/IllusionMods/AnimationLoader/releases/tag/1.0.7",
+                         "Assets":  [
+                                        {
+                                            "name":  "AnimationLoader.Koikatu.dll",
+                                            "size":  31744,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/1.0.7/AnimationLoader.Koikatu.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "1.0.6",
+                         "Published":  "2021-05-31T21:47:27Z",
+                         "Url":  "https://github.com/IllusionMods/AnimationLoader/releases/tag/1.0.6",
+                         "Assets":  [
+                                        {
+                                            "name":  "AnimationLoader.Koikatu.dll",
+                                            "size":  28160,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/1.0.6/AnimationLoader.Koikatu.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "1.0.5",
+                         "Published":  "2021-05-28T14:05:49Z",
+                         "Url":  "https://github.com/IllusionMods/AnimationLoader/releases/tag/1.0.5",
+                         "Assets":  [
+                                        {
+                                            "name":  "AnimationLoader.Koikatu.dll",
+                                            "size":  27648,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/1.0.5/AnimationLoader.Koikatu.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "1.0.4",
+                         "Published":  "2021-05-26T10:31:44Z",
+                         "Url":  "https://github.com/IllusionMods/AnimationLoader/releases/tag/1.0.4",
+                         "Assets":  [
+                                        {
+                                            "name":  "AnimationLoader.Koikatu.dll",
+                                            "size":  24064,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/1.0.4/AnimationLoader.Koikatu.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "1.0.3",
+                         "Published":  "2021-04-06T11:46:49Z",
+                         "Url":  "https://github.com/IllusionMods/AnimationLoader/releases/tag/1.0.3",
+                         "Assets":  [
+                                        {
+                                            "name":  "AnimationLoader.Koikatu.dll",
+                                            "size":  18944,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/1.0.3/AnimationLoader.Koikatu.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "1.0.2",
+                         "Published":  "2021-04-01T11:33:42Z",
+                         "Url":  "https://github.com/IllusionMods/AnimationLoader/releases/tag/1.0.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "AnimationLoader.Koikatu.dll",
+                                            "size":  16896,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/1.0.2/AnimationLoader.Koikatu.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "1.0.1",
+                         "Published":  "2021-03-30T20:44:08Z",
+                         "Url":  "https://github.com/IllusionMods/AnimationLoader/releases/tag/1.0.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "AnimationLoader.Koikatu.dll",
+                                            "size":  16384,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/1.0.1/AnimationLoader.Koikatu.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "1.0.0",
+                         "Published":  "2021-03-29T21:44:43Z",
+                         "Url":  "https://github.com/IllusionMods/AnimationLoader/releases/tag/1.0.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "AnimationLoader.Koikatu.dll",
+                                            "size":  16384,
+                                            "browser_download_url":  "https://github.com/IllusionMods/AnimationLoader/releases/download/1.0.0/AnimationLoader.Koikatu.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     }
+                 ]
+}

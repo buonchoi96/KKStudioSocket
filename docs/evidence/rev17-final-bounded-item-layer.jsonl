@@ -1,0 +1,5 @@
+{"test": "native_item_layer_discovery", "status": "PASS", "state": {"objectId": 0, "layer": 10, "overridden": false, "activeNodes": 4, "layers": [{"layer": 10, "count": 4}], "writable": true}}
+{"test": "native_item_layer_selection_and_validation", "status": "PASS"}
+{"test": "native_item_layer_toggle", "status": "PASS", "state": {"objectId": 0, "layer": 11, "defaultLayer": 10, "overridden": true, "activeNodes": 4, "layers": [{"layer": 11, "count": 4}], "writable": true}}
+{"test": "native_item_layer_restore", "status": "PASS"}
+{"test": "native_item_layer_fixture_cleanup", "status": "PASS"}

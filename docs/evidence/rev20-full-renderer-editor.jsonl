@@ -1,0 +1,9 @@
+{"test": "renderer_editor_window_and_discovery", "status": "PASS", "target": {"row": 0, "id": -134778, "name": "acs_O_cube", "kind": "Renderer", "selected": false, "dirty": false, "enabled": true, "desiredEnabled": true, "receiveShadows": true, "shadowCastingMode": 1, "reflectionProbeUsage": 1, "materials": ["m_koi_stu_kihon01_02 (Instance) (Instance)"]}}
+{"test": "renderer_editor_filters_and_identity", "status": "PASS"}
+{"test": "renderer_editor_native_selection", "status": "PASS"}
+{"test": "renderer_editor_enabled_and_dirty_active_filters", "status": "PASS"}
+{"test": "renderer_editor_receive_shadows", "status": "PASS"}
+{"test": "renderer_editor_cast_shadows", "status": "PASS"}
+{"test": "renderer_editor_reflection_probe", "status": "PASS"}
+{"test": "renderer_editor_native_reset", "status": "PASS"}
+{"test": "renderer_editor_fixture_cleanup", "status": "PASS"}

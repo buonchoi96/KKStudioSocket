@@ -1,0 +1,7 @@
+{"test": "native_root_tab", "status": "PASS", "tab": "add"}
+{"test": "native_root_tab", "status": "PASS", "tab": "manipulate"}
+{"test": "native_root_tab", "status": "PASS", "tab": "sound"}
+{"test": "native_root_tab", "status": "PASS", "tab": "system"}
+{"test": "native_root_tab", "status": "PASS", "tab": "none"}
+{"test": "native_workspace_multi_selection", "status": "PASS"}
+{"test": "native_workspace_fixture_cleanup", "status": "PASS"}

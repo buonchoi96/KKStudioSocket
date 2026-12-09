@@ -1,0 +1,46 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+native-workspace PASS assertions=9
+native-lighting PASS assertions=25
+native-light-persistence PASS assertions=3
+custom-masking PASS assertions=7
+mask-persistence PASS assertions=4
+light-manager PASS assertions=4
+item-layer-multi PASS assertions=6
+config PASS assertions=16
+scalar PASS assertions=13
+timeline PASS assertions=24
+transform PASS assertions=22
+editor PASS assertions=11
+timeline-filter PASS assertions=11
+curve-points PASS assertions=7
+timeline-multi-speed PASS assertions=10
+timeline-groups-cross PASS assertions=11
+quickaccess PASS assertions=15
+quickaccess-scroll PASS assertions=6
+material PASS assertions=39
+material-clipboard PASS assertions=10
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\material_editor_persistence.py", line 115, in <module>
+    asyncio.run(main())
+    ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\material_editor_persistence.py", line 54, in main
+    assert state["objectCount"]==0 and state["slots"]==[],state
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'objectCount': 0, 'slots': ['3c3b06529394457d8fce48140e9ef24a', 'e080d5606ecb401ba2098f846c5ee589']}
+Unchanged user scene hashes: 125
+Restored 19 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261209-063510334

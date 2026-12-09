@@ -1,0 +1,2 @@
+﻿"Operation","Package","Source","Target","Before","After"
+"copy","VideoPlate 1.1.1 local MaterialEditor 4.1 compatibility patch","F:\Source Projects\KKStudioSocket\bin\updates\compat-videoplate-me41\KK_VideoPlate.dll","D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KK_VideoPlate.dll","0801DD547AE506F35CE7CF5FD7C6D4E3F1F6F2841A697E450146FF93DC319DF6","BC152128A04650D03859144DC1D43AF01B68E551C91F0A303505F539AABDE4CC"

@@ -1,0 +1,618 @@
+# KKStudioSocket goal checkpoint - revision 20
+
+Overall INCOMPLETE. Phase 1 remains 149/202 exact release assembly hashes, 8 sampled variants, 40 unresolved reconciliations, 3 runtime-partial compatibility patches, 1 static-only patch and 1 local project. No new third-party DLL updates. Phases 2-4 remain incomplete. Read AGENTS.md; reuse Studio for compatible isolated tests.
+
+Verified rev20-full: 48 scripts / 535 PASS groups, all stderr empty, zero matched BepInEx/Unity diagnostics. KKPE 2.22 scoped destroyed-owner delayed refresh guard actually exercised by native subtree cycles. RendererEditor native shader search, Boolean/Vector4, renderer-only persistence/reset, RenderType and introduced keyword set/reset/persistence verified. Exact stock cube material guards retained. Enum and original keyword disable remain unverified (six alternate shaders tried for Enum). All four scoped compatibility hooks exercised. Native startup dialog accepted manually with existing settings; one process for suite. 125 unchanged user scene hashes, 21 specified states restored, 21 private snapshots; backup bin/ui-regression-pretest-20261209-083103238. Studio closed, port free. KK DLL F5455ECDBEFAD12EC9FA9F0011EE274874F262E00DB46688D3105AFA72D32BFA; isolated JSON 82EA58EB6FC1B542E7956AA89782864AC8A30846619698F6943B383247AF3FD1. Coverage 617 PASS (+15), 62 UNIMPLEMENTED, 12 IMPLEMENTED_UNVERIFIED, 209 UNMAPPED; RendererEditor 38 PASS. Not complete denominator; KK runtime only. Evidence docs/rev20-source-evidence.md and docs/evidence/rev20-full-*.
+
+Next: verify automatic owned native startup dialog recovery (post-run helper syntax checked only), then extend ordinary RendererEditor projector/texture controls with safe fixture or other installed adapters. Continue ordinary stable release reconciliation without downgrades/repeated failed lookups. BrowserFolders nested parent, initial camera alternate fixture, NodesConstraints smoothing/look-at/nested graph/persistence, Light Manager target fixture, Timeline remaining model/track-file workflows. Preserve 48-script suite, four compatibility hooks, user scene hashes and 21 file states, 21 private slot cap and isolated JSON pipeline. PASS only after native runtime verification.
+
+Operator workflow: at the end of each goal turn stage tracked and non-ignored untracked project changes, review for sensitive material and accidental build output, commit according to AGENTS.md and push to origin/main (fork buonchoi96/KKStudioSocket). Never force push. Record push result and preserve checkpoint on failure.
+
+## Historical checkpoints
+
+# Revision 19 in-progress continuation
+
+AGENTS.md reloaded at operator request: reuse Studio between isolated E2E tests with unchanged binaries/configuration; restart only for the listed reasons and close only agent-owned processes when session ends or recovery fails.
+
+Rev19 RendererEditor native typed material changes built/deployed; focused positive shader search, Boolean and Vector4 persisted/reset cleanly (24 groups). Enum remains unverified. Renderer-only persistence assertions passed. Full rev19-full: 47 scripts / 527 PASS groups, zero BepInEx errors, one Unity HSPE BlendShapesEditor delayed refresh NullReferenceException. 125 user scene hashes unchanged, 21 exact file states restored, 21 private snapshots, Studio closed/port free. Keep Rev18 coverage 602 PASS as authoritative; do not promote new rows before clean full regression. See docs/rev19-source-evidence.md. Next inspect delayed HSPE refresh root cause, fix narrowly if justified, rerun affected and full regression in one reusable session, reconcile typed/persistence coverage. No third-party upgrade. Continue remaining release reconciliation and other adapters afterwards.
+
+# KKStudioSocket goal checkpoint - revision 18
+
+Overall INCOMPLETE. Phase 1 remains open: 149/202 exact release assembly hashes, 8 sampled variants, 40 unresolved reconciliations, 3 runtime-partial compatibility patches, 1 static-only patch and 1 local project. Reviewed remaining ordinary source/release dispositions; no verified newer compatible asset selected, no downgrade or third-party DLL replacement. docs/rev7-remaining-release-triage.csv remains authoritative. Timeline installed r2.26 hash recorded; pinned upstream source lacks some installed trim functionality, verified exact installed ABI.
+
+## Verified revision 18
+
+- Timeline native clipboard: copy/cut/paste/clear actual native pair list, 32 key bound, exact selection and reference identity token, explicit cut confirmation, exact cursor/relative offset, collision/duration/stale track guards. Native curve clone independent of source; actual FOV/position interpolation. Cut all keys retains empty native tracks. Alt ripple deliberately rejected. Nine groups.
+- Timeline native nested group hierarchy: bounded preorder groupTree, exact immediate child nestTracks, nested rename/expand, recursive selection/enabled flags, native group/leaf sibling order and reparenting, cycle/row guards and native empty group prune. Actual camera and cube position/rotation/scale interpolation. Ten groups.
+- Track appearance and native trim: exact visible row alias/color/reset and actual label/background/grid readback; trimState/range/edge/from-selection/clear, exact plan SHA and confirmation, native trim keepTimes and moveToStart, sampled edges and independent interpolation. Limited to enabled supported bracketed tracks, <=32 tracks/512 keys and <=128 curve points. No native confirmation-dialog rendering, unsupported model trim, physical ripple/drag or arbitrary track file workflow claim. Thirteen groups.
+- Timeline persistence: native single-cube save/load restores track model/object binding, duration, named nested hierarchy, alias/RGB and keys/curve, independent FOV47.5 and position/scale readback; second save/reload after removing tracks confirms empty tree. No expansion persistence claim. Six groups. Test-only generated slot cap 18 -> 20, prior hash/path/shape restrictions unchanged.
+- Authoritative rev18-final-ordered full run: 47 scripts / 522 PASS groups, all stderr empty, zero matched BepInEx and Unity exceptions; 125 scene hashes unchanged, 21 specified states restored, 20 private generated snapshots. Backup F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261209-080304212. All prior compatibility hooks retained/exercised; native navigation preview/import regression passes. Previous rev17-restart two-process diagnostic remains verified from revision 17, not re-run here. Generated navigation directory removed, Studio closed/port free.
+- Staged/installed KK DLL SHA256 5C1C44497EC21F1BC2AD14D4B10FA123B36D8E84F79CCFDA508D2920E0C23746; JSON SHA256 82EA58EB6FC1B542E7956AA89782864AC8A30846619698F6943B383247AF3FD1. Inventory 209 definitions, 161 exact live registry identities; dependency pairs 635/637, live 477/477.
+- Coverage 602 PASS (+44), 63 UNIMPLEMENTED, 11 IMPLEMENTED_UNVERIFIED, 209 UNMAPPED summaries. Breakdown: CharaStudio 50; Studio scene 3; Configuration Manager 31; Material Editor Studio 84; Timeline 146; QuickAccessBox 28; Plugin discovery 4; Transport 1; NodesConstraints 54; Item Layer Edit 13; StudioSceneSettings 30; RendererEditor 23; StudioAddonLite 57; CameraFrameMask 3; Lighting Tweaks 4; Studio Custom Masking 11; Light Manager 4; Studio Scene Initial Camera 20; Studio Scene Navigation 32; Maker/Studio Browser Folders 4. Not complete UI denominator. KK runtime only; no commit.
+
+## Next action
+
+Read AGENTS.md and this checkpoint. Continue verified compatible ordinary stable release reconciliation without downgrades/repeated failed lookups. Shift to another general Studio adapter: RendererEditor projector/typed material/texture controls with ordinary target fixture, BrowserFolders nested parent and other ordinary folder contexts, alternate initial-camera object/autosave, NodesConstraints smoothing/look-at/nested graph/persistence, Light Manager ordinary target fixture. Timeline remaining: other supported model fixtures, native track file workflows with scoped fixture paths, Alt ripple and other editor gestures. Preserve 47-script full regression, previous two-process navigation diagnostic, three scoped compatibility hooks, 125 user scene hashes, 21 file states, 20 private slot limit/hash guards and isolated JSON build/deploy. Mark PASS only after native runtime evidence. Phases 1-4 remain open.
+
+Evidence: docs/rev18-source-evidence.md, docs/evidence/rev18-final-ordered-*, docs/evidence/rev18-persistence-*, docs/coverage-matrix.csv, docs/plugin-inventory-current.csv, docs/dependency-member-audit-expanded.csv, scripts/Invoke-UiRegression.ps1, MODELS.md and CONTRIBUTING.md.
+
+## Historical checkpoints
+
+# KKStudioSocket goal checkpoint - revision 17
+
+Overall INCOMPLETE. Phase 1 remains open: 149/202 exact release assembly hashes, 8 sampled variants, 40 unresolved reconciliations, 3 runtime-partial compatibility patches, 1 static-only patch and 1 local project. No verified newer compatible release asset identified during the native-control work, no downgrade or third-party DLL replacement. docs/rev7-remaining-release-triage.csv remains authoritative.
+
+## Verified revision 17
+
+- StudioSceneSettings 1.3.2: actual native System Screen Effects submenu and four-control category discovery/open/close/expand/collapse. Header sprite and content visibility; native slider, text onEndEdit, reset button and map masking toggle. Native max-override input capped at twice slider maximum, finite and ordered camera clip interval; actual logical and Unity values, clamped slider and input readback. Slider endpoint recovery after overflow. 17 assertion groups.
+- StudioSceneNavigation 1.0.3.0: actual native thumbnail selection on both pages and selected preview canvas/texture identity/dimensions/control availability, cancel and stale row/key/page/folder guards. Confirmed preview load/import requires explicit acknowledgement and exact target. Deliberate lifecycle-safe native route closes preview/browser then waits loader unload before calling Studio.LoadSceneCoroutine or ImportScene. Observes KKAPI load/import callback and actual count, load path readback, pending/completed operation state. Actual import preserves original cube/camera and adds expected second cube; confirmed load then replaces both. Not stock notification wrapper or audible/pixel notification claim. Seven additional groups in camera/navigation test; two-process tracking persistence reverified.
+- StudioAddonLite 1.1.1.1: three native ratio entries, 12 shortcut entries, default/reset and same-mode conflict guard, exact cached rotation key synchronization. Native exact 2..32 stock leaf cube selection and native Move/Rotate/Scale/Rotate2; two-root actual transform, third root untouched. Explicit world pivot and native compound MoveRotEqualsCommand records position and rotation, verified undo/redo and stale transform guard. Physical hotkey activation, drag lifecycle, non-stock/nested guides remain pending. 23 groups.
+- Final authoritative run rev17-final-bounded, 43 scripts / 484 PASS groups, all stderr empty, zero matched BepInEx and Unity exceptions; 125 pre-existing user scene hashes unchanged and 21 specified file states restored. Backup F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261209-073311699. Separate rev17-restart two-process diagnostic, 5 invocations / 47 PASS groups, both sessions zero matched errors, non-default persisted candidate and actual cube/camera restored; backup F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261209-073803766. Counts not added together. Temporary generated scene directories removed, Studio closed and port free.
+- Staged/installed KK DLL SHA256 64716FC2C29CA515E322B6D70A85F503FCBBF6969DE5D506782A7FB68A783220; JSON SHA256 82EA58EB6FC1B542E7956AA89782864AC8A30846619698F6943B383247AF3FD1. Inventory 209 definitions, 161 exact live registry identities; dependency pairs 635/637, live 477/477.
+- Coverage 558 PASS (+66), 63 UNIMPLEMENTED, 11 IMPLEMENTED_UNVERIFIED, 209 UNMAPPED summaries. Breakdown: CharaStudio 50; Studio scene 3; Configuration Manager 31; Material Editor Studio 84; Timeline 102; QuickAccessBox 28; Plugin discovery 4; Transport 1; NodesConstraints 54; Item Layer Edit 13; StudioSceneSettings 30; RendererEditor 23; StudioAddonLite 57; CameraFrameMask 3; Lighting Tweaks 4; Studio Custom Masking 11; Light Manager 4; Studio Scene Initial Camera 20; Studio Scene Navigation 32; Maker/Studio Browser Folders 4. Not a complete UI denominator. KK runtime only, no commit.
+
+## Next action
+
+Read AGENTS.md and this checkpoint. Continue verified compatible ordinary stable release reconciliation without downgrade or repeated failed lookups. Establish alternate initial-camera object and native autosave fixture, BrowserFolders nested parent and other ordinary folder contexts. Expand RendererEditor projector/typed materials and texture controls, Timeline keyframe clipboard/nested groups, NodesConstraints smoothing/look-at/nested graph/persistence, suitable ordinary Light Manager target fixture. Continue additional installed general Studio adapters before missing plugin installation and complete native UI mapping. Preserve 43-script full regression, two-process navigation diagnostic, scoped compatibility hooks, 125 scene hashes, 21 specified file states, native fixture cleanup and isolated JSON build/deploy. Phases 1-4 remain open.
+
+Evidence: docs/rev17-source-evidence.md, docs/evidence/rev17-final-bounded-*, docs/evidence/rev17-restart-*, docs/coverage-matrix.csv, docs/plugin-inventory-current.csv, docs/dependency-member-audit-expanded.csv, scripts/Invoke-UiRegression.ps1, MODELS.md and CONTRIBUTING.md.
+
+## Historical checkpoints
+
+# KKStudioSocket goal checkpoint - revision 16
+
+Overall INCOMPLETE. Phase 1 remains open: 149/202 exact release assembly hashes, 8 sampled variants, 40 unresolved reconciliations, 3 runtime-partial compatibility patches, 1 static-only patch and 1 local project. GeBo source versions match installed 0.7.0.1/1.0.3.0 metadata; cached stable assets older, no verified newer compatible release, no downgrade or third-party DLL replacement. docs/rev7-remaining-release-triage.csv remains authoritative.
+
+## Verified revision 16
+
+- StudioSceneInitialCamera 0.7.0.1: all four bool and three shortcut entries, native resets, derived configuration refresh, strict key/conflict guards. Native two-save history, current/previous/next actual camera position/rotation/FOV and saved state, stale/boundary/disabled guards, fresh history captured after native load. Alternate protected camera object and autosave paths remain unverified.
+- StudioSceneNavigation 1.0.3.0: all three bool and three shortcut entries and resets. Native open/close/reopen, list/page discovery with 13 generated scenes and two pages, exact current page/list guard, actual folder refresh. Native resume/next/previous/reload restores alternating stock cube and camera fixtures, explicit replacement confirmation, stale scene key and native validity guard. Requires browser closed/unloaded and no KKAPI load or notification; no user scene load. Native scene loader callback used, no synthetic input.
+- BrowserFolders 4.0.2: native scene CurrentFolder discovery, exact child selection/root return, actual scene list refresh, stale keys and unknown child guards. Parent positive nested fixture, other browser contexts, search/expansion/scroll/save override pending.
+- Compatibility: native GeBo rooted fallback was joined twice; version-specific Harmony prefix normalizes only existing exact native scene-list member in current folder. Native notification/loader race observed in intermediate run; closed/unloaded browser guard and KKAPI/notification busy check fixed it. No third-party DLL changes. Delete error logging includes exception stack. Regression now includes Unity output_log exception filter.
+- Private navigation fixture: exact two generated stock cube slot hashes copied into 13 ordered snapshots in unique runner-owned scene subfolder. Native fixture load, hash-validated deletion of only generated files and exact pre-existing scene manifest. Added actual navigation tracking file and BrowserFolders cfg to restoration scope.
+- Final authoritative rev16-final: 41 scripts / 437 PASS groups; empty stderr, zero matched BepInEx errors and Unity exceptions. 125 user scene file hashes unchanged, 21 specified preference/cache states restored. Backup F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261209-070315712; temporary fixture directory removed. Studio closed and port free.
+- Separate two-process diagnostic rev16-restart: 5 test invocations / 40 PASS groups (not added to full regression total), first process persisted non-default fixture-01.png in native tracking file, second process restarted and resolved exact saved candidate/page and loaded cube [7,8,9], camera [4,5,6], FOV 52. Both sessions zero matched BepInEx/Unity errors; 125 pre-existing scene hashes and 21 specified states restored. Backup F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261209-070747564.
+- Staged/installed KK DLL SHA256 864A2EA86463A102372B2916129BA2CE76B81D270D74304627EEBFEA95F0E53A; JSON SHA256 82EA58EB6FC1B542E7956AA89782864AC8A30846619698F6943B383247AF3FD1. Inventory 209 definitions, 161 live registry identities; dependency pairs 635/637, live 477/477.
+- Coverage 492 PASS (+49), 63 UNIMPLEMENTED, 11 IMPLEMENTED_UNVERIFIED, 209 UNMAPPED summaries. Breakdown: CharaStudio 50; Studio scene 3; Configuration Manager 31; Material Editor Studio 84; Timeline 102; QuickAccessBox 28; Plugin discovery 4; Transport 1; NodesConstraints 54; Item Layer Edit 13; StudioSceneSettings 13; RendererEditor 23; StudioAddonLite 16; CameraFrameMask 3; Lighting Tweaks 4; Studio Custom Masking 11; Light Manager 4; Studio Scene Initial Camera 20; Studio Scene Navigation 24; Maker/Studio Browser Folders 4. Not a complete UI denominator. KK runtime only, no commit.
+
+## Next action
+
+Read AGENTS.md and this checkpoint. Continue compatible ordinary stable release reconciliation without downgrades/repeated failed lookups. Verify alternate initial-camera object creation and actual autosave preservation, browser thumbnail selection/direct load/import, invalid-file skip and notification audio. Extend general installed Studio adapters, especially native lighting/scene settings category controls, RendererEditor projector and typed material properties, StudioAddonLite multi-root gestures and shortcut config, Timeline keyframe clipboard/nested groups, NodesConstraints smoothing/look-at/nested graph/persistence. Establish suitable ordinary disposable target fixture for Light Manager before marking attach/speed/rotation/detach/persistence PASS. Preserve 41-script regression, native compatibility hooks, 125 user scene manifest, 21 specified file states, hash-validated private fixture cleanup, isolated JSON and verified E2E. Phases 1-4 remain open.
+
+Evidence: docs/rev16-source-evidence.md, docs/evidence/rev16-final-*, docs/evidence/rev16-restart-*, docs/coverage-matrix.csv, docs/plugin-inventory-current.csv, docs/dependency-member-audit-expanded.csv, scripts/Invoke-UiRegression.ps1, MODELS.md and CONTRIBUTING.md.
+
+## Historical checkpoints
+
+# KKStudioSocket goal checkpoint - revision 15
+
+Overall INCOMPLETE. Phase 1 remains open: 149/202 exact release assembly hashes, 8 sampled variants, 40 unresolved reconciliations, 3 runtime-partial compatibility patches, 1 static-only patch and 1 local project. Reviewed cached ordinary release triage; no verified new compatible assets, no third-party DLL replacements. docs/rev7-remaining-release-triage.csv remains authoritative.
+
+## Verified revision 15
+
+- Native workspace adapter: Add/Manipulate/Sound/System/none root menu, exact native multi-selection and clear, ordinary stock cube renderer visibility, folder rename, exact native cube-to-ordinary-root-folder reparent/unparent and expansion/collapse; actual world position preserved. Other object types, multi-object reparent and broader hierarchy pending.
+- Native lighting adapter: light catalog and creation of All Directional/Point/Spot lights, native manipulate tab/panel, intensity/range/spot angle sliders and resets, enabled/shadow/draw target/color, exact selected light guards and actual Unity/OILightInfo/UI readback. Native stock spotlight property persistence verified; private shape guard rejects load against cube.
+- Lighting Tweaks 1.1: actual initial Directional Chara shadow resolution 10000, bias .0075, strength 1, ForcePixel; native reapply requires explicit confirmation and converts newly added Auto lights to ForcePixel.
+- Studio Custom Masking 1.2: config and native registered root/child mask creation, explicit acknowledgement of native undo history clear, actual layer 11 box collider, transforms, parent resolution and native deletion. Actual physics overlap hides parent renderer, exit restores; child collider persistence verified. Copy/import/overlapping masks and pixel-level line rendering pending.
+- Light Manager 1.0.2.1: native spot panel and no-target state, Apply without target, guards. Exact live target attachment, tracker speed and actual detach implemented but not runtime-verified; appropriate target fixture and persistence pending. No user target assets loaded.
+- Item Layer Edit: native exact multi-item selection/read, batch toggle/reset and explicit mixed-layer normalization, homogeneous active layers per root, mixed toggle guard and third item unaffected. Previous stale SavedLayers fix retained.
+- Timeline 1.6: compatibility delegates could receive destroyed OCILight after delete/load and throw. Version-specific Harmony guard returns false only for destroyed/null light GameObject; runtime confirms guard executed and no matched errors. No third-party DLL modifications.
+- Private fixture shape scope includes previous stock cubes, one native stock All light or registered root/child mask; exact IDs, shape and hash checked, max 18 generated slots; no arbitrary paths.
+- Final authoritative run rev15-sixth: 39 scripts / 405 PASS groups, all stderr empty, zero matched runtime diagnostics. 125 existing user scene paths/lengths/SHA256 unchanged, 19 specified preference/cache states restored. Backup F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261209-063741126. Studio closed and port free.
+- Staged/installed KK DLL SHA256 6A64D3DB592E52C4E6EC201D696DA643263349BF3AF4D0261EE849BFD3954ECB, JSON SHA256 82EA58EB6FC1B542E7956AA89782864AC8A30846619698F6943B383247AF3FD1. Inventory 209 definitions, 161 exact live registry matches; dependency pairs 635/637, live 477/477.
+- Coverage 443 PASS (+71), 59 UNIMPLEMENTED, 10 IMPLEMENTED_UNVERIFIED, 209 UNMAPPED summaries. Breakdown: CharaStudio 49; Studio scene 3; Configuration Manager 31; Material Editor Studio 84; Timeline 102; QuickAccessBox 28; Plugin discovery 4; Transport 1; NodesConstraints 54; Item Layer Edit 13; StudioSceneSettings 13; RendererEditor 23; StudioAddonLite 16; CameraFrameMask 3; Lighting Tweaks 4; Studio Custom Masking 11; Light Manager 4. Not a complete UI denominator. KK runtime only, no commit.
+
+## Next action
+
+Read AGENTS.md and this checkpoint. Continue compatible ordinary release reconciliation without downgrades/repeated failed lookups. Extend general installed Studio adapters, especially GeBo StudioSceneNavigation/StudioSceneInitialCamera, StudioSceneSettings category controls, RendererEditor projector and other typed material controls, StudioAddonLite multi-root native gestures and shortcut config, Timeline keyframe clipboard/nested groups, NodesConstraints smoothing/look-at/nested graph/persistence. Add suitable disposable target fixture for Light Manager and verify actual attach/speed/rotation/detach/persistence before marking PASS. Preserve 39-script regression, native compatibility hooks, exact user scene manifest, 19 specified file states and isolated JSON build/deploy. Phase 1-4 remain open.
+
+Evidence: docs/rev15-source-evidence.md, docs/evidence/rev15-sixth-*, docs/coverage-matrix.csv, docs/plugin-inventory-current.csv, docs/dependency-member-audit-expanded.csv, scripts/Invoke-UiRegression.ps1, MODELS.md and CONTRIBUTING.md.
+
+## Historical checkpoints
+
+# KKStudioSocket goal checkpoint - revision 14
+
+Overall INCOMPLETE. Phase 1 remains open: 149/202 exact release assembly hashes, 8 sampled variants, 40 unresolved reconciliations, 3 runtime-partial compatibility patches, 1 static-only patch and 1 local project. Cached ordinary release candidates reviewed; no verified new compatible assets or third-party changes. Existing release triage docs/rev7-remaining-release-triage.csv remains authoritative.
+
+## Verified revision 14
+
+- RendererEditor 1.6.0 adapter: native window, exact root target discovery, filters, selection, enabled/receive shadows/cast/reflection probe setters, reset; independent Material Editor renderer readback. Native material selection, registry discovery (40 rows on stock cube), queue/float/color/UV setters, native override save/load/reset/reload verified. Stock cube material mutation only. Projector, other types, multi-selection, texture asset/keyword/render type, mixed overrides pending.
+- StudioAddonLite 1.1.1.1 adapter: native move Y/XZ, local/world X/Y/Z rotation, scale axes/uniform, exact selected root stock cube, actual Unity/tree readback. Native last-command undo/redo token guard verifies reference identity and live current transform. No simulated input; other guide types/multi-selection/continuous gesture lifecycle pending.
+- CameraFrameMask 1.1.1.1 native utility adapter: active main-camera cache, bounded 1..30 native MaskFrames, actual render countdown; no pixel-equivalence or automatic trigger verification.
+- Timeline: cross-track exact ordered paired trackIds/time selection and multi-key preset, actual FOV and position; flat group create/rename/collapse/expand/select/enable/disable/ungroup via native tree. Nested grouping and other controls pending.
+- NodesConstraints: rotation/scale advanced factor/mirror/axes/damping, disabled selected update, actual transform/tree readback. Factor midpoint rotation .5; extrapolation >1 native numerical behavior differs from ideal (58.1038246 vs theoretical 60 in prior fixture), not generalized. Smoothing, look-at, reset-original and complex drivers pending.
+- Final authoritative run rev14-advanced-fixed, 31 scripts / 343 PASS groups; zero matched runtime diagnostics; all stderr empty. 125 user scenes unchanged, 18 exact specified preference/cache file states restored, fourteen private fixture slots. Backup F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261209-061321896. Studio closed, port free. Revision 13 stale Item Layer Edit persistence fix still verified.
+- Staged/installed KK DLL SHA-256 C54A404066C6F356663E57A78D22CA7EFD549415F626D865D4DED445B1FFB4D8, isolated JSON SHA-256 82EA58EB6FC1B542E7956AA89782864AC8A30846619698F6943B383247AF3FD1. Inventory 209 definitions, 161 live registry identities. Dependency pairs 635/637, live 477/477.
+- Coverage 372 PASS (+62), 55 UNIMPLEMENTED, 7 IMPLEMENTED_UNVERIFIED, 209 UNMAPPED summaries. Breakdown: CharaStudio 4; Studio scene 3; Configuration Manager 31; Material Editor Studio 84; Timeline 101; QuickAccessBox 28; Plugin discovery 4; Transport 1; NodesConstraints 54; Item Layer Edit 7; StudioSceneSettings 13; RendererEditor 23; StudioAddonLite 16; CameraFrameMask 3. Not a complete UI denominator. No KKS runtime claim, no commit.
+
+## Next action
+
+Read AGENTS.md and this checkpoint. Continue compatible ordinary stable release reconciliation without downgrades/repeated failed lookups. Add additional common installed general Studio adapters (Light Manager, StudioCustomMasking, Lighting Tweaks, native lighting/selection controls). Expand RendererEditor projector and material bool/enum/vector/tag/keyword controls, StudioAddonLite multi-root gesture and hotkey configuration, Item Layer Edit multi-selection, Timeline keyframe clipboard and nested groups, NodesConstraints smoothing/look-at/nested graph and advanced channel persistence. Preserve 31-script regression, scoped compatibility hook, exact user scene manifests, 18 specified file states and isolated JSON build/deploy. Mark PASS only after actual E2E. Phases 1-4 remain open.
+
+Evidence: docs/rev14-source-evidence.md, docs/evidence/rev14-advanced-fixed-*, docs/coverage-matrix.csv, docs/plugin-inventory-current.csv, docs/dependency-member-audit-expanded.csv, scripts/Invoke-UiRegression.ps1, MODELS.md and CONTRIBUTING.md.
+
+## Historical checkpoints
+
+# KKStudioSocket goal checkpoint - revision 13
+
+Overall INCOMPLETE. Phase 1 still open: 149/202 exact release hashes, 8 sampled variants, 40 unresolved release reconciliations, 3 runtime-partial compatibility patches, 1 static-only patch, 1 local project. No third-party DLL updates; cached ordinary release records reviewed, no verified compatible new assets. docs/rev7-remaining-release-triage.csv remains authoritative.
+
+## Verified revision 13
+
+- NodesConstraints position advanced mirror/factor/axis locks/damping, rotation/scale basic draft offset and update; two-root disabled/enabled advanced position persistence, actual Unity and tree readback.
+- Timeline speed .5 and 2, same-track exact multi-key selection and native batch curve preset with actual FOV readback.
+- Material Editor native clone and rename persistence, clone removal and original-name restoration.
+- Item Layer Edit 1.1.3.1 sixth plugin adapter, exact single root selection, native homogeneous active layers 10/11, actual descendant counts and native baseline record.
+- StudioSceneSettings 1.3.2 seventh plugin adapter, actual native SceneEffects controls, Camera.main and QualitySettings readback for map masking/near/far/shadow. Changed and reset scene persistence verified.
+- Fixed native Item Layer Edit stale SavedLayers record on reset/reload with version-specific Harmony postfix; no third-party DLL changed. Hook only removes obsolete own record when no live override remains; native changed-layer path untouched. Initial failure rev13-final retained; fixed run verified both branches. Private sceneFixture now accepts one or two explicitly identified independent stock cubes, max twelve slots.
+- Final authoritative run rev13-fixed: 24 scripts / 281 PASS groups, all stderr empty, zero matched runtime errors. 125 user scene paths/lengths/SHA256 unchanged, 16 exact specified preference/cache file states restored. Backup F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261209-054827537. Agent-owned Studio closed; port released.
+- Staged/installed KK DLL SHA-256 EED9B8C8DF9EA47A9AC2AD372D63E71BDB3EC209E28244EC4F9A5F0B7F735D62. Inventory 209 definitions, 161 exact live registry matches; 635/637 resolved dependency pairs, 477/477 live pairs, known two residuals unchanged.
+- Coverage 310 PASS (+40), 45 UNIMPLEMENTED, 6 IMPLEMENTED_UNVERIFIED, 209 UNMAPPED summaries. Breakdown: CharaStudio 4; Studio scene 3; Configuration Manager 31; Material Editor Studio 84; Timeline 91; QuickAccessBox 28; Plugin discovery 4; Transport 1; NodesConstraints 44; Item Layer Edit 7; StudioSceneSettings 13. Enumerated controls are not a complete UI denominator. KK runtime only. No commit.
+
+## Next action
+
+Read AGENTS.md and this checkpoint. Continue verified compatible ordinary Studio release reconciliation without downgrades or repeated failed lookups. Prioritize additional common installed general Studio UI adapters (RendererEditor, StudioAddonLite, CameraFrameMask, native Studio scene/lighting controls), expand NodesConstraints rotation/scale advanced, smoothing and nested driver fixtures, Timeline cross-track/multi-key editing and group controls, Material Editor ordinary remaining controls. Extend Item Layer Edit multiple selection/heterogeneous guard and hotkey config; StudioSceneSettings category expansion. Preserve scoped empty-save fix, isolated JSON, 24-script regression, exact user scene manifest and specified preference restoration. Mark PASS only after actual E2E. Phases 1-4 remain open.
+
+Evidence: docs/rev13-source-evidence.md, docs/evidence/rev13-fixed-*, docs/coverage-matrix.csv, docs/plugin-inventory-current.csv, docs/dependency-member-audit-expanded.csv, scripts/Invoke-UiRegression.ps1, MODELS.md and CONTRIBUTING.md.
+
+## Historical checkpoints
+
+# KKStudioSocket goal checkpoint - revision 13 (intermediate verified)
+
+Overall INCOMPLETE. Last fully completed intermediate regression rev13-full-first: 23 scripts, 271 PASS assertion groups, no matched runtime errors, 125 identical user scene hashes, 16 specified file states restored, Studio closed and port free. Source and intermediate evidence in docs/rev13-source-evidence.md. No third-party release changes. Revision 7 release triage remains authoritative.
+
+Verified: NodesConstraints position advanced controls (factor/mirror/axes/damping), rotation/scale draft update fixtures, advanced position constraint disabled/enabled scene persistence; Timeline speed and same-track multi-key selection/presets; Material Editor clone and rename persistence; Item Layer Edit 1.1.3.1 native single-item layer controls. Two-cube private fixture support.
+
+Current candidate: StudioSceneSettings adapter and combined scene settings/layer persistence test added. Runner rev13-final launched as owned process; reconcile its actual durable output before repeating build/deploy or mutating state. Coverage matrix has not yet been updated for revision 13. Final candidate test must pass before new controls are marked PASS.
+
+## Historical checkpoints
+
+# KKStudioSocket goal checkpoint - revision 12
+
+Overall goal INCOMPLETE. Revision 11 interrupted report reconciled against durable evidence; retained all verified work. No new third-party upgrades; 149/202 exact release assembly hashes, 8 sampled compatibility variants, 40 unresolved release reconciliations, 3 runtime-partial compatibility patches, 1 static-only patch and 1 local project. Keep docs/rev7-remaining-release-triage.csv authoritative. Phase 1 still open, phase 2 partial, phases 3/4 pending.
+
+## Verified revision 12
+
+- NodesConstraints 1.7: seven new native draft/ordering actions. Position draft prepare, offset/alias editing, add, disabled same-channel selected update, reenable and adjacent independent order verified with actual Unity transforms. Rotation/scale draft-specific fixtures, advanced attributes, active/channel-changing update, nested/bone endpoints and interacting graphs pending.
+- Timeline 1.6: native owner header collapse/expand and single selected key curve point add/select/edit/remove. Exact key and point identity, endpoint/collision guards, native time/value/in/out tangent callbacks; Camera FOV independently verified using Hermite interpolation. Other model-specific fixtures, group headers, multi-key selection and speed pending.
+- Material Editor: verified renderer enabled, receive shadows, shadow casting, queue, UV offset/scale and shader identity persistence and reset through native private fixture scene saves/reloads. Keyword, material copy, rename and other object types remain pending.
+- Final authoritative evidence docs/evidence/rev12-final-first-*: 18 scripts / 241 PASS groups, all stderr empty, zero matched runtime error diagnostics. 125 user scene paths/lengths/SHA-256 unchanged, 16/16 specified preference/cache file states restored. Backup bin/ui-regression-pretest-20261209-052209285. Agent-owned Studio closed and port released. A duplicate/preflight response was reconciled against completed durable evidence; no second run or user process termination.
+- Staged/installed KK DLL SHA-256 7057493431ACD9A4DCD8D30B6CC6A91CF288FFC66BEE403ED6997B10640829CA. 209 definitions, 161 exact live registry matches; 634/636 dependency pairs resolved and 476/476 live pairs resolved. Existing two non-live/library residuals unchanged.
+- Coverage: 270 PASS (+29), 44 UNIMPLEMENTED, 7 IMPLEMENTED_UNVERIFIED, 209 UNMAPPED plugin-summary rows. Configuration Manager 31, Timeline 85, QuickAccessBox 28, Material Editor Studio 79, NodesConstraints 35, native/protocol 12. These are enumerated evidence rows, not a complete UI denominator. KK runtime only; no KKS claim. No commit.
+
+## Next action
+
+Read AGENTS.md and this checkpoint. Continue verified compatible ordinary Studio release reconciliation without downgrades or repeated failed lookups. Prioritize NodesConstraints advanced ordinary draft controls (mirror/factors/damping/axis locks and exact runtime readback), rotation/scale draft fixtures, then isolated constraint persistence using explicitly identified disposable root fixtures. Expand Timeline multi-selection, speed, group headers and remaining model-specific controls; Material Editor rename/copy persistence and remaining ordinary controls. Continue additional popular installed general Studio plugin adapters before missing-plugin/native phases. Preserve 18-script regression, user scene hash manifest, specified state restoration and isolated JSON build/deploy. Mark PASS only after real E2E.
+
+Evidence: docs/rev12-source-evidence.md, docs/coverage-matrix.csv, docs/evidence/rev12-final-first-*, scripts/Invoke-UiRegression.ps1, tests/nodes_constraints_draft.py, tests/timeline_curve_points.py, tests/material_editor_persistence_extended.py, MODELS.md, CONTRIBUTING.md.
+
+## Historical checkpoints
+
+# KKStudioSocket goal checkpoint - revision 11 (reconciled at revision 12)
+
+Overall goal INCOMPLETE. Previous response timed out after verified E2E; no accepted report. Revision 12 inspection confirmed actual deployed assembly and all durable runtime evidence, without repeating deploy. Phase 1 still open: 149/202 official exact hash, 8 sampled compatibility variants, 40 unresolved releases, 3 runtime-partial compatibility patches, 1 static-only patch, 1 local project. No third-party release changes. Keep docs/rev7-remaining-release-triage.csv authoritative and avoid unverified downgrades.
+
+## Verified baseline
+
+- Staged and installed KK DLL SHA256 39BBC7ADACE0363EB58B8F7FD3030B0458C94E808DE77CE67F168007BCEF5467.
+- 209 plugin definitions, 202 plugin-bearing assemblies, 161 exact live registry matches. 634/636 dependency pairs resolved; 476/476 live pairs resolved. 7186 references, unchanged two known residual Harmony references.
+- 15 regression scripts, 213 PASS groups; 15 empty stderr files, zero matched error diagnostics. 125 user scene paths/lengths/hashes unchanged, 16 specified preference/cache file states restored. Studio closed, port released.
+- Coverage: 241 PASS, 44 UNIMPLEMENTED, 5 IMPLEMENTED_UNVERIFIED, 209 UNMAPPED summaries. Counts are not total UI coverage denominator.
+
+## Revision 11 work retained
+
+- sceneFixture test-only adapter: private opt-in directory, single stock cube, generated hashed slots, native save/load. Verified MaterialEditor alpha, RGBA, PNG override serialization, reset/reload restores 8x8 original texture and property originals (9 groups). Other scene serialization types and production scene management pending.
+- NodesConstraints 1.7 adapter: 10 native actions, independent item/folder root guides, search/list/selection, create position/rotation/scale/all, toggle and remove, actual Unity plus tree readback (28 groups). Folder guide physical scale disabled; cube-to-cube scale PASS. Prior Timeline folder logical scale explicitly qualified.
+- QuickAccessBox scroll/state, selectVisible, positive mod GUID search (6 groups): 86 native rows, top 0-8/bottom 77-85; 165 exact mod GUID results; modded spawn intentionally unsupported.
+- Timeline native active model/track/header rows, search and All toggle (11 groups); wildcard and reordered AND/OR, bounded permutation expansion. Header mutation and curve points pending.
+
+Evidence: docs/rev11-source-evidence.md; docs/evidence/rev11-timeline-first-*.jsonl, stderr/runtime/cache-restoration; bin/ui-regression-pretest-20261209-050237754; docs/coverage-matrix.csv; MODELS.md; CONTRIBUTING.md. No KKS runtime claim. Earlier regression runs preserved only five paths; no retrospective claim for additional paths. No commit.
+
+## Next action
+
+Expand NodesConstraints draft endpoints/update selected and ordering using native callbacks and isolated root fixtures. Expand Timeline curve points/tangents, multi-selection and header expansion; continue other common Studio controls. Preserve validated regression, hash manifests and preference restoration; only mark PASS after native E2E. Reconcile ordinary Studio releases with verified compatible stable assets only. Later phases remain open.
+
+## Historical checkpoints
+
+# KKStudioSocket goal checkpoint - revision 10
+
+## Verified state
+
+Overall goal INCOMPLETE. Phase 1 release reconciliation still open: 149/202 exact official release hash matches, 8 sampled compatibility variants, 40 unresolved release reconciliations, 3 runtime-partial compatibility patches, 1 static-only patch, 1 local project. No third-party release change this revision. The existing rev7-remaining-release-triage.csv remains authoritative; preserve working versions and documented exceptions.
+
+Release KKStudioSocket rebuilt and deployed via isolated Newtonsoft.Json pipeline. Installed and staged SHA-256 86D64EC548B3A605AD994733112172BE1D8ED1D0D89ACDA808FA1549D2EF93DF matched. Inventory 209 definitions/209 unique GUIDs, 202 plugin-bearing assemblies, 161/161 exact live registry identities. Static audit 634/636 pairs resolved, 7186 references; all 476 live consumer pairs resolve. Same two previously documented residual Harmony references. No missing declared hard dependencies or matched runtime errors. Agent-owned Studio closed and port 8765 released. No commit.
+
+## Revision 10 completed work
+
+1. Added MaterialEditorUiAdapter for exact loaded Material Editor Studio 4.1, fourth plugin adapter. Uses native MEStudio.UpdateUI, visibility, filter, actual SelectListPanel toggles and native virtual list. Supports explicit ordinary OCIItem without projectors. Validates live object identity, native row index plus kind/name/material/renderer, unique formatted material/renderer names, readiness and window state. Observes 54 actual rows on stock Cube (General); native main scroll firstRow=0 or 39, renderedCount=15, focus and list/filter discovery verified. State/discover count native list directly without rebuilding rows; no measured latency/token claim.
+2. Native typed property read/set/reset: renderer enabled, receive shadows, shadow casting mode; render queue; float; RGBA; texture offset/scale; keyword code implemented but positive fixture unavailable. Runtime verified Unity actual values, SceneController override record and refreshed native row, invalid input and stale row rejection, original reset/removal. Cube alpha 1->0.37, render queue 4907->2450, RGBA white->(.25,.5,.75,1), AnotherRamp offset/scale (.25,.75). Native property filter beginning underscore retains seven base rows for unmatched property; ordinary unmatched name yields zero; corrected initial test expectation.
+3. Shader options/read/set/reset through loaded shader registry and native MEStudio methods. Verified Shader Forge/main_item_studio_alpha -> Shader Forge/main_item_studio -> original identity, unknown shader rejection and guard against discarding render queue override. Native shader switch applies defaults; no full snapshot restore claim. Loaded registry did not yield positive non-hidden keyword metadata. Keyword remains IMPLEMENTED_UNVERIFIED.
+4. Texture read/import/reset: static PNG base64, <=2 MiB, each dimension 1..2048, signature/header/chunk bounds, reject APNG, pre-decode via Unity. No arbitrary file paths. ColorMask 16x8 import verified matching live Unity texture and saved SceneController instance; reject malformed/oversized/truncated payloads. Native reset removes persisted override but leaves live texture until scene reload; returns reloadRequired=true. Actual asset restore after save/reload remains unverified; disposable fixture deleted.
+5. Native material clipboard, clone/remove and rename: copy alpha/color edits between two stock cubes, verify target live and saved override then reset. Native .MECopy1 clone inherits float/color records; removal confirmed in native material collection and copy records. Actual rename panel, renderer list/toggle, valid name entry, selection guard, rename to KKSocketFixtureMaterial and back with saved rename record removed. Corrected first test's CopyContainer.IsEmpty method/property mismatch. Clipboard other property types, multi-renderer/copied-material rename remain pending.
+6. Final combined regression runner now eleven scripts: smoke 2, config 16, scalar 13, timeline 24, transform 22, editor 11, quickaccess 15, material 39, material-clipboard 10, discovery 5, roundtrip 2 = 159 PASS assertion groups. Zero matched runtime errors, disposable scene restored; five QuickAccessBox cache/config states restored exactly. Backup bin/ui-regression-pretest-20261209-043225633 retained.
+7. Coverage matrix 193 PASS (+60), 37 UNIMPLEMENTED, 6 IMPLEMENTED_UNVERIFIED, 209 UNMAPPED summaries. Material Editor Studio 60 PASS, Timeline 70, Configuration Manager 31, QuickAccessBox 23, prior native/protocol 9. Rows are enumerated evidence, not total UI coverage denominator. No actual scene serialization, positive keyword, other clipboard types, side scroll, character/projector, geometry, export or KKS claim.
+8. Updated MODELS.md, CONTRIBUTING.md and docs/rev10-source-evidence.md. No README changes, no third-party upgrades, no screenshot claim.
+
+## Evidence and reproducibility
+
+- src/KKStudioSocket.Core/UI/MaterialEditorUiAdapter.cs, UiCommandHandler registration, UiCommand fields, shared project
+- tests/material_editor_ui.py, tests/material_editor_clipboard.py
+- scripts/Invoke-UiRegression.ps1
+- docs/evidence/rev10-final-{smoke,config,scalar,timeline,transform,editor,quickaccess,material,material-clipboard,discovery,roundtrip}.jsonl and corresponding stderr files
+- docs/evidence/rev10-final-runtime.log, rev10-final-cache-restoration.csv
+- docs/rev10-source-evidence.md, coverage-matrix.csv, dependency-member-audit-expanded.csv
+- docs/plugin-inventory-current.csv, plugin-family-status.csv, live-plugin-registry.json
+- docs/rev7-remaining-release-triage.csv still authoritative for unresolved release exceptions
+- MODELS.md, CONTRIBUTING.md and game/_AgentBackups deployment rollback data.
+
+## Next action
+
+Read AGENTS.md and this checkpoint. Continue available general Studio stable release reconciliation using existing evidence; no unsafe downgrade or repeated unsuccessful source lookups. Prioritize independent native scene save/reload fixture (explicit temporary workspace-owned scene, preserve all user scenes and preferences) to verify MaterialEditor overrides and original texture restoration; add scene serialization coverage only after actual reload and material readback. Expand Timeline remaining model/filter/curve-point/multi-selection controls, MaterialEditor remaining ordinary UI controls and QuickAccessBox positive mod search/scroll; prioritize additional common Studio plugins such as NodesConstraints after verified baseline. Use fixed native APIs and model-specific mutation guards. Keep full eleven-script regression and evidence, build/deploy isolated JSON, close agent-owned Studio. Later phases remain open.
+
+## Historical revision 9 and earlier checkpoints
+
+# KKStudioSocket goal checkpoint - revision 9
+
+## Verified state
+
+Overall goal INCOMPLETE. Phase 1 release reconciliation still explicitly open: 149/202 exact official release hash matches, 8 sampled compatibility variants, 40 unresolved release reconciliations, 3 runtime-partial compatibility patches, 1 static-only patch, 1 local project. No third-party upgrade or release disposition change this revision; rev7-remaining-release-triage.csv remains authoritative. Preserve working versions and documented exceptions.
+
+Release KKStudioSocket rebuilt and deployed through isolated Newtonsoft.Json pipeline. Staged and installed SHA-256 A5F751D5A3B979AE089B6123C8B296D463A9B442A8D48B29EC7C0D06E1DC5D5C matched. Inventory 209 definitions/209 unique GUIDs, 202 plugin-bearing assemblies, 161/161 exact live registry identities. Static audit 634/636 pairs resolved, 7186 references; all 476 live consumer pairs resolve. Same two previously documented residual Harmony references. No missing declared hard dependencies, no matched error/fatal/missing-method/type-load log diagnostics. Agent-owned Studio closed, port 8765 released. No commit; preserve existing user/agent modifications.
+
+## Revision 9 completed work
+
+1. Timeline 1.6 root transform tracks: selectObject via native TreeNodeCtrl.SelectSingle, addObjectTransformTrack with exact live objectId and option position/rotation/scale. Require native selected OCI and root guide to match; restrict to ordinary item/folder root guides plus existing Camera FOV. Track metadata includes objectId/writable; keyframe values serialize Vector3 or quaternion [x,y,z,w]. Verified stock Cube (General) and ordinary Folder: position (0,0,0)->(2,4,6), rotation Y 0->90, scale (1,1,1)->(2,3,4) from 0s to 2s. Native tree readback at 1s (1,2,3), Y44.9999962, (1.5,2,2.5). Verified duplicate rejection, position enable/disable, key move, last-key removal, cleanup. Camera FOV final-key removal now verified. 22 PASS assertion groups in final transform E2E.
+2. Fixed a previously latent native delete selection bug. First cube->folder sequence produced NullReferenceException in Graphic.set_color / TreeNodeObject.set_colorSelect. Installed Assembly-CSharp IL confirmed native single-node DeleteNode does not clear all selected-node references. Existing DeleteCommandHandler now deselects live nodes in the target subtree before delete, checks eligibility and confirms absence. Timeline selection rejects unavailable tree nodes. Reverified sequential cube/folder selection and deletion of selected child within parent fixture. Native scene tree restored.
+3. Timeline selected-key editor: keyframeEditorState, useCurrentKeyframeValue, useCurrentKeyframeTime, applyCurvePreset (line/top/bottom/hermite/stairs), copyCurve, pasteCurve, invertCurve. Uses native methods on one live selected key with editor open and paused timeline for edits. Occupied cursor destination rejected. Infinite tangents serialize as strings. Camera FOV fixture 30 at 0s, 50 at 2s; at 0.5s actual camera FOV 35/38.75/31.25/33.125/30 for five presets. Native clipboard/invert and current value/time verify real camera interpolation, and restore camera/scene. 11 PASS assertion groups. New editor controls supported for root tracks but not individually verified on them; individual curve point and multi-selection editing remain pending.
+4. QuickAccessBox 3.4.1 adapter (third plugin adapter) uses actual native ShowBox and Interface/SearchString/ListFilteringType, filtered virtual list _items, context menu and per-item grouping. Actions state/open/close/search/filter/results/focusSearch/selectFirstVisible/openContext/closeContext/setFavorite/setHidden/searchCategory/searchMod/spawn/spawnChild/spawnSibling. Exact current itemKey and selection guards, compact pagination. Four results for cube; root/child/sibling stock Cube (General) native group/category/slot 0/0/1 verified through independent tree. Both child and sibling attached to same requested folder. Negative terms and stale result rejection, four filters, context visibility, category search, native input focus/first rendered row, favorite/hide and restoration verified. Positive mod search fixture unverified, modded/SFX spawning intentionally rejected. Mod-wide grouping and remaining UI controls pending. 15 PASS assertion groups. Five QuickAccessBox preference/cache file states restored exactly (three existing SHA matches, two originally absent restored to absent).
+5. Added scripts/Invoke-UiRegression.ps1. Builds/deploys KK, checks closed game and free port, backups five QuickAccessBox file states with manifest, launches disposable Studio, runs nine bounded tests with individual stdout/stderr and log evidence, closes own process, verifies/restores exact file states only when game processes closed. Fixed initial test harness Python passed() argument collision and retained .NET process handle before bounded WaitForExit. Final combined regression: smoke 2, config 16, scalar 13, Timeline 24, transforms 22, editor 11, QuickAccessBox 15, discovery 5, scene roundtrip 2 = 110 PASS assertion groups. Zero matched log errors, scene/config restored. Backup bin/ui-regression-pretest-20261209-040429721 retained.
+6. Coverage matrix 133 PASS (+64), 27 UNIMPLEMENTED, 3 IMPLEMENTED_UNVERIFIED, 209 UNMAPPED summaries. PASS rows: Configuration Manager 31, Timeline 70, QuickAccessBox 23, protocol/native 9. Implemented-unverified rows: Double config fixture, root transform key editor individual fixture, positive QuickAccessBox mod search. Counts represent enumerated evidence rows, not 100% coverage or a denominator of all UI functionality. Existing toolbar/hotkey-specific manual-only rows remain pending.
+7. Updated MODELS.md and CONTRIBUTING.md, no README changes. Source/ABI evidence in rev9-source-evidence.md. No KKS verification or third-party upgrades. No screenshot claim.
+
+## Evidence and reproducibility
+
+- src/KKStudioSocket.Core/UI/TimelineUiAdapter.cs, QuickAccessBoxUiAdapter.cs
+- src/KKStudioSocket.Core/Commands/DeleteCommandHandler.cs, UiCommandHandler registration, UiCommand request fields and shared project
+- tests/timeline_root_transform.py, tests/timeline_keyframe_editor.py, tests/quick_access_box_ui.py
+- scripts/Invoke-UiRegression.ps1
+- docs/evidence/rev9-final-{smoke,config,scalar,timeline,transform,editor,quickaccess,discovery,roundtrip}.jsonl and matching stderr files
+- docs/evidence/rev9-final-runtime.log, rev9-final-cache-restoration.csv
+- docs/rev9-source-evidence.md, coverage-matrix.csv, dependency-member-audit-expanded.csv
+- docs/plugin-inventory-current.csv, plugin-family-status.csv, live-plugin-registry.json
+- docs/rev7-remaining-release-triage.csv still authoritative for unresolved release exceptions.
+- MODELS.md, CONTRIBUTING.md, game/_AgentBackups deployment rollback data.
+
+## Next action
+
+Read AGENTS.md and this checkpoint. Continue available Phase 1 general Studio release reconciliation, using cached histories and explicitly documenting unavailable exceptions without downgrades or evading provider limits. Prioritize MaterialEditor Studio 4.1 native adapter: inspect exact loaded assembly and upstream source, map actual material/window/object selection and ordinary shader property controls, implement fixed model-specific operations, verify with disposable stock item and independent native material readback. Expand Timeline remaining curve-point, model search/filter, multi-selection, speed and trim controls with bounded fixtures; expand QuickAccessBox positive mod search and remaining safe context/navigation controls; continue Configuration Manager unverified scalar/keybind/geometry. Build/deploy through isolated JSON and use scripts/Invoke-UiRegression.ps1 to preserve previous results and preference files. Update coverage only after verified runtime and keep all later phases open.
+
+## Historical revision 8 and earlier checkpoints
+
+# KKStudioSocket goal checkpoint - revision 8
+
+## Verified state
+
+Overall goal INCOMPLETE. Phase 1 release reconciliation remains explicitly open: 149/202 exact official release hash matches, 8 sampled compatibility variants, 40 unresolved release reconciliations, 3 runtime-partial compatibility patches, 1 static-only patch, 1 local project. 48 cached release histories. No third-party plugin replacement or release disposition change this revision. Preserve working binaries and release exceptions recorded in rev7-remaining-release-triage.csv. Do not declare Phase 1 complete.
+
+Release KKStudioSocket rebuilt and deployed with the existing private Newtonsoft.Json pipeline. Installed DLL matches staged SHA-256 1A788E7E595C692D777A494042F8A459ABF63895DC6B6EB3A0F38A1DD1AE5C37. 209 definitions, 209 unique GUIDs, 202 plugin-bearing assemblies, 161/161 exact live identity matches. 634/636 static consumer/dependency pairs resolve, 7186 references, all 476 live plugin consumer pairs resolve. Two previously documented residual old Harmony references unchanged. No missing declared hard dependencies or matched runtime error/fatal/missing-method/type-load log diagnostics. Agent-owned Studio closed and port 8765 released. No commit made.
+
+## Revision 8 completed work
+
+1. Extended Configuration Manager 19.1 native adapter with getScalar/setScalar/resetScalar, number/option fields, scalarWritable discovery, native default/range/list metadata, finite numeric validation, Int32 integral/overflow checks, Single overflow checks and exact enum member names. Supports ordinary Int32, Single, Double and non-flags enums excluding KeyCode. First runtime attempt revealed that ConfigSettingEntry populates standard TOML converters; corrected the gate to reject read-only and custom drawers rather than ordinary converter presence. Typed Set/Get does not invoke text conversion. Tests for FPS Counter Screen position (TextAnchor LowerRight -> UpperLeft), StudioWindowResize height expansion (Single 0.3 -> 0.4, range 0..1), Graphics Settings pixel light count (Int32 -1 -> 8, range -1..32) verify independent persisted config, invalid input rejection, reset and restoration. 13 PASS assertion groups. Double implemented but individually unverified; downstream effect after restart not claimed for restart-required settings.
+2. Added TimelineUiAdapter for exact installed Timeline 1.6, registered in UiCommandHandler. Uses public visibility/transport APIs and fixed version-checked reflection for native callbacks. Implements window state/open/close, idempotent play/pause/stop, seek, frame stepping, duration/FPS/block length/divisions inputs, zoom buttons, help, tracks and keyframe metadata, creation of built-in global Camera FOV track, track selection/clear, keyframe capture and track removal. Validates finite values, limits grid to 2000 blocks, requires pause for edits/stepping, paginates data. Track IDs are native session-local hashes; not portable across reloads.
+3. Extended Timeline native track/keyframe editing: setTrackEnabled, selectKeyframe, clearKeyframeSelection, previousKeyframe, nextKeyframe, moveKeyframe, deleteKeyframe. Uses native TryMoveKeyframe and DeleteKeyframes; collision rejected and original keys preserved. Rejects deletion with LeftAlt held to avoid native ripple deletion. All track mutations are deliberately limited to verified Timeline/cameraFOV; metadata discovery and single selection are available for other tracks but not independently verified. Last-key deletion removing track is implemented from native behavior but not individually E2E-verified.
+4. Timeline E2E in empty disposable scene: 24 PASS assertion groups. Created camera FOV track, captured native FOV=30 at 0s and 50 at 2s, verified actual camera FOV=40 at 1s via independent camera/getview, verified transport advances and pauses, native 24-FPS stepping, stop applies first key, disabled track prevents interpolation and re-enable resumes, single-key editor navigation, occupied destination rejection, move 2s -> 3s, actual FOV=40 at 1.5s, third key add/delete, removal/cleanup. Restored camera and scene, duration/FPS/grid/help/selection. Session-only zoom changed from 1 to 0.997499943 due multiplicative zoom in/out; process closed. No visual screenshot claimed.
+5. Final all-in-one regression on latest deployed build: smoke 2 PASS, Configuration Manager prior controls 16 PASS, scalar 13 PASS, Timeline 24 PASS, registry 5 PASS, scene roundtrip 2 PASS; 62 assertion groups total. All original config values restored. No new matched log errors. Coverage matrix: 69 PASS (+42), 25 UNIMPLEMENTED, 2 IMPLEMENTED_UNVERIFIED, 209 UNMAPPED plugin summary rows. Configuration Manager 31 PASS rows, Timeline 30 PASS rows, prior protocol/native 8 PASS. Counts are enumerated evidence rows, not a percentage of complete UI functional coverage.
+6. Updated MODELS.md and CONTRIBUTING.md; no README changes. Source research and inspected local ABI documented in rev8-source-evidence.md. No KKS deployment/runtime verification. No third-party upgrade in this revision.
+
+## Evidence and reproducibility
+
+- src/KKStudioSocket.Core/UI/ConfigurationManagerUiAdapter.cs
+- src/KKStudioSocket.Core/UI/TimelineUiAdapter.cs
+- UiCommandHandler registration, shared project and UiCommand request fields
+- tests/configuration_manager_scalar.py, tests/timeline_ui.py
+- docs/evidence/rev8-final-{smoke,config,scalar,timeline,discovery,roundtrip}.jsonl and matching stderr files
+- docs/evidence/rev8-final-runtime.log
+- docs/rev8-source-evidence.md, docs/coverage-matrix.csv, docs/dependency-member-audit-expanded.csv
+- docs/plugin-inventory-current.csv and live-plugin-registry.json
+- docs/rev7-remaining-release-triage.csv still authoritative for unresolved release exceptions
+- MODELS.md and CONTRIBUTING.md
+- KK staged deployment and game/_AgentBackups rollback data.
+
+## Next action
+
+Read AGENTS.md and this checkpoint. Continue reconciliation of remaining available general Studio plugin release assets without unsafe downgrades or repeated unsuccessful source queries; document unavailable exceptions explicitly. Extend Timeline model-specific native adapters for ordinary object transforms (disposable cube/folder fixtures with independent tree/transform readback), keyframe editor value/time/curve controls and other unverified controls, and test implemented-unverified last-key deletion. Extend Configuration Manager supported types only with safe specific fixtures (Double, keyboard shortcuts, bounded ordinary fields), window geometry and other UI controls. Prioritize QuickAccessBox and MaterialEditor native UI adapters after the initial Timeline coverage is stable. Keep mutations model-specific and fixed; avoid arbitrary reflection. Build/deploy KK with isolated JSON, run all existing regression tests, add runtime evidence rows only after actual state/action verification and restoration. Later phases remain open.
+
+## Historical revision 7 and earlier checkpoints
+
+# KKStudioSocket goal checkpoint - revision 7
+
+## Verified state
+
+Overall goal INCOMPLETE. Phase 1 remains INCOMPLETE: 149/202 exact official release hash matches, 8 sampled official compatibility variants, 40 unresolved release reconciliations, 3 runtime-partial patches, 1 static-only patch, 1 local project. 48 cached repository release histories. No third-party plugin replacement this revision. Corrected UniformUniforms source repository (zero stable releases); dispositioned retained MaterialLink and RendererEditor more precisely. Use docs/rev7-remaining-release-triage.csv. To avoid indefinitely postponing useful UI implementation for unavailable releases, started the first adapter on the verified current installation while release exceptions remain explicitly open. Do not claim Phase 1 fully complete.
+
+KKStudioSocket Release KK source was changed, built and deployed through the existing private Newtonsoft.Json pipeline. Latest runtime registry: 161/161 exact identity matches, 209 unique on-disk plugin definitions, 202 plugin-bearing assemblies. All declared hard dependencies satisfied. Final regression log has zero matched errors/fatal/type-load/missing-method diagnostics. Expanded static audit: 634/636 pairs resolve, 7186 member references, 476/476 live plugin consumer pairs resolve. Two residual old Harmony references unchanged. Agent-owned Studio closed, port 8765 released. No repo commit made; preserve all existing user and agent modifications.
+
+## Revision 7 completed work
+
+1. Added modular UI protocol: UiCommand request, UiCommandHandler, IUiAdapter, ConfigurationManagerUiAdapter. Registration and explicit action allowlist; dispatch on Unity main thread, exact GUID/type and version 19.1 checks, bounded pagination, structured request correlation/errors, compact response. No arbitrary remote reflection invocation, custom drawer execution or string config value export. Existing protocol unchanged.
+2. Configuration Manager native UI adapter implements discover, state, open, close, search (including clear), filter (normal/shortcuts/advanced), debug, groups, collapse, collapseAll, settings, getBoolean, setBoolean, resetBoolean. Uses actual plugin instance, native setters/filtered groups/setting Set and Get. Boolean writes reject read-only/custom drawers; require visible, expanded, unique matching entry. It does not yet support non-boolean control editing, window geometry/scrolling, log/URL/tooltip controls, physical F1 hotkey path, or any other plugin adapter. See MODELS.md and CONTRIBUTING.md.
+3. Final E2E tests/configuration_manager_ui.py: 16 PASS assertion groups. Open native window with 92 groups, search FPS Counter (8 settings), verify disabled controls, read and change FPS Counter General/Enable false -> true -> false (independent persisted config file readback), all three filters, collapse/expand a group, pagination/validation, collapse and expand all 92 groups, debug toggle/list rebuild, restore all per-group states, close and restore initial window/filter/search/debug/default state. Actual configuration was restored, including Enable=false. No claim of visual screenshot verification or exhaustive per-setting coverage.
+4. Final smoke/discovery/scene create-read-delete roundtrip PASS. Final coverage matrix 27 PASS rows (previous 8 plus 19 Configuration Manager rows), 16 detailed UNIMPLEMENTED rows, 209 UNMAPPED plugin summary rows. Retain manual-only F1 shortcut row. No overall functional coverage percentage established.
+5. Latency/compact-payload benchmark (30 measured requests per case after 3 warmups): state 236 bytes / p50 32.815 ms / p95 36.957 ms; full 92 groups 9146 bytes / 32.513 ms / 37.004 ms; 10 groups 1072 bytes / 32.532 ms / 33.768 ms; exact FPS GUID 203 bytes / 32.391 ms / 33.255 ms. Exact GUID reduces response bytes by 97.78% vs full list; 10-group page reduces by 88.28%. These are UTF-8 JSON response bytes, not token counts. Round-trip latency includes game main-thread scheduling; no assertion about other hardware or causal frame timing.
+6. Release audit: corrected cptgrey/KK_UniformUniforms source and cached complete zero-release history; MaterialLink same-version sampled match preserved; RendererEditor legacy source match, binary unverified. Existing release audit counts unchanged. No unnecessary overwrite, no downgrade.
+
+## Evidence
+
+- src/KKStudioSocket.Core/UI/ConfigurationManagerUiAdapter.cs
+- src/KKStudioSocket.Core/Commands/UiCommandHandler.cs, Models/Requests.cs, shared project includes and dispatch
+- tests/configuration_manager_ui.py, tests/benchmark_configuration_manager_ui.py
+- docs/evidence/rev7-config-manager-final-e2e.jsonl (16 assertions), rev7-config-manager-benchmark.jsonl
+- docs/evidence/rev7-ui-final-{smoke,discovery,roundtrip}.jsonl, rev7-ui-final-runtime.log
+- docs/rev7-source-evidence.md, rev7-remaining-release-triage.csv, dependency-member-audit-expanded.csv, coverage-matrix.csv
+- MODELS.md, CONTRIBUTING.md updated; no changes to README language files.
+- KK isolated deploy backup is retained under game/_AgentBackups.
+
+## Next action
+
+Read AGENTS.md and this checkpoint. Reconcile remaining genuinely available and relevant general Studio release assets without repeating unsuccessful upstream searches or downgrading working compatible binaries. Keep all unresolved release exceptions explicit. Continue modular UI coverage: extend Configuration Manager with typed ordinary numeric/enum controls and validation/readback, and implement Timeline native adapter using exact installed 1.6 API/source and disposable scene/track fixtures. Keep unsupported custom drawers, private data and unknown version layouts out of generic reflection. Verify every operation in actual Studio with bounded E2E and restoration. Benchmark compact requests where relevant. Build/deploy KK through isolation pipeline and update coverage matrix only for verified functionality. Later phases (remaining popular plugins, additional open-source plugins, native UI) remain open.
+
+## Historical revision 6 and earlier checkpoints
+
+# KKStudioSocket goal checkpoint - revision 6
+
+## Verified state
+
+Phase 1 remains INCOMPLETE. Preserve the working KK deployment, prior compatibility patches, user modifications, and all rollback manifests. Latest Studio regression loaded 161 plugin instances; 161 exact live identities match the disk inventory. All declared hard dependencies were satisfied; zero matched error/fatal/missing-method/type-load diagnostics. Smoke, registry discovery, and disposable scene create/read/delete passed. Agent-owned Studio closed and port 8765 released. Release KKStudioSocket was rebuilt and deployed with the existing isolated JSON pipeline; no KKStudioSocket application source was changed in this revision.
+
+Inventory: 209 plugin definitions, 209 unique GUIDs, 202 plugin-bearing assemblies. Current release reconciliation: 149 exact official release hash matches, 8 sampled official release compatibility variants (preserved Harmony20 retarget), 40 unresolved release reconciliations, 3 runtime-partial compatibility patches, 1 static-only compatibility patch, 1 local project. Historical HTTP 403 labels in plugin-family-status.csv are not statements about current rate limits. Read rev6-remaining-release-triage.csv for dispositions. Coverage remains 209 UNMAPPED plugin summaries, 13 UNIMPLEMENTED detailed plugin-control rows, 8 verified protocol/native PASS rows. No complete UI functional coverage percentage established.
+
+## Revision 6 completed work
+
+1. Resolved the external jim60105 distribution channel. The author catalog loads language-specific HTML dynamically; read the public en.html and nine individual plugin pages, then their public share listings. Downloaded nine correct KK RAR archives from the author public file host, locally hashed and extracted only DLLs after checking archive entries. Official author files do not supply publisher digests; local SHA-256 is recorded, not a publisher signature. Two actual upgrades: Coordinate Load Option RV 1.1.9 / PV 22.05.08.0 and Studio Chara Only Load Body RV 1.3.11 / PV 23.10.01.0. Both passed isolated-overlay ABI preflight and reversible transaction, followed by Studio startup/registry/scene regression.
+2. Six other jim60105 files have matching installed plugin version metadata and identical compared method IL, type attributes, field descriptors, resource names, and assembly attributes. The compared assembly reference difference is installed 0Harmony20 instead of official 0Harmony 2.0.0.0. Preserve current compatible binaries, classified OFFICIAL_RELEASE_COMPAT_VARIANT (not exact binary hash equality). Auto Close Loading Scene Window RV 1.0.4, Chara Light Linked To Camera RV 1.1.7, Menu Scrolling Text RV 1.2.1, Reflect FK Fix RV 1.0.4, Simple Color On Girls RV 1.2.0, Studio Text Plugin RV 1.1.6. The downloaded Menu Scrolling Text release actually reports PV 20.09.10.0, not the newer PV inferred from changelog in rev5; archive metadata supersedes that hypothesis.
+3. PluginListTool RV 1.1.0 contains PluginListTool.dll PV 21.08.28.0, GUID com.jim60105.pluginlisttool, and netstandard 2.0 reference. Legacy installed KK_PluginListTool.dll PV 20.08.05.0 uses GUID com.jim60105.kk.pluginlisttool. No netstandard.dll in game managed/BepInEx directories. Preserve existing working KK version pending source-level net35 port/framework and config/GUID migration review. Do not install two plugin variants or copy a framework facade without verifying real type compatibility.
+4. Found three official public Patreon attachments from ManlyMarco (SliderHighlight, MoreAccessoryParents, StudioCameraObjectTweaks). All three downloaded as valid ZIPs. SliderHighlight upgraded 2.1.2 -> 2.2 with preflight and reversible transaction. MoreAccessoryParents 2.0.1 exact hash match. StudioCameraObjectTweaks 1.0 matches sampled IL/metadata but uses installed Harmony20 retarget; retain, as with the six jim DLLs. Also classified previously inspected StudioPOV 1.1.1 (rev5) as a compatible official release variant. These comparisons are not proof of full binary equivalence.
+5. Identified exact 2155X source repositories and latest stable KK assets. Updated MakerAdditions 1.0.1, MakerRandomPicker 1.3.1, MakerSearch 1.5.2, TalkFreeCamera 1.0.1. TalkFreeCamera's type/name changed but GUID and both KK/KKP process filters match; KKAPI 1.32 dependency satisfied by installed 1.48.1. Overlay found no new unresolved members; MakerAdditions update removed its old Harmony unresolved reference. Four reversible DLL replacements and Studio regression passed. These plugins and SliderHighlight are non-Studio process-specific; their main-game/Maker functionality has not been verified in this turn.
+6. Identified KoikDaisy/KK_CharaLightDisabler and KK_FixationalEyeMovementVR official assets; both exact hash match (1.0.1 and 1.0.0). Found canonical Startup-Plugins repository and exact Animal42069/AdditionalFKNodes KK GUID/source. Startup latest r3 has no attached DLL asset and historical KK assets are older than installed; no downgrade. AdditionalFKNodes has no stable release asset. Secondary community compendium points to external mod-sharing channel for several Njaecha tools and VMDPlay. Do not infer current release versions from it. Cached eight additional repository histories; total 47.
+7. Final expanded static audit: 634/636 consumer/dependency pairs resolve, 7185 member references, 476/476 live-plugin consumer pairs resolve. Two residual references: one non-Studio/unloaded plugin's old Harmony Patch signature, and XUnity legacy Harmony 1.2 probe. No new unresolved pairs. Three transactions this revision, seven plugin DLL replacements total (2 + 1 + 4), each hash-verified with rollback. Three already-installed binaries newly hash-matched (MoreAccessoryParents and two KoikDaisy DLLs). No new optional plugins installed. No KKS deployment, no repository commit.
+
+## Evidence and reproducibility
+
+- docs/rev6-author-release-assets.csv, rev6-author-release-preflight.csv, rev6-author-same-version-compatibility.csv, rev6-author-share-audit.csv
+- docs/rev6-patreon-release-assets.csv, rev6-patreon-release-preflight.csv, rev6-camera-tweaks-compatibility.csv
+- docs/rev6-2155x-assets.csv, rev6-2155x-preflight.csv, rev6-koikdaisy-assets.csv, rev6-koikdaisy-preflight.csv
+- docs/rev6-overlay-audit.csv, rev6-patreon-overlay-audit.csv, rev6-2155x-overlay-audit.csv, dependency-member-audit-expanded.csv
+- docs/transaction-rev6-jim60105.csv, transaction-rev6-sliderhighlight.csv, transaction-rev6-2155x.csv. Backup manifests in game/_AgentBackups; bin/transaction-<batch>-manifest.txt.
+- docs/evidence/rev6-{jim60105,final,2155x}-{smoke,discovery,roundtrip}.jsonl and corresponding runtime logs.
+- docs/rev6-source-evidence.md, rev6-remaining-release-triage.csv, plugin-family-status.csv, plugin-inventory-current.csv, coverage-matrix.csv
+- docs/evidence/release-histories/*.json: 47 cached histories. Reuse, do not refetch unnecessarily or evade rate limits.
+- bin/rev6-dependency-preflight contains isolated DLL overlay for reproduction.
+
+## Next action
+
+Use rev6-remaining-release-triage.csv instead of repeating earlier searches. Remaining 40 assemblies: 15 cached-history asset reconciliations, 9 unresolved source repositories, 7 GeBo preserve-newer/source-match cases, 5 community release channels unverified, 2 installed newer than available assets, 1 framework/GUID migration, 1 source repo without stable binary. Prioritize remaining general Studio tool releases and safe compatibility dispositions; verify legitimate author distributions and exact KK identity. Do not downgrade or replace compatibility variants just to increase hash-match percentage. For unavailable upstream binaries, record concrete source/release evidence and preserve working versions. Do not falsely claim all stable releases are verified. Once available upgrades have been reconciled and remaining exceptions explicitly documented, proceed to modular native ConfigurationManager and Timeline UI adapters with actual runtime state/action readback, then continue installed popular plugins. Full functional coverage is still unachieved; registry discovery is not plugin UI coverage.
+
+## Historical revision 5 and earlier checkpoints
+
+# KKStudioSocket goal checkpoint - revision 5
+
+## Verified state
+
+Phase 1 remains INCOMPLETE. Preserve prior deployments, compatibility patches, user modifications and rollback manifests. Final Studio startup loaded 161 plugin instances; all 161 exact live identities match the disk inventory. Declared hard dependencies are satisfied. The final runtime log contained no matched error/fatal/missing-method/type-load diagnostics. Smoke, registry discovery and disposable scene roundtrip passed. Agent-owned Studio is closed and port 8765 is released.
+
+Inventory: 209 plugin definitions, 209 unique GUIDs, 202 plugin-bearing assemblies. Release audit: 139 official asset hash matches, 58 unresolved release reconciliations, three runtime-partial local compatibility patches, one static-only local patch, and one local project. Historical HTTP 403 labels in plugin-family-status.csv are not current rate-limit assertions; the more precise remaining disposition is in rev5-remaining-release-triage.csv. Coverage: 209 UNMAPPED plugin summaries, 13 UNIMPLEMENTED detailed plugin-control rows, 8 verified protocol/native PASS rows. No complete UI functional coverage percentage is established.
+
+## Revision 5 completed work
+
+- Cached 22 remaining repository release histories after revision 4, then one additional history for Mantas-2155X/StudioAccessoryNames. Total: 39 cached histories. No prerelease installation or repeated failed rate-limit requests.
+- Staged 13 official assets for the reviewed tools/legacy comparisons, plus the StudioAccessoryNames asset. Verified size and publisher digest when present, and recorded local SHA-256. Reused staged revision 4 assets for previously flagged process/type changes.
+- Applied one hash-verified, reversible transaction of 11 plugin DLL replacements after isolated-overlay ABI preflight found no new unresolved pairs: Character Replacer 1.7, Clothing State Menu 5.2.1, HeightBarX 4.0, Remove To Recycle Bin 2.0, Additional Skin Effects 3.0.2, Studio Extra Move Axis 3.1, Move Controller KOI 1.7.1.2, FreeH Defaults 2.0.2.1, LockOnPlugin 2.7.0.1, MakerBridge 1.0.5.1, Expand Male Maker 1.3.0.0. KKAPI 1.48.1 and KSOX 7.1.3 satisfy the relevant versioned dependencies. The new FreeH Defaults has Koikatu / Koikatsu Party process filters, so exactly one expected GUID is no longer live in Studio (162 -> 161). Non-Studio feature paths were not tested in this run.
+- StudioMiscSearch 1.2.0, AdvIKPlugin 1.7.1, and MoarCamz 1.0.8 already match official release binary hashes. StudioAccessoryNames v1.1.1 KK asset contains byte-identical installed metadata version 1.1.0, despite source declaring 1.1.1; no deployment needed. Do not misreport the plugin metadata as 1.1.1.
+- Final installed expanded ABI audit: 633/636 consumer/dependency pairs resolved, 7159 member references; all 476 live-plugin consumer pairs resolve. Three residual Harmony references are unchanged (two non-Studio/unloaded plugin assemblies and XUnity legacy loader probe). No new issue from this revision.
+- Same-version compatibility: installed StudioPOV 1.1.1 has identical sampled method IL/type attributes/fields/resource names/assembly attributes to the official asset, but has 0Harmony20 instead of 0Harmony. Preserve the existing compatibility change. MaterialLink 1.0.0.0 matched those sampled categories including references, but differs in binary hash; preserve it pending more complete provenance. This sampled comparison is not proof of full binary equivalence.
+- Author source research: jim60105 moved binary releases to a personal blog, so the public GitHub release list is incomplete for this family. Author changelog explicitly identifies newer KK Coordinate Load Option PV 22.05.08.0 (RV 1.1.9), KK Studio Chara Only Load Body PV 23.10.01.0 (RV 1.3.11), and Studio Menu Scrolling Text PV 20.12.25.0 (RV 1.2.1). Correct KK binary downloads not yet verified. Do not substitute Sunshine builds. GeBo source constants match some installed versions, and other installed versions exceed historical GitHub assets; preserve rather than downgrade. RendererEditor 1.6.0 matches inspected legacy source, but the inspected recent release bundles omit its binary. AdditionalFKNodes repo candidates found but exact identity not confirmed. ClothingStateMenuX 1.1.0.1 drops the Party process filter, so retained installed 1.0.3.0 pending compatibility review.
+- Remaining 58 assemblies triaged: 21 cached-history asset reconciliations, 17 unknown source repositories, 7 GeBo preserve-newer/source-match cases, 9 external author release channel cases, 4 repositories with zero stable GitHub releases. No claim that these are already latest stable. No new plugin installed, no KKS binary deployed, no repository commit made. Existing KKStudioSocket app source and JSON deployment pipeline were not changed this revision; existing deployed build passed runtime regression.
+
+## Evidence
+
+- docs/rev5-release-assets.csv, rev5-release-preflight.csv, rev5-keel-legacy-preflight.csv, rev5-selected-candidates.csv
+- docs/rev5-overlay-audit.csv, dependency-member-audit-expanded.csv, rev5-same-version-compatibility.csv
+- docs/transaction-rev5-reviewed-tools.csv; rollback manifest under game/_AgentBackups and bin/transaction-rev5-reviewed-tools-manifest.txt
+- docs/evidence/rev5-reviewed-tools-{smoke,discovery,roundtrip}.jsonl and rev5-reviewed-tools-runtime.log
+- docs/rev5-accessory-names-asset.csv and rev5-accessory-names-preflight.csv
+- docs/rev5-source-evidence.md, rev5-remaining-release-triage.csv, plugin-family-status.csv, plugin-inventory-current.csv, coverage-matrix.csv
+- docs/evidence/release-histories/*.json: reuse cached metadata; do not repeatedly fetch identical histories.
+- bin/rev5-dependency-preflight: isolated staging overlay retained for reproducibility.
+
+## Next action
+
+Continue Phase 1 with rev5-remaining-release-triage.csv, prioritizing the actual available newer KK assets, official external author release channel, legacy/source-only releases and unresolved exact GUID provenance. Preserve installed binaries where newer or compatibility-retargeted. Avoid repeated source searches that already yielded no result. Validate source/game identity, dependencies and safe reversible transactions. Do not declare Phase 1 complete on hash percentage alone. Once remaining upgrades are reconciled or explicitly dispositioned with evidence, begin installed popular plugin UI adapters, starting ConfigurationManager and Timeline, with native state/action readback and per-control E2E PASS criteria.
+
+## Historical revision 4 and earlier checkpoints
+
+# KKStudioSocket goal checkpoint - revision 4
+
+## Verified state
+
+Phase 1 remains INCOMPLETE. Preserve all prior deployments and rollback manifests. The final Studio launch loaded 162 plugins and exact GUID, assembly, type, and normalized version reconciliation matched all 162 live instances. No unsatisfied declared hard dependencies or matched error/fatal/missing-method/type-load diagnostics were observed. Smoke, discovery, and disposable scene roundtrip tests passed. The agent-owned Studio was closed and port 8765 released.
+
+Inventory: 209 definitions, 209 unique GUIDs, 202 plugin-bearing assemblies. Release audit: 124 official release hash matches, 73 unresolved release lookups (56 required and 17 historical HTTP 403 statuses), 3 local compatibility patches with partial runtime verification, 1 static-only patch, and 1 local project. Historical HTTP 403 status labels do not imply the current REST budget is exhausted. Coverage: 209 UNMAPPED plugin summaries, 13 UNIMPLEMENTED detailed plugin-control rows, 8 verified protocol/native PASS rows. No complete UI coverage percentage is established.
+
+## Revision 4 completed work
+
+- Added scripts/Cache-PluginReleaseHistories.ps1. Deduplicated the source-hint queue to 38 repositories at planning time. It caches stable release histories, preserves partial results, filters draft/prerelease releases and stops on bounded request/rate limits. After the API reset, 18 requests cached complete histories for 16 repositories. Cached histories under docs/evidence/release-histories are authoritative for the fetched date, not an indefinitely current release list.
+- Added six source hints: Mantas-2155X/StudioPOV, Njaecha/StudioKeybinds, Njaecha/TreeNodeNaming, Njaecha/MakerAnimatePoseToggle, and two additional KeelPlugins DLLs. The Njaecha repository matches are discovery hints; exact source/asset GUID matching remains required.
+- Added scripts/Compare-PluginReleaseCandidate.ps1. It compares installed plugin GUID sets, names/versions, process filters, concrete types and SHA-256. Initial 13 DLLs hash-matched. Staged 20 official release assets from cached URLs and sizes, checked publisher SHA-256 when provided, and generated docs/rev4-release-preflight.csv. Results: 15 upgrade candidates, 5 hash matches, 9 manual-review rows, 7 downgrade-review rows, and 2 unmatched candidates (including a legacy GUID change). Some rows represent repeated bundled dependencies, not distinct installed plugins. No automatic downgrade or unrelated new plugin install.
+- Expanded scripts/Test-PluginDependencyMembers.ps1 with -AllInstalledDependencies. Original expanded audit: 630/633 pairs resolved (7100 member references total). Isolated overlay preflight detected a new TextResourceRedirector 1.4.4.3 reference to the removed XUnity Features.get_SupportsSceneManager. Added scripts/Patch-TextResourceRedirectorForXUnity.ps1, validating the exact old IL and Unity SceneManager APIs, preserving the original catch/fallback method and selecting the existing SceneManager branch for this Unity 5.6 installation. Final overlay had no new unresolved pairs.
+- Applied a reversible 14-DLL transaction: GraphicsSettings 1.5, DragAndDrop 1.3.1, FPSCounter 3.3.2, CameraFrameMask 1.1.1.1, CharaStateX 1.1.2.1, DefaultParamEditor 1.4.2.1, DefaultStudioScene 1.0.4.1, ItemLayerEdit 1.1.3.1, LightManager 1.0.2.1, RealPOV 1.4.1.1, StudioAddonLite 1.1.1.1, TitleShortcuts 1.3.1.1, RandomNameProvider 2.0.1.3, and patched TextResourceRedirector 1.4.4.3. Startup and WebSocket regressions passed.
+- AnimationLoader 1.1.3.4 adds a Newtonsoft.Json 13 assembly reference not present in the installed 1.1.2.2. Verified it uses the serializer constructor and Deserialize(TextReader,Type), with no public JSON signature or string-based reference found. Added scripts/Patch-AnimationLoaderJson.ps1, using local NuGet Newtonsoft.Json 13.0.4 net35 and a private unsigned renamed KKAnimationLoader.Json identity. Both member refs resolve. Applied a reversible two-file transaction (patched plugin plus private JSON dependency). Existing global XUnity JSON and KKStudioSocket isolated JSON were not replaced. Startup and WebSocket regressions passed. The added upstream config sample was not installed; existing configuration preserved. Actual JSON-driven animation loading and TextResourceRedirector scene-specific feature paths were not independently exercised, so both patches remain runtime-partial.
+- Final expanded static audit on installed binaries: 633/636 consumer/dependency pairs resolved, 7144 member references. All 480 pairs belonging to live plugin-bearing assemblies resolved. Three residual Harmony compatibility references: two in non-Studio/unloaded plugins that reference Harmony 2.0 DynamicMethod-returning Patch, and one in XUnity's optional Harmony 1.2 loader probe. Do not patch these merely to satisfy a static resolver; the game includes 0Harmony20 and the XUnity legacy probe is caught by its loader. Actual runtime paths outside CharaStudio remain unverified.
+- Manual Configuration Manager 19.1 + wrapper 21.1.4.1 regression: opened F1 window and searched FPS Counter; settings displayed correctly. Subsequent toggle attempt was preempted by desktop control (CONTROL_PREEMPTED); no further interactive action was attempted, and FPS Enable remained false. Added two manual-only coverage rows, not WebSocket UI PASS. Final owned process cleanup and port check succeeded.
+
+Revision 4 totals: 15 plugin DLL replacements (13 official, 2 locally patched), one newly installed private dependency, 16 reversible file operations. Five additional existing DLLs were verified against official asset hashes. No unrelated plugin was installed and no repository commit was made. KKStudioSocket application source and its isolated deployment pipeline remain unchanged in this revision; prior verified deploy was exercised repeatedly.
+
+## Evidence and reproducibility
+
+- docs/rev4-release-assets.csv, rev4-release-preflight.csv, release-candidate-preflight-rev4.csv
+- docs/evidence/release-histories/*.json; docs/plugin-family-status.csv; docs/plugin-inventory-current.csv
+- docs/rev4-candidate-overlay-audit.csv, rev4-candidate-overlay-audit-fixed.csv, rev4-animationloader-overlay-audit.csv; docs/dependency-member-audit-expanded.csv
+- docs/transaction-rev4-keel-tools.csv, transaction-rev4-animationloader.csv; rollback manifests under game/_AgentBackups and pointers in bin/transaction-*-manifest.txt
+- docs/evidence/rev4-{keel-tools,animationloader,configuration-manager}-{smoke,discovery,roundtrip}.jsonl and corresponding runtime logs
+- docs/evidence/rev4-config-search.png, docs/coverage-matrix.csv
+- Scripts mentioned above are in workspace scripts/. Staging and isolated overlay remain in bin/ for reproduction.
+
+## Remaining work and next action
+
+Finish Phase 1 without downgrading or treating missing assets as proof of being current. Read cached stable histories first. Reconcile GeBo/jim60105 installed binaries newer than the public historical release assets (GeBo includes GUID casing/identity migrations; keep current versions until exact provenance is verified), missing old KeelPlugins components and RendererEditor, and manual-review candidates with changed type/process filters. Use the release-history cache for the remaining deduplicated repositories with bounded requests. Check correct game targets and package dependencies, preflight candidate overlays, apply reversible transactions, and run relevant runtime tests. Preserve local compatibility patches and check the remaining three Harmony references in their actual supported process context if needed. After Phase 1, prioritize modular ConfigurationManager and Timeline adapters, exact native state/action readback, then the remaining installed popular plugins. Do not count registry discovery, manual GUI observation, or static ABI resolution as full plugin UI control.
+
+## Historical revision 3 and earlier checkpoints
+
+# KKStudioSocket goal checkpoint - revision 3
+
+## Current verified state
+
+Phase 1 remains INCOMPLETE. Preserve the working KK deployment and previous milestones. The final CharaStudio run loaded 162 plugins; all 162 live identities match the disk inventory, and there were zero unsatisfied declared hard dependencies. The final log contained zero matched error/fatal/missing-method/type-load diagnostics. Studio is closed, port 8765 is released, and the disposable scene was restored to empty.
+
+Current inventory: 209 plugin definitions, 209 distinct GUIDs, 202 plugin-bearing assemblies. Coverage matrix: 209 UNMAPPED plugin summaries, 11 UNIMPLEMENTED plugin-control rows (manual evidence only), 8 verified protocol/native PASS rows. Do not infer a total functional coverage percentage from these counts.
+
+## Revision 3 completed work
+
+1. Reconciled 17 installed DLLs against seven previously cached official release assets. Eight already matched; nine were updated with hash-verified backups in the cached-release transaction. BepisPlugins r21.1.4.1 now includes the matching BGMLoader, ColorCorrector, ConfigurationManagerKK, InputUnlocker and SliderUnlocker binaries, replacing older 18.2 plugin metadata. The ConfigurationManagerKK wrapper's four ConfigurationManager member references resolved. The BepInEx Utility binaries were refreshed from r9. All 17 compared DLLs now match the staged packages; the older packages without publisher digests were checked against cached official asset URLs and sizes, then locally hashed. No claim is made that their inactive process-specific features were tested.
+2. Resolved the duplicate Pose Folders/Pose Tools GUID. The old KK_PoseFolders.dll (1.0) was not loaded; KK_PoseTools.dll (1.1.3) is the live implementation of the same GUID, confirmed by upstream source. Zero managed assembly references to the old assembly were found. Removed only the superseded DLL through a reversible transaction, preserving its shared configuration.
+3. Added scripts/Test-PluginDependencyMembers.ps1 for static member-reference resolution against selected installed dependency assemblies, using Mono.Cecil. Initial result: 234/235 consumer-dependency pairs resolved; the single unresolved member was VideoPlate's three-argument MaterialAPI.SetShader call. Added scripts/Patch-VideoPlateForMaterialEditor.ps1, which verifies VideoPlate 1.1.1 metadata and MaterialEditor 4.1 identity, retargets the existing reference, and inserts the upstream optional preserveRenderQueue=false parameter. Original binary preserved under bin/updates/compat-videoplate-original and in the transaction backup. Final static audit: 235/235 pairs, 2915 member references, no unresolved members in the selected audit scope.
+4. Manual VideoPlate regression: generated a 128x128, 24 fps, two-second synthetic MP4 using installed full FFmpeg (bundled VideoExport FFmpeg lacked lavfi). Used explicit left-Alt hold for the plugin shortcut; created two plates, loaded video and alpha mask. Two AlphaMask success messages observed. Material Editor showed Shader Forge/main_alpha and AlphaMask after the change, versus main_item_studio_alpha on a fresh plate. This is a manual functional regression, not proof of every internal call path or WebSocket UI coverage. Exact SetShader branch was not instrumented. Read back both OCIItems by WebSocket, deleted only those fixtures, and verified empty scene. Final scene roundtrip and discovery passed.
+
+Revision 3 applied 11 reversible file operations: nine official replacements, one obsolete DLL removal, one local compatibility patch. Prior updates and JSON isolation remain preserved. KKStudioSocket source did not change this revision; the existing deployed build was exercised repeatedly. No commit made.
+
+## Release audit and remaining scope
+
+- 106 plugin-bearing assemblies match official release assets.
+- 93 unresolved release lookups (74 required, 19 HTTP 403), of which 69 have a source repository hint and 24 lack a confirmed repository.
+- Two local compatibility patches: ADVeditor static-only (non-Studio process), VideoPlate runtime partial verification. One local project.
+- Upstream source hints (not a latest-stable-release assertion) recorded in docs/upstream-source-hints.csv. The HF Patch documentation at commit 312650db3ea3ce20f3f3ca0ef65125fdefe4299e is useful for provenance, but its advertised versions can be stale or ahead of the published release. Do not install prerelease or infer latest status solely from default branch source. KeelPlugins, jim60105/KK, and Mantas-2155X/StudioMiscSearch were identified. RendererEditor 1.6.0 appears in LegacyPlugins of HSPlugins, absent the current r2.26 release bundle; release history needs checking. AnimationController and PoseUnlocker current source versions match installed metadata, but are absent the cached release bundle and remain unresolved for stable asset provenance.
+- Public GitHub REST core rate status showed remaining=0, reset 2026-12-08T19:27:09Z. No additional public release API requests were made after that status check. Respect rate limits; do not repeatedly retry or switch credentials to evade them. If the reset is still pending, proceed with local source analysis/regression evidence rather than waiting or looping without productive work.
+
+## Evidence and scripts
+
+- docs/cached-release-reconciliation.csv, transaction-cached-release.csv, transaction-legacy-posefolders.csv, transaction-videoplate-compat.csv
+- docs/dependency-member-audit.csv, scripts/Test-PluginDependencyMembers.ps1, scripts/Patch-VideoPlateForMaterialEditor.ps1
+- docs/evidence/cached-release-{smoke,discovery,roundtrip}.jsonl and cached-release-runtime.log
+- docs/evidence/videoplate-compat-discovery.jsonl, videoplate-alpha-loaded.png, videoplate-material-after-alpha.png, videoplate-manual-roundtrip.jsonl
+- tests/videoplate_manual_readback.py expects two manually created fixtures in a disposable scene and validates alpha-load logs; it is not an automated plugin UI driver.
+- docs/evidence/rev3-final-{discovery,roundtrip}.jsonl, rev3-final-runtime.log
+- docs/plugin-inventory-current.csv, docs/plugin-family-status.csv, docs/coverage-matrix.csv updated.
+- Backup manifests under game/_AgentBackups; transaction paths recorded in bin/transaction-<batch>-manifest.txt.
+
+## Source evidence
+
+- Pose Tools exact GUID: https://github.com/IllusionMods/KK_Plugins/blob/0deaba75e38a3904156ad00ebfdc451d60fcf197/src/PoseTools.Core/Core.PoseTools.cs
+- MaterialAPI SetShader default argument: https://github.com/IllusionMods/KK_Plugins/blob/0deaba75e38a3904156ad00ebfdc451d60fcf197/src/MaterialEditor.Base/MaterialAPI.cs
+- HF Patch package provenance: https://github.com/ManlyMarco/KK-HF_Patch/blob/312650db3ea3ce20f3f3ca0ef65125fdefe4299e/Plugin%20Readme.md
+- KeelPlugins source: https://github.com/IllusionMods/KeelPlugins/blob/4339c7d8d74cb4deb07669de4e313b3c49637a61/src/StudioAddonLite.Core/StudioAddonLite.cs
+- StudioMiscSearch: https://github.com/Mantas-2155X/StudioMiscSearch/blob/695dfd556321437eaa7aae8843399a27d9e6053f/KK_StudioMiscSearch/KK_StudioMiscSearch.cs
+
+## Next action
+
+Continue Phase 1. After the public API rate window resets, group release lookup by deduplicated source repository instead of by individual DLL. Cache release histories where release bundles have separate asset versions; stop on rate-limit errors and preserve results. Prioritize live Studio assemblies, especially KeelPlugins, jim60105, GeBo and TranslationTools, and other families with source hints. Compare plugin GUID/version/process metadata and official assets, resolve dependent member references, apply reversible transactions and verify relevant runtime functions. Confirm legacy and unavailable stable releases explicitly rather than making unsupported latest-version claims. Preserve local patches and re-audit them if their upstream dependencies change. Once Phase 1 has been reconciled, proceed to native ConfigurationManager and Timeline UI adapters; don't mark any manual checks as WebSocket coverage.
+
+## Historical revision 2 and revision 1 checkpoints
+
+# KKStudioSocket goal checkpoint — revision 2
+
+## Current verified state
+
+Target: Koikatsu Party CharaStudio, Unity 5.6.2, BepInEx 5.4.23.6. Workspace: F:/Source Projects/KKStudioSocket. Phase 1 (installed plugin upgrades) remains INCOMPLETE. Do not count runtime loading or manual UI interaction as WebSocket UI functional coverage.
+
+- Final Release KK build, JSON-isolated deployment and hash verification succeeded.
+- Final Studio startup: 162 plugin load records; no matched error/fatal/missing-method/type-load diagnostics. WebSocket ping, scene tree, create/read/delete folder, discovery pagination/filter/exact GUID/dependencies/validation all passed. Studio was closed, port 8765 released.
+- Inventory: 210 plugin definitions, 209 distinct GUIDs, 203 plugin-bearing assemblies. 162/162 live registry instances match exact on-disk GUID + assembly filename + concrete type + normalized version. The previous nine mismatches were leading zeroes in jim60105 versions. A log-only join can also double-count the regular and Party BrowserFolders implementations, so live registry identity is now the preferred authority.
+- Declared hard dependencies: zero unsatisfied in the live registry. This does not prove every feature or optional dependency is compatible.
+- Existing coverage matrix: 210 plugin summary rows UNMAPPED, 7 manual plugin control rows UNIMPLEMENTED via WebSocket, 8 verified protocol/native operations PASS. No percentage of complete UI coverage can be computed yet because full control inventory is not mapped.
+
+## Upgrades and compatibility
+
+Preserve all 52 previous DLL upgrades (see historical checkpoint below). This revision applied four reversible transactions totaling 64 file operations: 59 replacements, 3 new package components, 2 removed obsolete BrowserFolders hook DLLs. These are not 64 distinct plugin version upgrades.
+
+- ABMX 5.4, OverlayMods 7.1.3, BetterColorPicker 3.2, MoreAccessories 2.0.21.1, BrowserFolders 4.0.2 (regular + Party assemblies; two obsolete hook DLLs removed with backups).
+- 20 same-version official KK_Plugins v273.1 binary refreshes; GUIDs and versions matched, references and methods had changed. QuickAccessBox 3.4.1, EnableResize 3.0, MessageCenter 1.1.1.1. Maker_Tools 1.7 staged DLLs matched installed hashes; no unnecessary replacements.
+- XUnity AutoTranslator 5.6.4 and ResourceRedirector 2.1.0, including bundled shared and translator dependencies. No global Newtonsoft.Json changes; KKStudioSocket isolated JSON remains in place. Generic signatures previously flagged by a simplistic member-reference comparison were present in the new package.
+- RuntimeUnityEditor 6.3.2.2, CheatTools 3.6.1. ADVeditor 1.2 official release needed one compatibility patch for the removed RuntimeUnityEditorCore.Inspector getter. scripts/Patch-AdvEditorForRue.ps1 emits the patched ADVeditor from the original official DLL, retargets the existing RUE reference and replaces the instance getter with FeatureBase<Inspector>.get_Instance(). Cecil resolution verified 18/18 CheatTools and 6/6 patched ADVeditor member references. ADVeditor is not loaded in CharaStudio and has NOT been verified in the main game's runtime. Preserve the official source archive and rollback.
+- The latest Character Maker Loaded Sound DLL restricts processes to Koikatu and Koikatsu Party, so its removal from the Studio runtime is expected (162 instead of 163 load records).
+- Manual UI regressions: QuickAccessBox search "cube" returned Cube (General); click spawned it, WebSocket tree verified exact object and native delete restored the empty scene. RUE 6.3.2.2 opened Object Browser and filtered BepInEx_Manager. RUE hotkey was temporarily set to F12, then the original None config was restored and its SHA-256 verified. Manual UI controls are not WebSocket PASS.
+
+## New API and measurement
+
+Request type plugins uses BepInEx.Bootstrap.Chainloader.PluginInfos on the Unity main thread. Default limit 50, max 200, exact GUID or substring query, optional detail, request correlation and explicit errors. See MODELS.md and tests/plugin_discovery.py. This is a read-only registry audit command, not a general-purpose reflection executor or UI action adapter.
+
+Eight calls per case measured on localhost:
+- compact all: 16,570 UTF-8 bytes, median 6.764 ms
+- detailed all: 53,613 bytes, median 7.230 ms
+- exact GUID detail: 492 bytes, median 6.941 ms
+- Compact reduces full-registry payload bytes by 69.1%; tokenizer usage was not measured.
+
+## Persistent evidence and reproducibility
+
+- docs/plugin-inventory-current.csv: exact live identities; regenerate using scripts/Inspect-PluginInventory.ps1 -GamePath <game> -RegistryPath docs/evidence/live-plugin-registry.json.
+- docs/plugin-family-status.csv: per plugin-bearing assembly provenance and status. Current counts: 92 official release hash matches, 8 bundle version matches, 1 standalone version match, 1 local compatibility patch (static only), 1 local project, 77 release lookups required, 23 release lookups returned HTTP 403. This is an assembly audit, not functional coverage. Some release families have multiple assets per release; inspect asset-specific versions.
+- docs/plugin-source-provenance.csv: embedded assembly metadata and repository clues.
+- docs/plugin-upgrade-plan.csv: 52 previous upgrades hash-matched, 20 official same-version refreshes hash-matched, 1 same hash, 9 not-installed candidate DLLs deferred to Phase 3.
+- docs/transaction-character-tools.csv, transaction-official-refresh.csv, transaction-xunity.csv, transaction-rue6.csv: exact before/after hashes and source/target paths.
+- scripts/Apply-PluginTransaction.ps1: hash-validated backup, deployment, obsolete-file removal, rollback with target path restrictions. Each batch has a manifest under game/_AgentBackups; bin/transaction-<batch>-manifest.txt records the path.
+- scripts/Update-CoverageMatrix.ps1: regenerate current plugin summary rows while preserving detailed test rows.
+- docs/evidence/rev2-final-{smoke,discovery,roundtrip}.jsonl and rev2-final-runtime.log: final regression results.
+- docs/evidence/live-plugin-registry.json, discovery-benchmark.jsonl, quickaccessbox-roundtrip.jsonl, quickaccessbox-3.4.1-open.png, quickaccessbox-3.4.1-search-cube.png, rue6-window.png, rue6-object-search.png: runtime evidence.
+- docs/evidence/remaining-releases-audit*.json: cached official release metadata and asset URLs. GitHub public release API began returning HTTP 403 after multiple requests; stopped further public API requests. Do not interpret 403 as proof that a repo or release does not exist.
+- KKS build/runtime not verified; target is KK. No commit was made; existing AGENTS.md and CLAUDE.md user modifications preserved. Rebuild/clean removes bin/updates, so preserve staged assets or redownload from cached verified URLs/digests as needed.
+
+## Next actions
+
+1. Continue Phase 1: use the per-assembly status file to reconcile remaining families and stable release assets. Respect GitHub/provider rate limits; do not repeatedly retry HTTP 403 or switch credentials to evade a limit. Source repositories and candidate metadata already collected should be reused. Check exact public release provenance for currently installed but unmapped families (keelhauled, jim60105, GeBo, 2155X, VMDPlay, RendererEditor, etc.) and already version-matched bundles where asset hashes are not yet confirmed. Do not install unrelated optional plugins until Phase 3.
+2. Resolve dependencies and validate updates in bounded reversible batches. Verify relevant GUI functions, not just startup. ADVeditor non-Studio runtime remains unverified, and the latest XUnity translator backends were not individually exercised.
+3. After Phase 1, implement modular UI discovery/state/action adapters for installed popular plugins, starting ConfigurationManager and Timeline. Use exact live GUIDs, main-thread dispatch, native API/Unity controls or narrowly scoped reflection, stable IDs and explicit capability declarations. Add per-window/per-control coverage and E2E assertions. Continue with remaining installed plugins before Phase 3 and native UI Phase 4.
+
+## Historical revision 1 checkpoint
+
+# KKStudioSocket goal checkpoint
+
+## Scope and verification policy
+
+Target: Koikatsu Party CharaStudio (Unity 5.6.2, BepInEx 5.4.23.6).
+Use runtime evidence, not an assembly version or a successful build alone, to claim functional coverage. Manual UI observations are separate from WebSocket functional coverage. Plugin definitions can share GUIDs across process-specific implementations.
+
+## Verified milestones
+
+1. KK Release build and deploy from the repository are reproducible using the .NET SDK. The deployed JSON dependency uses the isolated assembly identity KKStudioSocket.Json (9.0.0.0); no global Newtonsoft.Json is replaced.
+2. Upgraded 28 foundation DLLs (ConfigurationManager 19.1 and 27 IllusionFixes 22.3), 20 installed KK_Plugins DLLs (bundle v273.1), and 4 HSPlugins DLLs (r2.26). The shared libwebp.lib was also installed from the verified official release bundle. Backups and SHA-256 manifests are stored outside the BepInEx plugin directory.
+3. MaterialEditor 4.1 initially failed Timeline integration with the old Timeline 1.1.5 (missing GetAllInterpolables). Timeline 1.6.0, KKPE 2.22.0, KKUS 1.15.0.1 and NodesConstraints 1.7.0 were installed from HSPlugins r2.26. The final startup log had 163 plugin loading records and no matched error/fatal/missing method/type-load diagnostics. Timeline window and ConfigurationManager window were visually observed, but their WebSocket controls are not implemented or marked PASS.
+4. Runtime smoke passed WebSocket ping and scene query; a new folder was created, read back by object ID and name, deleted, and the initial scene was restored. Studio exited and port 8765 was no longer listening.
+
+## Release sources
+
+- https://github.com/IllusionMods/KK_Plugins/releases/tag/v273.1
+- https://github.com/IllusionMods/IllusionFixes/releases/tag/v22.3
+- https://github.com/BepInEx/BepInEx.ConfigurationManager/releases/tag/v19.1
+- https://github.com/IllusionMods/HSPlugins/releases/tag/r2.26
+- https://github.com/IllusionMods/IllusionModdingAPI/releases/tag/v1.48.1
+- https://github.com/IllusionMods/BepisPlugins/releases/tag/r21.1.4.1
+- https://github.com/IllusionMods/HSPlugins/blob/ecff1b4143fd47a20dcd66d0f592965da8a8a336/Timeline.Core/Timeline.cs
+
+BepInEx 5.4.23.6, KKAPI 1.48.1, and BepisPlugins 21.1.4.1 already matched the latest releases returned by the GitHub Release API during this run. VideoExport 2.1.1 and the KKPE collider zipmod matched the official candidate hashes.
+
+## Evidence
+
+- plugin-inventory.csv: initial top-level metadata scan (160 definitions, 159 GUIDs).
+- plugin-inventory-current.csv: recursive metadata scan (209 definitions, 208 GUIDs; 154 exact name/version matches against startup log). Nine of the 163 load records still need reconciliation. The runtime-created native KKAPI.NativeHelper.dll is not a managed plugin definition.
+- plugin-upgrade-plan.csv: candidate comparison, deployed binary hashes and status.
+- coverage-matrix.csv: initial scope and verified operations; unresolved plugin controls remain UNMAPPED.
+- evidence/foundation-smoke.jsonl, foundation-runtime.log, configuration-manager-19.1-studio.png
+- evidence/kk-plugins-runtime.log: records the original Timeline compatibility error; retained as historical evidence.
+- evidence/hs-plugins-smoke.jsonl, hs-plugins-runtime.log, hs-plugins-scene-roundtrip.jsonl, timeline-1.6-window.png
+- evidence/release-metadata.json, hsplugins-release.json: source release information and asset digests.
+
+## Remaining work
+
+Phase 1 is not complete. Reconcile the nine unmatched runtime records, identify official release sources and dependencies for remaining installed plugin families (ABMX, overlay mods, VMD player, renderer tools, etc.), and check same-version/different-binary candidates by plugin metadata and upstream provenance. The nine not-installed candidates are deferred until Phase 3, except any required dependencies. Optional ConfigurationManager translation assets were not copied to avoid overwriting user translations. Full behavior of the upgraded plugins, including MaterialEditor/Timeline interaction, is still unverified. KKS build/deploy is outside this KK runtime test and not verified.
+
+After the remaining upgrades and regression tests, implement the plugin discovery/observation/action protocol with main-thread dispatch, explicit stable IDs and capability reporting. Start with ConfigurationManager and Timeline; use source-supported APIs and native controls. Do not treat manual window observation as WebSocket coverage.
+
+Downloads are staged under bin/updates; clean/rebuild removes this directory. Preserve or redownload using recorded release URLs/digests before running another upgrade batch. Rollback manifests are under the game's _AgentBackups directory. Do not run upgrades when Studio is open.

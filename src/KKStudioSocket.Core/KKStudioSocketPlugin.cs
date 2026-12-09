@@ -50,6 +50,10 @@ namespace KKStudioSocket
                 if (this._studio == null && Studio.Studio.instance != null)
                 {
                     this._studio = Studio.Studio.instance;
+                    UI.ItemLayerEditUiAdapter.InstallPersistenceFix();
+                    UI.TimelineUiAdapter.InstallStaleLightFix();
+                    UI.StudioSceneNavigationUiAdapter.InstallResumeFix();
+                    UI.PoseEditorLifetimeFix.Install();
                     Logger.LogInfo("Studio instance seems to be initialized. Starting WebSocket Server.");
 
                     _serverBindAddress = Config.Bind("Server", "BindAddress", DefaultBindAddress, "IP address for the WebSocket server to bind to");
@@ -131,6 +135,17 @@ namespace KKStudioSocket
 
                 switch (baseCommand.type.ToLower())
                 {
+                    case "ui":
+                        var uiCmd = JsonConvert.DeserializeObject<UiCommand>(e.Data);
+                        if (uiCmd != null)
+                            EnqueueAction(() => new UiCommandHandler(Send).Handle(uiCmd));
+                        break;
+
+                    case "plugins":
+                        var pluginCmd = JsonConvert.DeserializeObject<PluginCommand>(e.Data);
+                        if (pluginCmd != null)
+                            EnqueueAction(() => new PluginCommandHandler(Send).Handle(pluginCmd));
+                        break;
                     case "ping":
                         KKStudioSocketPlugin.Logger.LogDebug("Handling ping command");
                         var pingCmd = JsonConvert.DeserializeObject<PingCommand>(e.Data);

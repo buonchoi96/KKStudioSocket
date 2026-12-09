@@ -1,0 +1,55 @@
+﻿<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="dark"><title>Koikatu Studio Menu Scrolling Text · 琳的備忘手札</title><meta property="og:type" content="website"><meta property="og:site_name" content="琳的備忘手札"><meta property="og:title" content="Koikatu Studio Menu Scrolling Text"><meta property="og:url" content="https://share.maki0419.com/s/UDYeVJsdUd8DKFX8H6Uuk3dg51bZueqxn4Nr4N9BiNNwtHic82kSEAhmNNppdS1a3Y9a/"><meta property="og:image" content="https://img.maki0419.com/blog/preview/demo20.png"><meta property="og:image:alt" content="image"><link rel="stylesheet" href="/fonts/JimMonoTC.css"><link rel="stylesheet" href="/assets/theme.css"><link rel="icon" href="/favicon.svg" type="image/svg+xml"></head><body><svg class="sprite" width="0" height="0" aria-hidden="true"><symbol id="i-logo" viewBox="0 0 24 24"><path d="M7 2h10l5 5v10l-5 5H7l-5-5V7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 15.5 15.5 8M12 16h4v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol><symbol id="i-folder" viewBox="0 0 16 16"><path d="M1.5 3.5h5l1.5 2h6.5v8h-13z" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol><symbol id="i-file" viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z M9.5 1.5v3h3" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol><symbol id="i-caret" viewBox="0 0 10 10"><path d="M3 1.5 7 5 3 8.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol><symbol id="i-download" viewBox="0 0 16 16"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol></svg><header class="topbar"><a class="brand" href="https://xn--jgy.tw/"><svg class="icon brand__glyph" aria-hidden="true"><use href="#i-logo"/></svg><span class="brand__name"><span class="brand__cjk">琳的備忘手札</span></span></a><p class="sync"><span class="sync__dot" aria-hidden="true"></span>SYNCED <time class="sync__time" datetime="2026-12-08T19:54:45.937Z">2026-12-08 19:54 UTC</time></p></header><main class="main"><section class="hero"><h1 class="hero__title">Koikatu Studio Menu Scrolling Text</h1><div class="hero__bar"><p class="stats"><b>5</b> FILES · <b>0</b> FOLDERS · <b>183.6</b> KB</p><a class="button hero__download" href="/api/share-zip?token=UDYeVJsdUd8DKFX8H6Uuk3dg51bZueqxn4Nr4N9BiNNwtHic82kSEAhmNNppdS1a3Y9a"><svg class="icon button__icon" aria-hidden="true"><use href="#i-download"/></svg><span class="button__label">Download all</span></a></div></section><section class="panel panel--files" aria-labelledby="files-title"><div class="panel__head"><h2 class="panel__title" id="files-title">FILES</h2><span class="panel__aside">SIZE</span></div><ul class="tree"><li><div class="row row--file"><svg class="icon row__icon" aria-hidden="true"><use href="#i-file"/></svg><a class="row__name" href="https://public.maki0419.com/release/Koikatu/Koikatu%20Studio%20Menu%20Scrolling%20Text/.HEADER.md">.HEADER.md</a><span class="row__meta">560 B</span></div></li><li><div class="row row--file"><svg class="icon row__icon" aria-hidden="true"><use href="#i-file"/></svg><a class="row__name" href="https://public.maki0419.com/release/Koikatu/Koikatu%20Studio%20Menu%20Scrolling%20Text/.README.md">.README.md</a><span class="row__meta">1.3 KB</span></div></li><li><div class="row row--file"><svg class="icon row__icon" aria-hidden="true"><use href="#i-file"/></svg><a class="row__name" href="https://public.maki0419.com/release/Koikatu/Koikatu%20Studio%20Menu%20Scrolling%20Text/demo20.mp4">demo20.mp4</a><span class="row__meta">166.8 KB</span></div></li><li><div class="row row--file"><svg class="icon row__icon" aria-hidden="true"><use href="#i-file"/></svg><a class="row__name" href="https://public.maki0419.com/release/Koikatu/Koikatu%20Studio%20Menu%20Scrolling%20Text/KK_StudioMenuScrollingText_1.2.1.rar">KK_StudioMenuScrollingText_1.2.1.rar</a><span class="row__meta">14.8 KB</span></div></li><li><div class="row row--file"><svg class="icon row__icon" aria-hidden="true"><use href="#i-file"/></svg><a class="row__name" href="https://public.maki0419.com/release/Koikatu/Koikatu%20Studio%20Menu%20Scrolling%20Text/template.csv">template.csv</a><span class="row__meta">237 B</span></div></li></ul></section><section class="panel panel--readme" aria-labelledby="readme-title"><div class="panel__head"><h2 class="panel__title" id="readme-title">.README.md</h2></div><div class="readme"><h3 class="md-h1">Studio選單跑馬燈 Studio Menu Scrolling Text</h3>
+<p><img src="https://img.maki0419.com/blog/preview/demo20.png" alt="image"></p>
+<ul>
+<li>Studio的物品清單，左側的群組清單和分類清單新增跑馬燈功能</li>
+<li>滾動速度可在Config調節</li>
+<li>可在分類清單下顯示自訂文字，此功能設計讓moder顯示自訂訊息</li>
+</ul>
+<h4 class="md-h2">自訂文字之說明</h4>
+<ul>
+<li>撰寫「.csv」文件，名稱隨意</li>
+<li>預設存放在「根目錄\BepInEx\plugins\jim60105\KK_StudioMenuScrollingText」之下，此路徑可在Config更改</li>
+<li>此文件夾內的所有*.csv文件都會讀入，不限每個文件的設定數量</li>
+<li>格式和範例如下:<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align:center">位置</th>
+<th style="text-align:center">Group Number</th>
+<th style="text-align:center">文字</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">Before</td>
+<td style="text-align:center">0</td>
+<td style="text-align:center">!123123!</td>
+</tr>
+<tr>
+<td style="text-align:center">After</td>
+<td style="text-align:center">5555</td>
+<td style="text-align:center">Some text or long long sentences.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>位置: 控制此項顯示在清單首或是清單尾，填入「Before」或「After」</li>
+<li>Group Number: 對應要顯示之清單的上層群組編號</li>
+<li>文字: 要顯示的文字內容</li>
+</ul>
+</li>
+<li>每個Group最多只能設定一組顯示文字</li>
+<li>文字會是橘色，且無法點擊</li>
+</ul>
+<h4 class="md-h2">需求依賴</h4>
+<ul>
+<li>コイカツ！ ダークネス (Koikatu! Darkness)<br>
+不相容於Steam Koikatsu Party</li>
+<li><strong>BepInEx v5.3</strong> (不支援v5.0.X)</li>
+</ul>
+<h4 class="md-h2">安裝方式</h4>
+<ul>
+<li>參考壓縮檔結構，將文件放進「BepInEx/plugins/jim60105」資料夾之下</li>
+</ul>
+</div></section></main><footer class="footer">Copyright © 2010 Jim Chen <a href="/cdn-cgi/l/email-protection#53193a3e13103b363d197d3a3e"><span class="__cf_email__" data-cfemail="1c5675715c5f74797256327571">[email&#160;protected]</span></a> • <a href="https://xn--jgy.tw/privacy-policy/">隱私權政策</a> • Powered by <a href="https://github.com/jim60105/simple-r2-share">Simple R2 Share</a></footer><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body></html>

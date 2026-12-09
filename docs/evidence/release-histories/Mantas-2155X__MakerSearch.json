@@ -1,0 +1,336 @@
+﻿{
+    "Repo":  "Mantas-2155X/MakerSearch",
+    "FetchedUtc":  "2026-12-08T20:03:53.3058888Z",
+    "Complete":  true,
+    "Releases":  [
+                     {
+                         "Tag":  "v1.5.2",
+                         "Published":  "2024-02-29T09:59:45Z",
+                         "Url":  "https://github.com/Mantas-2155X/MakerSearch/releases/tag/v1.5.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_MakerSearch.dll",
+                                            "size":  26624,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.5.2/AI_MakerSearch.dll",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "EC_MakerSearch.dll",
+                                            "size":  23040,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.5.2/EC_MakerSearch.dll",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_MakerSearch.dll",
+                                            "size":  26624,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.5.2/HS2_MakerSearch.dll",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_MakerSearch.dll",
+                                            "size":  23552,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.5.2/KKS_MakerSearch.dll",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_MakerSearch.dll",
+                                            "size":  23040,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.5.2/KK_MakerSearch.dll",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "PH_MakerSearch.dll",
+                                            "size":  16384,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.5.2/PH_MakerSearch.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.5.1",
+                         "Published":  "2021-11-27T18:36:30Z",
+                         "Url":  "https://github.com/Mantas-2155X/MakerSearch/releases/tag/v1.5.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_MakerSearch.zip",
+                                            "size":  11586,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.5.1/AI_MakerSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "EC_MakerSearch.zip",
+                                            "size":  11013,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.5.1/EC_MakerSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_MakerSearch.zip",
+                                            "size":  11534,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.5.1/HS2_MakerSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_MakerSearch.zip",
+                                            "size":  11097,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.5.1/KKS_MakerSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_MakerSearch.zip",
+                                            "size":  10896,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.5.1/KK_MakerSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "PH_MakerSearch.zip",
+                                            "size":  8317,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.5.1/PH_MakerSearch.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.5.0",
+                         "Published":  "2021-08-29T09:12:42Z",
+                         "Url":  "https://github.com/Mantas-2155X/MakerSearch/releases/tag/v1.5.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_MakerSearch.zip",
+                                            "size":  11584,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.5.0/AI_MakerSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "EC_MakerSearch.zip",
+                                            "size":  11010,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.5.0/EC_MakerSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_MakerSearch.zip",
+                                            "size":  11535,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.5.0/HS2_MakerSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_MakerSearch.zip",
+                                            "size":  11098,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.5.0/KKS_MakerSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_MakerSearch.zip",
+                                            "size":  10892,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.5.0/KK_MakerSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "PH_MakerSearch.zip",
+                                            "size":  8318,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.5.0/PH_MakerSearch.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.4.0",
+                         "Published":  "2020-09-18T14:15:26Z",
+                         "Url":  "https://github.com/Mantas-2155X/MakerSearch/releases/tag/v1.4.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_MakerSearch.zip",
+                                            "size":  12438,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.4.0/AI_MakerSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "EC_MakerSearch.zip",
+                                            "size":  10694,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.4.0/EC_MakerSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_MakerSearch.zip",
+                                            "size":  12406,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.4.0/HS2_MakerSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_MakerSearch.zip",
+                                            "size":  10578,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.4.0/KK_MakerSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "PH_MakerSearch.zip",
+                                            "size":  8322,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.4.0/PH_MakerSearch.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.3.1",
+                         "Published":  "2020-09-13T21:37:12Z",
+                         "Url":  "https://github.com/Mantas-2155X/MakerSearch/releases/tag/v1.3.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_MakerSearch.zip",
+                                            "size":  12435,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.3.1/AI_MakerSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "EC_MakerSearch.zip",
+                                            "size":  10056,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.3.1/EC_MakerSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_MakerSearch.zip",
+                                            "size":  12312,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.3.1/HS2_MakerSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_MakerSearch.zip",
+                                            "size":  10050,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.3.1/KK_MakerSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "PH_MakerSearch.zip",
+                                            "size":  8094,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.3.1/PH_MakerSearch.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.3.0",
+                         "Published":  "2020-09-13T16:21:05Z",
+                         "Url":  "https://github.com/Mantas-2155X/MakerSearch/releases/tag/v1.3.0",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.2.1",
+                         "Published":  "2020-08-22T13:57:10Z",
+                         "Url":  "https://github.com/Mantas-2155X/MakerSearch/releases/tag/v1.2.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_MakerSearch.zip",
+                                            "size":  9515,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.2.1/AI_MakerSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "EC_MakerSearch.zip",
+                                            "size":  7132,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.2.1/EC_MakerSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_MakerSearch.zip",
+                                            "size":  9376,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.2.1/HS2_MakerSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_MakerSearch.zip",
+                                            "size":  7119,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.2.1/KK_MakerSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "PH_MakerSearch.zip",
+                                            "size":  5460,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.2.1/PH_MakerSearch.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.1.1",
+                         "Published":  "2020-07-27T18:34:46Z",
+                         "Url":  "https://github.com/Mantas-2155X/MakerSearch/releases/tag/v1.1.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_MakerSearch.zip",
+                                            "size":  8206,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.1.1/AI_MakerSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "EC_MakerSearch.zip",
+                                            "size":  6815,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.1.1/EC_MakerSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_MakerSearch.zip",
+                                            "size":  8067,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.1.1/HS2_MakerSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_MakerSearch.zip",
+                                            "size":  6821,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.1.1/KK_MakerSearch.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.1.0",
+                         "Published":  "2020-07-23T14:08:31Z",
+                         "Url":  "https://github.com/Mantas-2155X/MakerSearch/releases/tag/v1.1.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_MakerSearch.zip",
+                                            "size":  8188,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.1.0/AI_MakerSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "EC_MakerSearch.zip",
+                                            "size":  6749,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.1.0/EC_MakerSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_MakerSearch.zip",
+                                            "size":  8031,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.1.0/HS2_MakerSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_MakerSearch.zip",
+                                            "size":  6760,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.1.0/KK_MakerSearch.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.0.0",
+                         "Published":  "2020-07-14T06:07:17Z",
+                         "Url":  "https://github.com/Mantas-2155X/MakerSearch/releases/tag/v1.0.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_MakerSearch.zip",
+                                            "size":  7073,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.0.0/AI_MakerSearch.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_MakerSearch.zip",
+                                            "size":  6948,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerSearch/releases/download/v1.0.0/HS2_MakerSearch.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     }
+                 ]
+}

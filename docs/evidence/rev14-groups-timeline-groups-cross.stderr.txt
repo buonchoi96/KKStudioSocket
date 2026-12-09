@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\timeline_groups_cross_tracks.py", line 103, in <module>
+    if __name__=="__main__":asyncio.run(main())
+                            ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\timeline_groups_cross_tracks.py", line 101, in main
+    assert (await req("state"))["tracks"]==0 and (await req("groups"))["total"]==0 and (await raw(type="tree"))["data"]==[]
+                                                  ^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\timeline_groups_cross_tracks.py", line 13, in req
+    assert r["type"]=="success",r
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'type': 'error', 'command': 'ui', 'adapter': 'timeline', 'action': 'groups', 'code': 'window_closed', 'message': 'Open Timeline first'}

@@ -9,6 +9,47 @@ namespace KKStudioSocket.Models.Requests
     }
 
     [Serializable]
+    public class UiCommand : BaseCommand
+    {
+        public string requestId;
+        public string adapter;
+        public string action;
+        public string guid;
+        public string search;
+        public string filter;
+        public string category;
+        public string name;
+        public bool? value;
+        public double? number;
+        public string option;
+        public int? trackId;
+        public int[] trackIds;
+        public int? objectId;
+        public int[] objectIds;
+        public int? parentId;
+        public string itemKey;
+        public int? row;
+        public string material;
+        public string shader;
+        public string pngBase64;
+        public string renderer;
+        public float[] vector;
+        public double? destination;
+        public int offset = 0;
+        public int limit = 50;
+    }
+
+    [Serializable]
+    public class PluginCommand : BaseCommand
+    {
+        public string requestId;
+        public string guid;
+        public string query;
+        public int offset = 0;
+        public int limit = 50;
+        public bool detail = false;
+    }
+    [Serializable]
     public class PingCommand : BaseCommand
     {
         public string message;

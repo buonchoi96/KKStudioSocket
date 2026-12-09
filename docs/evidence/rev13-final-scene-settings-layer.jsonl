@@ -1,0 +1,8 @@
+{"test": "native_scene_setting", "status": "PASS", "name": "FarClipPlane", "value": 10500.93}
+{"test": "native_scene_setting", "status": "PASS", "name": "NearClipPlane", "value": 0.30970000000000003}
+{"test": "native_scene_setting", "status": "PASS", "name": "ShadowDistance", "value": 170.83}
+{"test": "native_scene_setting", "status": "PASS", "name": "MapMasking", "value": true}
+{"test": "scene_setting_validation", "status": "PASS"}
+{"test": "scene_settings_persistence", "status": "PASS"}
+{"test": "item_layer_persistence", "status": "PASS", "state": {"objectId": 0, "layer": 11, "defaultLayer": 10, "overridden": true, "activeNodes": 4, "layers": [{"layer": 11, "count": 4}], "writable": true}}
+{"test": "scene_settings_layer_cleanup", "status": "PASS"}

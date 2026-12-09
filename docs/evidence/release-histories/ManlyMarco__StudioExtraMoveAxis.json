@@ -1,0 +1,149 @@
+﻿{
+    "Repo":  "ManlyMarco/StudioExtraMoveAxis",
+    "FetchedUtc":  "2026-12-08T19:40:32.5104760Z",
+    "Complete":  true,
+    "Releases":  [
+                     {
+                         "Tag":  "v3.1",
+                         "Published":  "2026-11-05T18:52:17Z",
+                         "Url":  "https://github.com/ManlyMarco/StudioExtraMoveAxis/releases/tag/v3.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_StudioExtraMoveAxis_v3.1.zip",
+                                            "size":  29171,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/StudioExtraMoveAxis/releases/download/v3.1/AI_StudioExtraMoveAxis_v3.1.zip",
+                                            "digest":  "sha256:32217ef84301d4a5a045e73396a631a6ee84928bfb7f68126a0926335560eaae"
+                                        },
+                                        {
+                                            "name":  "HS2_StudioExtraMoveAxis_v3.1.zip",
+                                            "size":  29158,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/StudioExtraMoveAxis/releases/download/v3.1/HS2_StudioExtraMoveAxis_v3.1.zip",
+                                            "digest":  "sha256:fe7ac04a0a81bb69cc4ad2ff1c8b9b35caa7f9be8249e6256d5c1c57a2f1724a"
+                                        },
+                                        {
+                                            "name":  "KKS_StudioExtraMoveAxis_v3.1.zip",
+                                            "size":  29309,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/StudioExtraMoveAxis/releases/download/v3.1/KKS_StudioExtraMoveAxis_v3.1.zip",
+                                            "digest":  "sha256:9a846c481e88f4951d73a9e7b4345f33c1657a4c78e267b0cfb845e7e9d4b6eb"
+                                        },
+                                        {
+                                            "name":  "KK_StudioExtraMoveAxis_v3.1.zip",
+                                            "size":  28108,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/StudioExtraMoveAxis/releases/download/v3.1/KK_StudioExtraMoveAxis_v3.1.zip",
+                                            "digest":  "sha256:0dfcc54fd0172b0396b138ad1474db4aca24a1d571a47e541768248c1d88a0b7"
+                                        },
+                                        {
+                                            "name":  "PH_StudioExtraMoveAxis_v3.1.zip",
+                                            "size":  27487,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/StudioExtraMoveAxis/releases/download/v3.1/PH_StudioExtraMoveAxis_v3.1.zip",
+                                            "digest":  "sha256:b6d51deda59f749c7c1227c3e6bbac36a2458c3195bd21e1c9a1dd9dc4e0aac4"
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v3.0",
+                         "Published":  "2026-07-09T21:41:38Z",
+                         "Url":  "https://github.com/ManlyMarco/StudioExtraMoveAxis/releases/tag/v3.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_StudioExtraMoveAxis_v3.0.zip",
+                                            "size":  25073,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/StudioExtraMoveAxis/releases/download/v3.0/AI_StudioExtraMoveAxis_v3.0.zip",
+                                            "digest":  "sha256:dd0be8cbdef90d352d40c74d5be74088096f45658e246702250c066a9bc95926"
+                                        },
+                                        {
+                                            "name":  "HS2_StudioExtraMoveAxis_v3.0.zip",
+                                            "size":  25050,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/StudioExtraMoveAxis/releases/download/v3.0/HS2_StudioExtraMoveAxis_v3.0.zip",
+                                            "digest":  "sha256:9bf4325006845d787e1514045a2d56890718eadd77a842dee8fc726c8e5a59df"
+                                        },
+                                        {
+                                            "name":  "KKS_StudioExtraMoveAxis_v3.0.zip",
+                                            "size":  25173,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/StudioExtraMoveAxis/releases/download/v3.0/KKS_StudioExtraMoveAxis_v3.0.zip",
+                                            "digest":  "sha256:56de0e3a6021879c98818a223f21432c06457c21c0624396aaee8824735cc322"
+                                        },
+                                        {
+                                            "name":  "KK_StudioExtraMoveAxis_v3.0.zip",
+                                            "size":  23949,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/StudioExtraMoveAxis/releases/download/v3.0/KK_StudioExtraMoveAxis_v3.0.zip",
+                                            "digest":  "sha256:68363459b7fe506b5f054ef4f372783b0c15ee98395e05ec068cc9373a4d7753"
+                                        },
+                                        {
+                                            "name":  "PH_StudioExtraMoveAxis_v3.0.zip",
+                                            "size":  23320,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/StudioExtraMoveAxis/releases/download/v3.0/PH_StudioExtraMoveAxis_v3.0.zip",
+                                            "digest":  "sha256:3efea24035f01a55fac290bd71c44c77d840d494ab24407810b286c9abf110e0"
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.0",
+                         "Published":  "2022-01-20T01:50:44Z",
+                         "Url":  "https://github.com/ManlyMarco/StudioExtraMoveAxis/releases/tag/v2.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_StudioExtraMoveAxis_v2.0.zip",
+                                            "size":  10287,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/StudioExtraMoveAxis/releases/download/v2.0/AI_StudioExtraMoveAxis_v2.0.zip",
+                                            "digest":  "sha256:b77e5cbd9be9fce62d1acccc097e4c42351bcaa7c010bb91b5ffbe0ae810bf74"
+                                        },
+                                        {
+                                            "name":  "HS2_StudioExtraMoveAxis_v2.0.zip",
+                                            "size":  10340,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/StudioExtraMoveAxis/releases/download/v2.0/HS2_StudioExtraMoveAxis_v2.0.zip",
+                                            "digest":  "sha256:d6ef34427797e7d1c9b7664a1ebffa4256f69d5c6d1876d029f859813f830f37"
+                                        },
+                                        {
+                                            "name":  "KKS_StudioExtraMoveAxis_v2.0.zip",
+                                            "size":  10781,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/StudioExtraMoveAxis/releases/download/v2.0/KKS_StudioExtraMoveAxis_v2.0.zip",
+                                            "digest":  "sha256:bb92e7141d0bed346f98f48bdfe2f02faa95ac36ecc168e0e459adf3647f9c97"
+                                        },
+                                        {
+                                            "name":  "KK_StudioExtraMoveAxis_v2.0.zip",
+                                            "size":  10028,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/StudioExtraMoveAxis/releases/download/v2.0/KK_StudioExtraMoveAxis_v2.0.zip",
+                                            "digest":  "sha256:f8906625370e8396f7066b327c6562f9099ed6e8b6dca181634ad8a479d33afc"
+                                        },
+                                        {
+                                            "name":  "PH_StudioExtraMoveAxis_v2.0.zip",
+                                            "size":  8944,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/StudioExtraMoveAxis/releases/download/v2.0/PH_StudioExtraMoveAxis_v2.0.zip",
+                                            "digest":  "sha256:95c303c3198e35d77fc01e03820644923d4b7587f235deefb8d33760663b4e2e"
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.0",
+                         "Published":  "2021-01-05T22:39:20Z",
+                         "Url":  "https://github.com/ManlyMarco/StudioExtraMoveAxis/releases/tag/v1.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_StudioExtraMoveAxis_v1.0.zip",
+                                            "size":  10287,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/StudioExtraMoveAxis/releases/download/v1.0/AI_StudioExtraMoveAxis_v1.0.zip",
+                                            "digest":  "sha256:a25b08f77d86f6f792b5b1e7f4ec40fd9d6723f92dd5328d98100f3a409fdeaa"
+                                        },
+                                        {
+                                            "name":  "HS2_StudioExtraMoveAxis_v1.0.zip",
+                                            "size":  10320,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/StudioExtraMoveAxis/releases/download/v1.0/HS2_StudioExtraMoveAxis_v1.0.zip",
+                                            "digest":  "sha256:e1d707dde4ce4d7e3bfe733df1a8dd485171dd6231f9b0d6e74c333cfa3a7732"
+                                        },
+                                        {
+                                            "name":  "KK_StudioExtraMoveAxis_v1.0.zip",
+                                            "size":  10167,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/StudioExtraMoveAxis/releases/download/v1.0/KK_StudioExtraMoveAxis_v1.0.zip",
+                                            "digest":  "sha256:8079aed0506b83a37c1761cc8b7fd144e9468384752ebc0c13b094b43de02deb"
+                                        },
+                                        {
+                                            "name":  "PH_StudioExtraMoveAxis_v1.0.zip",
+                                            "size":  8893,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/StudioExtraMoveAxis/releases/download/v1.0/PH_StudioExtraMoveAxis_v1.0.zip",
+                                            "digest":  "sha256:6ddeb3acb1dda01c38fb3e8ad627b2d3eb771ea76f2aa90a2b9765edf96c41f5"
+                                        }
+                                    ]
+                     }
+                 ]
+}

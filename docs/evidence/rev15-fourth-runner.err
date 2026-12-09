@@ -1,0 +1,7 @@
+mask-persistence failed (1)
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:40 char:64
++ ... ntent $out;Get-Content $err;throw "$name failed ($($proc.ExitCode))"}
++                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (mask-persistence failed (1):String) [], RuntimeException
+    + FullyQualifiedErrorId : mask-persistence failed (1)
+ 

@@ -1,0 +1,743 @@
+﻿{
+    "Repo":  "ManlyMarco/KoikatuGameplayMods",
+    "FetchedUtc":  "2026-12-08T19:27:23.7342242Z",
+    "Complete":  true,
+    "Releases":  [
+                     {
+                         "Tag":  "v2.4",
+                         "Published":  "2025-09-13T17:24:36Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/v2.4",
+                         "Assets":  [
+                                        {
+                                            "name":  "KKS_GameplayMod_v2.4.zip",
+                                            "size":  15957,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/download/v2.4/KKS_GameplayMod_v2.4.zip",
+                                            "digest":  "sha256:90471b892fdc97a4f319cad8e486666f0e1bab6da2b793abe6338d0100ec178f"
+                                        },
+                                        {
+                                            "name":  "KK_GameplayMod_v2.4.zip",
+                                            "size":  19215,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/download/v2.4/KK_GameplayMod_v2.4.zip",
+                                            "digest":  "sha256:0430afc36e3c3283fa7298f177ee68c10896b6678ba517f4120b823d448cce8b"
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "c1.4.1",
+                         "Published":  "2025-04-30T21:36:13Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/c1.4.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "KKS_LewdCrestX_v1.4.1.zip",
+                                            "size":  316795,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/download/c1.4.1/KKS_LewdCrestX_v1.4.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_LewdCrestX_v1.4.1.zip",
+                                            "size":  315715,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/download/c1.4.1/KK_LewdCrestX_v1.4.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.3",
+                         "Published":  "2024-07-11T21:25:31Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/v2.3",
+                         "Assets":  [
+                                        {
+                                            "name":  "KKS_GameplayMod_v2.3.zip",
+                                            "size":  15859,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/download/v2.3/KKS_GameplayMod_v2.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_GameplayMod_v2.3.zip",
+                                            "size":  16906,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/download/v2.3/KK_GameplayMod_v2.3.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "b1.0.2HS2",
+                         "Published":  "2024-06-02T15:16:36Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/b1.0.2HS2",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_Bulge_v1.0.2.zip",
+                                            "size":  9230,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/download/b1.0.2HS2/AI_Bulge_v1.0.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_Bulge_v1.0.2.zip",
+                                            "size":  9483,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/download/b1.0.2HS2/HS2_Bulge_v1.0.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_Bulge_v1.0.2.zip",
+                                            "size":  9942,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/download/b1.0.2HS2/KKS_Bulge_v1.0.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_Bulge_v1.0.2.zip",
+                                            "size":  8884,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/download/b1.0.2HS2/KK_Bulge_v1.0.2.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "p2.9",
+                         "Published":  "2024-02-20T19:28:04Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/p2.9",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "p2.8",
+                         "Published":  "2023-05-03T23:35:55Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/p2.8",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "msi2.1.2",
+                         "Published":  "2023-05-03T23:28:21Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/msi2.1.2",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "p2.7.1",
+                         "Published":  "2023-03-14T21:49:00Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/p2.7.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "d1.3",
+                         "Published":  "2023-03-14T00:03:00Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/d1.3",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "p2.7",
+                         "Published":  "2022-09-20T18:39:27Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/p2.7",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "c1.4",
+                         "Published":  "2022-09-20T18:45:07Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/c1.4",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "msi2.1.1",
+                         "Published":  "2022-08-08T12:44:02Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/msi2.1.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "msi2.1",
+                         "Published":  "2022-07-16T17:28:18Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/msi2.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "ms1.0.1",
+                         "Published":  "2022-05-28T20:08:23Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/ms1.0.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "p2.6",
+                         "Published":  "2022-02-19T10:18:44Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/p2.6",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "msi2.0",
+                         "Published":  "2022-01-22T17:41:21Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/msi2.0",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "msi1.0",
+                         "Published":  "2022-01-17T20:53:03Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/msi1.0",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.3.3",
+                         "Published":  "2022-01-13T16:08:33Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/v1.3.3",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.3.2",
+                         "Published":  "2022-01-10T21:00:44Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/v1.3.2",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "c1.3.1",
+                         "Published":  "2021-12-26T16:42:51Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/c1.3.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "c1.3",
+                         "Published":  "2021-12-17T03:00:11Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/c1.3",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "p2.5.5",
+                         "Published":  "2021-11-26T19:03:17Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/p2.5.5",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "p2.5.4",
+                         "Published":  "2021-11-07T13:34:56Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/p2.5.4",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "p2.5.3",
+                         "Published":  "2021-11-06T11:26:03Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/p2.5.3",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "o1.1.2",
+                         "Published":  "2021-10-15T15:14:04Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/o1.1.2",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.2",
+                         "Published":  "2021-10-15T13:57:50Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/v2.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "KKS_GameplayMod_v2.2.zip",
+                                            "size":  13191,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/download/v2.2/KKS_GameplayMod_v2.2.zip",
+                                            "digest":  "sha256:b73d712370a239d64687b49a24f13d4e32d2d9bdcfc30d29b98084f7c57abf3f"
+                                        },
+                                        {
+                                            "name":  "KK_GameplayMod_v2.2.zip",
+                                            "size":  16892,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/download/v2.2/KK_GameplayMod_v2.2.zip",
+                                            "digest":  "sha256:f99394b255f09360b0fbd291546658cc3cc20ed6667f562ffb2f5306844f8afa"
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "p2.5.2",
+                         "Published":  "2021-08-17T14:57:19Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/p2.5.2",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "d1.2",
+                         "Published":  "2021-08-17T14:48:23Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/d1.2",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "c1.2.1",
+                         "Published":  "2021-08-17T15:28:20Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/c1.2.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "c1.2",
+                         "Published":  "2021-05-27T16:59:19Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/c1.2",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.5.1",
+                         "Published":  "2021-04-23T04:48:06Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/v2.5.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.1.1",
+                         "Published":  "2021-04-21T19:30:44Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/v1.1.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "p2.5",
+                         "Published":  "2021-04-17T22:03:31Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/p2.5",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "c1.1",
+                         "Published":  "2021-04-17T22:05:59Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/c1.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "c1.0.2",
+                         "Published":  "2021-02-28T17:37:21Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/c1.0.2",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "p2.4",
+                         "Published":  "2021-02-18T16:56:49Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/p2.4",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "c1.0.1",
+                         "Published":  "2021-02-18T17:18:25Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/c1.0.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "c1.0",
+                         "Published":  "2021-02-11T10:54:30Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/c1.0",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "p2.3.1",
+                         "Published":  "2020-12-17T21:28:25Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/p2.3.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "b1.0.2",
+                         "Published":  "2020-12-17T21:26:12Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/b1.0.2",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "b1.0.1",
+                         "Published":  "2020-12-15T03:10:06Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/b1.0.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "b1.0",
+                         "Published":  "2020-12-13T20:16:25Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/b1.0",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "sco1.0",
+                         "Published":  "2020-12-06T06:39:09Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/sco1.0",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "p2.3",
+                         "Published":  "2020-11-25T02:17:30Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/p2.3",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.1.1",
+                         "Published":  "2020-10-22T17:52:28Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/v2.1.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "KoikatuGameplayMod_v2.1.1.zip",
+                                            "size":  17636,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/download/v2.1.1/KoikatuGameplayMod_v2.1.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "w1.1.1",
+                         "Published":  "2020-10-22T17:55:38Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/w1.1.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "p2.2",
+                         "Published":  "2020-10-22T18:06:39Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/p2.2",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "w1.1",
+                         "Published":  "2020-09-09T19:35:52Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/w1.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "m3.0",
+                         "Published":  "2020-09-09T19:34:10Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/m3.0",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.1",
+                         "Published":  "2020-09-06T02:39:22Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/v2.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "p2.1.2",
+                         "Published":  "2020-08-27T01:52:02Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/p2.1.2",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "p2.1.1",
+                         "Published":  "2020-08-24T02:16:21Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/p2.1.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "p2.1",
+                         "Published":  "2020-08-22T01:10:29Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/p2.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "w1.0",
+                         "Published":  "2020-07-26T17:06:37Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/w1.0",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "m2.0",
+                         "Published":  "2020-07-24T01:07:26Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/m2.0",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.0",
+                         "Published":  "2020-07-22T21:04:33Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/v2.0",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "p2.0",
+                         "Published":  "2020-07-16T20:55:48Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/p2.0",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "m1.0",
+                         "Published":  "2020-03-26T16:43:44Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/m1.0",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "p1.2",
+                         "Published":  "2020-02-18T20:42:50Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/p1.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_Pregnancy_v1.2.zip",
+                                            "size":  35644,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/download/p1.2/KK_Pregnancy_v1.2.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "o1.1.1",
+                         "Published":  "2019-12-21T04:31:58Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/o1.1.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "ms1.0",
+                         "Published":  "2019-12-16T23:29:11Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/ms1.0",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "o1.1",
+                         "Published":  "2019-11-28T03:06:57Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/o1.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "p1.1.2",
+                         "Published":  "2019-08-28T18:24:44Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/p1.1.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_Pregnancy.dll",
+                                            "size":  41472,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/download/p1.1.2/KK_Pregnancy.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "p1.1.1",
+                         "Published":  "2019-08-27T21:28:47Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/p1.1.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "p1.1",
+                         "Published":  "2019-07-21T13:58:02Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/p1.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_Pregnancy.dll",
+                                            "size":  41984,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/download/p1.1/KK_Pregnancy.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "p1.0",
+                         "Published":  "2019-07-05T20:40:20Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/p1.0",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "o1.0",
+                         "Published":  "2019-06-23T20:09:54Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/o1.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_OrthographicCamera.dll",
+                                            "size":  5632,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/download/o1.0/KK_OrthographicCamera.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.4.2",
+                         "Published":  "2019-06-16T01:06:02Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/v1.4.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_NightDarkener.dll",
+                                            "size":  7680,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/download/v1.4.2/KK_NightDarkener.dll",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KoikatuGameplayMod.dll",
+                                            "size":  25088,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/download/v1.4.2/KoikatuGameplayMod.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.4.1",
+                         "Published":  "2019-05-25T00:18:17Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/v1.4.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "KoikatuGameplayMod.dll",
+                                            "size":  25088,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/download/v1.4.1/KoikatuGameplayMod.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.4",
+                         "Published":  "2019-04-08T19:50:00Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/v1.4",
+                         "Assets":  [
+                                        {
+                                            "name":  "KoikatuGameplayMod.dll",
+                                            "size":  25600,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/download/v1.4/KoikatuGameplayMod.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "d1.1",
+                         "Published":  "2019-04-06T19:52:11Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/d1.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.3",
+                         "Published":  "2019-03-02T18:31:03Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/v1.3",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.2.1",
+                         "Published":  "2019-02-10T23:15:42Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/v1.2.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_NightDarkener.dll",
+                                            "size":  7168,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/download/v1.2.1/KK_NightDarkener.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.2",
+                         "Published":  "2018-12-25T20:53:52Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/v1.2",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.1",
+                         "Published":  "2018-10-12T21:12:10Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/v1.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "KoikatuGameplayMod.dll",
+                                            "size":  15360,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/download/v1.1/KoikatuGameplayMod.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.0",
+                         "Published":  "2018-06-15T22:39:47Z",
+                         "Url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/tag/v1.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "Koikatu-Gameplay-Mod_v1.0.zip",
+                                            "size":  21631,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/KoikatuGameplayMods/releases/download/v1.0/Koikatu-Gameplay-Mod_v1.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     }
+                 ]
+}

@@ -1,0 +1,350 @@
+﻿{
+    "Repo":  "ManlyMarco/KK_SkinEffects",
+    "FetchedUtc":  "2026-12-08T19:40:31.3954166Z",
+    "Complete":  true,
+    "Releases":  [
+                     {
+                         "Tag":  "v3.0.2",
+                         "Published":  "2025-06-28T22:53:32Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/tag/v3.0.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "KKS_SkinEffects_v3.0.2.zip",
+                                            "size":  4982355,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/download/v3.0.2/KKS_SkinEffects_v3.0.2.zip",
+                                            "digest":  "sha256:b154027d956c164c34982ad3cdfcc0e37ebd6ad07e673451824ee4ab524b4a4e"
+                                        },
+                                        {
+                                            "name":  "KK_SkinEffects_v3.0.2.zip",
+                                            "size":  4982567,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/download/v3.0.2/KK_SkinEffects_v3.0.2.zip",
+                                            "digest":  "sha256:512c5856b21cdd5ad145821adf42efdacd2744d39b35f0bd9315f4c2f242a85b"
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v3.0.1",
+                         "Published":  "2025-01-21T20:32:05Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/tag/v3.0.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "KKS_SkinEffects_v3.0.1.zip",
+                                            "size":  4982302,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/download/v3.0.1/KKS_SkinEffects_v3.0.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_SkinEffects_v3.0.1.zip",
+                                            "size":  4982522,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/download/v3.0.1/KK_SkinEffects_v3.0.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v3.0",
+                         "Published":  "2025-01-18T23:46:59Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/tag/v3.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KKS_SkinEffects_v3.0.zip",
+                                            "size":  4982308,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/download/v3.0/KKS_SkinEffects_v3.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_SkinEffects_v3.0.zip",
+                                            "size":  4982517,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/download/v3.0/KK_SkinEffects_v3.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.1.4",
+                         "Published":  "2024-03-10T17:56:06Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/tag/v2.1.4",
+                         "Assets":  [
+                                        {
+                                            "name":  "KKS_SkinEffects_v2.1.4.zip",
+                                            "size":  4982749,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/download/v2.1.4/KKS_SkinEffects_v2.1.4.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_SkinEffects_v2.1.4.zip",
+                                            "size":  4982908,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/download/v2.1.4/KK_SkinEffects_v2.1.4.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.1.3",
+                         "Published":  "2024-02-20T19:37:19Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/tag/v2.1.3",
+                         "Assets":  [
+                                        {
+                                            "name":  "KKS_SkinEffects_v2.1.3.zip",
+                                            "size":  4982726,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/download/v2.1.3/KKS_SkinEffects_v2.1.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_SkinEffects_v2.1.3.zip",
+                                            "size":  4982866,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/download/v2.1.3/KK_SkinEffects_v2.1.3.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.1.2",
+                         "Published":  "2023-03-10T12:14:44Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/tag/v2.1.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "KKS_SkinEffects_v2.1.2.zip",
+                                            "size":  4982693,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/download/v2.1.2/KKS_SkinEffects_v2.1.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_SkinEffects_v2.1.2.zip",
+                                            "size":  4982858,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/download/v2.1.2/KK_SkinEffects_v2.1.2.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.1.1",
+                         "Published":  "2022-09-27T20:58:06Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/tag/v2.1.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.1",
+                         "Published":  "2022-09-27T09:17:34Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/tag/v2.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.0.1",
+                         "Published":  "2021-10-13T22:59:45Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/tag/v2.0.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "KKS_SkinEffects_v2.0.1.zip",
+                                            "size":  2352507,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/download/v2.0.1/KKS_SkinEffects_v2.0.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_SkinEffects_v2.0.1.zip",
+                                            "size":  2352566,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/download/v2.0.1/KK_SkinEffects_v2.0.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.9",
+                         "Published":  "2021-04-25T11:48:04Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/tag/v1.9",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_SkinEffects_v1.9.zip",
+                                            "size":  2353001,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/download/v1.9/KK_SkinEffects_v1.9.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.8.1",
+                         "Published":  "2021-04-17T22:22:33Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/tag/v1.8.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.8",
+                         "Published":  "2020-12-17T21:01:11Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/tag/v1.8",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.7.2",
+                         "Published":  "2020-04-19T00:13:57Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/tag/v1.7.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_SkinEffects_v1.7.2.zip",
+                                            "size":  2230904,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/download/v1.7.2/KK_SkinEffects_v1.7.2.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.7.1",
+                         "Published":  "2019-11-30T03:51:33Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/tag/v1.7.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_SkinEffects_v1.7.1.zip",
+                                            "size":  2230660,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/download/v1.7.1/KK_SkinEffects_v1.7.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.7",
+                         "Published":  "2019-11-18T01:57:42Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/tag/v1.7",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_SkinEffects.dll",
+                                            "size":  3063808,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/download/v1.7/KK_SkinEffects.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.6.3",
+                         "Published":  "2019-08-28T19:01:19Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/tag/v1.6.3",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_SkinEffects.dll",
+                                            "size":  3063296,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/download/v1.6.3/KK_SkinEffects.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.6.2",
+                         "Published":  "2019-08-12T12:39:20Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/tag/v1.6.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_SkinEffects.dll",
+                                            "size":  3065344,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/download/v1.6.2/KK_SkinEffects.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.6.1",
+                         "Published":  "2019-07-13T21:39:38Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/tag/v1.6.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_SkinEffects.dll",
+                                            "size":  3064832,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/download/v1.6.1/KK_SkinEffects.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.6",
+                         "Published":  "2019-07-12T21:55:35Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/tag/v1.6",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_SkinEffects.dll",
+                                            "size":  3055104,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/download/v1.6/KK_SkinEffects.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.5.2",
+                         "Published":  "2019-06-16T00:58:38Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/tag/v1.5.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_SkinEffects.dll",
+                                            "size":  3049472,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/download/v1.5.2/KK_SkinEffects.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.5.1",
+                         "Published":  "2019-05-25T00:36:36Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/tag/v1.5.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_SkinEffects.dll",
+                                            "size":  3049472,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/download/v1.5.1/KK_SkinEffects.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.5",
+                         "Published":  "2019-05-16T00:39:42Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/tag/v1.5",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.4",
+                         "Published":  "2019-04-25T17:56:03Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/tag/v1.4",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.3",
+                         "Published":  "2019-03-31T16:00:36Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/tag/v1.3",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.2",
+                         "Published":  "2019-02-21T18:11:04Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/tag/v1.2",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.1",
+                         "Published":  "2019-02-14T22:11:34Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/tag/v1.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.0",
+                         "Published":  "2019-01-09T17:42:44Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_SkinEffects/releases/tag/v1.0",
+                         "Assets":  [
+
+                                    ]
+                     }
+                 ]
+}

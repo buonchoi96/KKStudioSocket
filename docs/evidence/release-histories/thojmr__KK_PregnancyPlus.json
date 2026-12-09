@@ -1,0 +1,1284 @@
+﻿{
+    "Repo":  "thojmr/KK_PregnancyPlus",
+    "FetchedUtc":  "2026-12-08T19:40:37.5916620Z",
+    "Complete":  true,
+    "Releases":  [
+                     {
+                         "Tag":  "7.9",
+                         "Published":  "2024-12-29T22:15:39Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/7.9",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v7.9.zip",
+                                            "size":  243166,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/7.9/AI_PregnancyPlus.v7.9.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v7.9.zip",
+                                            "size":  244704,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/7.9/HS2_PregnancyPlus.v7.9.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v7.9.zip",
+                                            "size":  243680,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/7.9/KKS_PregnancyPlus.v7.9.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "7.8",
+                         "Published":  "2022-08-13T23:59:58Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/7.8",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v7.8.zip",
+                                            "size":  243166,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/7.8/AI_PregnancyPlus.v7.8.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v7.8.zip",
+                                            "size":  244704,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/7.8/HS2_PregnancyPlus.v7.8.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v7.8.zip",
+                                            "size":  243680,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/7.8/KKS_PregnancyPlus.v7.8.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "6.3.3",
+                         "Published":  "2022-08-13T23:42:20Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/6.3.3",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_PregnancyPlus.v6.3.3.zip",
+                                            "size":  212446,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.3.3/KK_PregnancyPlus.v6.3.3.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "7.7",
+                         "Published":  "2022-08-07T20:09:19Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/7.7",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v7.7.zip",
+                                            "size":  243166,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/7.7/AI_PregnancyPlus.v7.7.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v7.7.zip",
+                                            "size":  244704,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/7.7/HS2_PregnancyPlus.v7.7.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v7.7.zip",
+                                            "size":  243680,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/7.7/KKS_PregnancyPlus.v7.7.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "7.6",
+                         "Published":  "2022-06-06T16:58:02Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/7.6",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v7.6.zip",
+                                            "size":  243166,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/7.6/AI_PregnancyPlus.v7.6.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v7.6.zip",
+                                            "size":  244704,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/7.6/HS2_PregnancyPlus.v7.6.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v7.6.zip",
+                                            "size":  243680,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/7.6/KKS_PregnancyPlus.v7.6.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "7.5",
+                         "Published":  "2022-06-02T03:48:29Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/7.5",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v7.5.zip",
+                                            "size":  242654,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/7.5/AI_PregnancyPlus.v7.5.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v7.5.zip",
+                                            "size":  244704,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/7.5/HS2_PregnancyPlus.v7.5.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v7.5.zip",
+                                            "size":  243680,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/7.5/KKS_PregnancyPlus.v7.5.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "7.4",
+                         "Published":  "2022-05-22T19:07:58Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/7.4",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v7.4.zip",
+                                            "size":  241630,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/7.4/AI_PregnancyPlus.v7.4.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v7.4.zip",
+                                            "size":  243680,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/7.4/HS2_PregnancyPlus.v7.4.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v7.4.zip",
+                                            "size":  242144,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/7.4/KKS_PregnancyPlus.v7.4.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "6.3.2",
+                         "Published":  "2022-05-22T18:56:48Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/6.3.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_PregnancyPlus.v6.3.2.zip",
+                                            "size":  206814,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.3.2/KK_PregnancyPlus.v6.3.2.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "6.3.1",
+                         "Published":  "2022-05-11T20:57:51Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/6.3.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_PregnancyPlus.v6.3.1.zip",
+                                            "size":  206814,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.3.1/KK_PregnancyPlus.v6.3.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "7.3",
+                         "Published":  "2022-05-09T17:34:48Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/7.3",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v7.3.zip",
+                                            "size":  240094,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/7.3/AI_PregnancyPlus.v7.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v7.3.zip",
+                                            "size":  242656,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/7.3/HS2_PregnancyPlus.v7.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v7.3.zip",
+                                            "size":  240608,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/7.3/KKS_PregnancyPlus.v7.3.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "7.2",
+                         "Published":  "2022-05-08T18:51:22Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/7.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v7.2.zip",
+                                            "size":  239070,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/7.2/AI_PregnancyPlus.v7.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v7.2.zip",
+                                            "size":  241632,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/7.2/HS2_PregnancyPlus.v7.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v7.2.zip",
+                                            "size":  239584,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/7.2/KKS_PregnancyPlus.v7.2.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "7.1",
+                         "Published":  "2022-05-08T01:35:55Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/7.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v7.1.zip",
+                                            "size":  239070,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/7.1/AI_PregnancyPlus.v7.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v7.1.zip",
+                                            "size":  241632,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/7.1/HS2_PregnancyPlus.v7.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v7.1.zip",
+                                            "size":  239584,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/7.1/KKS_PregnancyPlus.v7.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "7.0",
+                         "Published":  "2022-05-07T16:03:18Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/7.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v7.0.zip",
+                                            "size":  238046,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/7.0/AI_PregnancyPlus.v7.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v7.0.zip",
+                                            "size":  240096,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/7.0/HS2_PregnancyPlus.v7.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v7.0.zip",
+                                            "size":  238560,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/7.0/KKS_PregnancyPlus.v7.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "6.13",
+                         "Published":  "2022-05-06T18:12:38Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/6.13",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v6.13.zip",
+                                            "size":  237022,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.13/AI_PregnancyPlus.v6.13.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v6.13.zip",
+                                            "size":  240096,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.13/HS2_PregnancyPlus.v6.13.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v6.13.zip",
+                                            "size":  238048,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.13/KKS_PregnancyPlus.v6.13.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "6.12",
+                         "Published":  "2022-05-05T02:48:32Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/6.12",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v6.12.zip",
+                                            "size":  235486,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.12/AI_PregnancyPlus.v6.12.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v6.12.zip",
+                                            "size":  238560,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.12/HS2_PregnancyPlus.v6.12.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v6.12.zip",
+                                            "size":  236512,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.12/KKS_PregnancyPlus.v6.12.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "6.11",
+                         "Published":  "2022-05-03T19:57:36Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/6.11",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v6.11.zip",
+                                            "size":  234974,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.11/AI_PregnancyPlus.v6.11.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v6.11.zip",
+                                            "size":  237536,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.11/HS2_PregnancyPlus.v6.11.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v6.11.zip",
+                                            "size":  236000,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.11/KKS_PregnancyPlus.v6.11.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "6.10",
+                         "Published":  "2022-05-01T03:58:15Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/6.10",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v6.10.zip",
+                                            "size":  232414,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.10/AI_PregnancyPlus.v6.10.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v6.10.zip",
+                                            "size":  234976,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.10/HS2_PregnancyPlus.v6.10.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v6.10.zip",
+                                            "size":  232928,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.10/KKS_PregnancyPlus.v6.10.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "6.9",
+                         "Published":  "2022-04-30T01:42:07Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/6.9",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v6.9.zip",
+                                            "size":  232414,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.9/AI_PregnancyPlus.v6.9.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v6.9.zip",
+                                            "size":  234976,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.9/HS2_PregnancyPlus.v6.9.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v6.9.zip",
+                                            "size":  232928,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.9/KKS_PregnancyPlus.v6.9.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "6.8",
+                         "Published":  "2022-04-28T17:01:19Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/6.8",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v6.8.zip",
+                                            "size":  233438,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.8/AI_PregnancyPlus.v6.8.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v6.8.zip",
+                                            "size":  236000,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.8/HS2_PregnancyPlus.v6.8.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v6.8.zip",
+                                            "size":  233952,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.8/KKS_PregnancyPlus.v6.8.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "6.7",
+                         "Published":  "2022-04-23T23:11:25Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/6.7",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v6.7.zip",
+                                            "size":  233438,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.7/AI_PregnancyPlus.v6.7.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v6.7.zip",
+                                            "size":  235488,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.7/HS2_PregnancyPlus.v6.7.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v6.7.zip",
+                                            "size":  233952,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.7/KKS_PregnancyPlus.v6.7.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "6.6",
+                         "Published":  "2022-04-19T22:26:53Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/6.6",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v6.6.zip",
+                                            "size":  231902,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.6/AI_PregnancyPlus.v6.6.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v6.6.zip",
+                                            "size":  234464,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.6/HS2_PregnancyPlus.v6.6.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v6.6.zip",
+                                            "size":  232416,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.6/KKS_PregnancyPlus.v6.6.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "6.5",
+                         "Published":  "2022-04-13T18:12:15Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/6.5",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v6.5.zip",
+                                            "size":  224734,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.5/AI_PregnancyPlus.v6.5.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v6.5.zip",
+                                            "size":  227296,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.5/HS2_PregnancyPlus.v6.5.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v6.5.zip",
+                                            "size":  225248,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.5/KKS_PregnancyPlus.v6.5.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "6.4",
+                         "Published":  "2022-04-11T01:12:05Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/6.4",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v6.4.zip",
+                                            "size":  224222,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.4/AI_PregnancyPlus.v6.4.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v6.4.zip",
+                                            "size":  226784,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.4/HS2_PregnancyPlus.v6.4.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v6.4.zip",
+                                            "size":  224736,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.4/KKS_PregnancyPlus.v6.4.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "6.3",
+                         "Published":  "2022-02-19T18:44:15Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/6.3",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v6.3.zip",
+                                            "size":  217054,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.3/AI_PregnancyPlus.v6.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v6.3.zip",
+                                            "size":  219616,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.3/HS2_PregnancyPlus.v6.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v6.3.zip",
+                                            "size":  217568,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.3/KKS_PregnancyPlus.v6.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PregnancyPlus.v6.3.zip",
+                                            "size":  205278,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.3/KK_PregnancyPlus.v6.3.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "6.2",
+                         "Published":  "2022-01-30T21:28:07Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/6.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v6.2.zip",
+                                            "size":  207326,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.2/AI_PregnancyPlus.v6.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v6.2.zip",
+                                            "size":  209888,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.2/HS2_PregnancyPlus.v6.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v6.2.zip",
+                                            "size":  207840,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.2/KKS_PregnancyPlus.v6.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PregnancyPlus.v6.2.zip",
+                                            "size":  205278,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.2/KK_PregnancyPlus.v6.2.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "6.1",
+                         "Published":  "2022-01-27T21:42:44Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/6.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v6.1.zip",
+                                            "size":  204766,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.1/AI_PregnancyPlus.v6.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v6.1.zip",
+                                            "size":  206816,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.1/HS2_PregnancyPlus.v6.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v6.1.zip",
+                                            "size":  205280,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.1/KKS_PregnancyPlus.v6.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PregnancyPlus.v6.1.zip",
+                                            "size":  202206,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/6.1/KK_PregnancyPlus.v6.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "5.5",
+                         "Published":  "2021-12-20T22:31:52Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/5.5",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v5.5.zip",
+                                            "size":  180190,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/5.5/AI_PregnancyPlus.v5.5.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v5.5.zip",
+                                            "size":  182752,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/5.5/HS2_PregnancyPlus.v5.5.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v5.5.zip",
+                                            "size":  181728,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/5.5/KKS_PregnancyPlus.v5.5.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PregnancyPlus.v5.5.zip",
+                                            "size":  178654,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/5.5/KK_PregnancyPlus.v5.5.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "5.4",
+                         "Published":  "2021-11-13T02:08:10Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/5.4",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v5.4.zip",
+                                            "size":  179678,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/5.4/AI_PregnancyPlus.v5.4.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v5.4.zip",
+                                            "size":  182240,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/5.4/HS2_PregnancyPlus.v5.4.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v5.4.zip",
+                                            "size":  180704,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/5.4/KKS_PregnancyPlus.v5.4.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PregnancyPlus.v5.4.zip",
+                                            "size":  178142,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/5.4/KK_PregnancyPlus.v5.4.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "5.3",
+                         "Published":  "2021-11-07T19:52:21Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/5.3",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v5.3.zip",
+                                            "size":  178142,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/5.3/AI_PregnancyPlus.v5.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v5.3.zip",
+                                            "size":  180704,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/5.3/HS2_PregnancyPlus.v5.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v5.3.zip",
+                                            "size":  179168,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/5.3/KKS_PregnancyPlus.v5.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PregnancyPlus.v5.3.zip",
+                                            "size":  176606,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/5.3/KK_PregnancyPlus.v5.3.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "5.2",
+                         "Published":  "2021-10-23T03:12:30Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/5.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v5.2.zip",
+                                            "size":  178142,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/5.2/AI_PregnancyPlus.v5.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v5.2.zip",
+                                            "size":  180704,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/5.2/HS2_PregnancyPlus.v5.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v5.2.zip",
+                                            "size":  179168,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/5.2/KKS_PregnancyPlus.v5.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PregnancyPlus.v5.2.zip",
+                                            "size":  176606,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/5.2/KK_PregnancyPlus.v5.2.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "4.15",
+                         "Published":  "2021-09-21T19:18:23Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/4.15",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v4.15.zip",
+                                            "size":  177118,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.15/AI_PregnancyPlus.v4.15.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v4.15.zip",
+                                            "size":  180192,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.15/HS2_PregnancyPlus.v4.15.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v4.15.zip",
+                                            "size":  178144,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.15/KKS_PregnancyPlus.v4.15.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PregnancyPlus.v4.15.zip",
+                                            "size":  175070,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.15/KK_PregnancyPlus.v4.15.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "4.14",
+                         "Published":  "2021-09-16T20:37:32Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/4.14",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v4.14.zip",
+                                            "size":  176094,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.14/AI_PregnancyPlus.v4.14.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v4.14.zip",
+                                            "size":  178656,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.14/HS2_PregnancyPlus.v4.14.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v4.14.zip",
+                                            "size":  176608,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.14/KKS_PregnancyPlus.v4.14.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PregnancyPlus.v4.14.zip",
+                                            "size":  175070,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.14/KK_PregnancyPlus.v4.14.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "4.13",
+                         "Published":  "2021-09-03T15:36:29Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/4.13",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v4.13.zip",
+                                            "size":  173534,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.13/AI_PregnancyPlus.v4.13.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v4.13.zip",
+                                            "size":  176608,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.13/HS2_PregnancyPlus.v4.13.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v4.13.zip",
+                                            "size":  174048,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.13/KKS_PregnancyPlus.v4.13.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PregnancyPlus.v4.13.zip",
+                                            "size":  173022,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.13/KK_PregnancyPlus.v4.13.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "4.12",
+                         "Published":  "2021-09-01T22:13:12Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/4.12",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v4.12.zip",
+                                            "size":  173534,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.12/AI_PregnancyPlus.v4.12.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v4.12.zip",
+                                            "size":  176096,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.12/HS2_PregnancyPlus.v4.12.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v4.12.zip",
+                                            "size":  174048,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.12/KKS_PregnancyPlus.v4.12.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PregnancyPlus.v4.12.zip",
+                                            "size":  172510,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.12/KK_PregnancyPlus.v4.12.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "4.11",
+                         "Published":  "2021-09-01T00:16:31Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/4.11",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v4.11.zip",
+                                            "size":  173022,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.11/AI_PregnancyPlus.v4.11.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v4.11.zip",
+                                            "size":  176096,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.11/HS2_PregnancyPlus.v4.11.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v4.11.zip",
+                                            "size":  173536,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.11/KKS_PregnancyPlus.v4.11.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PregnancyPlus.v4.11.zip",
+                                            "size":  171998,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.11/KK_PregnancyPlus.v4.11.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "4.10",
+                         "Published":  "2021-08-29T15:30:33Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/4.10",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v4.10.zip",
+                                            "size":  173022,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.10/AI_PregnancyPlus.v4.10.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v4.10.zip",
+                                            "size":  176096,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.10/HS2_PregnancyPlus.v4.10.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v4.10.zip",
+                                            "size":  173536,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.10/KKS_PregnancyPlus.v4.10.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PregnancyPlus.v4.10.zip",
+                                            "size":  171998,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.10/KK_PregnancyPlus.v4.10.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "4.9",
+                         "Published":  "2021-08-29T02:22:46Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/4.9",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v4.9.zip",
+                                            "size":  173022,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.9/AI_PregnancyPlus.v4.9.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v4.9.zip",
+                                            "size":  176096,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.9/HS2_PregnancyPlus.v4.9.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v4.9.zip",
+                                            "size":  173024,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.9/KKS_PregnancyPlus.v4.9.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PregnancyPlus.v4.9.zip",
+                                            "size":  171998,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.9/KK_PregnancyPlus.v4.9.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "4.8",
+                         "Published":  "2021-08-25T02:25:03Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/4.8",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v4.8.zip",
+                                            "size":  172510,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.8/AI_PregnancyPlus.v4.8.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v4.8.zip",
+                                            "size":  175584,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.8/HS2_PregnancyPlus.v4.8.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v4.8.zip",
+                                            "size":  172512,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.8/KKS_PregnancyPlus.v4.8.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PregnancyPlus.v4.8.zip",
+                                            "size":  171998,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.8/KK_PregnancyPlus.v4.8.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "4.7",
+                         "Published":  "2021-08-07T04:39:25Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/4.7",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v4.7.zip",
+                                            "size":  171998,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.7/AI_PregnancyPlus.v4.7.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v4.7.zip",
+                                            "size":  174560,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.7/HS2_PregnancyPlus.v4.7.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v4.7.zip",
+                                            "size":  172000,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.7/KKS_PregnancyPlus.v4.7.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PregnancyPlus.v4.7.zip",
+                                            "size":  170974,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.7/KK_PregnancyPlus.v4.7.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "4.6",
+                         "Published":  "2021-08-03T20:44:25Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/4.6",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v4.6.zip",
+                                            "size":  171486,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.6/AI_PregnancyPlus.v4.6.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v4.6.zip",
+                                            "size":  174048,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.6/HS2_PregnancyPlus.v4.6.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v4.6.zip",
+                                            "size":  170976,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.6/KKS_PregnancyPlus.v4.6.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PregnancyPlus.v4.6.zip",
+                                            "size":  170462,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.6/KK_PregnancyPlus.v4.6.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "4.5",
+                         "Published":  "2021-07-31T20:43:32Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/4.5",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v4.5.zip",
+                                            "size":  170462,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.5/AI_PregnancyPlus.v4.5.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v4.5.zip",
+                                            "size":  173536,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.5/HS2_PregnancyPlus.v4.5.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v4.5.zip",
+                                            "size":  170464,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.5/KKS_PregnancyPlus.v4.5.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PregnancyPlus.v4.5.zip",
+                                            "size":  169950,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.5/KK_PregnancyPlus.v4.5.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "4.4",
+                         "Published":  "2021-07-27T21:55:19Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/4.4",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v4.4.zip",
+                                            "size":  169438,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.4/AI_PregnancyPlus.v4.4.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v4.4.zip",
+                                            "size":  172512,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.4/HS2_PregnancyPlus.v4.4.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v4.4.zip",
+                                            "size":  169440,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.4/KKS_PregnancyPlus.v4.4.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PregnancyPlus.v4.4.zip",
+                                            "size":  168414,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.4/KK_PregnancyPlus.v4.4.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "4.3",
+                         "Published":  "2021-07-25T16:57:23Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/4.3",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v4.3.zip",
+                                            "size":  168414,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.3/AI_PregnancyPlus.v4.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v4.3.zip",
+                                            "size":  170976,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.3/HS2_PregnancyPlus.v4.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v4.3.zip",
+                                            "size":  168416,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.3/KKS_PregnancyPlus.v4.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PregnancyPlus.v4.3.zip",
+                                            "size":  167390,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.3/KK_PregnancyPlus.v4.3.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "4.2",
+                         "Published":  "2021-07-23T16:15:57Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/4.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v4.2.zip",
+                                            "size":  168414,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.2/AI_PregnancyPlus.v4.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v4.2.zip",
+                                            "size":  169952,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.2/HS2_PregnancyPlus.v4.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v4.2.zip",
+                                            "size":  168416,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.2/KKS_PregnancyPlus.v4.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PregnancyPlus.v4.2.zip",
+                                            "size":  167390,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.2/KK_PregnancyPlus.v4.2.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "4.1",
+                         "Published":  "2021-07-23T00:44:30Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/4.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v4.1.zip",
+                                            "size":  168414,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.1/AI_PregnancyPlus.v4.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v4.1.zip",
+                                            "size":  169952,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.1/HS2_PregnancyPlus.v4.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v4.1.zip",
+                                            "size":  168416,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.1/KKS_PregnancyPlus.v4.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PregnancyPlus.v4.1.zip",
+                                            "size":  167390,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.1/KK_PregnancyPlus.v4.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "4.0",
+                         "Published":  "2021-07-22T16:12:05Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/4.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v4.0.zip",
+                                            "size":  165854,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.0/AI_PregnancyPlus.v4.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v4.0.zip",
+                                            "size":  169440,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.0/HS2_PregnancyPlus.v4.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_PregnancyPlus.v4.0.zip",
+                                            "size":  165856,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.0/KKS_PregnancyPlus.v4.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PregnancyPlus.v4.0.zip",
+                                            "size":  165342,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/4.0/KK_PregnancyPlus.v4.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "2.3",
+                         "Published":  "2021-05-05T01:59:12Z",
+                         "Url":  "https://github.com/thojmr/PregnancyPlus/releases/tag/2.3",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_PregnancyPlus.v2.3.zip",
+                                            "size":  132574,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/2.3/AI_PregnancyPlus.v2.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_PregnancyPlus.v2.3.zip",
+                                            "size":  132064,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/2.3/HS2_PregnancyPlus.v2.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PregnancyPlus.v2.3.zip",
+                                            "size":  132062,
+                                            "browser_download_url":  "https://github.com/thojmr/PregnancyPlus/releases/download/2.3/KK_PregnancyPlus.v2.3.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     }
+                 ]
+}

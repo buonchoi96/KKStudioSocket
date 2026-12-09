@@ -1,0 +1,4 @@
+{"test": "constraint_disabled_scene_persistence", "status": "PASS", "advanced": {"row": 0, "parentId": 0, "objectId": 12, "name": "NC_Persist", "mirror": false, "factor": 2.0, "damping": 0.0, "axes": [true, false, true]}}
+{"test": "constraint_reloaded_driver", "status": "PASS"}
+{"test": "constraint_active_scene_persistence", "status": "PASS", "advanced": {"row": 0, "parentId": 0, "objectId": 12, "name": "NC_Persist", "mirror": false, "factor": 2.0, "damping": 0.0, "axes": [true, false, true]}}
+{"test": "constraint_persistence_cleanup", "status": "PASS"}

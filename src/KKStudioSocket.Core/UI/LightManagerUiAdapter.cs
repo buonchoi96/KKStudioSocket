@@ -1,0 +1,122 @@
+using System;
+using System.Linq;
+using System.Reflection;
+using System.Globalization;
+using BepInEx;
+using BepInEx.Bootstrap;
+using UnityEngine;
+using UnityEngine.UI;
+using Studio;
+using KKStudioSocket.Models.Requests;
+
+namespace KKStudioSocket.UI
+{
+    // Native spot-light panel; use exact live scene identities.
+    internal sealed class LightManagerUiAdapter : IUiAdapter
+    {
+        private const string Guid="keelhauled.lightmanager";
+        private const BindingFlags I=BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;
+        public string Id {get{return "lightManager";}}
+        private static BaseUnityPlugin Plugin()
+        {
+            PluginInfo p;
+            if(!Chainloader.PluginInfos.TryGetValue(Guid,out p)||p.Instance==null)
+                throw new UiCommandException("plugin_not_loaded","Light Manager unavailable");
+            if(p.Instance.GetType().FullName!="LightManager.Koikatu.LightManagerPlugin"||p.Metadata.Version.ToString()!="1.0.2.1")
+                throw new UiCommandException("unsupported_version","Expected Light Manager 1.0.2.1");
+            if(!p.Instance.enabled)throw new UiCommandException("plugin_disabled","Plugin disabled");
+            return p.Instance;
+        }
+        private static object Field(object o,string n)
+        {
+            var f=o.GetType().GetField(n,I);
+            if(f==null)throw new UiCommandException("unsupported_layout","Missing native field "+n);
+            return f.GetValue(o);
+        }
+        private static object Manager(BaseUnityPlugin p)
+        {
+            var t=p.GetType().Assembly.GetType("LightManager.Koikatu.LightManager");
+            var m=t==null?null:p.gameObject.GetComponent(t) as Behaviour;
+            if(m==null||!m.isActiveAndEnabled||Field(m,"mainPanel")==null||Field(m,"speedField")==null||Field(m,"targetText")==null)
+                throw new UiCommandException("plugin_not_ready","Native light manager panel unavailable");
+            return m;
+        }
+        private static Component Tracker(BaseUnityPlugin p,OCILight l)
+        {
+            var type=p.GetType().Assembly.GetType("LightManager.Core.TrackTransform");
+            if(type==null)throw new UiCommandException("unsupported_layout","Native tracker type unavailable");
+            return l.light.gameObject.GetComponent(type);
+        }
+        private static object Read(BaseUnityPlugin p,object m,OCILight l)
+        {
+            var tr=Tracker(p,l);
+            return new{objectId=l.objectInfo.dicKey,kind=l.lightType.ToString(),selected=Studio.Studio.Instance.treeNodeCtrl.selectObjectCtrl.Contains(l),
+                panelVisible=((Image)Field(m,"mainPanel")).gameObject.activeInHierarchy,targetText=((Text)Field(m,"targetText")).text,
+                speedText=((InputField)Field(m,"speedField")).text,tracking=tr!=null,targetId=tr==null?(int?)null:(int)Field(tr,"targetKey"),
+                targetAlive=tr!=null&&(Transform)Field(tr,"target")!=null,rotationSpeed=tr==null?(float?)null:(float)Field(tr,"rotationSpeed")};
+        }
+        private static void Apply(object m)
+        {
+            var method=m.GetType().GetMethod("SetTargetsForSelected",I,null,new[]{typeof(Text)},null);
+            if(method==null)throw new UiCommandException("unsupported_layout","Native Apply method missing");
+            method.Invoke(m,new[]{Field(m,"targetText")});
+        }
+        private static float Speed(UiCommand cmd)
+        {
+            if(!cmd.number.HasValue||double.IsNaN(cmd.number.Value)||double.IsInfinity(cmd.number.Value)||cmd.number.Value<0||cmd.number.Value>30)
+                throw new UiCommandException("invalid_value","Rotation speed 0..30 required");
+            return (float)cmd.number.Value;
+        }
+        public object Describe()
+        {
+            try{Manager(Plugin());return new{id=Id,guid=Guid,available=true,actions=new[]{"state","select","read","setSpeed","applyTarget","clearTarget"}};}
+            catch(UiCommandException e){return new{id=Id,guid=Guid,available=false,code=e.Code};}
+        }
+        public object Execute(UiCommand cmd)
+        {
+            var p=Plugin();var m=Manager(p);var studio=Studio.Studio.Instance;var tree=studio.treeNodeCtrl;
+            if(cmd.action=="state")return new{panelVisible=((Image)Field(m,"mainPanel")).gameObject.activeInHierarchy,
+                targetText=((Text)Field(m,"targetText")).text,speedText=((InputField)Field(m,"speedField")).text,
+                selectedIds=tree.selectObjectCtrl.Select(o=>o.objectInfo.dicKey).ToArray()};
+            var l=NativeLightingUiAdapter.Find(cmd.objectId);
+            if(cmd.action=="read")return Read(p,m,l);
+            if(l.lightType!=LightType.Spot)throw new UiCommandException("unsupported_object","Light Manager requires a spot light");
+            if(cmd.action=="select"){NativeLightingUiAdapter.Select(l);NativeLightingUiAdapter.OpenManipulate();return Read(p,m,l);}
+            var selected=tree.selectObjectCtrl;
+            if(cmd.action=="applyTarget")
+            {
+                ObjectCtrlInfo o;
+                if(!cmd.parentId.HasValue||!studio.dicObjectCtrl.TryGetValue(cmd.parentId.Value,out o)||!(o is OCIChar))
+                    throw new UiCommandException("object_not_found","Expected existing native target object");
+                if(selected.Length!=2||!selected.Contains(l)||!selected.Contains(o))
+                    throw new UiCommandException("selection_mismatch","Select exactly the requested spot light and target first");
+                var target=(OCIChar)o;
+                if(target.charInfo==null||target.charInfo.objBody==null)
+                    throw new UiCommandException("selection_not_ready","Target transform unavailable");
+                if(cmd.number.HasValue)((InputField)Field(m,"speedField")).text=Speed(cmd).ToString(CultureInfo.CurrentCulture);
+                Apply(m);
+                var tr=Tracker(p,l);
+                if(tr==null||(int)Field(tr,"targetKey")!=cmd.parentId.Value||(Transform)Field(tr,"target")!=target.charInfo.objBody.transform)
+                    throw new UiCommandException("unexpected_readback","Native tracker mismatch");
+                return Read(p,m,l);
+            }
+            if(selected.Length!=1||selected[0]!=l)throw new UiCommandException("selection_mismatch","Select exact spot light first");
+            if(cmd.action=="clearTarget")
+            {
+                Apply(m);
+                if(Tracker(p,l)!=null)throw new UiCommandException("unexpected_readback","Native tracker remains");
+            }
+            else if(cmd.action=="setSpeed")
+            {
+                var tr=Tracker(p,l);
+                if(tr==null)throw new UiCommandException("control_disabled","Spot light has no native tracker");
+                var n=Speed(cmd);var field=(InputField)Field(m,"speedField");
+                field.text=n.ToString(CultureInfo.CurrentCulture);field.onEndEdit.Invoke(field.text);
+                if(Math.Abs((float)Field(tr,"rotationSpeed")-n)>.0001)
+                    throw new UiCommandException("unexpected_readback","Native tracker speed mismatch");
+            }
+            else throw new UiCommandException("unknown_action","Unknown native light manager action");
+            return Read(p,m,l);
+        }
+    }
+}

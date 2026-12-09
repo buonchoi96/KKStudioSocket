@@ -1,0 +1,11 @@
+{"test": "native_editor_state", "status": "PASS", "curve": [{"time": 0.0, "value": 0.0, "inTangent": 0.0, "outTangent": 1.0}, {"time": 1.0, "value": 1.0, "inTangent": 1.0, "outTangent": 0.0}]}
+{"test": "native_curve_preset", "status": "PASS", "preset": "line", "factor": 0.25, "cameraFov": 35.0}
+{"test": "native_curve_preset", "status": "PASS", "preset": "top", "factor": 0.4375, "cameraFov": 38.75}
+{"test": "native_curve_preset", "status": "PASS", "preset": "bottom", "factor": 0.0625, "cameraFov": 31.25}
+{"test": "native_curve_preset", "status": "PASS", "preset": "hermite", "factor": 0.15625, "cameraFov": 33.125}
+{"test": "native_curve_preset", "status": "PASS", "preset": "stairs", "factor": 0.0, "cameraFov": 30.0}
+{"test": "native_curve_copy_paste", "status": "PASS", "cameraFov": 38.75}
+{"test": "native_curve_invert", "status": "PASS", "cameraFov": 31.25}
+{"test": "native_use_current_value", "status": "PASS", "cameraFov": 45.0}
+{"test": "native_use_current_time_collision_and_interpolation", "status": "PASS", "cameraFov": 45.0}
+{"test": "editor_fixture_cleanup", "status": "PASS"}

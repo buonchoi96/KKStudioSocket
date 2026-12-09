@@ -1,0 +1,91 @@
+﻿{
+    "Repo":  "ManlyMarco/IllusionTrapMods",
+    "FetchedUtc":  "2026-12-08T19:40:30.4557678Z",
+    "Complete":  true,
+    "Releases":  [
+                     {
+                         "Tag":  "v2.2.1",
+                         "Published":  "2022-02-19T19:09:40Z",
+                         "Url":  "https://github.com/ManlyMarco/IllusionTrapMods/releases/tag/v2.2.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.2",
+                         "Published":  "2021-12-26T17:25:33Z",
+                         "Url":  "https://github.com/ManlyMarco/IllusionTrapMods/releases/tag/v2.2",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.1",
+                         "Published":  "2020-09-06T10:50:57Z",
+                         "Url":  "https://github.com/ManlyMarco/IllusionTrapMods/releases/tag/v2.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_BecomeTrap_v2.1.zip",
+                                            "size":  10651,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/IllusionTrapMods/releases/download/v2.1/KK_BecomeTrap_v2.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.0-RT",
+                         "Published":  "2019-11-16T16:30:27Z",
+                         "Url":  "https://github.com/ManlyMarco/IllusionTrapMods/releases/tag/v1.0-RT",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_ReverseTrap.dll",
+                                            "size":  14336,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/IllusionTrapMods/releases/download/v1.0-RT/AI_ReverseTrap.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.0",
+                         "Published":  "2019-08-04T18:02:34Z",
+                         "Url":  "https://github.com/ManlyMarco/IllusionTrapMods/releases/tag/v2.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_BecomeTrap.dll",
+                                            "size":  17408,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/IllusionTrapMods/releases/download/v2.0/KK_BecomeTrap.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.1.1",
+                         "Published":  "2019-06-16T01:01:59Z",
+                         "Url":  "https://github.com/ManlyMarco/IllusionTrapMods/releases/tag/v1.1.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_BecomeTrap_v1.1.1.zip",
+                                            "size":  2415782,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/IllusionTrapMods/releases/download/v1.1.1/KK_BecomeTrap_v1.1.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.1",
+                         "Published":  "2019-02-14T22:14:09Z",
+                         "Url":  "https://github.com/ManlyMarco/IllusionTrapMods/releases/tag/v1.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.0",
+                         "Published":  "2019-02-07T19:11:21Z",
+                         "Url":  "https://github.com/ManlyMarco/IllusionTrapMods/releases/tag/v1.0",
+                         "Assets":  [
+
+                                    ]
+                     }
+                 ]
+}

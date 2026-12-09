@@ -1,0 +1,22 @@
+{"test": "native_object_selection", "status": "PASS", "fixture": "cube", "objectId": 0}
+{"test": "root_track_creation", "status": "PASS", "fixture": "cube", "tracks": {"position": 755895113, "rotation": 757743116, "scale": -327272577}}
+{"test": "capture_root_transform_keys", "status": "PASS", "fixture": "cube"}
+{"test": "native_transform_interpolation", "status": "PASS", "fixture": "cube", "time": 2, "transform": {"pos": [2.0, 4.0, 6.0], "rot": [0.0, 90.0, 0.0], "scale": [2.0, 3.0, 4.0]}}
+{"test": "native_transform_interpolation", "status": "PASS", "fixture": "cube", "time": 0, "transform": {"pos": [0.0, 0.0, 0.0], "rot": [0.0, 0.0, 0.0], "scale": [1.0, 1.0, 1.0]}}
+{"test": "native_transform_interpolation", "status": "PASS", "fixture": "cube", "time": 1, "transform": {"pos": [1.0, 2.0, 3.0], "rot": [0.0, 44.9999962, 0.0], "scale": [1.5, 2.0, 2.5]}}
+{"test": "root_track_enable", "status": "PASS", "fixture": "cube"}
+{"test": "root_key_move", "status": "PASS", "fixture": "cube"}
+{"test": "last_key_removes_track", "status": "PASS", "fixture": "cube"}
+{"test": "root_fixture_cleanup", "status": "PASS", "fixture": "cube"}
+{"test": "native_object_selection", "status": "PASS", "fixture": "folder", "objectId": 0}
+{"test": "root_track_creation", "status": "PASS", "fixture": "folder", "tracks": {"position": 371865289, "rotation": 373713292, "scale": -711302401}}
+{"test": "capture_root_transform_keys", "status": "PASS", "fixture": "folder"}
+{"test": "native_transform_interpolation", "status": "PASS", "fixture": "folder", "time": 2, "transform": {"pos": [2.0, 4.0, 6.0], "rot": [0.0, 90.0, 0.0], "scale": [2.0, 3.0, 4.0]}}
+{"test": "native_transform_interpolation", "status": "PASS", "fixture": "folder", "time": 0, "transform": {"pos": [0.0, 0.0, 0.0], "rot": [0.0, 0.0, 0.0], "scale": [1.0, 1.0, 1.0]}}
+{"test": "native_transform_interpolation", "status": "PASS", "fixture": "folder", "time": 1, "transform": {"pos": [1.0, 2.0, 3.0], "rot": [0.0, 44.9999962, 0.0], "scale": [1.5, 2.0, 2.5]}}
+{"test": "root_track_enable", "status": "PASS", "fixture": "folder"}
+{"test": "root_key_move", "status": "PASS", "fixture": "folder"}
+{"test": "last_key_removes_track", "status": "PASS", "fixture": "folder"}
+{"test": "root_fixture_cleanup", "status": "PASS", "fixture": "folder"}
+{"test": "camera_fov_last_key_removal", "status": "PASS"}
+{"test": "restore_empty_scene", "status": "PASS"}

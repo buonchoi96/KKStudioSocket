@@ -1,0 +1,315 @@
+﻿{
+    "Repo":  "ManlyMarco/Illusion_ClothingStateMenu",
+    "FetchedUtc":  "2026-12-08T19:40:39.8641589Z",
+    "Complete":  true,
+    "Releases":  [
+                     {
+                         "Tag":  "v5.2.1",
+                         "Published":  "2026-07-08T07:10:36Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/tag/v5.2.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "AC_ClothingStateMenu_v5.2.1.zip",
+                                            "size":  41941,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v5.2.1/AC_ClothingStateMenu_v5.2.1.zip",
+                                            "digest":  "sha256:cb480095e8606a0a897f402817e54fc85a29f2ae54b006aa55e59cc569f868ba"
+                                        },
+                                        {
+                                            "name":  "EC_ClothingStateMenu_v5.2.1.zip",
+                                            "size":  17179,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v5.2.1/EC_ClothingStateMenu_v5.2.1.zip",
+                                            "digest":  "sha256:b01f4144ce402068cfefdf7cc901c76ea065ab9795c1821d4f63e145727d90f8"
+                                        },
+                                        {
+                                            "name":  "KKS_ClothingStateMenu_v5.2.1.zip",
+                                            "size":  20754,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v5.2.1/KKS_ClothingStateMenu_v5.2.1.zip",
+                                            "digest":  "sha256:a49fef37b9aff7f67be5411c38009ca124950a10a190c9092b142527b56c906f"
+                                        },
+                                        {
+                                            "name":  "KK_ClothingStateMenu_v5.2.1.zip",
+                                            "size":  20610,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v5.2.1/KK_ClothingStateMenu_v5.2.1.zip",
+                                            "digest":  "sha256:3ae35a49eb13b9d5ccd6986eec3cf3d31b835f298b670ccf90ff3ed6e5f5eb54"
+                                        },
+                                        {
+                                            "name":  "SVS_ClothingStateMenu_v5.2.1.zip",
+                                            "size":  39105,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v5.2.1/SVS_ClothingStateMenu_v5.2.1.zip",
+                                            "digest":  "sha256:bb0b840a52fed848d8d67f011ebf511bd91cb830ecc5a1191ceba37da9b51bfb"
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v5.2ac",
+                         "Published":  "2026-02-14T21:42:00Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/tag/v5.2ac",
+                         "Assets":  [
+                                        {
+                                            "name":  "AC_ClothingStateMenu_v5.2.zip",
+                                            "size":  41962,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v5.2ac/AC_ClothingStateMenu_v5.2.zip",
+                                            "digest":  "sha256:179ab66f57983a0c351686fb034be228d98870995d621fb993b4d5f2a7a7c887"
+                                        },
+                                        {
+                                            "name":  "EC_ClothingStateMenu_v5.2.zip",
+                                            "size":  17177,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v5.2ac/EC_ClothingStateMenu_v5.2.zip",
+                                            "digest":  "sha256:8213d4180121be6e0339d3bdbcebf53a01124b930cb278907d9bb1852d0d3134"
+                                        },
+                                        {
+                                            "name":  "KKS_ClothingStateMenu_v5.2.zip",
+                                            "size":  20763,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v5.2ac/KKS_ClothingStateMenu_v5.2.zip",
+                                            "digest":  "sha256:428aed7be8c5a633b3dad2400a3d4aef878df405cfd64381e19c0cb5f0d45aa0"
+                                        },
+                                        {
+                                            "name":  "KK_ClothingStateMenu_v5.2.zip",
+                                            "size":  20608,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v5.2ac/KK_ClothingStateMenu_v5.2.zip",
+                                            "digest":  "sha256:26e2f3ab4a0486bc184f0c6b299f8fa8d1fa88cc3c1dcc4b933eed4b501d67d3"
+                                        },
+                                        {
+                                            "name":  "SVS_ClothingStateMenu_v5.2.zip",
+                                            "size":  39102,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v5.2ac/SVS_ClothingStateMenu_v5.2.zip",
+                                            "digest":  "sha256:bf6cd4521875dbe6a4bce1224b077cd42fab86234d1581fefa42311d00e583a2"
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v5.2",
+                         "Published":  "2025-06-09T22:02:55Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/tag/v5.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "EC_ClothingStateMenu_v5.2.zip",
+                                            "size":  17182,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v5.2/EC_ClothingStateMenu_v5.2.zip",
+                                            "digest":  "sha256:4a846e0d21da272ca46da54823a714a2b0b16c02fce346695d77c99c300d78b5"
+                                        },
+                                        {
+                                            "name":  "KKS_ClothingStateMenu_v5.2.zip",
+                                            "size":  20750,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v5.2/KKS_ClothingStateMenu_v5.2.zip",
+                                            "digest":  "sha256:dc009ff921b713e6a3392b1a7fe782c4b806bc72196bb60f7d1593b6e635bb06"
+                                        },
+                                        {
+                                            "name":  "KK_ClothingStateMenu_v5.2.zip",
+                                            "size":  20586,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v5.2/KK_ClothingStateMenu_v5.2.zip",
+                                            "digest":  "sha256:6d88b81388f63c9452a3b4b51a5c4e3e106742d8f853bc0bd7ac8a707de76f5f"
+                                        },
+                                        {
+                                            "name":  "SVS_ClothingStateMenu_v5.2.zip",
+                                            "size":  38944,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v5.2/SVS_ClothingStateMenu_v5.2.zip",
+                                            "digest":  "sha256:28f6f5098f33364f269f0926ab054cc7b3d86574c4c09423271a9b4e6cf7ff7a"
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v5.1",
+                         "Published":  "2025-04-18T20:59:08Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/tag/v5.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "EC_ClothingStateMenu_v5.1.zip",
+                                            "size":  16925,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v5.1/EC_ClothingStateMenu_v5.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_ClothingStateMenu_v5.1.zip",
+                                            "size":  20507,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v5.1/KKS_ClothingStateMenu_v5.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_ClothingStateMenu_v5.1.zip",
+                                            "size":  20333,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v5.1/KK_ClothingStateMenu_v5.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "SVS_ClothingStateMenu_v5.1.zip",
+                                            "size":  38707,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v5.1/SVS_ClothingStateMenu_v5.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v5.0",
+                         "Published":  "2024-10-01T19:35:39Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/tag/v5.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "EC_ClothingStateMenu_v5.0.zip",
+                                            "size":  12375,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v5.0/EC_ClothingStateMenu_v5.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_ClothingStateMenu_v5.0.zip",
+                                            "size":  16121,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v5.0/KKS_ClothingStateMenu_v5.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_ClothingStateMenu_v5.0.zip",
+                                            "size":  15723,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v5.0/KK_ClothingStateMenu_v5.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "SVS_ClothingStateMenu_v5.0.zip",
+                                            "size":  33402,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v5.0/SVS_ClothingStateMenu_v5.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v4.0.1",
+                         "Published":  "2023-12-31T20:20:09Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/tag/v4.0.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "KKS_ClothingStateMenu_v4.0.1.zip",
+                                            "size":  15815,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v4.0.1/KKS_ClothingStateMenu_v4.0.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_ClothingStateMenu_v4.0.1.zip",
+                                            "size":  15416,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v4.0.1/KK_ClothingStateMenu_v4.0.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v4.0",
+                         "Published":  "2023-12-28T22:14:49Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/tag/v4.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "EC_ClothingStateMenu_v4.0.zip",
+                                            "size":  12140,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v4.0/EC_ClothingStateMenu_v4.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_ClothingStateMenu_v4.0.zip",
+                                            "size":  15509,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v4.0/KKS_ClothingStateMenu_v4.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_ClothingStateMenu_v4.0.zip",
+                                            "size":  15105,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v4.0/KK_ClothingStateMenu_v4.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v3.1",
+                         "Published":  "2021-10-22T02:50:34Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/tag/v3.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "EC_ClothingStateMenu_v3.1.zip",
+                                            "size":  9673,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v3.1/EC_ClothingStateMenu_v3.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_ClothingStateMenu_v3.1.zip",
+                                            "size":  11519,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v3.1/KKS_ClothingStateMenu_v3.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_ClothingStateMenu_v3.1.zip",
+                                            "size":  10792,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v3.1/KK_ClothingStateMenu_v3.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v3.0.1",
+                         "Published":  "2020-09-04T10:15:20Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/tag/v3.0.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v3.0",
+                         "Published":  "2020-05-21T20:05:57Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/tag/v3.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "EC_ClothingStateMenu_3.0.0.0.zip",
+                                            "size":  8757,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v3.0/EC_ClothingStateMenu_3.0.0.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_ClothingStateMenu_3.0.0.0.zip",
+                                            "size":  10964,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v3.0/KK_ClothingStateMenu_3.0.0.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.3.1",
+                         "Published":  "2019-06-16T01:09:03Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/tag/v2.3.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "ClothingStateMenu.dll",
+                                            "size":  14848,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/download/v2.3.1/ClothingStateMenu.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.3",
+                         "Published":  "2019-04-25T17:18:08Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/tag/v2.3",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.2",
+                         "Published":  "2019-04-11T19:19:35Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/tag/v2.2",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.1",
+                         "Published":  "2019-03-31T12:40:44Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/tag/v2.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.0",
+                         "Published":  "2019-03-11T19:19:17Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_ClothingStateMenu/releases/tag/v2.0",
+                         "Assets":  [
+
+                                    ]
+                     }
+                 ]
+}

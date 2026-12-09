@@ -1,0 +1,193 @@
+﻿{
+    "Repo":  "IllusionMods/HideAllUI",
+    "FetchedUtc":  "2026-12-08T19:27:30.5810233Z",
+    "Complete":  true,
+    "Releases":  [
+                     {
+                         "Tag":  "v2.3.2",
+                         "Published":  "2021-10-09T18:22:36Z",
+                         "Url":  "https://github.com/IllusionMods/HideAllUI/releases/tag/v2.3.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "HideAllUI.AISyoujyo_2.3.2.zip",
+                                            "size":  7557,
+                                            "browser_download_url":  "https://github.com/IllusionMods/HideAllUI/releases/download/v2.3.2/HideAllUI.AISyoujyo_2.3.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HideAllUI.HoneySelect2_2.3.2.zip",
+                                            "size":  7806,
+                                            "browser_download_url":  "https://github.com/IllusionMods/HideAllUI/releases/download/v2.3.2/HideAllUI.HoneySelect2_2.3.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HideAllUI.KoikatsuSunshine_2.3.2.zip",
+                                            "size":  7561,
+                                            "browser_download_url":  "https://github.com/IllusionMods/HideAllUI/releases/download/v2.3.2/HideAllUI.KoikatsuSunshine_2.3.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HideAllUI.Koikatu_2.3.2.zip",
+                                            "size":  7115,
+                                            "browser_download_url":  "https://github.com/IllusionMods/HideAllUI/releases/download/v2.3.2/HideAllUI.Koikatu_2.3.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HideAllUI.PlayHome_2.3.2.zip",
+                                            "size":  6890,
+                                            "browser_download_url":  "https://github.com/IllusionMods/HideAllUI/releases/download/v2.3.2/HideAllUI.PlayHome_2.3.2.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.3.1",
+                         "Published":  "2021-09-13T14:04:43Z",
+                         "Url":  "https://github.com/IllusionMods/HideAllUI/releases/tag/v2.3.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "HideAllUI.AISyoujyo_2.3.1.zip",
+                                            "size":  7556,
+                                            "browser_download_url":  "https://github.com/IllusionMods/HideAllUI/releases/download/v2.3.1/HideAllUI.AISyoujyo_2.3.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HideAllUI.HoneySelect2_2.3.1.zip",
+                                            "size":  7809,
+                                            "browser_download_url":  "https://github.com/IllusionMods/HideAllUI/releases/download/v2.3.1/HideAllUI.HoneySelect2_2.3.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HideAllUI.KoikatsuSunshine_2.3.1.zip",
+                                            "size":  7648,
+                                            "browser_download_url":  "https://github.com/IllusionMods/HideAllUI/releases/download/v2.3.1/HideAllUI.KoikatsuSunshine_2.3.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HideAllUI.Koikatu_2.3.1.zip",
+                                            "size":  7168,
+                                            "browser_download_url":  "https://github.com/IllusionMods/HideAllUI/releases/download/v2.3.1/HideAllUI.Koikatu_2.3.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HideAllUI.PlayHome_2.3.1.zip",
+                                            "size":  6883,
+                                            "browser_download_url":  "https://github.com/IllusionMods/HideAllUI/releases/download/v2.3.1/HideAllUI.PlayHome_2.3.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.3",
+                         "Published":  "2021-09-10T15:48:26Z",
+                         "Url":  "https://github.com/IllusionMods/HideAllUI/releases/tag/v2.3",
+                         "Assets":  [
+                                        {
+                                            "name":  "HideAllUI.AISyoujyo_2.3.zip",
+                                            "size":  7559,
+                                            "browser_download_url":  "https://github.com/IllusionMods/HideAllUI/releases/download/v2.3/HideAllUI.AISyoujyo_2.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HideAllUI.HoneySelect2_2.3.zip",
+                                            "size":  7800,
+                                            "browser_download_url":  "https://github.com/IllusionMods/HideAllUI/releases/download/v2.3/HideAllUI.HoneySelect2_2.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HideAllUI.KoikatsuSunshine_2.3.zip",
+                                            "size":  7780,
+                                            "browser_download_url":  "https://github.com/IllusionMods/HideAllUI/releases/download/v2.3/HideAllUI.KoikatsuSunshine_2.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HideAllUI.Koikatu_2.3.zip",
+                                            "size":  7161,
+                                            "browser_download_url":  "https://github.com/IllusionMods/HideAllUI/releases/download/v2.3/HideAllUI.Koikatu_2.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HideAllUI.PlayHome_2.3.zip",
+                                            "size":  6882,
+                                            "browser_download_url":  "https://github.com/IllusionMods/HideAllUI/releases/download/v2.3/HideAllUI.PlayHome_2.3.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.2",
+                         "Published":  "2020-06-11T14:00:24Z",
+                         "Url":  "https://github.com/IllusionMods/HideAllUI/releases/tag/v2.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "HideAllUI.AISyoujyo_2.2.0.zip",
+                                            "size":  6882,
+                                            "browser_download_url":  "https://github.com/IllusionMods/HideAllUI/releases/download/v2.2/HideAllUI.AISyoujyo_2.2.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HideAllUI.HoneySelect2_2.2.0.zip",
+                                            "size":  6888,
+                                            "browser_download_url":  "https://github.com/IllusionMods/HideAllUI/releases/download/v2.2/HideAllUI.HoneySelect2_2.2.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HideAllUI.Koikatu_2.2.0.zip",
+                                            "size":  6338,
+                                            "browser_download_url":  "https://github.com/IllusionMods/HideAllUI/releases/download/v2.2/HideAllUI.Koikatu_2.2.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HideAllUI.PlayHome_2.2.0.zip",
+                                            "size":  6254,
+                                            "browser_download_url":  "https://github.com/IllusionMods/HideAllUI/releases/download/v2.2/HideAllUI.PlayHome_2.2.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.1",
+                         "Published":  "2020-01-06T20:20:55Z",
+                         "Url":  "https://github.com/IllusionMods/HideAllUI/releases/tag/v2.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "HideAllUI.AISyoujyo.dll",
+                                            "size":  11776,
+                                            "browser_download_url":  "https://github.com/IllusionMods/HideAllUI/releases/download/v2.1/HideAllUI.AISyoujyo.dll",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HideAllUI.Koikatu.dll",
+                                            "size":  11264,
+                                            "browser_download_url":  "https://github.com/IllusionMods/HideAllUI/releases/download/v2.1/HideAllUI.Koikatu.dll",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HideAllUI.PlayHome.dll",
+                                            "size":  10752,
+                                            "browser_download_url":  "https://github.com/IllusionMods/HideAllUI/releases/download/v2.1/HideAllUI.PlayHome.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.0",
+                         "Published":  "2019-11-24T12:54:18Z",
+                         "Url":  "https://github.com/IllusionMods/HideAllUI/releases/tag/v2.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "HideAllUI.AISyoujyo.dll",
+                                            "size":  10752,
+                                            "browser_download_url":  "https://github.com/IllusionMods/HideAllUI/releases/download/v2.0/HideAllUI.AISyoujyo.dll",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HideAllUI.Koikatu.dll",
+                                            "size":  10752,
+                                            "browser_download_url":  "https://github.com/IllusionMods/HideAllUI/releases/download/v2.0/HideAllUI.Koikatu.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     }
+                 ]
+}

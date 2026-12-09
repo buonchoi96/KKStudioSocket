@@ -1,0 +1,89 @@
+﻿{
+    "Repo":  "ManlyMarco/Illusion_ClothColliders",
+    "FetchedUtc":  "2026-12-08T19:27:33.2739983Z",
+    "Complete":  true,
+    "Releases":  [
+                     {
+                         "Tag":  "v1.1",
+                         "Published":  "2021-08-15T01:38:35Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_ClothColliders/releases/tag/v1.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_ClothColliders_v1.1.0.0.zip",
+                                            "size":  12528,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothColliders/releases/download/v1.1/AI_ClothColliders_v1.1.0.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "EC_ClothColliders_v1.1.0.0.zip",
+                                            "size":  12896,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothColliders/releases/download/v1.1/EC_ClothColliders_v1.1.0.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_ClothColliders_v1.1.0.0.zip",
+                                            "size":  12735,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothColliders/releases/download/v1.1/HS2_ClothColliders_v1.1.0.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_ClothColliders_v1.1.0.0.zip",
+                                            "size":  12959,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothColliders/releases/download/v1.1/KKS_ClothColliders_v1.1.0.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_ClothColliders_v1.1.0.0.zip",
+                                            "size":  12373,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothColliders/releases/download/v1.1/KK_ClothColliders_v1.1.0.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.0.1",
+                         "Published":  "2020-07-03T12:47:44Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_ClothColliders/releases/tag/v1.0.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_ClothColliders_v1.0.1.0.zip",
+                                            "size":  11862,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothColliders/releases/download/v1.0.1/AI_ClothColliders_v1.0.1.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_ClothColliders_v1.0.1.0.zip",
+                                            "size":  11877,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothColliders/releases/download/v1.0.1/HS2_ClothColliders_v1.0.1.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.0hs2",
+                         "Published":  "2020-06-22T00:26:15Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_ClothColliders/releases/tag/v1.0hs2",
+                         "Assets":  [
+                                        {
+                                            "name":  "HS2_ClothColliders_v1.0.zip",
+                                            "size":  11793,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothColliders/releases/download/v1.0hs2/HS2_ClothColliders_v1.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.0",
+                         "Published":  "2020-03-22T11:28:36Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_ClothColliders/releases/tag/v1.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_ClothColliders_v1.0.zip",
+                                            "size":  11855,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_ClothColliders/releases/download/v1.0/AI_ClothColliders_v1.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     }
+                 ]
+}

@@ -166,7 +166,7 @@ public abstract class BaseResponse
 public class SuccessResponse : BaseResponse
 {
     public string message;
-    
+
     public SuccessResponse()
     {
         type = "success";
@@ -177,12 +177,12 @@ public class SuccessResponse : BaseResponse
 public class ErrorResponse : BaseResponse
 {
     public string message;
-    
+
     public ErrorResponse()
     {
         type = "error";
     }
-    
+
     public ErrorResponse(string message)
     {
         type = "error";
@@ -429,3 +429,431 @@ When adding new commands, follow these steps:
 ---
 
 *This document describes the model design for KKStudioSocket v1.0.*
+
+## Plugin registry discovery
+
+Request:
+
+    {"type":"plugins","requestId":"optional-correlation-id","guid":"com.joan6694.illusionplugins.timeline","offset":0,"limit":50,"detail":false}
+
+This read-only command enumerates live BepInEx Chainloader plugin instances on the Unity main thread. It is not an on-disk plugin inventory and does not claim UI control coverage.
+
+- requestId: optional client correlation string, echoed in replies.
+- guid: optional exact, case-sensitive plugin GUID. Mutually exclusive with query.
+- query: optional case-insensitive substring of GUID or display name.
+- offset: nonnegative, defaults to 0.
+- limit: 1..200, defaults to 50.
+- detail: false by default. When true include assembly filename, concrete plugin type and dependencies.
+- Results are sorted by ordinal GUID. total is the number of matching instances before pagination; loaded is the total number of live instances before filtering. nextOffset is omitted on the final or empty page.
+- enabled reflects the actual Unity MonoBehaviour enabled state, not whether every feature in that plugin is enabled.
+- Hard dependency satisfaction compares the live dependency GUID and declared minimum version. Soft dependencies may be absent. This does not guarantee binary/API compatibility or feature correctness.
+
+Compact response:
+
+    {"type":"success","requestId":"optional-correlation-id","command":"plugins","total":1,"loaded":162,"offset":0,"data":[{"guid":"com.joan6694.illusionplugins.timeline","name":"Timeline","version":"1.6","enabled":true}]}
+
+The loaded count in this example is illustrative; it depends on the installed game. A detailed item additionally contains assembly, pluginType and dependencies (array of guid, minimumVersion when available, hard, loaded, version when loaded, and satisfied).
+
+Error responses use type=error, command=plugins, requestId when supplied, code and message. Supported codes are invalid_pagination, invalid_filter, plugin_not_loaded and discovery_failed. Existing commands retain their response schemas.
+
+Run tests/plugin_discovery.py for pagination, filtering, exact GUID, dependency, and validation tests. Run tests/benchmark_plugin_discovery.py to measure local payload bytes and latency.
+
+
+## Modular UI adapter protocol
+
+All ui requests run on the Unity main thread. The handler dispatches only to registered IUiAdapter implementations. Discover available adapters first:
+
+    {"type":"ui","action":"discover","requestId":"1"}
+
+The initial adapter is configurationManager, verified against the live Configuration Manager 19.1 instance (GUID com.bepis.bepinex.configurationmanager). Unsupported or unloaded plugin versions fail closed. It does not accept arbitrary reflection names or execute user-supplied code.
+
+Common request fields: type="ui", adapter="configurationManager", action, optional requestId, offset (default 0), limit (default 50, range 1..200). Specific actions:
+
+| Action | Additional fields | Semantics |
+|---|---|---|
+| state | None | Read actual window visibility, search text, three filters, debug flag, collapse default, and group count |
+| open / close | None | Use the native DisplayingWindow property |
+| search | search (0..256 characters) | Invoke the native SearchString setter; empty clears search |
+| filter | filter=normal/shortcuts/advanced, value=boolean | Change native filter and rebuild the filtered list; disabled while searching |
+| debug | value=boolean | Change native debug flag and rebuild settings list |
+| collapseAll | value=boolean | Set native collapse default and all currently filtered group states |
+| groups | optional exact guid, offset, limit | Compact page of currently filtered plugin groups and effective collapse state |
+| collapse | exact guid, value=boolean | Set native group Collapsed property; disabled while searching |
+| settings | exact guid, offset, limit | Page of category/name/type/booleanWritable metadata for expanded group |
+| getBoolean | exact guid, category, name | Read native boolean value |
+| setBoolean | exact guid, category, name, value=boolean | Native setting Set followed by Get readback |
+| resetBoolean | exact guid, category, name | Use native default value and Set followed by Get readback |
+
+Example:
+
+    {"type":"ui","adapter":"configurationManager","action":"open"}
+    {"type":"ui","adapter":"configurationManager","action":"search","search":"FPS Counter"}
+    {"type":"ui","adapter":"configurationManager","action":"settings","guid":"MarC0.FPSCounter"}
+    {"type":"ui","adapter":"configurationManager","action":"getBoolean","guid":"MarC0.FPSCounter","category":"General","name":"Enable"}
+
+Success envelope: type="success", command="ui", action, optional requestId and adapter, data. Error envelope: type="error", command="ui", action, optional requestId and adapter, code, message. List actions return data.total, data.offset, optional data.nextOffset, and data.items. Null fields are omitted. Group identifiers are exact plugin GUIDs; setting names/categories are exact UI strings and must resolve uniquely.
+
+The window must be open and the group effectively expanded for setting actions. Boolean writes reject read-only or custom-drawn controls. The adapter does not provide arbitrary configuration string reads/writes, custom drawers, keybind editing, color pickers, scrolling, or unsupported plugin windows. Typed ordinary numeric and enum fields are described in the revision 8 extension below. Settings changes can persist through the plugin's native config behavior; clients should restore temporary test values. Keep the existing server bound to loopback unless a separately reviewed authentication and authorization design is implemented.
+
+Runtime E2E: tests/configuration_manager_ui.py takes the path of MarC0.FPSCounter.cfg, reads actual values before changes, checks the independent persisted config readback, and restores the original value/window/filter/debug state and group collapse states. Successful assertions cover the tested native controls only, not all settings of all discovered groups.
+
+
+### Typed Configuration Manager scalar controls (revision 8)
+
+The ordinary scalar path supports Int32, Single, Double and non-flags named enums (excluding KeyCode). Setting discovery includes scalarWritable. getScalar returns the native value, defaultValue, kind (number or enum), optional min/max and options. setScalar uses number for numeric values or option for an exact enum member name. resetScalar uses the native default. Do not send both. The adapter rejects nonfinite numbers, fractional or overflowing Int32 values, overflow of Single, invalid enum names, native range/list violations, read-only settings and custom drawers. Standard TOML text converters are not invoked by the typed path. Only native Set/Get are used; a persisted setting may still require a game restart for its downstream effect.
+
+    {"type":"ui","adapter":"configurationManager","action":"getScalar","guid":"MarC0.FPSCounter","category":"Interface","name":"Screen position"}
+    {"type":"ui","adapter":"configurationManager","action":"setScalar","guid":"MarC0.FPSCounter","category":"Interface","name":"Screen position","option":"UpperLeft"}
+    {"type":"ui","adapter":"configurationManager","action":"resetScalar","guid":"MarC0.FPSCounter","category":"Interface","name":"Screen position"}
+
+    {"type":"ui","adapter":"configurationManager","action":"setScalar","guid":"StudioWindowResize","category":"Expand","name":"Amount of height expansion","number":0.4}
+
+Runtime evidence covers TextAnchor, Single and Int32 fixtures, including invalid input and independent on-disk config readback. Double is implemented but not individually E2E-verified. See tests/configuration_manager_scalar.py.
+
+### Timeline adapter (version 1.6)
+
+Discover with ui/discover. adapter="timeline" is registered for the exact live Timeline plugin GUID com.joan6694.illusionplugins.timeline. Version and initialized native canvas are checked before execution. All operations use the Unity main thread. The public Timeline visibility and transport APIs are preferred; version-checked fixed reflection calls native input callbacks and track/keyframe operations. Track IDs are native session-local hash identifiers; do not cache across scene loads or process restarts.
+
+| Action | Extra fields | Semantics |
+|---|---|---|
+| state | None | Window visibility, playing, cursor time, duration, FPS, block length, divisions, zoom, help, track and selection counts, keyframe editor state |
+| open / close | None | Native InterfaceVisible |
+| play / pause / stop | None | Native transport; play is idempotent instead of toggling |
+| seek | number (seconds) | Native seek, 0 through duration |
+| previousFrame / nextFrame | None | Native frame stepping |
+| setDuration | number (seconds, 0.1..3600) | Native duration input callback |
+| setFrameRate | number (integer 1..240) | Native FPS input callback |
+| setBlockLength | number (0.01..3600 seconds) | Native block length input callback |
+| setDivisions | number (integer 1..128) | Native grid divisions input callback |
+| zoomIn / zoomOut | None | Native zoom buttons |
+| help | value=boolean | Native help toggle |
+| tracks | offset, limit | Paginated native track metadata |
+| addCameraFovTrack | None | Add one built-in global Camera FOV track, reject duplicate |
+| selectTrack | trackId | Native single-track selection |
+| clearTrackSelection | None | Native selection clear |
+| setTrackEnabled | trackId, value=boolean | Update Camera FOV track's native enabled state and view |
+| keyframes | trackId, offset, limit | Paginated key times and selection state; Camera FOV values included |
+| addKeyframe | trackId, number (seconds) | Capture current native Camera FOV at time, reject duplicate |
+| selectKeyframe | trackId, number (exact time) | Native single-key selection and editor open |
+| previousKeyframe / nextKeyframe | None | Native single-key navigation |
+| clearKeyframeSelection | None | Native selection clear and editor close |
+| moveKeyframe | trackId, number (exact source time), destination (seconds) | Native TryMoveKeyframe; reject occupied destination |
+| deleteKeyframe | trackId, number (exact time) | Native delete; deleting final key also removes its track |
+| removeTrack | trackId | Native Camera FOV track removal |
+
+Read-only discovery and single selection support other native track types, but **At revision 8, track creation, enable changes, key creation/move/delete, and track removal were restricted to Timeline/cameraFOV.** Revision 9 expands this to verified ordinary root transform tracks below. Arbitrary keyframe object values are not serialized. All actions except state/open/close require an open Timeline window. Editing and stepping require paused playback. The adapter limits duration/block combinations to 2000 grid blocks to prevent excessive allocations and validates finite numeric input. Delete refuses when LeftAlt is held because the native deletion routine can otherwise ripple-shift subsequent keys. Clients must not assume support for every plugin's track model or every UI control; trim, clipboard, curve editors, file operations, search, group operations and other types remain to be mapped. Deleting the last key removes its track by native behavior; the edge case was verified in revision 9.
+
+Example native track workflow in a disposable scene:
+
+    {"type":"ui","adapter":"timeline","action":"open"}
+    {"type":"ui","adapter":"timeline","action":"addCameraFovTrack"}
+    {"type":"ui","adapter":"timeline","action":"tracks"}
+
+Use trackId from the runtime response. Set Studio camera FOV with the existing camera/setview command; then addKeyframe captures its current value. Seek changes the actual Studio camera according to Timeline interpolation.
+
+Runtime verification: tests/timeline_ui.py uses an empty disposable Studio scene, two FOV keys (30 at 0s, 50 at 2s), independent camera/getview readback (40 at 1s), transport, grid inputs, help, zoom, selection, enable/disable, move/collision rejection, delete, and restoration. Zoom in/out changes zoom multiplicatively; after both operations the session-only zoom was 0.997499943 rather than the original 1.0. The disposable process is closed. This is not a claim of complete Timeline UI coverage.
+
+
+### Timeline root object transforms and keyframe editor (revision 9)
+
+The native Timeline adapter additionally supports ordinary item and folder root guide transforms. Select the exact live Studio object ID first, wait for state.selectedObjectId to match, then add the desired model. Selection is explicit and may change the native Studio selection. The adapter rejects unavailable tree nodes and mismatched guide selection instead of silently creating a track for another object.
+
+    {"type":"ui","adapter":"timeline","action":"selectObject","objectId":0}
+    {"type":"ui","adapter":"timeline","action":"addObjectTransformTrack","objectId":0,"option":"position"}
+
+Allowed options are position, rotation, scale. Tracks expose objectId and writable metadata. Position and scale keyframe values are three-element arrays; rotation values are native quaternion arrays [x,y,z,w], not Euler angles. Built-in Camera FOV values remain numbers. Existing addKeyframe, removeTrack, setTrackEnabled, moveKeyframe and deleteKeyframe now accept supported live root guide tracks; bone/child guides, character-specific models and third-party tracks remain read-only/unverified. Verified fixtures are stock Cube (General) and an ordinary folder. Last-key deletion removing its track is now E2E-verified on both root position tracks and Camera FOV.
+
+The keyframe editor exposes the selected native curve and normalized samples (0, 0.25, 0.5, 0.75, 1):
+
+| Action | Extra fields | Semantics |
+|---|---|---|
+| keyframeEditorState | None | Read one selected key, value, curve points/tangents and samples |
+| useCurrentKeyframeValue | None | Native UseCurrentValue, capture real model value |
+| useCurrentKeyframeTime | None | Native UseCurrentTime; reject occupied destination |
+| applyCurvePreset | option=line/top/bottom/hermite/stairs | Native preset |
+| copyCurve / pasteCurve | None | Native session curve clipboard |
+| invertCurve | None | Native inverse curve |
+
+Exactly one live selected keyframe with its editor open is required. Mutations require a paused timeline and a supported writable model. Infinite step tangents are serialized as strings rather than nonfinite JSON numbers. The five presets, copy/paste, invert, current value/time, collision rejection and actual camera interpolation are verified with the Camera FOV fixture. The code permits supported root transform models, but the new editor operations have not each been separately tested on those models. Individual curve point manipulation, multi-keyframe clipboard/selection and other controls remain pending.
+
+### QuickAccessBox adapter (version 3.4.1)
+
+adapter="quickAccessBox" targets the exact live KK_QuickAccessBox instance, with version/type/readiness guards. The existing native window, input and virtual list are used; no duplicated search index or simulated input.
+
+| Action | Extra fields | Semantics |
+|---|---|---|
+| state | None | Window visibility, search/filter, result count, focused search, selected row and context menu state |
+| open / close | None | Native ShowBox property |
+| search | search (0..128 chars) | Native SearchString; supports the plugin's negative terms |
+| filter | filter=Filtered/Favorites/Hidden/All | Native dropdown |
+| results | offset, limit | Page from actual filtered virtual list |
+| focusSearch | None | Native input focus |
+| selectFirstVisible | None | Native first rendered row selection; retry after list_not_ready |
+| openContext / closeContext | itemKey for open | Native context menu |
+| searchCategory | itemKey | Native category search term |
+| searchMod | itemKey | Native mod GUID search; stock item rejected, positive mod fixture unverified |
+| setFavorite / setHidden | itemKey, value=boolean | Native per-item grouping add/remove, potentially persisted |
+| spawn | itemKey | Native ordinary stock non-SFX item spawn at root |
+| spawnChild / spawnSibling | itemKey, objectId | Native parent/same-level spawn; exact single selected object ID required |
+
+Results expose itemKey, display name, group/category, groupNo/categoryNo/slot, stock/sfx and favorite/hidden flags. itemKey must uniquely match a current result for item actions; stale or filtered-out results are rejected. For the two parenting modes, the client must explicitly select the expected object first (e.g., Timeline selectObject for supported items/folders). Native selection behavior is not overridden. Spawn returns objectId and, when applicable, parentId; actual scene type/parent is checked. Root/child/sibling spawning is only verified with Cube (General), not all stock items. Modded and SFX spawning are intentionally rejected. Mod-wide favorite/hide, mod search positive fixture, keyboard navigation beyond first rendered row, geometry/scroll, thumbnails and other operations remain open. Tests preserve and restore the five related cache/config file states after the disposable process closes.
+
+Example:
+
+    {"type":"ui","adapter":"quickAccessBox","action":"open"}
+    {"type":"ui","adapter":"quickAccessBox","action":"search","search":"cube"}
+    {"type":"ui","adapter":"quickAccessBox","action":"results","limit":10}
+
+Use itemKey from the actual result, not a guessed key.
+
+### Native deletion selection lifecycle
+
+The existing delete command now deselects live selected nodes belonging to the deleted subtree before calling the native single-node DeleteNode overload. That overload does not clear hashSelectNode, which otherwise leaves destroyed UI node references. Deletion checks native eligibility and confirms absence from the live scene. The fix is verified by sequential Cube deletion/folder selection and deletion of a selected child within a parent fixture. It does not claim to repair all externally corrupted selection state; Timeline selectObject fails closed if unavailable nodes are detected.
+
+
+### Material Editor Studio adapter (revision 10, version 4.1)
+
+adapter="materialEditor" targets com.deathweasel.bepinex.materialeditor.studio, exact native MEStudio type/version 4.1. Uses the live UI virtual list, native renderer/material selection toggles, row callbacks and the native SceneController. All UI commands execute on the Unity main thread. Currently supports ordinary OCIItem objects without projectors; character/item type dropdowns and projector-specific controls are not supported.
+
+Open with an explicit objectId; all other actions except state/close require the same currently open live objectId. Window selection is explicit and changes native Studio selection. Stale object IDs, destroyed nodes and ambiguous native material/renderer names are rejected. This prevents mutating a material belonging to another item.
+
+| Action | Extra fields | Semantics |
+|---|---|---|
+| state | None | Window state, current objectId, search, list/rename visibility, row count |
+| open / close | objectId for open | Native Studio selection and MEStudio.UpdateUI / visibility |
+| search | objectId, search | Native filter; comma separated, wildcard, underscore-prefixed property search, hash-prefixed category search |
+| focusSearch | objectId | Focus native search input |
+| showLists | objectId, value=boolean | Native renderer/material list panel toggle |
+| renderers / materials | objectId, offset, limit | Native visible list entries and selection toggles |
+| filterRenderers / filterMaterials | objectId, search | Actual list filter input |
+| selectRenderer / selectMaterial | objectId, name, value | Exact visible native selection entry |
+| scrollState / scroll | objectId, category=main/renderers/materials/rename, number for scroll | Native normalized position 0=bottom, 1=top; main also returns firstRow/renderedCount after UI frame |
+| rows | objectId, offset, limit | Paginated actual native rows with kind, name, target, value/original, writable and float slider bounds |
+| readProperty / setProperty / resetProperty | exact row identity, typed value for set | Native row callback; live Unity property and SceneController record readback |
+| shaderOptions | objectId, search optional, offset, limit | Native loaded shader registry and declared non-hidden keyword count |
+| readShader / setShader / resetShader | exact Shader row identity, shader for set | Read Unity shader/record, change or restore native shader |
+| readTexture / importTexturePng / resetTexture | exact TextureProperty row identity, pngBase64 for import | Read actual texture ID/dimensions and saved override; bounded static PNG import; native persisted reset |
+| clipboardState | objectId | Native clipboard empty flag and per-type counts |
+| copyEdits / pasteEdits | exact Material row identity | Native edit clipboard; paste uses native behavior and may apply all stored edits |
+| duplicateMaterial / removeMaterialCopy | exact Material row identity | Native .MECopy creation/removal and SceneController copy record readback |
+| openRename | exact Material row identity | Open native rename panel for an original material |
+| renameState / renameRenderers | objectId, optional pagination for renderers | Current native rename panel / visible renderer entries |
+| renameSelectRenderer | objectId, name, value | Actual renderer selection toggle |
+| renameText | objectId, search | Set distinct new name (1..64 ASCII letters/digits/underscore/dash) |
+| renameApply | objectId, material, renderer | Apply rename with exactly one matching selected renderer |
+| closeRename | objectId | Close native rename panel |
+
+For actions using an exact row identity, send objectId, row, option=kind, name, material and/or renderer copied from current rows. Missing optional fields may be omitted. TextureOffsetScale additionally requires category=Offset or Scale. Never cache row indices across a filter, object, shader, material selection or scene change.
+
+    {"type":"ui","adapter":"materialEditor","action":"open","objectId":0}
+    {"type":"ui","adapter":"materialEditor","action":"rows","objectId":0,"limit":20}
+
+Example only: use the actual row identity returned by discovery.
+
+    {"type":"ui","adapter":"materialEditor","action":"setProperty","objectId":0,"row":35,"option":"FloatProperty","name":"alpha","material":"m_koi_stu_kihon01_02","number":0.37}
+
+setProperty types: RendererEnabled/RendererReceiveShadows/KeywordProperty use value boolean; RendererShadowCastingMode integer 0..3; ShaderRenderQueue integer 0..5000; FloatProperty uses finite number within native slider bounds and -10000..10000; ColorProperty uses vector RGBA (four components, 0..1); TextureOffsetScale uses vector with two components within -100..100. The shader and texture rows use their specialized actions. Values, original and saved fields are independently read from actual Unity properties and plugin records. saved may be omitted if no override; overridden indicates whether a record exists. Renderer records are native string values ("0"/"1" or integer string). No claim of actual scene-file serialization until a save/reload test is added.
+
+Shader changes are limited to exact loaded registry names; an active render-queue override must be explicitly reset first because the native setter would discard it. Native shader switching may apply shader defaults and change textures/render queue. Reset restores the original shader identity, not a full snapshot of all shader-dependent values. Keyword code is implemented but no positive fixture exists in the inspected installed registry; do not mark it PASS. Shader options keyword counts are XML metadata hints, not proof of live shader support.
+
+PNG import takes a base64 string, validates signature/header/chunk bounds, rejects APNG, requires decoded size <=2 MiB and each dimension 1..2048, pre-decodes in Unity before native SceneController.SetMaterialTexture. No arbitrary filesystem path API. readTexture returns live and saved texture instanceId/width/height; IDs are process-local. resetTexture removes the saved override and returns reloadRequired=true if one existed; native MaterialEditor requires save/reload to restore the original asset. This reload restoration is not yet runtime-verified. The disposable fixture is removed instead. PNG import and reset record removal were verified on ColorMask.
+
+Material clipboard and duplicate/remove use native row callbacks. Float/color copy/paste and .MECopy creation/removal with inherited overrides were verified on two stock Cubes. Other clipboard types are unverified. Native rename panel requires exact selected renderer and unique name; copied material names and multi-renderer rename are intentionally restricted. A stock material was renamed to KKSocketFixtureMaterial and back, including removal of the saved rename record. Main scroll position and actual virtualized range (54 rows, 15 cached visible entries) are verified; individual side-panel scroll actions are implemented but unverified. Discovery/state use native count instead of rebuilding all row metadata; no measured latency/token claim.
+
+Tests: tests/material_editor_ui.py and tests/material_editor_clipboard.py. Run via scripts/Invoke-UiRegression.ps1 against an empty disposable KK Studio scene. Do not run mutations on a user's active scene.
+
+
+## Revision 11: Native filtering, root constraints and isolated scene fixtures
+
+All requests use the existing UI command envelope, adapter discovery and Unity main-thread dispatch. New actions are version-specific; discovery does not promise full plugin coverage.
+
+### Timeline 1.6 filtering
+
+- filterState: current native search/All state and visible counts.
+- setSearch: search string, max 64 characters, at most four OR clauses, three AND terms per clause, two asterisks and four question marks; native search callbacks perform filtering. Empty clears the filter.
+- setAll: boolean value.
+- visibleModels, visibleTracks, headers: paginated active native rows; owner/model or track identity and labels; header kind/expansion state. Model support flags do not grant arbitrary model mutation. Header expansion is read-only in this revision.
+
+### QuickAccessBox 3.4.1 virtual list
+
+- scrollState: normalized position, total, dirty flag, first row, rendered count and first/last rendered keys.
+- scroll: number in [0,1], where 1 is top and 0 is bottom. Read scrollState after layout has settled; a dirty list is not ready for row selection.
+- selectVisible: exact itemKey of a currently rendered result. Offscreen results are rejected.
+- searchMod: positive GUID search verified with a normal chair item; result metadata includes modGuid when present. Modded and SFX spawning are not supported.
+
+### NodesConstraints 1.7
+
+Adapter nodesConstraints exposes state, open, close, search, constraints, addRootConstraint, select, setEnabled, remove, readRoot. The native list is filtered by endpoint names or alias and paginated with offset/limit. Rows include absolute native row, parentId, objectId (child), name (alias), enabled/selected flags, channels and offsets.
+
+Create a constraint between two independent ordinary item/folder root guides:
+
+    {"type":"ui","adapter":"nodesConstraints","action":"addRootConstraint","parentId":0,"objectId":1,"option":"position","name":"Fixture","vector":[1,0,0]}
+
+The option is position, rotation, scale or all. The optional three-component vector specifies the selected channel's offset; all uses native default offsets. Scale requires both guides to permit physical scaling, positive native baselines and positive scale factors. Alias is bounded to 64 characters. Existing constraints touching either hierarchy, duplicate/reversed endpoints, nested endpoints, unsupported types and invalid vectors are rejected. For select, setEnabled and remove, supply the current row, parentId, objectId and exact name from a fresh visible row; setEnabled also requires a boolean value. readRoot takes objectId and returns actual Unity position, Euler rotation, local scale, local position/rotation and scaleEnabled. A folder's logical ChangeAmount scale is not evidence of physical scale.
+
+### Scene fixture (test-only, KK)
+
+Adapter sceneFixture is disabled unless the process is explicitly started with KKSTUDIOSOCKET_FIXTURE_DIR pointing to a dedicated existing directory. It permits state, save and load for exactly one stock Cube (General), group/category/slot 0/0/1. Save requires objectId and returns a generated slot, SHA-256 and file length; load requires objectId and option equal to that process's saved slot. Only generated unchanged files are loadable; no arbitrary client path, no overwrite and at most eight slots per process. The runner enables this only in its disposable Studio process. This is not a production scene-management API. Native save/reload verified Material Editor float, RGBA and texture overrides; texture reset restored the original asset after reload. Other serialization types remain pending.
+
+## Revision 12: Native draft editor and individual curve points
+
+NodesConstraints additional actions: draftState reads the actual displayed draft. prepareRootDraft takes parentId, objectId (child), option (position/rotation/scale/all), name. setDraftOffset takes exact draft endpoints, channel option and vector of three finite values. setDraftAlias takes exact endpoints, current name and new alias in search. addDraft takes exact endpoints and current draft name. updateSelectedDraft requires current selected row/parentId/objectId/name, disabled constraint, unchanged endpoints/channels and basic advanced defaults. moveSelected takes current selected row identity plus option up/down, limited to independent roots. Read fresh identities after changes. Only position-specific draft mutation and independent ordering have positive fixtures; other channel draft mutations are not yet individually verified.
+
+Timeline headers include active row. setHeaderExpanded takes row, name, category owner and boolean value; group mutation is not yet supported. Curve point actions require paused Timeline, exactly one supported selected key, trackId and number (keyframe time). addCurvePoint uses vector [normalized time, value]. selectCurvePoint and removeCurvePoint take row and destination (exact normalized point time). setCurvePoint additionally takes option time/value/inTangent/outTangent and vector [new scalar]; tangent scalar is angle in degrees, bounded +/-89. Point selection required for mutation; endpoint time/value/removal protected, interior time .001.. .999, value 0..1, max 128 points. Editor state includes selectedPoint. Camera FOV positive fixture verified; root-specific fixtures pending.
+
+Extended material persistence verified on stock Cube through private sceneFixture: renderer enabled, receive shadows, shadow casting mode, render queue, texture offset/scale and shader identity survive native save/reload and reset/reload. Other object types and material copy/rename/keyword serialization pending.
+
+## Revision 13: Advanced constraints, multi-key curves, native scene controls
+
+### NodesConstraints 1.7 position advanced controls
+
+- advancedState: read position mirror/factor/damping/axis flags for the current draft, or for the exact native row (row, parentId, objectId, name).
+- setPositionAdvanced: exact current draft parentId, objectId, name and option mirror (boolean value), factor (number 0..4), damping (number 0..30), or axes (vector of three 0/1 values). Only position channel supported for these advanced edits. Native full AddConstraint overload retains those attributes. Unmapped advanced features still rejected.
+- Rotation and scale basic draft offset and disabled same-channel updates now have positive runtime fixtures. Position advanced creation and driver semantics verified; rotation/scale advanced settings and active update pending.
+- sceneFixture accepts either a single stock cube (objectId), or exactly two independent stock cubes (parentId plus objectId); generated slots retain expected object count. Max twelve private snapshots per regression process. Disabled and enabled advanced position constraint persistence verified. No user scene browser or arbitrary client path.
+
+### Timeline 1.6
+
+- setSpeed: number .1..4, paused Timeline, native speed input callback; state includes actual Time.timeScale. This changes Unity global time scale.
+- selectKeyframes: current supported trackId, vector of 1..32 unique exact native key times.
+- selectedKeyframes: compact current native selection, trackId/time, writable and curve samples.
+- applySelectedCurvePreset: paused Timeline, at least two selected keys on same supported track, exact trackId and vector of ordered selected key times, option line/top/bottom/hermite/stairs. Native batch preset. Camera FOV positive tests cover line/top/bottom; other presets and cross-track/multi-point fixtures pending.
+
+### Item Layer Edit 1.1.3.1
+
+Adapter itemLayerEdit: state, readItem, select, setLayer, toggleLayer. Exact independent item objectId, single selected item and homogeneous active descendant layer 10 or 11. setLayer takes number 10 or 11. Native hotkey method is invoked directly, not the keyboard. Read actual root layer, baseline record and active descendant counts. Mixed layers and multiple selection not supported.
+
+### StudioSceneSettings 1.3.2
+
+Adapter studioSceneSettings: state, read, set, reset, resetAll. Use exact name MapMasking (boolean value), NearClipPlane, FarClipPlane, ShadowDistance (number within current native slider bounds). Reads actual native SceneEffects controls and Unity camera/quality state. Clip planes must remain ordered. Reset uses native initial value and safe clip-plane order. Category expansion/visibility gestures remain separate from these control actions.
+
+Material Editor clone and rename persistence now verified with two independent stock cube fixtures and original-name restoration. Other serialization types and multi-renderer rename pending.
+
+## Revision 14: Legacy renderer, gesture, frame-mask, group and advanced channel adapters
+
+### RendererEditor 1.6.0
+
+Adapter rendererEditor: state/open/close, setFilter (search), setFilterFlag (option includeMaterials/includeShaders/onlyActive/onlyDirty, boolean value), targets (pagination), selectTarget/clearSelection/readTarget/setTarget/resetTarget. Open selects exact independent item objectId. Target identity uses visible row, name and itemKey as the current Unity component instance ID string. Mutations require exact single selected renderer, visible independent root and no material overrides on the target. setTarget option enabled/receiveShadows (value), shadowCastingMode/reflectionProbeUsage (native enum number). Native renderer setters and dirty records.
+
+Material operations on exact selected target: materials, setMaterialFilter, selectMaterial, clearMaterialSelection, materialProperties, setMaterialProperty, resetMaterial. Material identity is category (native material index string) plus material (exact current name); refresh after selection because native material instantiation can change name. Property discovery follows native shader registry. setMaterialProperty accepts option RenderQueue, Float, Color, TextureOffset, TextureScale, Boolean, Enum, Vector4; shader field carries exact native property name. Boolean uses value; Enum uses integer number selected from native choices returned by materialProperties; Vector4 uses four bounded components [-100,100]. Native SetBoolean/SetEnum/SetVector4 and readback are used. Float native range enforced, RGBA 0..1, UV components bounded, render queue 0..5000. Material mutations are restricted to a visible stock cube. Boolean and Vector4 have verified native save/load/reset evidence on the stock cube. Enum remains implemented but unverified: six temporarily selected ordinary item shaders exposed no unique supported native enum row. Texture asset selection, projector, multi-target/material, geometry and mixed overrides remain separate.
+Appearance controls require the same exact selected target/material identity. materialAppearance reads actual RenderType, original tag if overridden, sorted live shader keywords, native enabled/disabled override sets and materialDirty. setRenderType uses option (1..64 ASCII letters/digits/underscores); resetRenderType restores the native original record without clearing other properties. setKeyword uses shader (exact keyword token) and boolean value; repeated desired state is idempotent. At most eight distinct newly introduced custom keyword names per Studio process to bound Unity 5 global keyword table pressure. resetKeywords restores the native original set without clearing unrelated properties. Native inline RenderType drawer semantics and native EnableKeyword/DisableKeyword/SetMaterialDirty/TryResetMaterial are used. Stock cube add/remove, render tag, scene persistence and reset are verified. Disabling a pre-existing original keyword remains unverified because the tested stock cube had no original keywords. Renderer-only enabled/shadows/cast/probe save/load and reset are verified separately from material overrides.
+
+### StudioAddonLite 1.1.1.1
+
+Adapter studioAddonLite: state, select, move, rotateLocal, rotateWorld, scale, undoGesture, redoGesture. Use exact selected independent stock cube objectId; normalized vector components [-1,1]. Move uses Y or XZ, rotate single axis, scale single axis or equal uniform components, positive result. Calls native CollectOld*, Move/Rotate/Rotate2/Scale and Finish*, no simulated input. State reports native gesture and guide mode, selected IDs, config ratios and manipulation speed. Returns native transform and historyToken. Undo/redo requires exact last gesture token as itemKey, same live guide, exact native history stack top command reference and expected current transform. No arbitrary global undo; no cross-object or continuous drag claims.
+
+### CameraFrameMask 1.1.1.1
+
+Adapter cameraFrameMask state and mask. State reads actual active main-camera component, render cache dimensions, camera instance ID and remaining count. mask requires integer number 1..30, native max(current, requested) semantics. Native render callback decrements remaining count. No separate UI window or pixel-level equivalence assertion.
+
+### Timeline cross-track selection and flat groups
+
+selectKeyframesAcrossTracks takes trackIds (1..32 exact supported current IDs) and vector of same-length exact key times. Duplicate key identity rejected. applySelectedCurvePreset supports either existing trackId or ordered trackIds with matching vector. Actual cross-track Camera FOV/position Top, Bottom and Line fixtures.
+
+groups paginates native root group descriptors (itemKey, name, expanded, direct trackIds, nestedGroups). groupTracks takes unique name and 2..16 supported ungrouped root trackIds. renameGroup takes exact group itemKey/name plus search. setGroupExpanded and setGroupEnabled take boolean value. selectGroupTracks selects all direct native tracks. ungroupTrack takes exact group identity and trackId; native ParentTo(root) auto-prunes empty group. Mutations restricted to flat supported groups; nested/group-order/color/alias workflows pending.
+
+### NodesConstraints advanced channels
+
+advancedState accepts optional category position/rotation/scale (default position); setChannelAdvanced accepts category and exact draft endpoints/alias, option mirror/factor/damping/axes as in existing setPositionAdvanced. Rotation and position factor 0..4, scale factor 0..2, damping 0..30. Native full AddConstraint and CopyTo retain advanced channel attributes; same-channel disabled updates only. Rotation factor midpoint and scale factor 2 fixtures, mirror/axis/damping. Smoothing, dynamic features, look-at, reset-original flags, complex graphs and advanced rotation/scale persistence remain pending.
+
+Private sceneFixture maximum is fourteen generated slots in the regression process; exact independent stock cube guards retained.
+
+## Revision 15: Native workspace and lighting, masking and multi-item layers
+
+### Native workspace (KK)
+
+Adapter nativeWorkspace: menu, setTab (option add/manipulate/sound/system/none), selection, select, clearSelection, readNode, setExpanded, setVisible, renameFolder, setParent. Native root tab identity is resolved from RootButtonCtrl.ciArray, invokes OnClick only when needed. select/clearSelection accepts 1..32 unique live objectIds; clear requires exact selected set. readNode uses objectId, returns tree name/parent/children/expanded/visibility/selected, actual child row active state, world position and item renderer counts. setVisible is limited to independent stock cube leaf and boolean value; native visibility affects renderer.enabled, not GameObject active. renameFolder accepts ordinary non-mask folder and name 1..80 non-control characters. setExpanded requires a nonempty folder and boolean value. setParent accepts exact stock leaf cube objectId, itemKey ("root" or exact current parent ID string) and optional new ordinary root folder parentId; omitted parentId unparents to root. Native reparent preserves world position in fixture. Other scene object/complex hierarchy operations not yet verified.
+
+### Native lighting (KK)
+
+Adapter nativeLighting: catalog/lights (paginated), create (number exact catalog asset ID), read/state/select (objectId), set/reset (exact selected light, native manipulate panel). select opens native Manipulate tab; state reports native UI slider min/max/current, input text, toggle values, color and live Unity Light plus OILightInfo. set option intensity/range/spotAngle with bounded number from actual visible slider, enabled/shadow/drawTarget with boolean value, color RGBA vector. reset option intensity/range/spotAngle invokes native reset button; native reset values 1, 30, 30. Stock All directional/point/spot positive fixtures, actual spotlight save/reload. Other target modes, custom assets, multi-light manipulation and pixel-level rendering not yet verified.
+
+### Lighting Tweaks 1.1
+
+Adapter lightingTweaks state and lights report actual active Unity Light render mode, shadow properties, native Directional Chara and total count. reapply requires explicit value:true to invoke native TweakLighting on all active lights. Native default shadow quality values and ForcePixel reapplication verified. No separate window.
+
+### Studio Custom Masking 1.2
+
+Adapter studioCustomMasking: state, masks (paginated), read/select by exact registered objectId, create, setAddToSelected, setColliderColor. State includes config entries, actual native line component and candidate parent, camera and CameraControl world positions. create requires value:true acknowledgement because native creation clears UndoRedo history; exact candidate parentId or omit for root. Native mask registry/BoxCollider readback includes actual layer, size, center, transform and parent visibility. Config setAddToSelected takes boolean; setColliderColor takes RGBA 0..1. Native camera physics overlap/exit verified using stock cube, child mask save/reload. Copy/import, overlapping masks and line pixel rendering pending.
+
+### Light Manager 1.0.2.1
+
+Adapter lightManager: state/read/select, applyTarget, setSpeed, clearTarget. Native spot panel, targetText/speedText, tracker component and exact selected identity. applyTarget requires exact selected spot objectId and existing target parentId, only those two selected (use nativeWorkspace select); optional number speed 0..30. setSpeed requires an existing tracker and exact single selected spot, native onEndEdit. clearTarget invokes native Apply on exact single spot. Empty panel and guards verified; live attach, rotation, speed, real detach and tracker save/load remain implemented-unverified or pending. No user character asset used in fixtures.
+
+### Item Layer Edit multi-selection
+
+selectItems/readItems/setLayers/toggleLayers take 2..32 unique current objectIds, initially independent stock cubes only. Mutations require exact native selected set and homogeneous active layer 10/11 per item. toggleLayers requires common root layer; setLayers requires number 10 or 11 and supports explicit normalization of mixed root layers. Native hotkey action called once, actual descendants/baseline records verified. Other item types and heterogeneous descendant layers remain guarded.
+
+### Compatibility and private fixtures
+
+Timeline 1.6 guard returns false only when a native compatibility delegate receives a destroyed/null OCILight.objectLight. Other compatibility delegates unchanged. Private sceneFixture supports exact stock cube(s), one native All stock light (asset 0..2), registered root mask or registered mask child under stock cube. Stores shape in addition to count/hash, 18 maximum generated slots. Environment-gated; no arbitrary client file path. No KKS runtime claim.
+
+## Revision 16: GeBo camera history and native scene navigation
+
+### StudioSceneInitialCamera 0.7.0.1
+
+Adapter studioInitialCamera: state, config, setConfig, resetConfig, history, selectInitial, selectPrevious, selectNext. State reads native enabled/effective flags, backup count/indexOffset, ready/pending, optional native camera object ID, actual camera export, saved camera data and current native backup. History is paginated oldest-to-newest with index and native reverse offset; camera data includes pos, rot, distance, fov. Select actions require exact current reverse indexOffset as row and current history count as number. Previous/next follow the native hotkey handler offset transition and native SelectInitialCamera(true); selectInitial uses current backup without replacing save data. Reject stale offsets, boundary and disabled/pending native history. Actual camera import and saved value independently verified. Native fallback for empty history, automatic alternate camera object creation and actual autosave preservation are outside the verified fixture.
+
+Config settings use exact names Enabled, SaveInitialCameraConfig, CreateStudioCameraObjectConfig, PreserveCameraDuringAutosaveConfig; boolean value. Shortcut names SelectInitialCameraShortcut, SelectPreviousInitialCameraShortcut, SelectNextInitialCameraShortcut; option is exact Unity KeyCode name with up to three standard Shift/Ctrl/Alt modifiers separated by +. Native serialized shortcut is returned; modifier order may be normalized. Reject invalid names, duplicate keys and same-plugin conflicts. resetConfig uses actual ConfigEntry default. Native UpdateConfiguration is invoked for derived flags because Enabled itself lacks a native SettingChanged handler in this version. No synthetic key input.
+
+### StudioSceneNavigation 1.0.3.0 and BrowserFolders 4.0.2
+
+Adapter studioSceneNavigation: state, config, setConfig, resetConfig, openBrowser, closeBrowser, folders, setFolder, scenes, pageItems, setPage, resumeCandidate, navigate. State reports native list count, current index (-1 if unknown), page/pages, actual browserVisible/loaderSceneLoaded/notificationSceneLoaded, thumbnailCount, selectedRow, lastPage, busy and restoreLoaderPage. Busy includes native GeBo navigation/external load flags, KKAPI scene load and actual StudioNotification. Native SystemButtonCtrl.OnClickLoad opens browser, native SceneLoadScene.OnClickClose closes it. Poll state for asynchronous lifecycle; never close/load through another active notification.
+
+Folders requires open browser and reads native BrowserFolders CurrentFolder and ordinary child directory metadata; no arbitrary client path, reparse point or outside default studio scene root. Returns currentKey, atRoot, name and paginated name/itemKey rows. setFolder uses currentKey as name and exact discovered child itemKey (or root/parent); invokes native CurrentFolder setter and refresh. scenes exposes compact native ScenePaths rows (row, page, leaf name, itemKey), paginated; scene keys bind exact normalized path, length and last-write ticks and are stale identity tokens, not content hashes. pageItems exposes actual current page rows, slot, existence and key. setPage requires exact current page as row, list total as destination and zero-based native target page as number.
+
+navigate replaces scene. Requires value:true, closed/unloaded browser, no active load/notification, row=current native scene index and exact target itemKey. option next maps native +1 (index decreases), previous maps -1 (index increases), reload maps 0. If current index unknown, resumeCandidate returns exact native candidate and row; navigate option resume with row=-1 and candidate itemKey invokes native fallback. Current native list member, ordinary same current scene folder and native validity predicate required; rejects invalid target instead of silently skipping. After request, poll until busy false and verify actual scene state. Native fallback path is Studio.LoadSceneCoroutine after browser unload; this avoids racing additive StudioNotification with another navigation. Version-specific Harmony prefix repairs rooted fallback only when existing exact native list entry belongs to current folder; real tracked history remains untouched. No arbitrary client load path or destructive browser delete/import action. Cross-session native tracking persistence was independently verified by the two-process diagnostic: a non-default fixture-01 candidate was saved and reloaded after restart. Invalid-file skip behavior, native notification audio and other browser contexts remain pending.
+
+Config names NotificationSoundsEnabled, TrackLastLoadedSceneEnabled, RestoreLoaderPage (boolean), NavigateNextSceneShortcut, NavigatePrevSceneShortcut, ReloadCurrentSceneShortcut (same strict shortcut syntax); native resetConfig and readback.
+
+### Disposable navigation fixture
+
+sceneFixture publishNavigationFixture (KK test process only) requires two exact distinct generated single-stock-cube slots as option and itemKey. Copies 13 native snapshots to a second runner-created empty unique scene subfolder (environment gated, no client filesystem path); alternating source scene state, ordered timestamps. Each source hash checked, copies verified. Runner removes only its exact generated fixture filenames after Studio closes and checks their hashes against private snapshots; then compares all pre-existing user scene hashes. Full regression includes BepInEx and Unity exception filters; FocusGeBo is a diagnostic subset, not a substitute for full regression.
+
+## Revision 17: Native category controls, scene preview operations and multi-root gestures
+
+### StudioSceneSettings native UI
+
+Additional actions categoryState, openCategory, closeCategory, setCategoryExpanded, setSlider, setInput, clickReset, setToggle. Native category identity resolves the common exact KK_StudioSceneSettings content of all four controls and its sibling header, inside the native System Screen Effects submenu. categoryState returns expanded, active, headerActive/headerSprite, selected/effectsIndex, menuVisible/effectsVisible, layoutHeight and per-control active/interactable flags. openCategory selects System root tab and native submenu then expands if needed. closeCategory closes that submenu; it does not change the root tab. setCategoryExpanded uses boolean value and requires active native header. These actions use native UI callbacks, no synthetic input.
+
+setSlider and setInput use exact scalar name NearClipPlane/FarClipPlane/ShadowDistance and finite number. Native minimum required; slider max applies to setSlider, setInput may reach twice max only if native EnforceSliderMaximum is false. Ordered camera clip interval required. setSlider handles same clamped endpoint after a logical input overflow. clickReset invokes actual native reset button for scalar name, preserving clip interval. setToggle requires name MapMasking and boolean value. UI mutation actions require expanded visible submenu and interactable control. Response is existing native value/UI/independent actual Unity readback. Existing programmatic set/reset/resetAll remain unchanged.
+
+### StudioSceneNavigation preview and confirmed native load/import
+
+Additional actions preview, selectThumbnail, cancelThumbnail, executePreview, previewOperation. Native browser must be open for preview actions; exact native browser list and GeBo ScenePaths must agree. selectThumbnail uses current page absolute row and itemKey from pageItems, requires actual interactable native thumbnail/texture and no previous active preview. preview returns visible, selectedRow, page, exact, interactable, itemKey when exact, textureId/width/height and loadEnabled/importEnabled/cancelEnabled. No scene image bytes. cancelThumbnail requires exact current preview row/key. Page/folder mutation and second selection rejected while preview open.
+
+executePreview requires selected exact row/key, option load or import, value:true, actual preview/button and same ordinary current folder, native validity check. Load replaces scene; import adds scene contents. The native stock button wrapper schedules additive notifications, which can race previous browser operations, so this action cancels/closes the browser using native handlers, waits for its actual unload and idle KKAPI/native state, revalidates the target, and calls the same underlying native Studio.LoadSceneCoroutine or ImportScene. It does not invoke the stock notification wrapper. Response is asynchronous operation state: pending, operation, result, itemKey, loadedObjects. Poll previewOperation and state until not pending and result completed. Native callback operation/count observed; load must match GeBo current path. Native busy includes pending operation and KKAPI ImportInProgress. Loader/post-operation readback waits bounded; underlying native load coroutine is not forcibly interrupted. Errors/timeouts do not trigger blind retries. No arbitrary client file path or delete action. Actual confirmed load/import verified on generated stock scenes, including preservation of existing object and camera on import.
+
+### StudioAddonLite configuration and multi-root gestures
+
+Additional actions config, setRatio/resetRatio, setShortcut/resetShortcut, selectMany, moveMany, rotateLocalMany, rotateWorldMany, scaleMany, undoMany/redoMany. config reports native ratios (name/value/defaultValue/minimum/maximum) MOVE_RATIO/ROTATE_RATIO/SCALE_RATIO and native shortcut entries (name/mode/value/defaultValue, cached for rotation). setRatio uses exact name and number within native acceptable range; resetRatio uses actual default. setShortcut uses exact name and option KeyCode syntax from revision 16; resetShortcut uses native default. Move group KEY_OBJ_MOVE_XZ/KEY_OBJ_MOVE_Y; rotation KEY_OBJ_ROT_X/Y/Z and KEY_OBJ_ROT_X_2/Y_2/Z_2; scale KEY_OBJ_SCALE_ALL/X/Y/Z. Duplicate shortcuts rejected within same native mode, reuse across different modes allowed. Rotation manager caches its dictionary at startup; adapter synchronizes exact existing enum cache entry with typed ConfigEntry. Physical key activation not verified.
+
+selectMany uses objectIds array of 2..32 distinct independent stock leaf cubes; exact native tree and guide selection checked. moveMany, rotateLocalMany, scaleMany take exact selected set and normalized nonzero vector components -1..1 with same axis restrictions as single gestures. rotateWorldMany also requires objectId of selected pivot; actual native Rotate2 moves all selected root positions and rotations around it. Scale must stay positive for every root. Native collect/apply/finish callbacks, except multi-world rotation records native compound MoveRotEqualsCommand because native FinishRotate alone omits position changes. Response includes items with objectId, native pos/rot/scale/worldPosition/localRotation/localScale, canUndo/canRedo and historyToken. undoMany/redoMany require exact selected set and last native command/token and unchanged complete pre/post state. Order of supplied IDs does not matter for same exact set. Native multi-root actual transform and compound undo/redo verified; non-stock, nested guides and continuous physical drag lifecycle are outside verified scope.
+
+## Revision 18: Timeline clipboard, nested hierarchy, appearance and trim
+
+### Native keyframe clipboard
+
+Additional actions keyframeClipboard, copyKeyframes, cutKeyframes, pasteKeyframes, clearKeyframeClipboard. The native copied pair list is read directly (max 32 keys). Response includes total, current itemKey identity token, writable and items with source trackId/time, typed value, curvePoints and quarter evaluation. Token changes when native clipboard manager or actual copied key references/times change. Removed or unsupported parent tracks are nonwritable; no retargeting by hash alone.
+
+copyKeyframes and cutKeyframes require paused Timeline, exact current clipboard itemKey, exact ordered selected trackIds and corresponding vector of times. Supports existing native Camera FOV and live root transform tracks. Cut also requires value:true; native CutKeyframes preserves empty parent tracks. Paste uses itemKey and number equal to current cursor; native relative time offset, including exact duration-end cursor behavior. Reject collisions within .001s, stale parents, out-of-duration keys and left Alt modifier (native ripple behavior). Native paste clones copied keys/curve and selects new keys; returns selectedKeyframes shape. clearKeyframeClipboard requires current itemKey and clears actual native pair list. Clipboard, including copied values, is not persisted across Studio restart by this API.
+
+### Native group hierarchy
+
+groupTree gives paginated preorder rows: kind (group/track), parentKey (root or exact group key), sibling row, depth, name, group itemKey/expanded or trackId/writable. Existing groups action remains root summaries. Read bounds 512 nodes and 16 levels; validates native parent relationships and reference uniqueness. nestTracks requires parent itemKey/name, search for unique new group name and 2..16 exact immediate child trackIds. Native GroupTogether creates child group. Existing renameGroup/setGroupExpanded/selectGroupTracks/setGroupEnabled now accept nested group identity. Recursive select/enable apply to supported descendant leaves. ungroupTrack retains its previous move-to-root semantics for immediate leaf.
+
+reparentGroup requires source itemKey/name/row and option target group key plus search target group name (or option root). reparentTrack requires source parent itemKey/name (or itemKey root), exact trackId/current sibling row and same target option/search. No cycles, no unsupported descendant tracks or depth overflow. moveGroup uses exact group itemKey/name/row and option up/down; moveGroupTrack uses exact current parent key/name and trackId/row. Native MoveUp/MoveDown and ParentTo invoked, actual native order/parent verified. Empty groups pruned by native code; no deletion of track content by group operation. No direct pointer drag, native context menu or arbitrary unsupported group types claim.
+
+### Native track appearance
+
+trackAppearance uses trackId of an actual visible supported track and returns row, displayed name, alias, color RGBA, actual background/grid/textColor. setTrackAlias requires exact trackId/row/current displayed name, search trimmed new alias <=64 chars (empty restores native name). setTrackColor uses exact row identity and vector RGB 0..1; alpha 1, grid native alpha .825. resetTrackColor restores native default white. Clear search and finish manual alias editing first. Fixed native alias/color fields and native UpdateInterpolablesView, actual row label/background/grid readback. Native color picker dialog is not driven. Native extended save/load verified for alias, RGB, nested groups, key times/curves and track binding. Do not assume expand/collapse state is serialized.
+
+### Native trim
+
+Installed Timeline 1.6 r2.26 release ABI includes trim methods not present in pinned GitHub source snapshot. trimState returns availability, hasRange/start/end, selecting/dragging, actual overlayVisible/width and duration. setTrimRange uses vector [start,end], finite ordered within duration, >=.01s. setTrimEdge uses option start/end and number exact cursor time; invokes native edge callback. trimFromSelection requires exact ordered selected trackIds/time vector and uses min/max native selected key times. clearTrimRange invokes native ClearTrimRange. Mutations require paused and no active native trim gesture.
+
+trimPlan observes all native tracks, requires 1..32 enabled supported tracks, <=512 total keys, each track brackets both trim edges, finite valid key times and no near duplicates (<.001s), <=128 curve points per key. Returns itemKey (SHA-256 fingerprint of range/duration/track identity/times/typed values/curve keys), start/end/duration, removed/added counts and per-track trackId/removed/added/resultTimes (absolute times). executeTrim requires value:true, exact current plan itemKey and ordered trackIds from plan, option keepTimes or moveToStart. This intentionally replaces the native RequestTrim confirmation-dialog wrapper with explicit WebSocket confirmation; the underlying native TrimTimeline performs sampling, edge creation, curve adjustment and deletion. moveToStart shifts times and sets duration to end-start. Retained key values/times, track counts, duration and cleared native overlay are verified. No unsupported/disabled models, extrapolated edges, physical drag or direct track-file import/export. Native operation is destructive and not claimed undoable; caller should save before executing. No arbitrary file path.
+
+### Regression fixtures
+
+FocusTimeline runs smoke plus the clipboard/nested/appearance-trim/persistence diagnostic scripts. Full regression includes all four. Native persistence fixture uses two additional generated single-stock-cube snapshots; total fixture slot cap increased from 18 to 20 (test-only environment-gated). Existing SHA/path/shape restrictions unchanged. Independent native scene load confirms three track bindings, group hierarchy, alias/RGB, duration and FOV/position/scale interpolation, plus empty reset after second save/reload.

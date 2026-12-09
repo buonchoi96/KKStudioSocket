@@ -1,0 +1,71 @@
+﻿{
+    "Repo":  "Kokaiinum/ExpandMaleMaker",
+    "FetchedUtc":  "2026-12-08T19:27:32.2757139Z",
+    "Complete":  true,
+    "Releases":  [
+                     {
+                         "Tag":  "1.3",
+                         "Published":  "2023-11-27T00:57:20Z",
+                         "Url":  "https://github.com/Kokaiinum/ExpandMaleMaker/releases/tag/1.3",
+                         "Assets":  [
+                                        {
+                                            "name":  "KKS_ExpandMaleMaker.zip",
+                                            "size":  15332,
+                                            "browser_download_url":  "https://github.com/Kokaiinum/ExpandMaleMaker/releases/download/1.3/KKS_ExpandMaleMaker.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_ExpandMaleMaker.zip",
+                                            "size":  13794,
+                                            "browser_download_url":  "https://github.com/Kokaiinum/ExpandMaleMaker/releases/download/1.3/KK_ExpandMaleMaker.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "1.2",
+                         "Published":  "2021-09-29T03:35:39Z",
+                         "Url":  "https://github.com/Kokaiinum/ExpandMaleMaker/releases/tag/1.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "KKS_ExpandMaleMaker.1.2.zip",
+                                            "size":  6638,
+                                            "browser_download_url":  "https://github.com/Kokaiinum/ExpandMaleMaker/releases/download/1.2/KKS_ExpandMaleMaker.1.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_ExpandMaleMaker.1.2.zip",
+                                            "size":  6255,
+                                            "browser_download_url":  "https://github.com/Kokaiinum/ExpandMaleMaker/releases/download/1.2/KK_ExpandMaleMaker.1.2.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "1.1",
+                         "Published":  "2020-09-30T02:37:11Z",
+                         "Url":  "https://github.com/Kokaiinum/ExpandMaleMaker/releases/tag/1.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_ExpandMaleMaker.dll",
+                                            "size":  14848,
+                                            "browser_download_url":  "https://github.com/Kokaiinum/ExpandMaleMaker/releases/download/1.1/KK_ExpandMaleMaker.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "1.0",
+                         "Published":  "2019-11-17T07:02:31Z",
+                         "Url":  "https://github.com/Kokaiinum/ExpandMaleMaker/releases/tag/1.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_ExpandMaleMaker.dll",
+                                            "size":  13824,
+                                            "browser_download_url":  "https://github.com/Kokaiinum/ExpandMaleMaker/releases/download/1.0/KK_ExpandMaleMaker.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     }
+                 ]
+}

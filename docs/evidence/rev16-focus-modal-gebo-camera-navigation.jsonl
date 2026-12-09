@@ -1,0 +1,15 @@
+{"test": "initial_camera_native_save_history", "status": "PASS", "count": 2, "latest": [{"index": 0, "offset": 1, "data": {"pos": [1.0, 2.0, 3.0], "rot": [10.0, 20.0, 0.0], "distance": [0.0, 0.0, -4.3200016], "fov": 38.0}}, {"index": 1, "offset": 0, "data": {"pos": [4.0, 5.0, 6.0], "rot": [15.0, 35.0, 0.0], "distance": [0.0, 0.0, -4.3200016], "fov": 52.0}}]}
+{"test": "initial_camera_native_activate", "status": "PASS"}
+{"test": "initial_camera_native_previous", "status": "PASS", "state": {"count": 2, "indexOffset": 1, "ready": false, "pending": false, "enabled": true, "saveInitialCamera": true, "createStudioCameraObject": false, "preserveDuringAutosave": false, "current": {"pos": [1.0, 2.0, 3.0], "rot": [10.0, 20.0, 0.0], "distance": [0.0, 0.0, -4.3200016], "fov": 38.0}, "saved": {"pos": [1.0, 2.0, 3.0], "rot": [10.0, 20.0, 0.0], "distance": [0.0, 0.0, -4.3200016], "fov": 38.0}, "backup": {"pos": [1.0, 2.0, 3.0], "rot": [10.0, 20.0, 0.0], "distance": [0.0, 0.0, -4.3200016], "fov": 38.0}}}
+{"test": "initial_camera_native_next", "status": "PASS", "state": {"count": 2, "indexOffset": 0, "ready": false, "pending": false, "enabled": true, "saveInitialCamera": true, "createStudioCameraObject": false, "preserveDuringAutosave": false, "current": {"pos": [4.0, 5.0, 6.0], "rot": [15.0, 35.0, 0.0], "distance": [0.0, 0.0, -4.3200016], "fov": 52.0}, "saved": {"pos": [4.0, 5.0, 6.0], "rot": [15.0, 35.0, 0.0], "distance": [0.0, 0.0, -4.3200016], "fov": 52.0}, "backup": {"pos": [4.0, 5.0, 6.0], "rot": [15.0, 35.0, 0.0], "distance": [0.0, 0.0, -4.3200016], "fov": 52.0}}}
+{"test": "scene_navigation_native_folder_refresh", "status": "PASS", "state": {"busy": false, "browserVisible": true, "loaderSceneLoaded": true, "notificationSceneLoaded": false, "total": 13, "index": -1, "page": 0, "pages": 2, "thumbnailCount": 13, "selectedRow": -1, "currentKnown": false, "lastPage": 0, "restoreLoaderPage": true}}
+{"test": "scene_navigation_native_page", "status": "PASS", "page": 0, "items": 12}
+{"test": "scene_navigation_native_page", "status": "PASS", "page": 1, "items": 1}
+{"test": "scene_navigation_native_page", "status": "PASS", "page": 0, "items": 12}
+{"test": "scene_navigation_native_resume", "status": "PASS", "index": 12, "cubePosition": [1.0, 2.0, 3.0], "camera": [1.0, 2.0, 3.0], "fov": 38.0, "initialHistory": 1}
+{"test": "scene_navigation_native_next", "status": "PASS", "index": 11, "cubePosition": [7.0, 8.0, 9.0], "camera": [4.0, 5.0, 6.0], "fov": 52.0, "initialHistory": 1}
+{"test": "scene_navigation_native_previous", "status": "PASS", "index": 12, "cubePosition": [1.0, 2.0, 3.0], "camera": [1.0, 2.0, 3.0], "fov": 38.0, "initialHistory": 1}
+{"test": "scene_navigation_native_reload", "status": "PASS", "index": 12, "cubePosition": [1.0, 2.0, 3.0], "camera": [1.0, 2.0, 3.0], "fov": 38.0, "initialHistory": 1}
+{"test": "scene_navigation_reload_restores_mutation", "status": "PASS", "index": 12, "cubePosition": [1.0, 2.0, 3.0], "camera": [1.0, 2.0, 3.0], "fov": 38.0, "initialHistory": 1}
+{"test": "scene_navigation_native_browser_reopen_close", "status": "PASS"}
+{"test": "gebo_camera_navigation_cleanup", "status": "PASS"}

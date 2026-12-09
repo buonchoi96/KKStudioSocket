@@ -223,3 +223,87 @@ Contributions to the project are welcome. Please submit pull requests or report 
 
 - This plugin is under development, so functionality and specifications may change
 - Use at your own risk
+
+## Isolated runtime deployment (Windows)
+
+Use .NET SDK or MSBuild and run:
+
+    powershell.exe -ExecutionPolicy Bypass -File build.ps1 deploy Release kk -GamePath "<game directory>"
+
+The build stages a private KKStudioSocket.Json dependency under bin/deploy/kk, alongside the plugin and websocket-sharp.dll. Deploy only from the isolated staging directory, never the unmodified compiler DLL in bin. The deployed files are hash-checked and previous files are backed up outside the BepInEx plugin folder. Close Studio before deployment. For KKS use kks and the corresponding game directory (KKS runtime has not been verified in the KK test environment).
+
+For live regression tests install the Python dependencies in notebooks/requirements.txt, launch Studio and run tests/smoke.py and tests/scene_roundtrip.py. Use a disposable scene for mutation tests. See docs/CHECKPOINT.md and docs/coverage-matrix.csv for the current goal scope, upgrade status and evidence.
+
+
+## UI adapters
+
+Implement IUiAdapter in the shared Core UI directory and register it in UiCommandHandler. Use an explicit action allowlist, exact plugin identity/version checks, native API or version-checked reflection, and compact paginated responses. Do not expose generic reflection invocations. Execute on the Unity main thread through the ui dispatch route. Record per-control runtime evidence in docs/coverage-matrix.csv; a plugin registry match, successful build, or manual screenshot alone is not WebSocket UI coverage.
+
+The Configuration Manager adapter can be tested in a disposable Studio session:
+
+    python tests/configuration_manager_ui.py "<game directory>/BepInEx/config/MarC0.FPSCounter.cfg"
+
+See MODELS.md for the protocol. Preserve local compatibility patches and avoid running build.ps1 clean on a goal workspace containing staged release assets and evidence under bin.
+
+
+### Revision 8 UI regression tests
+
+Run the typed Configuration Manager test with the game config directory, then Timeline on a fresh, empty disposable Studio scene:
+
+    python tests/configuration_manager_scalar.py "<game directory>/BepInEx/config"
+    python tests/timeline_ui.py
+
+The scalar test changes three specific ordinary settings, verifies the persisted values independently and restores originals. Timeline captures native camera FOV values, verifies actual interpolation using the existing camera API, restores the scene/camera and closes the temporary track. Do not run these mutation tests against a user's active scene. Timeline track mutation is intentionally limited to the verified built-in Camera FOV model; expand only with model-specific runtime fixtures and native readback. Never advertise unsupported models as verified.
+
+
+### Revision 9 combined UI regression
+
+With the game closed, run:
+
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Invoke-UiRegression.ps1 -GamePath "<game directory>" -EvidencePrefix ui-regression
+
+The runner builds/deploys KK via the isolated JSON pipeline, starts a disposable Studio process, executes the nine bounded tests, saves JSONL/stdout/stderr/runtime evidence, terminates only its own process, and restores QuickAccessBox cache/recents/faves/blacklist/config to their exact pretest file states. Backup manifests are retained under bin/ui-regression-pretest-*. The runner refuses to restore while game processes remain open. Do not use it on an active user scene. Root transform and keyframe editor tests use stock cube/folder and Camera FOV fixtures; QuickAccessBox tests use the real filtered virtual list and temporary preference mutations. A PASS for these fixtures does not establish coverage of all item/track models.
+
+
+### Revision 10 Material Editor tests
+
+The combined UI regression runner now executes eleven test scripts, including tests/material_editor_ui.py and tests/material_editor_clipboard.py. The first uses a disposable stock Cube, verifies actual Unity Material/Renderer state plus MaterialEditor SceneController records and refreshed native rows; tests filter and virtualized scroll, ordinary property controls, shader selection/reset and bounded PNG import/reset. The second uses two disposable Cubes to verify native clipboard, material duplication/removal and the rename panel. Native texture reset removes the persisted override but requires a scene reload for original asset restoration; the fixture is deleted instead. Do not mark scene serialization or unsupported model types as verified. The runner continues to preserve QuickAccessBox preference/cache states and terminate only the Studio process it starts.
+
+
+### Revision 11 regression and isolation
+
+The combined runner now executes 15 scripts, adding tests/material_editor_persistence.py, tests/nodes_constraints_ui.py, tests/quick_access_box_scroll.py and tests/timeline_filter_ui.py to the previous suite. Run the same command with a unique EvidencePrefix and a closed game. The runner sets KKSTUDIOSOCKET_FIXTURE_DIR only for its disposable KK process, writes fixture scene files under bin/ui-regression-pretest-*/scene-fixtures, and restores the caller environment immediately. It hashes all existing UserData/studio/scene files before and after execution and checks exact file states of 16 specified preference/cache paths. It does not claim to cover every possible plugin preference path. Keep the evidence/backup manifests; never point the fixture adapter at user scene storage.
+
+The persistence test independently verifies native save/load, Material Editor live values and override records and original ColorMask restoration. NodesConstraints exercises independent root guides and actual Unity child transforms as well as the tree state; folder scale is natively disabled and must not be treated as physical scale readback. Timeline filtering reads active native rows, not inferred models; QuickAccessBox reads the actual rendered virtual list. Do not mark unsupported controls as PASS from reflection alone. KKS has not been runtime tested.
+
+### Revision 12 regression
+
+The current combined runner executes 18 scripts including nodes_constraints_draft.py, timeline_curve_points.py and material_editor_persistence_extended.py. The final run verified 241 assertion groups, 125 unchanged user-scene hashes and exact restoration of 16 specified preference/cache file states. Native draft updates are deliberately disabled-only/same-channel; use exact current row and endpoint identities. Curve-point assertions independently evaluate Hermite interpolation against actual Camera FOV. Extended material persistence uses four additional private fixture slots, not user scenes. Preserve all fixture evidence and keep unverified scopes pending.
+
+### Revision 13 regression
+
+Current combined runner executes 24 scripts. Verified 281 groups; includes advanced/serialized constraints, multi-key/speed, material identity persistence, native Item Layer Edit and StudioSceneSettings. Fixture allows one or two explicitly identified independent stock cubes with twelve private slots. The Item Layer Edit empty-save regression is mandatory: changed layer survives reload, reset to original does not resurrect the stale override. Runtime evidence must include the exact version-specific Harmony repair. No third-party binary changes. All 125 user-scene hashes unchanged and 16 specified file states restored. Retain evidence and avoid testing against active user scenes.
+
+### Revision 14 regression
+
+Combined runner executes 31 scripts and verifies 343 assertion groups. Added legacy renderer target/material/persistence, StudioAddonLite native gestures and exact last-command history, CameraFrameMask render countdown, Timeline cross-track/group actions and advanced rotation/scale constraints. Private fixture cap fourteen generated snapshots. Backup/restore now includes RendererEditor.cfg and keelhauled.studioaddonlite.cfg, totaling 18 specified preference/cache paths. 125 user scene paths/lengths/SHA256 unchanged. No third-party DLL modifications. Retain intermediate failure evidence and final verified run. Do not test against active user scenes.
+
+### Revision 15 regression
+
+Combined runner executes 39 scripts / 405 assertion groups. New native workspace/lighting/stock light persistence, Lighting Tweaks, custom masking physics and persistence, Light Manager empty-state guards and Item Layer Edit multi-selection. Keep new scene persistence tests after the previous suite because the first Material Editor persistence test requires an empty private slot list. Private fixture cap 18, exact shape plus file hash. Backup/restore adds com.deathweasel.bepinex.studiocustommasking.cfg (19 specified paths). All 125 user scene hashes unchanged. Native Timeline destroyed-light guard and Item Layer Edit stale save fix must be verified in runtime log; do not treat zero filtered errors alone as evidence of the guards. Do not load user assets into test fixtures.
+
+### Revision 16 regression
+
+Full runner 41 scripts / 437 verified groups. Added GeBo configuration, camera history, native folder/page/navigation and guarded scene replacement. Native browser must be closed/unloaded before navigation to avoid notification race; actual BepInEx and Unity exception filters. Two existing compatibility hooks and rooted fallback Harmony fix exercised. Private generated navigation folder contains only thirteen copies from hash-verified stock cube scenes; runner validates and deletes only those exact generated files after game closure. Backup/restore includes actual navigation tracking file and BrowserFolders config, 21 specified paths, 125 existing user scene hashes unchanged. FocusGeBo/VerifyNavigationRestart diagnostic is not a substitute for full regression. Separate two-process diagnostic rev16-restart: 5 test invocations / 40 PASS groups (not added to full regression total), first process persisted non-default fixture-01.png in native tracking file, second process restarted and resolved exact saved candidate/page and loaded cube [7,8,9], camera [4,5,6], FOV 52. Both sessions zero matched BepInEx/Unity errors; 125 pre-existing scene hashes and 21 specified states restored. Backup F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261209-070747564. Do not load user scenes into tests.
+
+### Revision 17 regression
+
+Full runner 43 scripts / 484 PASS groups. Native scene effect category and controls, preview selection/cancel/confirmed load/import, multi-root native gestures and typed configuration. Actual native callback and independent transform/UI readback required. The preview operation deliberately closes browser and waits actual loader unload before native load/import; do not overlap additive notification scenes. Native Rotate2 multi-root history uses existing compound position/rotation command. FocusSceneSettings and FocusAddonLite are diagnostic subsets, not full regression. FocusGeBo with VerifyNavigationRestart rechecks two processes (47 groups). Preserve prior compatibility hooks, 125 pre-existing user scene hashes, 21 exact specified file states and hash-validated generated folder cleanup. No user scenes loaded.
+
+### Revision 18 regression
+
+Full runner 47 scripts / 522 verified groups. Native Timeline clipboard, nested hierarchy/reparent/order, alias/color, confirmed bounded trim, actual native scene persistence. FocusTimeline is a diagnostic subset (smoke plus four scripts), not a substitute for full regression. Two additional generated stock-cube snapshots use test-only 20-slot cap. Preserve native SHA/path/shape guard, all three previous compatibility hooks, 125 scene hashes and 21 specified file states. Native trim is destructive and requires exact plan fingerprint, full ordered track IDs and value:true; no unverified model trim or physical Alt ripple. No user scenes loaded.
+
+### Revision 20 regression
+
+Authoritative rev20-full: 48 scripts / 535 PASS groups. One reusable Studio process after native startup confirmation; 125 user-scene hashes unchanged, 21 specified file states restored, 21 private snapshot cap. Retain all four scoped compatibility hooks, including KKPE 2.22 delayed refresh after destroyed owner; native log must show actual guard exercise. RendererEditor Boolean/Vector4, shader search, renderer-only persistence, RenderType and introduced keyword persistence/reset verified. Enum test uses temporary ordinary loaded shader on stock cube, resets RendererEditor before restoring Material Editor shader; no mixed save/load claim. No user scenes loaded. FocusRenderer/FocusLifetime are diagnostic subsets. Runner startup confirmation uses exact owned PID and native button, no changed settings; automatic branch requires separate runtime diagnostic. Runner must reject nonempty stderr, zero assertion groups, nonzero matched diagnostics or leftover process/port after cleanup.

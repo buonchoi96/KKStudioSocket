@@ -26,6 +26,7 @@
     <PackageReference Include="Microsoft.Unity.Analyzers" Version="1.21.0" />
     <PackageReference Include="WebSocketSharp" Version="1.0.3-rc11" />
     <PackageReference Include="Json.Net.Unity3D" Version="9.0.1" />
+    <PackageReference Include="Mono.Cecil" Version="0.11.6" PrivateAssets="all" ExcludeAssets="all" />
   </ItemGroup>
   <Import Project="..\KKStudioSocket.Core\KKStudioSocket.Core.projitems" Label="Shared" />
 </Project>

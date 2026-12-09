@@ -1,0 +1,52 @@
+﻿{
+    "Repo":  "Mantas-2155X/MikkePlugins",
+    "FetchedUtc":  "2026-12-08T19:40:33.0943810Z",
+    "Complete":  true,
+    "Releases":  [
+                     {
+                         "Tag":  "v1.7.1.2",
+                         "Published":  "2024-02-29T09:48:16Z",
+                         "Url":  "https://github.com/Mantas-2155X/MikkePlugins/releases/tag/v1.7.1.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "MoveControllerKKS.dll",
+                                            "size":  61440,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MikkePlugins/releases/download/v1.7.1.2/MoveControllerKKS.dll",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "MoveControllerKOI.dll",
+                                            "size":  63488,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MikkePlugins/releases/download/v1.7.1.2/MoveControllerKOI.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.7.1.1",
+                         "Published":  "2021-09-04T21:21:37Z",
+                         "Url":  "https://github.com/Mantas-2155X/MikkePlugins/releases/tag/v1.7.1.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "MoveControllerKOI.zip",
+                                            "size":  35620,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MikkePlugins/releases/download/v1.7.1.1/MoveControllerKOI.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.7.1",
+                         "Published":  "2021-08-03T18:23:32Z",
+                         "Url":  "https://github.com/Mantas-2155X/MikkePlugins/releases/tag/v1.7.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "MoveControllerKOI.zip",
+                                            "size":  35644,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MikkePlugins/releases/download/v1.7.1/MoveControllerKOI.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     }
+                 ]
+}

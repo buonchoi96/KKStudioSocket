@@ -1,0 +1,75 @@
+﻿{
+    "Repo":  "Mantas-2155X/MakerAdditions",
+    "FetchedUtc":  "2026-12-08T20:03:52.2199198Z",
+    "Complete":  true,
+    "Releases":  [
+                     {
+                         "Tag":  "v1.0.1",
+                         "Published":  "2022-01-26T22:49:09Z",
+                         "Url":  "https://github.com/Mantas-2155X/MakerAdditions/releases/tag/v1.0.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_MakerAdditions.zip",
+                                            "size":  8227,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerAdditions/releases/download/v1.0.1/AI_MakerAdditions.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "EC_MakerAdditions.zip",
+                                            "size":  8091,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerAdditions/releases/download/v1.0.1/EC_MakerAdditions.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_MakerAdditions.zip",
+                                            "size":  8230,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerAdditions/releases/download/v1.0.1/HS2_MakerAdditions.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_MakerAdditions.zip",
+                                            "size":  8102,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerAdditions/releases/download/v1.0.1/KKS_MakerAdditions.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_MakerAdditions.zip",
+                                            "size":  7994,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerAdditions/releases/download/v1.0.1/KK_MakerAdditions.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.0.0",
+                         "Published":  "2020-08-16T14:28:10Z",
+                         "Url":  "https://github.com/Mantas-2155X/MakerAdditions/releases/tag/v1.0.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_MakerAdditions.zip",
+                                            "size":  8219,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerAdditions/releases/download/v1.0.0/AI_MakerAdditions.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "EC_MakerAdditions.zip",
+                                            "size":  7985,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerAdditions/releases/download/v1.0.0/EC_MakerAdditions.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_MakerAdditions.zip",
+                                            "size":  8209,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerAdditions/releases/download/v1.0.0/HS2_MakerAdditions.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_MakerAdditions.zip",
+                                            "size":  8008,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerAdditions/releases/download/v1.0.0/KK_MakerAdditions.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     }
+                 ]
+}

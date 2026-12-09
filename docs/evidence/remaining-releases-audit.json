@@ -1,0 +1,463 @@
+﻿[
+    {
+        "Repo":  "ManlyMarco/ABMX",
+        "Tag":  "v5.4",
+        "Published":  "2025-10-16T20:34:27Z",
+        "Url":  "https://github.com/ManlyMarco/ABMX/releases/tag/v5.4",
+        "Assets":  [
+                       {
+                           "name":  "AI_ABMX_v5.4.zip",
+                           "size":  67324,
+                           "browser_download_url":  "https://github.com/ManlyMarco/ABMX/releases/download/v5.4/AI_ABMX_v5.4.zip",
+                           "digest":  "sha256:fc1e84a7a1705cacc0123d5c77053338f9a1525c9e6208dadbe6a7ff2773e47a"
+                       },
+                       {
+                           "name":  "EC_ABMX_v5.4.zip",
+                           "size":  73025,
+                           "browser_download_url":  "https://github.com/ManlyMarco/ABMX/releases/download/v5.4/EC_ABMX_v5.4.zip",
+                           "digest":  "sha256:6cef0bd924aa6ad3ccd229ff6b800a9f4f6c830bc70a246f21875393f57c9910"
+                       },
+                       {
+                           "name":  "HS2_ABMX_v5.4.zip",
+                           "size":  67450,
+                           "browser_download_url":  "https://github.com/ManlyMarco/ABMX/releases/download/v5.4/HS2_ABMX_v5.4.zip",
+                           "digest":  "sha256:3f11d0a5d87698464086150d73ff03e5ca1911ae007320f3f25c1c341b21ed7a"
+                       },
+                       {
+                           "name":  "KKS_ABMX_v5.4.zip",
+                           "size":  76797,
+                           "browser_download_url":  "https://github.com/ManlyMarco/ABMX/releases/download/v5.4/KKS_ABMX_v5.4.zip",
+                           "digest":  "sha256:5623278ea8832adf37d56e28c0da1e21a82f8a0c66fddf9e66dec8c04605b8c9"
+                       },
+                       {
+                           "name":  "KK_ABMX_v5.4.zip",
+                           "size":  74670,
+                           "browser_download_url":  "https://github.com/ManlyMarco/ABMX/releases/download/v5.4/KK_ABMX_v5.4.zip",
+                           "digest":  "sha256:e6b76ee60139b86c9c8aa9532992ff6b37ca29a86ef26809bde43c155c30511c"
+                       },
+                       {
+                           "name":  "PH_ABMX_v4.3.1.1.zip",
+                           "size":  38995,
+                           "browser_download_url":  "https://github.com/ManlyMarco/ABMX/releases/download/v5.4/PH_ABMX_v4.3.1.1.zip",
+                           "digest":  "sha256:659af891ce9bb9fb980ecc13efd3c4453bd45e89fccc8f36af8a42ff6339eaa0"
+                       }
+                   ],
+        "Notes":  "## What\u0027s Changed\r\n* Add partial baseline update API by @lotsofbears in https://github.com/ManlyMarco/ABMX/pull/71\r\n\r\n## New Contributors\r\n* @lotsofbears made their first contribution in https://github.com/ManlyMarco/ABMX/pull/71\r\n\r\n**Full Changelog**: https://github.com/ManlyMarco/ABMX/compare/v5.3...v5.4"
+    },
+    {
+        "Repo":  "ManlyMarco/Illusion-Overlay-Mods",
+        "Tag":  "v7.1.3",
+        "Published":  "2026-09-10T12:52:39Z",
+        "Url":  "https://github.com/ManlyMarco/Illusion-Overlay-Mods/releases/tag/v7.1.3",
+        "Assets":  [
+                       {
+                           "name":  "AI_OverlayMods_v7.1.3.zip",
+                           "size":  1787958,
+                           "browser_download_url":  "https://github.com/ManlyMarco/Illusion-Overlay-Mods/releases/download/v7.1.3/AI_OverlayMods_v7.1.3.zip",
+                           "digest":  "sha256:a63c738f66b1b5c4a02d689f06c1a8b51d97fd2e299e6a4d38bd4bd7c62784d8"
+                       },
+                       {
+                           "name":  "EC_OverlayMods_v7.1.3.zip",
+                           "size":  319697,
+                           "browser_download_url":  "https://github.com/ManlyMarco/Illusion-Overlay-Mods/releases/download/v7.1.3/EC_OverlayMods_v7.1.3.zip",
+                           "digest":  "sha256:265b90fb31f4559561ff2e0a0925189a33f10904303628c2028208d83bddc0d8"
+                       },
+                       {
+                           "name":  "HS2_OverlayMods_v7.1.3.zip",
+                           "size":  1787966,
+                           "browser_download_url":  "https://github.com/ManlyMarco/Illusion-Overlay-Mods/releases/download/v7.1.3/HS2_OverlayMods_v7.1.3.zip",
+                           "digest":  "sha256:c63a88ba5f54e0e71e387e4c7d94352b6b6e8bb0b0c73070fe2a4e1c5d324a71"
+                       },
+                       {
+                           "name":  "KKS_OverlayMods_v7.1.3.zip",
+                           "size":  335592,
+                           "browser_download_url":  "https://github.com/ManlyMarco/Illusion-Overlay-Mods/releases/download/v7.1.3/KKS_OverlayMods_v7.1.3.zip",
+                           "digest":  "sha256:6067ae0a7b3bc3f4d9f8d06b8edbddb471b953a09b09d629e276f3b1d2643b85"
+                       },
+                       {
+                           "name":  "KK_OverlayMods_v7.1.3.zip",
+                           "size":  333276,
+                           "browser_download_url":  "https://github.com/ManlyMarco/Illusion-Overlay-Mods/releases/download/v7.1.3/KK_OverlayMods_v7.1.3.zip",
+                           "digest":  "sha256:9c9911af73fab73d591dd1d105b05000bffe06454d55c8f3bda804882b6b9610"
+                       }
+                   ],
+        "Notes":  "## What\u0027s Changed\r\n- Fix \"Copy to other outfits\" button throwing on maker exit\r\n\r\n**Full Changelog**: https://github.com/ManlyMarco/Illusion-Overlay-Mods/compare/v7.1.2...v7.1.3"
+    },
+    {
+        "Repo":  "ManlyMarco/Illusion_BetterColorPicker",
+        "Tag":  "v3.2",
+        "Published":  "2025-01-02T12:49:15Z",
+        "Url":  "https://github.com/ManlyMarco/Illusion_BetterColorPicker/releases/tag/v3.2",
+        "Assets":  [
+                       {
+                           "name":  "KKS_BetterColorPicker_v3.2.zip",
+                           "size":  100306,
+                           "browser_download_url":  "https://github.com/ManlyMarco/Illusion_BetterColorPicker/releases/download/v3.2/KKS_BetterColorPicker_v3.2.zip",
+                           "digest":  null
+                       },
+                       {
+                           "name":  "KK_BetterColorPicker_v3.2.zip",
+                           "size":  100138,
+                           "browser_download_url":  "https://github.com/ManlyMarco/Illusion_BetterColorPicker/releases/download/v3.2/KK_BetterColorPicker_v3.2.zip",
+                           "digest":  null
+                       }
+                   ],
+        "Notes":  "## What\u0027s Changed\r\n* Feature/Make picker draggable in maker by @RikkiBalboa in https://github.com/ManlyMarco/Illusion_BetterColorPicker/pull/6\r\n\r\n\r\n**Full Changelog**: https://github.com/ManlyMarco/Illusion_BetterColorPicker/compare/v3.1.1...v3.2\r\n\r\n## [Readme, installation instructions and more info](https://www.patreon.com/posts/33587860)"
+    },
+    {
+        "Repo":  "GeBo1/GeBoPlugins",
+        "Tag":  "r37",
+        "Published":  "2021-08-09T19:15:58Z",
+        "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r37",
+        "Assets":  [
+                       {
+                           "name":  "AI_TranslationHelper.v1.1.0.9.zip",
+                           "size":  104570,
+                           "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r37/AI_TranslationHelper.v1.1.0.9.zip",
+                           "digest":  null
+                       },
+                       {
+                           "name":  "HS2_TranslationHelper.v1.1.0.9.zip",
+                           "size":  103589,
+                           "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r37/HS2_TranslationHelper.v1.1.0.9.zip",
+                           "digest":  null
+                       },
+                       {
+                           "name":  "KK_TranslationHelper.v1.1.0.9.zip",
+                           "size":  107752,
+                           "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r37/KK_TranslationHelper.v1.1.0.9.zip",
+                           "digest":  null
+                       }
+                   ],
+        "Notes":  "### TranslationHelper v1.1.0.9\r\n\r\n- AI/HS2: improved speed/accuracy of determining card sex for translation\r\n- AI: fixed exception seen in logs/console when swapping characters in game \r\n- Studio performance improvement"
+    },
+    {
+        "Repo":  "ManlyMarco/GeBoPlugins",
+        "Error":  "The remote server returned an error: (404) Not Found."
+    },
+    {
+        "Repo":  "ManlyMarco/RuntimeUnityEditor",
+        "Tag":  "v6.3.2.2",
+        "Published":  "2026-10-24T00:09:01Z",
+        "Url":  "https://github.com/ManlyMarco/RuntimeUnityEditor/releases/tag/v6.3.2.2",
+        "Assets":  [
+                       {
+                           "name":  "RuntimeUnityEditor.Bepin5_v6.3.2.2.zip",
+                           "size":  726979,
+                           "browser_download_url":  "https://github.com/ManlyMarco/RuntimeUnityEditor/releases/download/v6.3.2.2/RuntimeUnityEditor.Bepin5_v6.3.2.2.zip",
+                           "digest":  "sha256:3b0f91e27ba75ced95c91550d78c31acb140be97a9efffa746469dae6fa7c582"
+                       },
+                       {
+                           "name":  "RuntimeUnityEditor.Bepin6.IL2CPP_v6.3.2.2.zip",
+                           "size":  727873,
+                           "browser_download_url":  "https://github.com/ManlyMarco/RuntimeUnityEditor/releases/download/v6.3.2.2/RuntimeUnityEditor.Bepin6.IL2CPP_v6.3.2.2.zip",
+                           "digest":  "sha256:8254714adbffd2b1be87deef7ac530fa55d2fa99d4440118b2ee91568683ef3b"
+                       },
+                       {
+                           "name":  "RuntimeUnityEditor.Core.IL2CPP_v6.3.2.2.zip",
+                           "size":  704541,
+                           "browser_download_url":  "https://github.com/ManlyMarco/RuntimeUnityEditor/releases/download/v6.3.2.2/RuntimeUnityEditor.Core.IL2CPP_v6.3.2.2.zip",
+                           "digest":  "sha256:df152ac3e27520de2ac53b2ed7ccc8ac264e15b6b3456b9a726ac7eedff00122"
+                       },
+                       {
+                           "name":  "RuntimeUnityEditor.Core_v6.3.2.2.zip",
+                           "size":  694474,
+                           "browser_download_url":  "https://github.com/ManlyMarco/RuntimeUnityEditor/releases/download/v6.3.2.2/RuntimeUnityEditor.Core_v6.3.2.2.zip",
+                           "digest":  "sha256:3907719a95d30af9951623657f8e6f889c04dd6af1c037c9e1750aaf5de8bcaa"
+                       },
+                       {
+                           "name":  "RuntimeUnityEditor.UMM_v6.3.2.2.zip",
+                           "size":  1058743,
+                           "browser_download_url":  "https://github.com/ManlyMarco/RuntimeUnityEditor/releases/download/v6.3.2.2/RuntimeUnityEditor.UMM_v6.3.2.2.zip",
+                           "digest":  "sha256:299003fe170067fe268b3df7a138ab25440ab12f75bd48bf055380f89d55aec9"
+                       }
+                   ],
+        "Notes":  "## What\u0027s Changed\r\n* Inspector (Mono): Fix multi-dimensional arrays by @Njaecha in https://github.com/ManlyMarco/RuntimeUnityEditor/pull/134\r\n\r\n## New Contributors\r\n* @Njaecha made their first contribution in https://github.com/ManlyMarco/RuntimeUnityEditor/pull/134\r\n\r\n**Full Changelog**: https://github.com/ManlyMarco/RuntimeUnityEditor/compare/v6.3.2.1...v6.3.2.2"
+    },
+    {
+        "Repo":  "ManlyMarco/KK_BrowserFolders",
+        "Tag":  "v4.0.2",
+        "Published":  "2026-09-11T23:46:36Z",
+        "Url":  "https://github.com/ManlyMarco/Illusion_BrowserFolders/releases/tag/v4.0.2",
+        "Assets":  [
+                       {
+                           "name":  "AI_BrowserFolders_v4.0.2.zip",
+                           "size":  29626,
+                           "browser_download_url":  "https://github.com/ManlyMarco/Illusion_BrowserFolders/releases/download/v4.0.2/AI_BrowserFolders_v4.0.2.zip",
+                           "digest":  "sha256:be7f4a1041de5a97076aaee14d85881442337bf8b45e45a48be0ccb9c0076156"
+                       },
+                       {
+                           "name":  "EC_BrowserFolders_v4.0.2.zip",
+                           "size":  27524,
+                           "browser_download_url":  "https://github.com/ManlyMarco/Illusion_BrowserFolders/releases/download/v4.0.2/EC_BrowserFolders_v4.0.2.zip",
+                           "digest":  "sha256:002402b7ca1d5772ac601ecf0bdd8694224804debc56090d94d1aa08c9bc1d45"
+                       },
+                       {
+                           "name":  "HS2_BrowserFolders_v4.0.2.zip",
+                           "size":  32477,
+                           "browser_download_url":  "https://github.com/ManlyMarco/Illusion_BrowserFolders/releases/download/v4.0.2/HS2_BrowserFolders_v4.0.2.zip",
+                           "digest":  "sha256:9b6249c41205cec1df61c426908bcb7daa26e1207237b1341d90b9dcb12e6809"
+                       },
+                       {
+                           "name":  "KKS_BrowserFolders_v4.0.2.zip",
+                           "size":  38125,
+                           "browser_download_url":  "https://github.com/ManlyMarco/Illusion_BrowserFolders/releases/download/v4.0.2/KKS_BrowserFolders_v4.0.2.zip",
+                           "digest":  "sha256:56e492614db908f73fc3c77f78272b92369e4c621ed96e849c7da46e703a7d4b"
+                       },
+                       {
+                           "name":  "KK_BrowserFolders_v4.0.2.zip",
+                           "size":  60834,
+                           "browser_download_url":  "https://github.com/ManlyMarco/Illusion_BrowserFolders/releases/download/v4.0.2/KK_BrowserFolders_v4.0.2.zip",
+                           "digest":  "sha256:6987683147a051e3137613a7e976a9e86bdb59d0098dc7d08635743934311674"
+                       }
+                   ],
+        "Notes":  "## What\u0027s Changed\r\n* [KK/EC/KKS] Avoid rebuilding maker lists on visibility changes by @tomTom1010EEE in https://github.com/ManlyMarco/Illusion_BrowserFolders/pull/61\r\n\r\n## New Contributors\r\n* @tomTom1010EEE made their first contribution in https://github.com/ManlyMarco/Illusion_BrowserFolders/pull/61\r\n\r\n**Full Changelog**: https://github.com/ManlyMarco/Illusion_BrowserFolders/compare/v4.0.1...v4.0.2"
+    },
+    {
+        "Repo":  "IllusionMods/KK_BrowserFolders",
+        "Error":  "The remote server returned an error: (404) Not Found."
+    },
+    {
+        "Repo":  "ManlyMarco/MoreAccessories",
+        "Tag":  "2.0.21.1",
+        "Published":  "2026-03-14T19:59:13Z",
+        "Url":  "https://github.com/IllusionMods/MoreAccessories/releases/tag/2.0.21.1",
+        "Assets":  [
+                       {
+                           "name":  "EC_MoreAccessories_v2.0.21.1.zip",
+                           "size":  120132,
+                           "browser_download_url":  "https://github.com/IllusionMods/MoreAccessories/releases/download/2.0.21.1/EC_MoreAccessories_v2.0.21.1.zip",
+                           "digest":  "sha256:37d68ff488d9e799bd617f3eaad9696b319387fe246cc4c02689939db6b4ea73"
+                       },
+                       {
+                           "name":  "KKS_MoreAccessories_v2.0.21.1.zip",
+                           "size":  77514,
+                           "browser_download_url":  "https://github.com/IllusionMods/MoreAccessories/releases/download/2.0.21.1/KKS_MoreAccessories_v2.0.21.1.zip",
+                           "digest":  "sha256:603cc84b517b6d608cea7e27aff6d7cf0276f6fc7342486b695576992aa6ad87"
+                       },
+                       {
+                           "name":  "KK_MoreAccessories_v2.0.21.1.zip",
+                           "size":  134357,
+                           "browser_download_url":  "https://github.com/IllusionMods/MoreAccessories/releases/download/2.0.21.1/KK_MoreAccessories_v2.0.21.1.zip",
+                           "digest":  "sha256:6850cb42f299d4363b44c06a0925460c86cf95d45382f30c05f0ae19e1e5d54a"
+                       }
+                   ],
+        "Notes":  "Since @jalil49 appears to be MIA I\u0027ll start posting releases on this fork. If anyone wants to submit a PR, please send it to this repo so I can merge it.\r\n\r\nThis release contains bugfixes for https://github.com/jalil49/MoreAccessories/releases/tag/2.0.21. I reverted commit https://github.com/jalil49/MoreAccessories/commit/0cd772cd5b6e03f61cc3611f0cc532048c09ff46 because it broke at least some versions of KK.\r\n\r\n## What\u0027s changed\r\n- e2c2e49c1c6f71386d1c1f51e3dbd22615492bdc\t@websitemonitorer Fix inverted check in https://github.com/jalil49/MoreAccessories/pull/12\r\n- 8e4bebb0fa97dff5f55663ef3a889a2404f17d5b\t@websitemonitorer Fix off-by-20 in KK studio toggles in https://github.com/jalil49/MoreAccessories/pull/11\r\n- 21930690ac862707737fabc04cdaf86fb6174207\t@ManlyMarco Fix index out of range exceptions on some card loads in https://github.com/jalil49/MoreAccessories/pull/8\r\n- 685bd6a2b2675118b95a4a22479dae163499093c\t@ManlyMarco Switch to build.props for release zip creation\r\n\r\n**Full Changelog**: https://github.com/ManlyMarco/MoreAccessories/compare/2.0.21...2.0.21.1\r\n\r\n### To see previous releases go [here](https://github.com/jalil49/MoreAccessories/releases)!"
+    },
+    {
+        "Repo":  "IllusionMods/MoreAccessories",
+        "Tag":  "2.0.21.1",
+        "Published":  "2026-03-14T19:59:13Z",
+        "Url":  "https://github.com/IllusionMods/MoreAccessories/releases/tag/2.0.21.1",
+        "Assets":  [
+                       {
+                           "name":  "EC_MoreAccessories_v2.0.21.1.zip",
+                           "size":  120132,
+                           "browser_download_url":  "https://github.com/IllusionMods/MoreAccessories/releases/download/2.0.21.1/EC_MoreAccessories_v2.0.21.1.zip",
+                           "digest":  "sha256:37d68ff488d9e799bd617f3eaad9696b319387fe246cc4c02689939db6b4ea73"
+                       },
+                       {
+                           "name":  "KKS_MoreAccessories_v2.0.21.1.zip",
+                           "size":  77514,
+                           "browser_download_url":  "https://github.com/IllusionMods/MoreAccessories/releases/download/2.0.21.1/KKS_MoreAccessories_v2.0.21.1.zip",
+                           "digest":  "sha256:603cc84b517b6d608cea7e27aff6d7cf0276f6fc7342486b695576992aa6ad87"
+                       },
+                       {
+                           "name":  "KK_MoreAccessories_v2.0.21.1.zip",
+                           "size":  134357,
+                           "browser_download_url":  "https://github.com/IllusionMods/MoreAccessories/releases/download/2.0.21.1/KK_MoreAccessories_v2.0.21.1.zip",
+                           "digest":  "sha256:6850cb42f299d4363b44c06a0925460c86cf95d45382f30c05f0ae19e1e5d54a"
+                       }
+                   ],
+        "Notes":  "Since @jalil49 appears to be MIA I\u0027ll start posting releases on this fork. If anyone wants to submit a PR, please send it to this repo so I can merge it.\r\n\r\nThis release contains bugfixes for https://github.com/jalil49/MoreAccessories/releases/tag/2.0.21. I reverted commit https://github.com/jalil49/MoreAccessories/commit/0cd772cd5b6e03f61cc3611f0cc532048c09ff46 because it broke at least some versions of KK.\r\n\r\n## What\u0027s changed\r\n- e2c2e49c1c6f71386d1c1f51e3dbd22615492bdc\t@websitemonitorer Fix inverted check in https://github.com/jalil49/MoreAccessories/pull/12\r\n- 8e4bebb0fa97dff5f55663ef3a889a2404f17d5b\t@websitemonitorer Fix off-by-20 in KK studio toggles in https://github.com/jalil49/MoreAccessories/pull/11\r\n- 21930690ac862707737fabc04cdaf86fb6174207\t@ManlyMarco Fix index out of range exceptions on some card loads in https://github.com/jalil49/MoreAccessories/pull/8\r\n- 685bd6a2b2675118b95a4a22479dae163499093c\t@ManlyMarco Switch to build.props for release zip creation\r\n\r\n**Full Changelog**: https://github.com/ManlyMarco/MoreAccessories/compare/2.0.21...2.0.21.1\r\n\r\n### To see previous releases go [here](https://github.com/jalil49/MoreAccessories/releases)!"
+    },
+    {
+        "Repo":  "bbepis/XUnity.AutoTranslator",
+        "Tag":  "v5.6.4",
+        "Published":  "2026-12-01T21:58:25Z",
+        "Url":  "https://github.com/bbepis/XUnity.AutoTranslator/releases/tag/v5.6.4",
+        "Assets":  [
+                       {
+                           "name":  "TMP_Font_AssetBundles_2026-12-01.7z",
+                           "size":  190513468,
+                           "browser_download_url":  "https://github.com/bbepis/XUnity.AutoTranslator/releases/download/v5.6.4/TMP_Font_AssetBundles_2026-12-01.7z",
+                           "digest":  "sha256:490e34a215d77db703fe3feab96a5fae537f6ba6967c798408f9a00c63057b04"
+                       },
+                       {
+                           "name":  "XUnity.AutoTranslator-BepInEx-5.6.4.zip",
+                           "size":  760364,
+                           "browser_download_url":  "https://github.com/bbepis/XUnity.AutoTranslator/releases/download/v5.6.4/XUnity.AutoTranslator-BepInEx-5.6.4.zip",
+                           "digest":  "sha256:95e242dc842f09ef1fda87c2d3092fcae5e79141c030f32b7a1fb570065865d7"
+                       },
+                       {
+                           "name":  "XUnity.AutoTranslator-BepInEx-IL2CPP-5.6.4.zip",
+                           "size":  764228,
+                           "browser_download_url":  "https://github.com/bbepis/XUnity.AutoTranslator/releases/download/v5.6.4/XUnity.AutoTranslator-BepInEx-IL2CPP-5.6.4.zip",
+                           "digest":  "sha256:0f3419c7c68bb0aa664bb594efeae15ad7c557e912f9d079f59d184282e7af6d"
+                       },
+                       {
+                           "name":  "XUnity.AutoTranslator-Developer-5.6.4.zip",
+                           "size":  460371,
+                           "browser_download_url":  "https://github.com/bbepis/XUnity.AutoTranslator/releases/download/v5.6.4/XUnity.AutoTranslator-Developer-5.6.4.zip",
+                           "digest":  "sha256:85cb7d492ce2f5f0faf9630589705553e242edebd7586acf7607134a8953becd"
+                       },
+                       {
+                           "name":  "XUnity.AutoTranslator-Developer-IL2CPP-5.6.4.zip",
+                           "size":  474874,
+                           "browser_download_url":  "https://github.com/bbepis/XUnity.AutoTranslator/releases/download/v5.6.4/XUnity.AutoTranslator-Developer-IL2CPP-5.6.4.zip",
+                           "digest":  "sha256:8b984d27bb974a14836172f27ac0dc5a88abeb1d1ff00a826e724f07ed4c78f8"
+                       },
+                       {
+                           "name":  "XUnity.AutoTranslator-IPA-5.6.4.zip",
+                           "size":  1053518,
+                           "browser_download_url":  "https://github.com/bbepis/XUnity.AutoTranslator/releases/download/v5.6.4/XUnity.AutoTranslator-IPA-5.6.4.zip",
+                           "digest":  "sha256:cee3307d341923bc48ea292be8f8f37e06bea1c77fabcde59245212174127640"
+                       },
+                       {
+                           "name":  "XUnity.AutoTranslator-MelonMod-5.6.4.zip",
+                           "size":  755177,
+                           "browser_download_url":  "https://github.com/bbepis/XUnity.AutoTranslator/releases/download/v5.6.4/XUnity.AutoTranslator-MelonMod-5.6.4.zip",
+                           "digest":  "sha256:2ea417a22effa0bf6a0611b22f892045f5c4f11bb9603beb3c29a2b3bfeb6af4"
+                       },
+                       {
+                           "name":  "XUnity.AutoTranslator-MelonMod-IL2CPP-5.6.4.zip",
+                           "size":  758445,
+                           "browser_download_url":  "https://github.com/bbepis/XUnity.AutoTranslator/releases/download/v5.6.4/XUnity.AutoTranslator-MelonMod-IL2CPP-5.6.4.zip",
+                           "digest":  "sha256:cf6e15e51c8ceb7630734904a7cacc846e4116c11133a78645f4c9c952232752"
+                       },
+                       {
+                           "name":  "XUnity.AutoTranslator-ReiPatcher-5.6.4.zip",
+                           "size":  1226312,
+                           "browser_download_url":  "https://github.com/bbepis/XUnity.AutoTranslator/releases/download/v5.6.4/XUnity.AutoTranslator-ReiPatcher-5.6.4.zip",
+                           "digest":  "sha256:dc6bc6be5cdf85bd0e7f830c426bd8305135d7867c91f9e152625b4c804da4e3"
+                       },
+                       {
+                           "name":  "XUnity.AutoTranslator-UnityInjector-5.6.4.zip",
+                           "size":  804319,
+                           "browser_download_url":  "https://github.com/bbepis/XUnity.AutoTranslator/releases/download/v5.6.4/XUnity.AutoTranslator-UnityInjector-5.6.4.zip",
+                           "digest":  "sha256:21c8e83d6a9ddde99c427d4e1ba017271ed8f74d35681176f422e5ef2ae29c8b"
+                       },
+                       {
+                           "name":  "XUnity.ResourceRedirector-BepInEx-2.1.0.zip",
+                           "size":  98712,
+                           "browser_download_url":  "https://github.com/bbepis/XUnity.AutoTranslator/releases/download/v5.6.4/XUnity.ResourceRedirector-BepInEx-2.1.0.zip",
+                           "digest":  "sha256:578a446919dd8c90f687295b6aa16817032de68c9de48b56549f554341d984d7"
+                       },
+                       {
+                           "name":  "XUnity.ResourceRedirector-BepInEx-IL2CPP-2.1.0.zip",
+                           "size":  104213,
+                           "browser_download_url":  "https://github.com/bbepis/XUnity.AutoTranslator/releases/download/v5.6.4/XUnity.ResourceRedirector-BepInEx-IL2CPP-2.1.0.zip",
+                           "digest":  "sha256:12703ba91a12f52be281678a2701ae0719f826d7bf83f4b113bbd62400b7f451"
+                       }
+                   ],
+        "Notes":  "## What\u0027s Changed\r\n* fix(fonts): support system fonts on older TextMesh Pro by @zeldrisho in https://github.com/bbepis/XUnity.AutoTranslator/pull/879\r\n* Added `NotoSansSC_sdf32_optimized_12k_lz4_2020`  by @InoryS from https://github.com/bbepis/XUnity.AutoTranslator/issues/840#issuecomment-7252972978 to TMP_Font_AssetBundles\r\n\r\n\r\n**Full Changelog**: https://github.com/bbepis/XUnity.AutoTranslator/compare/v5.6.3.1...v5.6.4"
+    },
+    {
+        "Repo":  "bbepis/XUnity.ResourceRedirector",
+        "Error":  "The remote server returned an error: (404) Not Found."
+    },
+    {
+        "Repo":  "IllusionMods/TranslationTools",
+        "Tag":  "r26",
+        "Published":  "2021-09-29T15:31:13Z",
+        "Url":  "https://github.com/IllusionMods/TranslationTools/releases/tag/r26",
+        "Assets":  [
+                       {
+                           "name":  "AI_ModTextDump.v0.7.0.1.zip",
+                           "size":  54841,
+                           "browser_download_url":  "https://github.com/IllusionMods/TranslationTools/releases/download/r26/AI_ModTextDump.v0.7.0.1.zip",
+                           "digest":  null
+                       },
+                       {
+                           "name":  "HS2_ModTextDump.v0.7.0.1.zip",
+                           "size":  59288,
+                           "browser_download_url":  "https://github.com/IllusionMods/TranslationTools/releases/download/r26/HS2_ModTextDump.v0.7.0.1.zip",
+                           "digest":  null
+                       },
+                       {
+                           "name":  "KKS_ModTextDump.v0.7.0.1.zip",
+                           "size":  56212,
+                           "browser_download_url":  "https://github.com/IllusionMods/TranslationTools/releases/download/r26/KKS_ModTextDump.v0.7.0.1.zip",
+                           "digest":  null
+                       },
+                       {
+                           "name":  "KK_ModTextDump.v0.7.0.1.zip",
+                           "size":  58254,
+                           "browser_download_url":  "https://github.com/IllusionMods/TranslationTools/releases/download/r26/KK_ModTextDump.v0.7.0.1.zip",
+                           "digest":  null
+                       }
+                   ],
+        "Notes":  "### ModTextDump v0.7.0.1\r\r\n\r\r\n- dumps additional types of studio mods (filters, animations, lights, maps)\r\r\n- deterministic dump order (should make merging cleaner long term)\r"
+    },
+    {
+        "Repo":  "keelhauled/KoikatuPlugins",
+        "Error":  "The remote server returned an error: (404) Not Found."
+    },
+    {
+        "Repo":  "jim60105/Koikatsu-Plugins",
+        "Error":  "The remote server returned an error: (404) Not Found."
+    },
+    {
+        "Repo":  "Njaecha/TimelineVMDSync",
+        "Error":  "The remote server returned an error: (404) Not Found."
+    },
+    {
+        "Repo":  "ManlyMarco/KK_MoreAccessoryParents",
+        "Tag":  "v2.0.1",
+        "Published":  "2021-11-06T18:51:49Z",
+        "Url":  "https://github.com/ManlyMarco/MoreAccessoryParents/releases/tag/v2.0.1",
+        "Assets":  [
+
+                   ],
+        "Notes":  "The KK version now needs the latest version of KKAPI and MoreAccessories to work.\r\n\r\n## [Download](https://www.patreon.com/posts/24129495)\r\n## Changelog\r\n- 61d6563d8147c3de81f3903ec1915453bc0c4915\t@ManlyMarco Fixed crashing when initial maker card uses one of added parents (usually when editing in class maker, in that case it locks up the game)\r\n"
+    },
+    {
+        "Repo":  "ManlyMarco/KK_Plugins",
+        "Error":  "The remote server returned an error: (404) Not Found."
+    },
+    {
+        "Repo":  "ManlyMarco/IllusionModdingAPI",
+        "Tag":  "v1.48.1",
+        "Published":  "2026-09-20T21:37:13Z",
+        "Url":  "https://github.com/IllusionMods/IllusionModdingAPI/releases/tag/v1.48.1",
+        "Assets":  [
+                       {
+                           "name":  "AI_ModdingAPI_v1.48.1.zip",
+                           "size":  270885,
+                           "browser_download_url":  "https://github.com/IllusionMods/IllusionModdingAPI/releases/download/v1.48.1/AI_ModdingAPI_v1.48.1.zip",
+                           "digest":  "sha256:50e086af61432511a9ab0409acf5a0117a05be8159469d560e728b48680cf797"
+                       },
+                       {
+                           "name":  "EC_ModdingAPI_v1.48.1.zip",
+                           "size":  198380,
+                           "browser_download_url":  "https://github.com/IllusionMods/IllusionModdingAPI/releases/download/v1.48.1/EC_ModdingAPI_v1.48.1.zip",
+                           "digest":  "sha256:d57c7e1ca93c2094cff87a129541f4df62c7ffeacaaa8d977fb73c4c9ad87d8a"
+                       },
+                       {
+                           "name":  "HS2_ModdingAPI_v1.48.1.zip",
+                           "size":  264743,
+                           "browser_download_url":  "https://github.com/IllusionMods/IllusionModdingAPI/releases/download/v1.48.1/HS2_ModdingAPI_v1.48.1.zip",
+                           "digest":  "sha256:306839acd695744fc4fb466bcc51c43b4edd930faff1266ca6987e15b8831c4b"
+                       },
+                       {
+                           "name":  "KKS_ModdingAPI_v1.48.1.zip",
+                           "size":  321198,
+                           "browser_download_url":  "https://github.com/IllusionMods/IllusionModdingAPI/releases/download/v1.48.1/KKS_ModdingAPI_v1.48.1.zip",
+                           "digest":  "sha256:a1fb479f99b611932b9d0525c195b893eb0ca7a3a788cf47eb38626fd822fd8b"
+                       },
+                       {
+                           "name":  "KK_ModdingAPI_v1.48.1.zip",
+                           "size":  297294,
+                           "browser_download_url":  "https://github.com/IllusionMods/IllusionModdingAPI/releases/download/v1.48.1/KK_ModdingAPI_v1.48.1.zip",
+                           "digest":  "sha256:66df949c7b48acdf18aacc222cbf150017b1f5a54836788a5df47384cf14da2b"
+                       },
+                       {
+                           "name":  "PH_ModdingAPI_v1.48.1.zip",
+                           "size":  227649,
+                           "browser_download_url":  "https://github.com/IllusionMods/IllusionModdingAPI/releases/download/v1.48.1/PH_ModdingAPI_v1.48.1.zip",
+                           "digest":  "sha256:cc7752948757b42f56c7b4a65e9e751313b6867ad9185aa43366878f6bda916f"
+                       }
+                   ],
+        "Notes":  "## What\u0027s Changed\r\n* Add \"Always Use Fallback UI\" to Local Texture options by @starstormhun in https://github.com/IllusionMods/IllusionModdingAPI/pull/115\r\n\r\n\r\n**Full Changelog**: https://github.com/IllusionMods/IllusionModdingAPI/compare/v1.48...v1.48.1"
+    }
+]

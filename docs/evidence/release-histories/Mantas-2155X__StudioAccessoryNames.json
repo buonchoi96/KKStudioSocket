@@ -1,0 +1,112 @@
+﻿{
+    "Repo":  "Mantas-2155X/StudioAccessoryNames",
+    "FetchedUtc":  "2026-12-08T19:49:10.5824640Z",
+    "Complete":  true,
+    "Releases":  [
+                     {
+                         "Tag":  "v1.1.1",
+                         "Published":  "2021-10-13T20:42:03Z",
+                         "Url":  "https://github.com/Mantas-2155X/StudioAccessoryNames/releases/tag/v1.1.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_StudioAccessoryNames.zip",
+                                            "size":  4515,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioAccessoryNames/releases/download/v1.1.1/AI_StudioAccessoryNames.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_StudioAccessoryNames.zip",
+                                            "size":  4527,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioAccessoryNames/releases/download/v1.1.1/HS2_StudioAccessoryNames.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_StudioAccessoryNames.zip",
+                                            "size":  4476,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioAccessoryNames/releases/download/v1.1.1/KKS_StudioAccessoryNames.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAccessoryNames.zip",
+                                            "size":  4343,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioAccessoryNames/releases/download/v1.1.1/KK_StudioAccessoryNames.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "PH_StudioAccessoryNames.zip",
+                                            "size":  4341,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioAccessoryNames/releases/download/v1.1.1/PH_StudioAccessoryNames.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.1.0",
+                         "Published":  "2021-10-07T07:37:00Z",
+                         "Url":  "https://github.com/Mantas-2155X/StudioAccessoryNames/releases/tag/v1.1.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_StudioAccessoryNames.zip",
+                                            "size":  4508,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioAccessoryNames/releases/download/v1.1.0/AI_StudioAccessoryNames.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_StudioAccessoryNames.zip",
+                                            "size":  4522,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioAccessoryNames/releases/download/v1.1.0/HS2_StudioAccessoryNames.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_StudioAccessoryNames.zip",
+                                            "size":  4470,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioAccessoryNames/releases/download/v1.1.0/KKS_StudioAccessoryNames.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAccessoryNames.zip",
+                                            "size":  4337,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioAccessoryNames/releases/download/v1.1.0/KK_StudioAccessoryNames.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "PH_StudioAccessoryNames.zip",
+                                            "size":  4344,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioAccessoryNames/releases/download/v1.1.0/PH_StudioAccessoryNames.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.0.0",
+                         "Published":  "2020-11-19T16:16:37Z",
+                         "Url":  "https://github.com/Mantas-2155X/StudioAccessoryNames/releases/tag/v1.0.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_StudioAccessoryNames.zip",
+                                            "size":  4235,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioAccessoryNames/releases/download/v1.0.0/AI_StudioAccessoryNames.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_StudioAccessoryNames.zip",
+                                            "size":  4245,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioAccessoryNames/releases/download/v1.0.0/HS2_StudioAccessoryNames.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAccessoryNames.zip",
+                                            "size":  4194,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioAccessoryNames/releases/download/v1.0.0/KK_StudioAccessoryNames.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "PH_StudioAccessoryNames.zip",
+                                            "size":  4211,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioAccessoryNames/releases/download/v1.0.0/PH_StudioAccessoryNames.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     }
+                 ]
+}

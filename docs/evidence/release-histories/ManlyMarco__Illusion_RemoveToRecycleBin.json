@@ -1,0 +1,159 @@
+﻿{
+    "Repo":  "ManlyMarco/Illusion_RemoveToRecycleBin",
+    "FetchedUtc":  "2026-12-08T19:40:29.7850744Z",
+    "Complete":  true,
+    "Releases":  [
+                     {
+                         "Tag":  "v2.0",
+                         "Published":  "2024-05-03T18:34:05Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_RemoveToRecycleBin/releases/tag/v2.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_RemoveToRecycleBin_v2.0.zip",
+                                            "size":  5862,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_RemoveToRecycleBin/releases/download/v2.0/AI_RemoveToRecycleBin_v2.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "EC_RemoveToRecycleBin_v2.0.zip",
+                                            "size":  5862,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_RemoveToRecycleBin/releases/download/v2.0/EC_RemoveToRecycleBin_v2.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_RemoveToRecycleBin_v2.0.zip",
+                                            "size":  5864,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_RemoveToRecycleBin/releases/download/v2.0/HS2_RemoveToRecycleBin_v2.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_RemoveToRecycleBin_v2.0.zip",
+                                            "size":  5864,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_RemoveToRecycleBin/releases/download/v2.0/KKS_RemoveToRecycleBin_v2.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_RemoveToRecycleBin_v2.0.zip",
+                                            "size":  5862,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_RemoveToRecycleBin/releases/download/v2.0/KK_RemoveToRecycleBin_v2.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.2",
+                         "Published":  "2022-11-11T21:50:58Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_RemoveToRecycleBin/releases/tag/v1.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_RemoveToRecycleBin_v1.2.0.0.zip",
+                                            "size":  5702,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_RemoveToRecycleBin/releases/download/v1.2/AI_RemoveToRecycleBin_v1.2.0.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "EC_RemoveToRecycleBin_v1.2.0.0.zip",
+                                            "size":  5702,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_RemoveToRecycleBin/releases/download/v1.2/EC_RemoveToRecycleBin_v1.2.0.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_RemoveToRecycleBin_v1.2.0.0.zip",
+                                            "size":  5704,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_RemoveToRecycleBin/releases/download/v1.2/HS2_RemoveToRecycleBin_v1.2.0.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_RemoveToRecycleBin_v1.2.0.0.zip",
+                                            "size":  5704,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_RemoveToRecycleBin/releases/download/v1.2/KKS_RemoveToRecycleBin_v1.2.0.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_RemoveToRecycleBin_v1.2.0.0.zip",
+                                            "size":  5702,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_RemoveToRecycleBin/releases/download/v1.2/KK_RemoveToRecycleBin_v1.2.0.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.1.1",
+                         "Published":  "2020-03-02T17:17:52Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_RemoveToRecycleBin/releases/tag/v1.1.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_RemoveToRecycleBin_v1.1.1.0.zip",
+                                            "size":  5041,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_RemoveToRecycleBin/releases/download/v1.1.1/AI_RemoveToRecycleBin_v1.1.1.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "EC_RemoveToRecycleBin_v1.1.1.0.zip",
+                                            "size":  5041,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_RemoveToRecycleBin/releases/download/v1.1.1/EC_RemoveToRecycleBin_v1.1.1.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_RemoveToRecycleBin_v1.1.1.0.zip",
+                                            "size":  5045,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_RemoveToRecycleBin/releases/download/v1.1.1/HS2_RemoveToRecycleBin_v1.1.1.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_RemoveToRecycleBin_v1.1.1.0.zip",
+                                            "size":  5541,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_RemoveToRecycleBin/releases/download/v1.1.1/KKS_RemoveToRecycleBin_v1.1.1.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_RemoveToRecycleBin_v1.1.1.0.zip",
+                                            "size":  5041,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_RemoveToRecycleBin/releases/download/v1.1.1/KK_RemoveToRecycleBin_v1.1.1.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.1",
+                         "Published":  "2020-02-07T16:02:37Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_RemoveToRecycleBin/releases/tag/v1.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_RemoveToRecycleBin_v1.1.0.0.zip",
+                                            "size":  5067,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_RemoveToRecycleBin/releases/download/v1.1/AI_RemoveToRecycleBin_v1.1.0.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "EC_RemoveToRecycleBin_v1.1.0.0.zip",
+                                            "size":  5067,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_RemoveToRecycleBin/releases/download/v1.1/EC_RemoveToRecycleBin_v1.1.0.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_RemoveToRecycleBin_v1.1.0.0.zip",
+                                            "size":  5067,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_RemoveToRecycleBin/releases/download/v1.1/KK_RemoveToRecycleBin_v1.1.0.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.0ec",
+                         "Published":  "2019-05-06T15:10:39Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_RemoveToRecycleBin/releases/tag/v1.0ec",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.0",
+                         "Published":  "2019-04-24T19:50:56Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_RemoveToRecycleBin/releases/tag/v1.0",
+                         "Assets":  [
+
+                                    ]
+                     }
+                 ]
+}

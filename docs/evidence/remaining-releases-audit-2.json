@@ -1,0 +1,199 @@
+﻿[
+    {
+        "Repo":  "ManlyMarco/Illusion_CheatTools",
+        "Error":  "The remote server returned an error: (404) Not Found."
+    },
+    {
+        "Repo":  "IllusionMods/Illusion_CheatTools",
+        "Error":  "The remote server returned an error: (404) Not Found."
+    },
+    {
+        "Repo":  "ManlyMarco/IllusionMods_CheatTools",
+        "Error":  "The remote server returned an error: (404) Not Found."
+    },
+    {
+        "Repo":  "ManlyMarco/KK_CheatTools",
+        "Error":  "The remote server returned an error: (404) Not Found."
+    },
+    {
+        "Repo":  "orange-spork/ADVEditor",
+        "Error":  "The remote server returned an error: (404) Not Found."
+    },
+    {
+        "Repo":  "OrangeSpork/ADVEditor",
+        "Error":  "The remote server returned an error: (404) Not Found."
+    },
+    {
+        "Repo":  "IllusionMods/Illusion_BrowserFolders",
+        "Error":  "The remote server returned an error: (404) Not Found."
+    },
+    {
+        "Repo":  "IllusionMods/IllusionMoreAccessories",
+        "Error":  "The remote server returned an error: (404) Not Found."
+    },
+    {
+        "Repo":  "IllusionMods/IllusionModdingAPI",
+        "Tag":  "v1.48.1",
+        "Published":  "2026-09-20T21:37:13Z",
+        "Url":  "https://github.com/IllusionMods/IllusionModdingAPI/releases/tag/v1.48.1",
+        "Assets":  [
+                       {
+                           "name":  "AI_ModdingAPI_v1.48.1.zip",
+                           "size":  270885,
+                           "browser_download_url":  "https://github.com/IllusionMods/IllusionModdingAPI/releases/download/v1.48.1/AI_ModdingAPI_v1.48.1.zip",
+                           "digest":  "sha256:50e086af61432511a9ab0409acf5a0117a05be8159469d560e728b48680cf797"
+                       },
+                       {
+                           "name":  "EC_ModdingAPI_v1.48.1.zip",
+                           "size":  198380,
+                           "browser_download_url":  "https://github.com/IllusionMods/IllusionModdingAPI/releases/download/v1.48.1/EC_ModdingAPI_v1.48.1.zip",
+                           "digest":  "sha256:d57c7e1ca93c2094cff87a129541f4df62c7ffeacaaa8d977fb73c4c9ad87d8a"
+                       },
+                       {
+                           "name":  "HS2_ModdingAPI_v1.48.1.zip",
+                           "size":  264743,
+                           "browser_download_url":  "https://github.com/IllusionMods/IllusionModdingAPI/releases/download/v1.48.1/HS2_ModdingAPI_v1.48.1.zip",
+                           "digest":  "sha256:306839acd695744fc4fb466bcc51c43b4edd930faff1266ca6987e15b8831c4b"
+                       },
+                       {
+                           "name":  "KKS_ModdingAPI_v1.48.1.zip",
+                           "size":  321198,
+                           "browser_download_url":  "https://github.com/IllusionMods/IllusionModdingAPI/releases/download/v1.48.1/KKS_ModdingAPI_v1.48.1.zip",
+                           "digest":  "sha256:a1fb479f99b611932b9d0525c195b893eb0ca7a3a788cf47eb38626fd822fd8b"
+                       },
+                       {
+                           "name":  "KK_ModdingAPI_v1.48.1.zip",
+                           "size":  297294,
+                           "browser_download_url":  "https://github.com/IllusionMods/IllusionModdingAPI/releases/download/v1.48.1/KK_ModdingAPI_v1.48.1.zip",
+                           "digest":  "sha256:66df949c7b48acdf18aacc222cbf150017b1f5a54836788a5df47384cf14da2b"
+                       },
+                       {
+                           "name":  "PH_ModdingAPI_v1.48.1.zip",
+                           "size":  227649,
+                           "browser_download_url":  "https://github.com/IllusionMods/IllusionModdingAPI/releases/download/v1.48.1/PH_ModdingAPI_v1.48.1.zip",
+                           "digest":  "sha256:cc7752948757b42f56c7b4a65e9e751313b6867ad9185aa43366878f6bda916f"
+                       }
+                   ],
+        "Notes":  "## What\u0027s Changed\r\n* Add \"Always Use Fallback UI\" to Local Texture options by @starstormhun in https://github.com/IllusionMods/IllusionModdingAPI/pull/115\r\n\r\n\r\n**Full Changelog**: https://github.com/IllusionMods/IllusionModdingAPI/compare/v1.48...v1.48.1"
+    },
+    {
+        "Repo":  "ManlyMarco/IllusionMods",
+        "Error":  "The remote server returned an error: (404) Not Found."
+    },
+    {
+        "Repo":  "IllusionMods/Illusion_OverlayMods",
+        "Error":  "The remote server returned an error: (404) Not Found."
+    },
+    {
+        "Repo":  "ManlyMarco/Illusion_OverlayMods",
+        "Error":  "The remote server returned an error: (404) Not Found."
+    },
+    {
+        "Repo":  "IllusionMods/KK-HF_Patch",
+        "Error":  "The remote server returned an error: (404) Not Found."
+    },
+    {
+        "Repo":  "keelhauled/KoikatsuPlugins",
+        "Error":  "The remote server returned an error: (404) Not Found."
+    },
+    {
+        "Repo":  "keelhauled/Koikatu",
+        "Error":  "The remote server returned an error: (404) Not Found."
+    },
+    {
+        "Repo":  "keelhauled/Plugins",
+        "Error":  "The remote server returned an error: (404) Not Found."
+    },
+    {
+        "Repo":  "IllusionMods/KK_TranslationTools",
+        "Error":  "The remote server returned an error: (404) Not Found."
+    },
+    {
+        "Repo":  "GeBo1/GeBoPlugins",
+        "Tag":  "r37",
+        "Published":  "2021-08-09T19:15:58Z",
+        "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r37",
+        "Assets":  [
+                       {
+                           "name":  "AI_TranslationHelper.v1.1.0.9.zip",
+                           "size":  104570,
+                           "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r37/AI_TranslationHelper.v1.1.0.9.zip",
+                           "digest":  null
+                       },
+                       {
+                           "name":  "HS2_TranslationHelper.v1.1.0.9.zip",
+                           "size":  103589,
+                           "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r37/HS2_TranslationHelper.v1.1.0.9.zip",
+                           "digest":  null
+                       },
+                       {
+                           "name":  "KK_TranslationHelper.v1.1.0.9.zip",
+                           "size":  107752,
+                           "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r37/KK_TranslationHelper.v1.1.0.9.zip",
+                           "digest":  null
+                       }
+                   ],
+        "Notes":  "### TranslationHelper v1.1.0.9\r\n\r\n- AI/HS2: improved speed/accuracy of determining card sex for translation\r\n- AI: fixed exception seen in logs/console when swapping characters in game \r\n- Studio performance improvement"
+    },
+    {
+        "Repo":  "jim60105/KK_Plugins",
+        "Error":  "The remote server returned an error: (404) Not Found."
+    },
+    {
+        "Repo":  "jim60105/KoikatsuPlugins",
+        "Error":  "The remote server returned an error: (404) Not Found."
+    },
+    {
+        "Repo":  "Njaecha/KK_Plugins",
+        "Error":  "The remote server returned an error: (404) Not Found."
+    },
+    {
+        "Repo":  "2155X/Koikatsu-Plugins",
+        "Error":  "The remote server returned an error: (404) Not Found."
+    },
+    {
+        "Repo":  "ManlyMarco/Illusion_Stiletto",
+        "Error":  "The remote server returned an error: (404) Not Found."
+    },
+    {
+        "Repo":  "ManlyMarco/Koikatsu_QuickAccessBox",
+        "Error":  "The remote server returned an error: (404) Not Found."
+    },
+    {
+        "Repo":  "IllusionMods/KK_QuickAccessBox",
+        "Error":  "The remote server returned an error: (404) Not Found."
+    },
+    {
+        "Repo":  "ManlyMarco/KK_QuickAccessBox",
+        "Tag":  "v3.4.1",
+        "Published":  "2026-06-04T00:38:37Z",
+        "Url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/tag/v3.4.1",
+        "Assets":  [
+                       {
+                           "name":  "AI_QuickAccessBox_v3.4.1.zip",
+                           "size":  67758,
+                           "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.4.1/AI_QuickAccessBox_v3.4.1.zip",
+                           "digest":  "sha256:5956d3592945ccc1676ba59fd176638f896079b052107bccb1e36e50bdc167a4"
+                       },
+                       {
+                           "name":  "HS2_QuickAccessBox_v3.4.1.zip",
+                           "size":  67776,
+                           "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.4.1/HS2_QuickAccessBox_v3.4.1.zip",
+                           "digest":  "sha256:4a3b45f26a6c84cb205c1295f66d625bc8665f1c372406e445cb86516111105e"
+                       },
+                       {
+                           "name":  "KKS_QuickAccessBox_v3.4.1.zip",
+                           "size":  100786,
+                           "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.4.1/KKS_QuickAccessBox_v3.4.1.zip",
+                           "digest":  "sha256:4d35f01d98f874685c9f872952bd192cb4fe83d66c2d5b687811a09b2afd611b"
+                       },
+                       {
+                           "name":  "KK_QuickAccessBox_v3.4.1.zip",
+                           "size":  99882,
+                           "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.4.1/KK_QuickAccessBox_v3.4.1.zip",
+                           "digest":  "sha256:c40d534782d4891c718a6b452d1354a70dccaf6f053ccdaac445275ff160c3be"
+                       }
+                   ],
+        "Notes":  "## What\u0027s Changed\r\n* Update packages, stop using obsolete sideloader API by @ManlyMarco in https://github.com/ManlyMarco/QuickAccessBox/pull/15\r\n\r\n\r\n**Full Changelog**: https://github.com/ManlyMarco/QuickAccessBox/compare/v3.4...v3.4.1"
+    }
+]

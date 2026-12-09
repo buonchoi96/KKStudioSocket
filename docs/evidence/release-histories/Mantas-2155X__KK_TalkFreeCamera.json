@@ -1,0 +1,39 @@
+﻿{
+    "Repo":  "Mantas-2155X/KK_TalkFreeCamera",
+    "FetchedUtc":  "2026-12-08T20:03:51.6920297Z",
+    "Complete":  true,
+    "Releases":  [
+                     {
+                         "Tag":  "v1.0.1",
+                         "Published":  "2024-02-29T09:35:36Z",
+                         "Url":  "https://github.com/Mantas-2155X/TalkFreeCamera/releases/tag/v1.0.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "KKS_TalkFreeCamera.dll",
+                                            "size":  14336,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/TalkFreeCamera/releases/download/v1.0.1/KKS_TalkFreeCamera.dll",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_TalkFreeCamera.dll",
+                                            "size":  13824,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/TalkFreeCamera/releases/download/v1.0.1/KK_TalkFreeCamera.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.0.0",
+                         "Published":  "2021-08-18T10:39:47Z",
+                         "Url":  "https://github.com/Mantas-2155X/TalkFreeCamera/releases/tag/v1.0.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_TalkFreeCamera.zip",
+                                            "size":  8309,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/TalkFreeCamera/releases/download/v1.0.0/KK_TalkFreeCamera.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     }
+                 ]
+}

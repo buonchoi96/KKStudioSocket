@@ -1,0 +1,7 @@
+﻿"File","Category","Differences","Evidence"
+"KK_StudioCameraObjectTweaks.dll","Methods","0",""
+"KK_StudioCameraObjectTweaks.dll","TypeAttributes","0",""
+"KK_StudioCameraObjectTweaks.dll","Fields","0",""
+"KK_StudioCameraObjectTweaks.dll","Refs","2","=> 0Harmony, Version=2.0.0.0, Culture=neutral, PublicKeyToken=null | <= 0Harmony20, Version=2.0.0.0, Culture=neutral, PublicKeyToken=null"
+"KK_StudioCameraObjectTweaks.dll","Resources","0",""
+"KK_StudioCameraObjectTweaks.dll","AssemblyAttributes","0",""

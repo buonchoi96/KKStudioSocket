@@ -1,0 +1,414 @@
+﻿{
+    "Repo":  "IllusionMods/DragAndDrop",
+    "FetchedUtc":  "2026-12-08T19:27:30.1135016Z",
+    "Complete":  true,
+    "Releases":  [
+                     {
+                         "Tag":  "v1.3.1",
+                         "Published":  "2024-08-29T21:42:23Z",
+                         "Url":  "https://github.com/IllusionMods/DragAndDrop/releases/tag/v1.3.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "DragAndDrop.AISyoujyo.v1.3.1.zip",
+                                            "size":  20799,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.3.1/DragAndDrop.AISyoujyo.v1.3.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.EmotionCreators.v1.3.1.zip",
+                                            "size":  17849,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.3.1/DragAndDrop.EmotionCreators.v1.3.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.HoneySelect2.v1.3.1.zip",
+                                            "size":  19246,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.3.1/DragAndDrop.HoneySelect2.v1.3.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.KoikatsuSunshine.v1.3.1.zip",
+                                            "size":  22591,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.3.1/DragAndDrop.KoikatsuSunshine.v1.3.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.Koikatu.v1.3.1.zip",
+                                            "size":  21534,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.3.1/DragAndDrop.Koikatu.v1.3.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.PlayHome.v1.3.1.zip",
+                                            "size":  17674,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.3.1/DragAndDrop.PlayHome.v1.3.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.3",
+                         "Published":  "2024-07-06T19:02:47Z",
+                         "Url":  "https://github.com/IllusionMods/DragAndDrop/releases/tag/v1.3",
+                         "Assets":  [
+                                        {
+                                            "name":  "DragAndDrop.AISyoujyo.v1.3.0.zip",
+                                            "size":  20770,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.3/DragAndDrop.AISyoujyo.v1.3.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.EmotionCreators.v1.3.0.zip",
+                                            "size":  17852,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.3/DragAndDrop.EmotionCreators.v1.3.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.HoneySelect2.v1.3.0.zip",
+                                            "size":  19229,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.3/DragAndDrop.HoneySelect2.v1.3.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.KoikatsuSunshine.v1.3.0.zip",
+                                            "size":  22546,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.3/DragAndDrop.KoikatsuSunshine.v1.3.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.Koikatu.v1.3.0.zip",
+                                            "size":  21490,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.3/DragAndDrop.Koikatu.v1.3.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.PlayHome.v1.3.0.zip",
+                                            "size":  17675,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.3/DragAndDrop.PlayHome.v1.3.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.2.7",
+                         "Published":  "2021-12-18T00:08:57Z",
+                         "Url":  "https://github.com/IllusionMods/DragAndDrop/releases/tag/v1.2.7",
+                         "Assets":  [
+                                        {
+                                            "name":  "DragAndDrop.AISyoujyo.v1.2.7.zip",
+                                            "size":  19829,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.7/DragAndDrop.AISyoujyo.v1.2.7.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.EmotionCreators.v1.2.7.zip",
+                                            "size":  17822,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.7/DragAndDrop.EmotionCreators.v1.2.7.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.HoneySelect2.v1.2.7.zip",
+                                            "size":  18335,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.7/DragAndDrop.HoneySelect2.v1.2.7.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.KoikatsuSunshine.v1.2.7.zip",
+                                            "size":  21832,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.7/DragAndDrop.KoikatsuSunshine.v1.2.7.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.Koikatu.v1.2.7.zip",
+                                            "size":  20782,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.7/DragAndDrop.Koikatu.v1.2.7.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.PlayHome.v1.2.7.zip",
+                                            "size":  16870,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.7/DragAndDrop.PlayHome.v1.2.7.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.2.6",
+                         "Published":  "2021-10-09T18:25:11Z",
+                         "Url":  "https://github.com/IllusionMods/DragAndDrop/releases/tag/v1.2.6",
+                         "Assets":  [
+                                        {
+                                            "name":  "DragAndDrop.AISyoujyo.v1.2.6.zip",
+                                            "size":  19923,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.6/DragAndDrop.AISyoujyo.v1.2.6.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.EmotionCreators.v1.2.6.zip",
+                                            "size":  17861,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.6/DragAndDrop.EmotionCreators.v1.2.6.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.HoneySelect2.v1.2.6.zip",
+                                            "size":  18398,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.6/DragAndDrop.HoneySelect2.v1.2.6.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.KoikatsuSunshine.v1.2.6.zip",
+                                            "size":  21872,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.6/DragAndDrop.KoikatsuSunshine.v1.2.6.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.Koikatu.v1.2.6.zip",
+                                            "size":  20809,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.6/DragAndDrop.Koikatu.v1.2.6.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.PlayHome.v1.2.6.zip",
+                                            "size":  16962,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.6/DragAndDrop.PlayHome.v1.2.6.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.2.5",
+                         "Published":  "2021-09-14T14:36:58Z",
+                         "Url":  "https://github.com/IllusionMods/DragAndDrop/releases/tag/v1.2.5",
+                         "Assets":  [
+                                        {
+                                            "name":  "DragAndDrop.AISyoujyo.v1.2.5.zip",
+                                            "size":  19547,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.5/DragAndDrop.AISyoujyo.v1.2.5.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.EmotionCreators.v1.2.5.zip",
+                                            "size":  17383,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.5/DragAndDrop.EmotionCreators.v1.2.5.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.HoneySelect2.v1.2.5.zip",
+                                            "size":  17988,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.5/DragAndDrop.HoneySelect2.v1.2.5.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.KoikatsuSunshine.v1.2.5.zip",
+                                            "size":  21481,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.5/DragAndDrop.KoikatsuSunshine.v1.2.5.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.Koikatu.v1.2.5.zip",
+                                            "size":  20451,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.5/DragAndDrop.Koikatu.v1.2.5.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.PlayHome.v1.2.5.zip",
+                                            "size":  16728,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.5/DragAndDrop.PlayHome.v1.2.5.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.2.4",
+                         "Published":  "2021-09-10T22:54:55Z",
+                         "Url":  "https://github.com/IllusionMods/DragAndDrop/releases/tag/v1.2.4",
+                         "Assets":  [
+                                        {
+                                            "name":  "DragAndDrop.AISyoujyo.v1.2.4.zip",
+                                            "size":  19539,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.4/DragAndDrop.AISyoujyo.v1.2.4.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.EmotionCreators.v1.2.4.zip",
+                                            "size":  17378,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.4/DragAndDrop.EmotionCreators.v1.2.4.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.HoneySelect2.v1.2.4.zip",
+                                            "size":  17987,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.4/DragAndDrop.HoneySelect2.v1.2.4.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.KoikatsuSunshine.v1.2.4.zip",
+                                            "size":  20895,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.4/DragAndDrop.KoikatsuSunshine.v1.2.4.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.Koikatu.v1.2.4.zip",
+                                            "size":  20439,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.4/DragAndDrop.Koikatu.v1.2.4.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.PlayHome.v1.2.4.zip",
+                                            "size":  16743,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.4/DragAndDrop.PlayHome.v1.2.4.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.2.3",
+                         "Published":  "2020-11-15T13:41:35Z",
+                         "Url":  "https://github.com/IllusionMods/DragAndDrop/releases/tag/v1.2.3",
+                         "Assets":  [
+                                        {
+                                            "name":  "DragAndDrop.AISyoujyo.v1.2.3.zip",
+                                            "size":  19517,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.3/DragAndDrop.AISyoujyo.v1.2.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.EmotionCreators.v1.2.3.zip",
+                                            "size":  17111,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.3/DragAndDrop.EmotionCreators.v1.2.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.HoneySelect2.v1.2.3.zip",
+                                            "size":  17964,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.3/DragAndDrop.HoneySelect2.v1.2.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.Koikatu.v1.2.3.zip",
+                                            "size":  20324,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.3/DragAndDrop.Koikatu.v1.2.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.PlayHome.v1.2.3.zip",
+                                            "size":  16654,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.3/DragAndDrop.PlayHome.v1.2.3.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.2.2",
+                         "Published":  "2020-10-08T23:42:12Z",
+                         "Url":  "https://github.com/IllusionMods/DragAndDrop/releases/tag/v1.2.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "DragAndDrop.AISyoujyo.v1.2.2.zip",
+                                            "size":  19486,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.2/DragAndDrop.AISyoujyo.v1.2.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.EmotionCreators.v1.2.2.zip",
+                                            "size":  17049,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.2/DragAndDrop.EmotionCreators.v1.2.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.HoneySelect2.v1.2.2.zip",
+                                            "size":  17937,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.2/DragAndDrop.HoneySelect2.v1.2.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.Koikatu.v1.2.2.zip",
+                                            "size":  20284,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.2/DragAndDrop.Koikatu.v1.2.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.PlayHome.v1.2.2.zip",
+                                            "size":  16632,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.2/DragAndDrop.PlayHome.v1.2.2.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.2.1",
+                         "Published":  "2020-06-11T13:57:33Z",
+                         "Url":  "https://github.com/IllusionMods/DragAndDrop/releases/tag/v1.2.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "DragAndDrop.AISyoujyo_1.2.1.zip",
+                                            "size":  18979,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.1/DragAndDrop.AISyoujyo_1.2.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.HoneySelect2_1.2.1.zip",
+                                            "size":  17380,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.1/DragAndDrop.HoneySelect2_1.2.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.Koikatu_1.2.1.zip",
+                                            "size":  19754,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.1/DragAndDrop.Koikatu_1.2.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.PlayHome_1.2.1.zip",
+                                            "size":  16107,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2.1/DragAndDrop.PlayHome_1.2.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.2",
+                         "Published":  "2020-05-03T17:05:39Z",
+                         "Url":  "https://github.com/IllusionMods/DragAndDrop/releases/tag/v1.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "DragAndDrop.AISyoujyo.v1.2.zip",
+                                            "size":  18703,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2/DragAndDrop.AISyoujyo.v1.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.Koikatu.v1.2.zip",
+                                            "size":  19479,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2/DragAndDrop.Koikatu.v1.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.PlayHome.v1.2.zip",
+                                            "size":  16040,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.2/DragAndDrop.PlayHome.v1.2.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.1.1",
+                         "Published":  "2019-11-24T15:36:45Z",
+                         "Url":  "https://github.com/IllusionMods/DragAndDrop/releases/tag/v1.1.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "DragAndDrop.AISyoujyo.dll",
+                                            "size":  30208,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.1.1/DragAndDrop.AISyoujyo.dll",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "DragAndDrop.Koikatu.dll",
+                                            "size":  33792,
+                                            "browser_download_url":  "https://github.com/IllusionMods/DragAndDrop/releases/download/v1.1.1/DragAndDrop.Koikatu.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     }
+                 ]
+}

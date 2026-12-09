@@ -1,0 +1,888 @@
+﻿{
+    "Repo":  "IllusionMods/KeelPlugins",
+    "FetchedUtc":  "2026-12-08T19:27:21.5456690Z",
+    "Complete":  true,
+    "Releases":  [
+                     {
+                         "Tag":  "2025-10-31",
+                         "Published":  "2025-10-31T12:28:53Z",
+                         "Url":  "https://github.com/IllusionMods/KeelPlugins/releases/tag/2025-10-31",
+                         "Assets":  [
+                                        {
+                                            "name":  "KeelPlugins_2025-10-31.zip",
+                                            "size":  806297,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/2025-10-31/KeelPlugins_2025-10-31.zip",
+                                            "digest":  "sha256:e219305f13883bac3394a08828143a5178e1561567d1f51dac3a4b9a5c4f80a1"
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "2025-06-07",
+                         "Published":  "2025-06-07T13:46:46Z",
+                         "Url":  "https://github.com/IllusionMods/KeelPlugins/releases/tag/2025-06-07",
+                         "Assets":  [
+                                        {
+                                            "name":  "KeelPlugins_2025-06-07.zip",
+                                            "size":  803569,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/2025-06-07/KeelPlugins_2025-06-07.zip",
+                                            "digest":  "sha256:98189bd9b5fc5057d0f698e2b06c665c7666b7d3cf9cc7a1f324586183450764"
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "2025-04-18",
+                         "Published":  "2025-04-18T18:01:19Z",
+                         "Url":  "https://github.com/IllusionMods/KeelPlugins/releases/tag/2025-04-18",
+                         "Assets":  [
+                                        {
+                                            "name":  "KeelPlugins_2025-04-18.zip",
+                                            "size":  708607,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/2025-04-18/KeelPlugins_2025-04-18.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "2025-04-14",
+                         "Published":  "2025-04-14T23:19:20Z",
+                         "Url":  "https://github.com/IllusionMods/KeelPlugins/releases/tag/2025-04-14",
+                         "Assets":  [
+                                        {
+                                            "name":  "KeelPlugins_2025-04-14.zip",
+                                            "size":  821512,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/2025-04-14/KeelPlugins_2025-04-14.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "2025-02-03",
+                         "Published":  "2025-02-03T01:28:56Z",
+                         "Url":  "https://github.com/IllusionMods/KeelPlugins/releases/tag/2025-02-03",
+                         "Assets":  [
+                                        {
+                                            "name":  "KeelPlugins_2025-02-03.zip",
+                                            "size":  713804,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/2025-02-03/KeelPlugins_2025-02-03.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "2024-07-25",
+                         "Published":  "2024-07-24T22:01:08Z",
+                         "Url":  "https://github.com/IllusionMods/KeelPlugins/releases/tag/2024-07-25",
+                         "Assets":  [
+                                        {
+                                            "name":  "KeelPlugins_2024-07-25.zip",
+                                            "size":  684847,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/2024-07-25/KeelPlugins_2024-07-25.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "2024-01-13",
+                         "Published":  "2024-01-13T03:34:52Z",
+                         "Url":  "https://github.com/IllusionMods/KeelPlugins/releases/tag/2024-01-13",
+                         "Assets":  [
+                                        {
+                                            "name":  "KeelPlugins_2024-01-13.zip",
+                                            "size":  706522,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/2024-01-13/KeelPlugins_2024-01-13.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "build-273",
+                         "Published":  "2023-03-17T16:21:39Z",
+                         "Url":  "https://github.com/IllusionMods/KeelPlugins/releases/tag/build-273",
+                         "Assets":  [
+                                        {
+                                            "name":  "KeelPluginsAI_2023.03.17.zip",
+                                            "size":  41576,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-273/KeelPluginsAI_2023.03.17.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPluginsHS2_2023.03.17.zip",
+                                            "size":  41806,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-273/KeelPluginsHS2_2023.03.17.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPluginsHS_2023.03.17.zip",
+                                            "size":  6310,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-273/KeelPluginsHS_2023.03.17.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPluginsKKS_2023.03.17.zip",
+                                            "size":  170296,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-273/KeelPluginsKKS_2023.03.17.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPluginsKK_2023.03.17.zip",
+                                            "size":  225443,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-273/KeelPluginsKK_2023.03.17.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPluginsPH_2023.03.17.zip",
+                                            "size":  26044,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-273/KeelPluginsPH_2023.03.17.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "Patchers_2023.03.17.zip",
+                                            "size":  5658,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-273/Patchers_2023.03.17.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "build-272",
+                         "Published":  "2023-03-16T01:54:11Z",
+                         "Url":  "https://github.com/IllusionMods/KeelPlugins/releases/tag/build-272",
+                         "Assets":  [
+                                        {
+                                            "name":  "KeelPluginsAI_2023.03.16.zip",
+                                            "size":  41576,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-272/KeelPluginsAI_2023.03.16.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPluginsHS2_2023.03.16.zip",
+                                            "size":  41806,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-272/KeelPluginsHS2_2023.03.16.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPluginsHS_2023.03.16.zip",
+                                            "size":  6310,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-272/KeelPluginsHS_2023.03.16.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPluginsKKS_2023.03.16.zip",
+                                            "size":  169338,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-272/KeelPluginsKKS_2023.03.16.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPluginsKK_2023.03.16.zip",
+                                            "size":  225004,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-272/KeelPluginsKK_2023.03.16.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPluginsPH_2023.03.16.zip",
+                                            "size":  26044,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-272/KeelPluginsPH_2023.03.16.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "Patchers_2023.03.16.zip",
+                                            "size":  5658,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-272/Patchers_2023.03.16.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "build-271",
+                         "Published":  "2022-11-09T20:13:59Z",
+                         "Url":  "https://github.com/IllusionMods/KeelPlugins/releases/tag/build-271",
+                         "Assets":  [
+                                        {
+                                            "name":  "KeelPluginsAI_2022.11.09.zip",
+                                            "size":  41583,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-271/KeelPluginsAI_2022.11.09.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPluginsHS2_2022.11.09.zip",
+                                            "size":  41809,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-271/KeelPluginsHS2_2022.11.09.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPluginsHS_2022.11.09.zip",
+                                            "size":  6297,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-271/KeelPluginsHS_2022.11.09.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPluginsKKS_2022.11.09.zip",
+                                            "size":  169199,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-271/KeelPluginsKKS_2022.11.09.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPluginsKK_2022.11.09.zip",
+                                            "size":  234279,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-271/KeelPluginsKK_2022.11.09.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPluginsPH_2022.11.09.zip",
+                                            "size":  25990,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-271/KeelPluginsPH_2022.11.09.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "Patchers_2022.11.09.zip",
+                                            "size":  5656,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-271/Patchers_2022.11.09.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "build-270",
+                         "Published":  "2022-05-28T18:52:34Z",
+                         "Url":  "https://github.com/IllusionMods/KeelPlugins/releases/tag/build-270",
+                         "Assets":  [
+                                        {
+                                            "name":  "KeelPluginsAI_2022.05.28.zip",
+                                            "size":  41356,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-270/KeelPluginsAI_2022.05.28.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPluginsHS2_2022.05.28.zip",
+                                            "size":  34546,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-270/KeelPluginsHS2_2022.05.28.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPluginsHS_2022.05.28.zip",
+                                            "size":  6277,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-270/KeelPluginsHS_2022.05.28.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPluginsKKS_2022.05.28.zip",
+                                            "size":  148995,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-270/KeelPluginsKKS_2022.05.28.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPluginsKK_2022.05.28.zip",
+                                            "size":  223971,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-270/KeelPluginsKK_2022.05.28.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPluginsPH_2022.05.28.zip",
+                                            "size":  25511,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-270/KeelPluginsPH_2022.05.28.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "Patchers_2022.05.28.zip",
+                                            "size":  5634,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-270/Patchers_2022.05.28.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "build-269",
+                         "Published":  "2022-03-01T15:57:12Z",
+                         "Url":  "https://github.com/IllusionMods/KeelPlugins/releases/tag/build-269",
+                         "Assets":  [
+                                        {
+                                            "name":  "KeelPluginsAI_2022.03.01.zip",
+                                            "size":  6907,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-269/KeelPluginsAI_2022.03.01.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPluginsHS_2022.03.01.zip",
+                                            "size":  6270,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-269/KeelPluginsHS_2022.03.01.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPluginsKKS_2022.03.01.zip",
+                                            "size":  117826,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-269/KeelPluginsKKS_2022.03.01.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPluginsKK_2022.03.01.zip",
+                                            "size":  223864,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-269/KeelPluginsKK_2022.03.01.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPluginsPH_2022.03.01.zip",
+                                            "size":  25525,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-269/KeelPluginsPH_2022.03.01.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "Patchers_2022.03.01.zip",
+                                            "size":  5637,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-269/Patchers_2022.03.01.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "build-268",
+                         "Published":  "2021-06-02T07:01:04Z",
+                         "Url":  "https://github.com/IllusionMods/KeelPlugins/releases/tag/build-268",
+                         "Assets":  [
+                                        {
+                                            "name":  "KeelPlugins.AISyoujyo_build-268_69fbd8b.zip",
+                                            "size":  6496,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-268/KeelPlugins.AISyoujyo_build-268_69fbd8b.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.HoneySelect_build-268_69fbd8b.zip",
+                                            "size":  5849,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-268/KeelPlugins.HoneySelect_build-268_69fbd8b.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.Koikatu_build-268_69fbd8b.zip",
+                                            "size":  215492,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-268/KeelPlugins.Koikatu_build-268_69fbd8b.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.PlayHome_build-268_69fbd8b.zip",
+                                            "size":  23884,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-268/KeelPlugins.PlayHome_build-268_69fbd8b.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "UnityLogFilter.dll",
+                                            "size":  8704,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-268/UnityLogFilter.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "build-267",
+                         "Published":  "2021-05-24T19:33:20Z",
+                         "Url":  "https://github.com/IllusionMods/KeelPlugins/releases/tag/build-267",
+                         "Assets":  [
+                                        {
+                                            "name":  "KeelPlugins.AISyoujyo_build-267_f79e743.zip",
+                                            "size":  6509,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-267/KeelPlugins.AISyoujyo_build-267_f79e743.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.HoneySelect_build-267_f79e743.zip",
+                                            "size":  5851,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-267/KeelPlugins.HoneySelect_build-267_f79e743.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.Koikatu_build-267_f79e743.zip",
+                                            "size":  215440,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-267/KeelPlugins.Koikatu_build-267_f79e743.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.PlayHome_build-267_f79e743.zip",
+                                            "size":  23886,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-267/KeelPlugins.PlayHome_build-267_f79e743.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "UnityLogFilter.dll",
+                                            "size":  8704,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-267/UnityLogFilter.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "CSMX103",
+                         "Published":  "2021-03-25T11:02:11Z",
+                         "Url":  "https://github.com/IllusionMods/KeelPlugins/releases/tag/CSMX103",
+                         "Assets":  [
+                                        {
+                                            "name":  "ClothingStateMenuX.Koikatu.dll",
+                                            "size":  47616,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/CSMX103/ClothingStateMenuX.Koikatu.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "build-233",
+                         "Published":  "2021-03-02T11:45:28Z",
+                         "Url":  "https://github.com/IllusionMods/KeelPlugins/releases/tag/build-233",
+                         "Assets":  [
+                                        {
+                                            "name":  "KeelPlugins.AISyoujyo_build-233_07214c6.zip",
+                                            "size":  6458,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-233/KeelPlugins.AISyoujyo_build-233_07214c6.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.HoneySelect_build-233_07214c6.zip",
+                                            "size":  5826,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-233/KeelPlugins.HoneySelect_build-233_07214c6.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.Koikatu_build-233_07214c6.zip",
+                                            "size":  195984,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-233/KeelPlugins.Koikatu_build-233_07214c6.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.PlayHome_build-233_07214c6.zip",
+                                            "size":  23396,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-233/KeelPlugins.PlayHome_build-233_07214c6.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "UnityLogFilter.dll",
+                                            "size":  8704,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-233/UnityLogFilter.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "build-231",
+                         "Published":  "2021-01-07T14:45:39Z",
+                         "Url":  "https://github.com/IllusionMods/KeelPlugins/releases/tag/build-231",
+                         "Assets":  [
+                                        {
+                                            "name":  "KeelPlugins.AISyoujyo_build-231_96c4ff4.zip",
+                                            "size":  6452,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-231/KeelPlugins.AISyoujyo_build-231_96c4ff4.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.HoneySelect_build-231_96c4ff4.zip",
+                                            "size":  5818,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-231/KeelPlugins.HoneySelect_build-231_96c4ff4.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.Koikatu_build-231_96c4ff4.zip",
+                                            "size":  195091,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-231/KeelPlugins.Koikatu_build-231_96c4ff4.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.PlayHome_build-231_96c4ff4.zip",
+                                            "size":  23326,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-231/KeelPlugins.PlayHome_build-231_96c4ff4.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "UnityLogFilter.dll",
+                                            "size":  8704,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-231/UnityLogFilter.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "build-230",
+                         "Published":  "2021-01-07T13:55:39Z",
+                         "Url":  "https://github.com/IllusionMods/KeelPlugins/releases/tag/build-230",
+                         "Assets":  [
+                                        {
+                                            "name":  "KeelPlugins.AISyoujyo_build-230_85e46a8.zip",
+                                            "size":  6453,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-230/KeelPlugins.AISyoujyo_build-230_85e46a8.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.HoneySelect_build-230_85e46a8.zip",
+                                            "size":  5816,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-230/KeelPlugins.HoneySelect_build-230_85e46a8.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.Koikatu_build-230_85e46a8.zip",
+                                            "size":  194776,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-230/KeelPlugins.Koikatu_build-230_85e46a8.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.PlayHome_build-230_85e46a8.zip",
+                                            "size":  23330,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-230/KeelPlugins.PlayHome_build-230_85e46a8.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "UnityLogFilter.dll",
+                                            "size":  8704,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-230/UnityLogFilter.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "build-220",
+                         "Published":  "2020-11-22T14:26:25Z",
+                         "Url":  "https://github.com/IllusionMods/KeelPlugins/releases/tag/build-220",
+                         "Assets":  [
+                                        {
+                                            "name":  "KeelPlugins.AISyoujyo_build-220_32afe0b.zip",
+                                            "size":  7906,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-220/KeelPlugins.AISyoujyo_build-220_32afe0b.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.HoneySelect_build-220_32afe0b.zip",
+                                            "size":  7286,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-220/KeelPlugins.HoneySelect_build-220_32afe0b.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.Koikatu_build-220_32afe0b.zip",
+                                            "size":  196348,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-220/KeelPlugins.Koikatu_build-220_32afe0b.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.PlayHome_build-220_32afe0b.zip",
+                                            "size":  23320,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-220/KeelPlugins.PlayHome_build-220_32afe0b.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "UnityLogFilter.dll",
+                                            "size":  8704,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-220/UnityLogFilter.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "build-185",
+                         "Published":  "2020-10-26T19:44:15Z",
+                         "Url":  "https://github.com/IllusionMods/KeelPlugins/releases/tag/build-185",
+                         "Assets":  [
+                                        {
+                                            "name":  "KeelPlugins.AISyoujyo_build-185_5ad2d14.zip",
+                                            "size":  8994,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-185/KeelPlugins.AISyoujyo_build-185_5ad2d14.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.HoneySelect_build-185_5ad2d14.zip",
+                                            "size":  8517,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-185/KeelPlugins.HoneySelect_build-185_5ad2d14.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.Koikatu_build-185_5ad2d14.zip",
+                                            "size":  151100,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-185/KeelPlugins.Koikatu_build-185_5ad2d14.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.PlayHome_build-185_5ad2d14.zip",
+                                            "size":  20491,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-185/KeelPlugins.PlayHome_build-185_5ad2d14.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "UnityLogFilter.dll",
+                                            "size":  8704,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-185/UnityLogFilter.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "build-180",
+                         "Published":  "2020-10-22T09:20:59Z",
+                         "Url":  "https://github.com/IllusionMods/KeelPlugins/releases/tag/build-180",
+                         "Assets":  [
+                                        {
+                                            "name":  "KeelPlugins.AISyoujyo_build-180_a4a57db.zip",
+                                            "size":  8946,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-180/KeelPlugins.AISyoujyo_build-180_a4a57db.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.HoneySelect_build-180_a4a57db.zip",
+                                            "size":  8511,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-180/KeelPlugins.HoneySelect_build-180_a4a57db.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.Koikatu_build-180_a4a57db.zip",
+                                            "size":  151079,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-180/KeelPlugins.Koikatu_build-180_a4a57db.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.PlayHome_build-180_a4a57db.zip",
+                                            "size":  20417,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-180/KeelPlugins.PlayHome_build-180_a4a57db.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "build-179",
+                         "Published":  "2020-10-19T11:17:06Z",
+                         "Url":  "https://github.com/IllusionMods/KeelPlugins/releases/tag/build-179",
+                         "Assets":  [
+                                        {
+                                            "name":  "KeelPlugins.AISyoujyo_build-179_efeaa69.zip",
+                                            "size":  8945,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-179/KeelPlugins.AISyoujyo_build-179_efeaa69.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.HoneySelect_build-179_efeaa69.zip",
+                                            "size":  8512,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-179/KeelPlugins.HoneySelect_build-179_efeaa69.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.Koikatu_build-179_efeaa69.zip",
+                                            "size":  150972,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-179/KeelPlugins.Koikatu_build-179_efeaa69.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.PlayHome_build-179_efeaa69.zip",
+                                            "size":  20411,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-179/KeelPlugins.PlayHome_build-179_efeaa69.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "build-176",
+                         "Published":  "2020-10-13T22:00:45Z",
+                         "Url":  "https://github.com/IllusionMods/KeelPlugins/releases/tag/build-176",
+                         "Assets":  [
+                                        {
+                                            "name":  "KeelPlugins.AISyoujyo_build-176_b694f30.zip",
+                                            "size":  8948,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-176/KeelPlugins.AISyoujyo_build-176_b694f30.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.HoneySelect_build-176_b694f30.zip",
+                                            "size":  8510,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-176/KeelPlugins.HoneySelect_build-176_b694f30.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.Koikatu_build-176_b694f30.zip",
+                                            "size":  151044,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-176/KeelPlugins.Koikatu_build-176_b694f30.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.PlayHome_build-176_b694f30.zip",
+                                            "size":  20412,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-176/KeelPlugins.PlayHome_build-176_b694f30.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "build-153",
+                         "Published":  "2020-09-14T21:17:52Z",
+                         "Url":  "https://github.com/IllusionMods/KeelPlugins/releases/tag/build-153",
+                         "Assets":  [
+                                        {
+                                            "name":  "KeelPlugins.AISyoujyo_build-153_dad7093.zip",
+                                            "size":  8891,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-153/KeelPlugins.AISyoujyo_build-153_dad7093.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.HoneySelect_build-153_dad7093.zip",
+                                            "size":  8440,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-153/KeelPlugins.HoneySelect_build-153_dad7093.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.Koikatu_build-153_dad7093.zip",
+                                            "size":  150353,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-153/KeelPlugins.Koikatu_build-153_dad7093.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.PlayHome_build-153_dad7093.zip",
+                                            "size":  20402,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-153/KeelPlugins.PlayHome_build-153_dad7093.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "build-148",
+                         "Published":  "2020-08-09T16:19:23Z",
+                         "Url":  "https://github.com/IllusionMods/KeelPlugins/releases/tag/build-148",
+                         "Assets":  [
+                                        {
+                                            "name":  "KeelPlugins.AISyoujyo_build-148_c34c60f.zip",
+                                            "size":  8818,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-148/KeelPlugins.AISyoujyo_build-148_c34c60f.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.HoneySelect_build-148_c34c60f.zip",
+                                            "size":  8387,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-148/KeelPlugins.HoneySelect_build-148_c34c60f.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.Koikatu_build-148_c34c60f.zip",
+                                            "size":  150250,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-148/KeelPlugins.Koikatu_build-148_c34c60f.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.PlayHome_build-148_c34c60f.zip",
+                                            "size":  20401,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-148/KeelPlugins.PlayHome_build-148_c34c60f.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "build-136",
+                         "Published":  "2020-01-08T22:57:32Z",
+                         "Url":  "https://github.com/IllusionMods/KeelPlugins/releases/tag/build-136",
+                         "Assets":  [
+                                        {
+                                            "name":  "KeelPlugins.AISyoujyo_build-136_ec8edbb.zip",
+                                            "size":  8778,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-136/KeelPlugins.AISyoujyo_build-136_ec8edbb.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.HoneySelect_build-136_ec8edbb.zip",
+                                            "size":  8353,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-136/KeelPlugins.HoneySelect_build-136_ec8edbb.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.Koikatu_build-136_ec8edbb.zip",
+                                            "size":  140653,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-136/KeelPlugins.Koikatu_build-136_ec8edbb.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.PlayHome_build-136_ec8edbb.zip",
+                                            "size":  21188,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-136/KeelPlugins.PlayHome_build-136_ec8edbb.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "build-126",
+                         "Published":  "2020-01-08T01:55:54Z",
+                         "Url":  "https://github.com/IllusionMods/KeelPlugins/releases/tag/build-126",
+                         "Assets":  [
+                                        {
+                                            "name":  "KeelPlugins.AISyoujyo_build-126_b92f96b.zip",
+                                            "size":  7991,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-126/KeelPlugins.AISyoujyo_build-126_b92f96b.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.HoneySelect_build-126_b92f96b.zip",
+                                            "size":  7579,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-126/KeelPlugins.HoneySelect_build-126_b92f96b.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.Koikatu_build-126_b92f96b.zip",
+                                            "size":  139739,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-126/KeelPlugins.Koikatu_build-126_b92f96b.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.PlayHome_build-126_b92f96b.zip",
+                                            "size":  21181,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-126/KeelPlugins.PlayHome_build-126_b92f96b.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "build-119",
+                         "Published":  "2019-12-16T17:02:41Z",
+                         "Url":  "https://github.com/IllusionMods/KeelPlugins/releases/tag/build-119",
+                         "Assets":  [
+                                        {
+                                            "name":  "KeelPlugins.AISyoujyo_build-119_8325429.zip",
+                                            "size":  12538,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-119/KeelPlugins.AISyoujyo_build-119_8325429.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.HoneySelect_build-119_8325429.zip",
+                                            "size":  7576,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-119/KeelPlugins.HoneySelect_build-119_8325429.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.Koikatu_build-119_8325429.zip",
+                                            "size":  143968,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-119/KeelPlugins.Koikatu_build-119_8325429.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.PlayHome_build-119_8325429.zip",
+                                            "size":  21181,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-119/KeelPlugins.PlayHome_build-119_8325429.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "build-113",
+                         "Published":  "2019-12-04T15:17:56Z",
+                         "Url":  "https://github.com/IllusionMods/KeelPlugins/releases/tag/build-113",
+                         "Assets":  [
+                                        {
+                                            "name":  "KeelPlugins.AISyoujyo_build-113_6bf82ff.zip",
+                                            "size":  8012,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-113/KeelPlugins.AISyoujyo_build-113_6bf82ff.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.HoneySelect_build-113_6bf82ff.zip",
+                                            "size":  7601,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-113/KeelPlugins.HoneySelect_build-113_6bf82ff.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.Koikatu_build-113_6bf82ff.zip",
+                                            "size":  139618,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-113/KeelPlugins.Koikatu_build-113_6bf82ff.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KeelPlugins.PlayHome_build-113_6bf82ff.zip",
+                                            "size":  21096,
+                                            "browser_download_url":  "https://github.com/IllusionMods/KeelPlugins/releases/download/build-113/KeelPlugins.PlayHome_build-113_6bf82ff.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     }
+                 ]
+}

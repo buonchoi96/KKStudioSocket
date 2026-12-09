@@ -1,0 +1,6 @@
+{"test": "quickaccess_native_top_rendered_rows", "status": "PASS", "state": {"position": 1.0, "total": 86, "dirty": false, "firstRow": 0, "renderedCount": 9, "firstItemKey": "00000000-00000000-00001172", "lastItemKey": "00000000-00000000-00001101"}}
+{"test": "quickaccess_native_bottom_rendered_rows", "status": "PASS", "state": {"position": 0.0, "total": 86, "dirty": false, "firstRow": 77, "renderedCount": 9, "firstItemKey": "00000000-00000000-00000461", "lastItemKey": "00000000-00000000-00000447"}}
+{"test": "quickaccess_visible_row_selection_and_guard", "status": "PASS"}
+{"test": "quickaccess_positive_mod_search", "status": "PASS", "guid": "DS27.Project_DIVA_AFT_MOD", "item": "Chair 01", "total": 165, "exactGuidMatches": 165}
+{"test": "quickaccess_modded_spawn_guard", "status": "PASS"}
+{"test": "quickaccess_scroll_window_restored", "status": "PASS"}

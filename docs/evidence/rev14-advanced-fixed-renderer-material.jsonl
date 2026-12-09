@@ -1,0 +1,10 @@
+{"test": "renderer_material_native_filter_selection_registry", "status": "PASS", "propertyCount": 40}
+{"test": "renderer_material_native_property", "status": "PASS", "kind": "RenderQueue", "name": "RenderQueue", "value": 2450}
+{"test": "renderer_material_native_property", "status": "PASS", "kind": "Float", "name": "_alpha", "value": 0.37}
+{"test": "renderer_material_native_property", "status": "PASS", "kind": "Color", "name": "_Color", "value": [0.199999958, 0.399999976, 0.6, 1.0]}
+{"test": "renderer_material_native_property", "status": "PASS", "kind": "TextureOffset", "name": "_AnotherRamp", "value": [0.25, 0.75]}
+{"test": "renderer_material_native_property", "status": "PASS", "kind": "TextureScale", "name": "_AnotherRamp", "value": [1.5, 2.0]}
+{"test": "renderer_material_native_persistence", "status": "PASS"}
+{"test": "renderer_material_native_reset", "status": "PASS"}
+{"test": "renderer_material_native_reset_persistence", "status": "PASS"}
+{"test": "renderer_material_fixture_cleanup", "status": "PASS"}

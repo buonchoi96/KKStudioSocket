@@ -1,0 +1,60 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+config PASS assertions=16
+scalar PASS assertions=13
+timeline PASS assertions=24
+transform PASS assertions=22
+editor PASS assertions=11
+timeline-filter PASS assertions=11
+curve-points PASS assertions=7
+timeline-multi-speed PASS assertions=10
+timeline-groups-cross PASS assertions=11
+quickaccess PASS assertions=15
+quickaccess-scroll PASS assertions=6
+material PASS assertions=39
+material-clipboard PASS assertions=10
+material-persistence PASS assertions=9
+material-persistence-extended PASS assertions=15
+material-identity PASS assertions=4
+nodes PASS assertions=28
+nodes-draft PASS assertions=6
+nodes-advanced PASS assertions=7
+nodes-channel PASS assertions=11
+nodes-persistence PASS assertions=4
+item-layer PASS assertions=5
+scene-settings-layer PASS assertions=10
+renderer-editor PASS assertions=9
+renderer-material PASS assertions=10
+studio-addon-lite PASS assertions=11
+studio-addon-history PASS assertions=7
+camera-frame-mask PASS assertions=3
+{"test": "lighting_tweaks_native_startup", "status": "PASS", "state": {"total": 1, "forcePixel": 1, "directionalChara": [{"id": 190232, "name": "Directional Chara", "kind": "Directional", "enabled": true, "renderMode": "ForcePixel", "shadowResolution": 10000, "shadowBias": 0.0075, "shadowStrength": 1.0, "charaDirectional": true}]}}
+{"test": "native_light_catalog_creation", "status": "PASS", "assets": {"Directional": {"objectId": 0, "assetId": 0, "name": "Entire Map", "kind": "Directional", "target": "All", "selected": false, "enabled": true, "intensity": 1.0, "range": 10.0, "spotAngle": 30.0, "color": [1.0, 1.0, 1.0, 1.0], "shadows": "Soft", "renderMode": "Auto", "visible": true, "guideVisible": true, "saved": {"enabled": true, "intensity": 1.0, "range": 10.0, "spotAngle": 30.0, "color": [1.0, 1.0, 1.0, 1.0], "shadow": true, "drawTarget": true}}, "Point": {"objectId": 5, "assetId": 1, "name": "Point Light", "kind": "Point", "target": "All", "selected": false, "enabled": true, "intensity": 1.0, "range": 10.0, "spotAngle": 30.0, "color": [1.0, 1.0, 1.0, 1.0], "shadows": "Soft", "renderMode": "Auto", "visible": true, "guideVisible": true, "saved": {"enabled": true, "intensity": 1.0, "range": 10.0, "spotAngle": 30.0, "color": [1.0, 1.0, 1.0, 1.0], "shadow": true, "drawTarget": true}}, "Spot": {"objectId": 6, "assetId": 2, "name": "Spotlight", "kind": "Spot", "target": "All", "selected": false, "enabled": true, "intensity": 1.0, "range": 10.0, "spotAngle": 30.0, "color": [1.0, 1.0, 1.0, 1.0], "shadows": "Soft", "renderMode": "Auto", "visible": true, "guideVisible": true, "saved": {"enabled": true, "intensity": 1.0, "range": 10.0, "spotAngle": 30.0, "color": [1.0, 1.0, 1.0, 1.0], "shadow": true, "drawTarget": true}}}}
+{"test": "lighting_tweaks_native_reapply", "status": "PASS", "state": {"total": 4, "forcePixel": 4, "directionalChara": [{"id": 190232, "name": "Directional Chara", "kind": "Directional", "enabled": true, "renderMode": "ForcePixel", "shadowResolution": 10000, "shadowBias": 0.0075, "shadowStrength": 1.0, "charaDirectional": true}]}}
+{"test": "native_lighting_fixture_cleanup", "status": "PASS"}
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\native_lighting_ui.py", line 97, in <module>
+    if __name__=="__main__":asyncio.run(main())
+                            ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_lighting_ui.py", line 63, in main
+    s=await select(oid);assert s["light"]["selected"],s
+      ^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_lighting_ui.py", line 27, in select
+    raise AssertionError(s)
+AssertionError: {'light': {'objectId': 0, 'assetId': 0, 'name': 'Entire Map', 'kind': 'Directional', 'target': 'All', 'selected': True, 'enabled': True, 'intensity': 1.0, 'range': 10.0, 'spotAngle': 30.0, 'color': [1.0, 1.0, 1.0, 1.0], 'shadows': 'Soft', 'renderMode': 'ForcePixel', 'visible': True, 'guideVisible': True, 'saved': {'enabled': True, 'intensity': 1.0, 'range': 10.0, 'spotAngle': 30.0, 'color': [1.0, 1.0, 1.0, 1.0], 'shadow': True, 'drawTarget': True}}, 'panelVisible': False}
+Unchanged user scene hashes: 125
+Restored 19 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261209-062231645

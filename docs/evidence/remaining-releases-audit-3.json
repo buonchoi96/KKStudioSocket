@@ -1,0 +1,347 @@
+﻿[
+    {
+        "Repo":  "ManlyMarco/IllusionCheatTools",
+        "Tag":  "v3.6.1",
+        "Published":  "2026-02-06T22:44:00Z",
+        "Url":  "https://github.com/ManlyMarco/IllusionCheatTools/releases/tag/v3.6.1",
+        "Assets":  [
+                       {
+                           "name":  "AC_CheatTools_v3.6.1.zip",
+                           "size":  35375,
+                           "browser_download_url":  "https://github.com/ManlyMarco/IllusionCheatTools/releases/download/v3.6.1/AC_CheatTools_v3.6.1.zip",
+                           "digest":  "sha256:e6b8a0b0de351a92a30e2a7c4bd0d1414c03c05ee6d290b56fecb9751a57f80e"
+                       },
+                       {
+                           "name":  "AI_CheatTools_v3.6.1.zip",
+                           "size":  22562,
+                           "browser_download_url":  "https://github.com/ManlyMarco/IllusionCheatTools/releases/download/v3.6.1/AI_CheatTools_v3.6.1.zip",
+                           "digest":  "sha256:c919a67ffedf70462286480e9d05857479fcaccd987b87b954d03dd0eca5f394"
+                       },
+                       {
+                           "name":  "HC_CheatTools_v3.6.1.zip",
+                           "size":  20095,
+                           "browser_download_url":  "https://github.com/ManlyMarco/IllusionCheatTools/releases/download/v3.6.1/HC_CheatTools_v3.6.1.zip",
+                           "digest":  "sha256:96fb961c913d2b550192630eade22042d9659ffab54bf211560865840f155f69"
+                       },
+                       {
+                           "name":  "HS2_CheatTools_v3.6.1.zip",
+                           "size":  16332,
+                           "browser_download_url":  "https://github.com/ManlyMarco/IllusionCheatTools/releases/download/v3.6.1/HS2_CheatTools_v3.6.1.zip",
+                           "digest":  "sha256:223ae0a12f59c737f89937c3f733e30dc896993ad0e57da7033a43aa9eb7991b"
+                       },
+                       {
+                           "name":  "KKLB_CheatTools_v3.6.1.zip",
+                           "size":  11038,
+                           "browser_download_url":  "https://github.com/ManlyMarco/IllusionCheatTools/releases/download/v3.6.1/KKLB_CheatTools_v3.6.1.zip",
+                           "digest":  "sha256:e32312e5c3106efbc2ff8ca20ec76e429417a03ec7a13b03fd69975f66c0d69c"
+                       },
+                       {
+                           "name":  "KKS_CheatTools_v3.6.1.zip",
+                           "size":  24315,
+                           "browser_download_url":  "https://github.com/ManlyMarco/IllusionCheatTools/releases/download/v3.6.1/KKS_CheatTools_v3.6.1.zip",
+                           "digest":  "sha256:43b5e4bf70519d986c93408ad46cf1b697c2f255621aa79250842800b7630b3d"
+                       },
+                       {
+                           "name":  "KK_CheatTools_v3.6.1.zip",
+                           "size":  25821,
+                           "browser_download_url":  "https://github.com/ManlyMarco/IllusionCheatTools/releases/download/v3.6.1/KK_CheatTools_v3.6.1.zip",
+                           "digest":  "sha256:41dad2f1bacc108ba2457ea549e8d3b6dd1aea8ea4dd9cdc6205016463d4027f"
+                       },
+                       {
+                           "name":  "SVS_CheatTools_v3.6.1.zip",
+                           "size":  41544,
+                           "browser_download_url":  "https://github.com/ManlyMarco/IllusionCheatTools/releases/download/v3.6.1/SVS_CheatTools_v3.6.1.zip",
+                           "digest":  "sha256:0a517aa3b493574bfe36f7909acae391c797d1d1626b57db2dedacd0e2bb1e77"
+                       }
+                   ],
+        "Notes":  "## What\u0027s Changed\r\n* [Aicomi] Add support for NightTour DLC by @ManlyMarco in https://github.com/ManlyMarco/IllusionCheatTools/pull/36\r\n\r\n\r\n**Full Changelog**: https://github.com/ManlyMarco/IllusionCheatTools/compare/v3.6ac...v3.6.1\r\n\r\n\r\n### [Readme and discussions](https://www.patreon.com/posts/37889909)\r\n"
+    },
+    {
+        "Repo":  "ManlyMarco/ADV_Editor",
+        "Tag":  "v1.2",
+        "Published":  "2021-10-18T11:31:25Z",
+        "Url":  "https://github.com/ManlyMarco/ADV_Editor/releases/tag/v1.2",
+        "Assets":  [
+                       {
+                           "name":  "KKS_ADVeditor_v1.2.zip",
+                           "size":  26043,
+                           "browser_download_url":  "https://github.com/ManlyMarco/ADV_Editor/releases/download/v1.2/KKS_ADVeditor_v1.2.zip",
+                           "digest":  null
+                       },
+                       {
+                           "name":  "KK_ADVeditor_v1.2.zip",
+                           "size":  25205,
+                           "browser_download_url":  "https://github.com/ManlyMarco/ADV_Editor/releases/download/v1.2/KK_ADVeditor_v1.2.zip",
+                           "digest":  null
+                       }
+                   ],
+        "Notes":  "## Changelog\r\n- b58f38ab7139530cfe77cd4c6aa32487546c4aee\t@ManlyMarco\tAdded KKS version; Refactoring; Update packages\r\n- 442ae5e51571fe06ef61cfc5e54e451bf1804b35\t@ManlyMarco\tAdded \"Solid window background\" setting and fixed some GUI scaling\r\n- 1aff5f8d3a472bd551837c897c1755f385d72a3f\t@ManlyMarco\tImproved command filtering settings (can now filter out player and heroine init commands)"
+    },
+    {
+        "Repo":  "ManlyMarco/QuickAccessBox",
+        "Tag":  "v3.4.1",
+        "Published":  "2026-06-04T00:38:37Z",
+        "Url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/tag/v3.4.1",
+        "Assets":  [
+                       {
+                           "name":  "AI_QuickAccessBox_v3.4.1.zip",
+                           "size":  67758,
+                           "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.4.1/AI_QuickAccessBox_v3.4.1.zip",
+                           "digest":  "sha256:5956d3592945ccc1676ba59fd176638f896079b052107bccb1e36e50bdc167a4"
+                       },
+                       {
+                           "name":  "HS2_QuickAccessBox_v3.4.1.zip",
+                           "size":  67776,
+                           "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.4.1/HS2_QuickAccessBox_v3.4.1.zip",
+                           "digest":  "sha256:4a3b45f26a6c84cb205c1295f66d625bc8665f1c372406e445cb86516111105e"
+                       },
+                       {
+                           "name":  "KKS_QuickAccessBox_v3.4.1.zip",
+                           "size":  100786,
+                           "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.4.1/KKS_QuickAccessBox_v3.4.1.zip",
+                           "digest":  "sha256:4d35f01d98f874685c9f872952bd192cb4fe83d66c2d5b687811a09b2afd611b"
+                       },
+                       {
+                           "name":  "KK_QuickAccessBox_v3.4.1.zip",
+                           "size":  99882,
+                           "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.4.1/KK_QuickAccessBox_v3.4.1.zip",
+                           "digest":  "sha256:c40d534782d4891c718a6b452d1354a70dccaf6f053ccdaac445275ff160c3be"
+                       }
+                   ],
+        "Notes":  "## What\u0027s Changed\r\n* Update packages, stop using obsolete sideloader API by @ManlyMarco in https://github.com/ManlyMarco/QuickAccessBox/pull/15\r\n\r\n\r\n**Full Changelog**: https://github.com/ManlyMarco/QuickAccessBox/compare/v3.4...v3.4.1"
+    },
+    {
+        "Repo":  "jalil49/MoreAccessories",
+        "Tag":  "2.0.21",
+        "Published":  "2022-01-01T00:22:06Z",
+        "Url":  "https://github.com/jalil49/MoreAccessories/releases/tag/2.0.21",
+        "Assets":  [
+                       {
+                           "name":  "EC_MoreAccessories_v2.0.21.zip",
+                           "size":  121513,
+                           "browser_download_url":  "https://github.com/jalil49/MoreAccessories/releases/download/2.0.21/EC_MoreAccessories_v2.0.21.zip",
+                           "digest":  null
+                       },
+                       {
+                           "name":  "KKS_MoreAccessories_v2.0.21.zip",
+                           "size":  77044,
+                           "browser_download_url":  "https://github.com/jalil49/MoreAccessories/releases/download/2.0.21/KKS_MoreAccessories_v2.0.21.zip",
+                           "digest":  null
+                       },
+                       {
+                           "name":  "KK_MoreAccessories_v2.0.21.zip",
+                           "size":  135741,
+                           "browser_download_url":  "https://github.com/jalil49/MoreAccessories/releases/download/2.0.21/KK_MoreAccessories_v2.0.21.zip",
+                           "digest":  null
+                       }
+                   ],
+        "Notes":  "*Fixes*\r\n[Maker] Fixes minor issue with clicking in some regions that overlap with the invisible mask. Known Example top left of color window.\r\n\r\n*Changes*\r\n[Koikatsu] Adjusted accessory scrolling in H scenes to hide toggles (since I was having issues doing so previously)\r\n"
+    },
+    {
+        "Repo":  "jalil49/Maker_Tools",
+        "Tag":  "1.7",
+        "Published":  "2021-09-12T05:18:20Z",
+        "Url":  "https://github.com/jalil49/Maker_Tools/releases/tag/1.7",
+        "Assets":  [
+                       {
+                           "name":  "KKS_Accessory_States_v1.6.zip",
+                           "size":  39410,
+                           "browser_download_url":  "https://github.com/jalil49/Maker_Tools/releases/download/1.7/KKS_Accessory_States_v1.6.zip",
+                           "digest":  null
+                       },
+                       {
+                           "name":  "KKS_MakerTool_V1.7.zip",
+                           "size":  295191,
+                           "browser_download_url":  "https://github.com/jalil49/Maker_Tools/releases/download/1.7/KKS_MakerTool_V1.7.zip",
+                           "digest":  null
+                       },
+                       {
+                           "name":  "KK_Accessory_States_v1.6.zip",
+                           "size":  38576,
+                           "browser_download_url":  "https://github.com/jalil49/Maker_Tools/releases/download/1.7/KK_Accessory_States_v1.6.zip",
+                           "digest":  null
+                       },
+                       {
+                           "name":  "KK_MakerTools_V1.7.zip",
+                           "size":  288211,
+                           "browser_download_url":  "https://github.com/jalil49/Maker_Tools/releases/download/1.7/KK_MakerTools_V1.7.zip",
+                           "digest":  null
+                       }
+                   ],
+        "Notes":  "Makertool zip contains all plugins in this repo in the latest state.\r\n\r\n*Changes*\r\nChanged default name of KK variants to  start with KK_\r\n[KK] Accessory States now supports studio mode.\r\n[KKS] Will convert AccStateSync data on import if no original data is found (will stop an issue since ASS data still hasn\u0027t gone through import process).\r\n\r\n*Reminder*\r\nAccessory Parents:  (maker only) Manipulate multiple accessories at once by parenting them to each other.\r\nAccessory Shortcuts: (maker only) some shortcuts when assigning accessories in maker\r\nAccessory Themes: (maker only) Easily change color of multiple accessories at once.\r\nCard Update Tool: (maker only) Helps update cards and can remove unsupported cards by moving them to a separate folder\r\n\r\nAccessory States: Effectively a knockoff of AccStateSync, tho I am trying some stuff differently"
+    },
+    {
+        "Repo":  "BepInEx/BepInEx.Utility",
+        "Tag":  "r9",
+        "Published":  "2024-08-29T21:57:48Z",
+        "Url":  "https://github.com/BepInEx/BepInEx.Utility/releases/tag/r9",
+        "Assets":  [
+                       {
+                           "name":  "BepInEx.CatchUnityEventExceptions.v1.0.zip",
+                           "size":  3697,
+                           "browser_download_url":  "https://github.com/BepInEx/BepInEx.Utility/releases/download/r9/BepInEx.CatchUnityEventExceptions.v1.0.zip",
+                           "digest":  null
+                       },
+                       {
+                           "name":  "BepInEx.EnableFullScreenToggle.v1.0.zip",
+                           "size":  1925,
+                           "browser_download_url":  "https://github.com/BepInEx/BepInEx.Utility/releases/download/r9/BepInEx.EnableFullScreenToggle.v1.0.zip",
+                           "digest":  null
+                       },
+                       {
+                           "name":  "BepInEx.EnableResize.v3.0.zip",
+                           "size":  3930,
+                           "browser_download_url":  "https://github.com/BepInEx/BepInEx.Utility/releases/download/r9/BepInEx.EnableResize.v3.0.zip",
+                           "digest":  null
+                       },
+                       {
+                           "name":  "BepInEx.IMGUITextCursorFix.v1.0.zip",
+                           "size":  2416,
+                           "browser_download_url":  "https://github.com/BepInEx/BepInEx.Utility/releases/download/r9/BepInEx.IMGUITextCursorFix.v1.0.zip",
+                           "digest":  null
+                       },
+                       {
+                           "name":  "BepInEx.InputHotkeyBlock.v1.4.zip",
+                           "size":  2748,
+                           "browser_download_url":  "https://github.com/BepInEx/BepInEx.Utility/releases/download/r9/BepInEx.InputHotkeyBlock.v1.4.zip",
+                           "digest":  null
+                       },
+                       {
+                           "name":  "BepInEx.MessageCenter.v1.1.1.1.zip",
+                           "size":  4689,
+                           "browser_download_url":  "https://github.com/BepInEx/BepInEx.Utility/releases/download/r9/BepInEx.MessageCenter.v1.1.1.1.zip",
+                           "digest":  null
+                       },
+                       {
+                           "name":  "BepInEx.MuteInBackground.v1.1.zip",
+                           "size":  2347,
+                           "browser_download_url":  "https://github.com/BepInEx/BepInEx.Utility/releases/download/r9/BepInEx.MuteInBackground.v1.1.zip",
+                           "digest":  null
+                       },
+                       {
+                           "name":  "BepInEx.OptimizeIMGUI.v1.0.zip",
+                           "size":  4671,
+                           "browser_download_url":  "https://github.com/BepInEx/BepInEx.Utility/releases/download/r9/BepInEx.OptimizeIMGUI.v1.0.zip",
+                           "digest":  null
+                       },
+                       {
+                           "name":  "BepInEx.ResourceUnloadOptimizations.v1.0.zip",
+                           "size":  4645,
+                           "browser_download_url":  "https://github.com/BepInEx/BepInEx.Utility/releases/download/r9/BepInEx.ResourceUnloadOptimizations.v1.0.zip",
+                           "digest":  null
+                       },
+                       {
+                           "name":  "BepInEx.SuppressGetTypesErrorsPatcher.v1.0.zip",
+                           "size":  2784,
+                           "browser_download_url":  "https://github.com/BepInEx/BepInEx.Utility/releases/download/r9/BepInEx.SuppressGetTypesErrorsPatcher.v1.0.zip",
+                           "digest":  null
+                       }
+                   ],
+        "Notes":  "## What\u0027s Changed\r\n* New plugin: IMGUITextCursorFix by @Keelhauled in https://github.com/BepInEx/BepInEx.Utility/pull/7\r\n\r\nThis plugin addresses a bug present in certain Unity versions, starting around version 2019, which locks the IMGUI text box position at the beginning, preventing the cursor from being visible when the text exceeds the display area.\r\n\r\n* [MessageCenter] Replace calls to obsolete members with updated ones in a8a1bba3653922bfc6a9d242f4699b0663058dd9\r\n\r\n## New Contributors\r\n* @Keelhauled made their first contribution in https://github.com/BepInEx/BepInEx.Utility/pull/7\r\n\r\n**Full Changelog**: https://github.com/BepInEx/BepInEx.Utility/compare/r8...r9"
+    },
+    {
+        "Repo":  "IllusionMods/IntroBegone",
+        "Tag":  "r3",
+        "Published":  "2021-10-23T20:47:44Z",
+        "Url":  "https://github.com/IllusionMods/Startup-Plugins/releases/tag/r3",
+        "Assets":  [
+
+                   ],
+        "Notes":  "## [Download](https://www.patreon.com/posts/45940095)\r\r\n## Changelog\r\r\n- 411af8602144379b002b0cf2e4eafdea8e658be1\t@ManlyMarco Added KKS_Autostart (can make shortcuts to start maker directly)\r\r\n- f40d8cd5638ba86e209b0944a95e947dc567422b\t@ManlyMarco Updated KKS_IntroBegone to work properly in full game (last version was for trial)"
+    },
+    {
+        "Repo":  "IllusionMods/ModBoneImplantor",
+        "Tag":  "v1.1.2",
+        "Published":  "2022-02-07T12:12:55Z",
+        "Url":  "https://github.com/IllusionMods/ModBoneImplantor/releases/tag/v1.1.2",
+        "Assets":  [
+                       {
+                           "name":  "AI_ModBoneImplantor_v1.1.2.0.zip",
+                           "size":  11508,
+                           "browser_download_url":  "https://github.com/IllusionMods/ModBoneImplantor/releases/download/v1.1.2/AI_ModBoneImplantor_v1.1.2.0.zip",
+                           "digest":  null
+                       },
+                       {
+                           "name":  "EC_ModBoneImplantor_v1.1.2.0.zip",
+                           "size":  11290,
+                           "browser_download_url":  "https://github.com/IllusionMods/ModBoneImplantor/releases/download/v1.1.2/EC_ModBoneImplantor_v1.1.2.0.zip",
+                           "digest":  null
+                       },
+                       {
+                           "name":  "HS2_ModBoneImplantor_v1.1.2.0.zip",
+                           "size":  11485,
+                           "browser_download_url":  "https://github.com/IllusionMods/ModBoneImplantor/releases/download/v1.1.2/HS2_ModBoneImplantor_v1.1.2.0.zip",
+                           "digest":  null
+                       },
+                       {
+                           "name":  "KKS_ModBoneImplantor_v1.1.2.0.zip",
+                           "size":  11333,
+                           "browser_download_url":  "https://github.com/IllusionMods/ModBoneImplantor/releases/download/v1.1.2/KKS_ModBoneImplantor_v1.1.2.0.zip",
+                           "digest":  null
+                       },
+                       {
+                           "name":  "KK_ModBoneImplantor_v1.1.2.0.zip",
+                           "size":  10985,
+                           "browser_download_url":  "https://github.com/IllusionMods/ModBoneImplantor/releases/download/v1.1.2/KK_ModBoneImplantor_v1.1.2.0.zip",
+                           "digest":  null
+                       }
+                   ],
+        "Notes":  "## Changelog\r\r\n- 188aa77d2c1dd8f04df97b37f64f2ec505f5f2e9\t@ManlyMarco Fixed possible nullref crash\r"
+    },
+    {
+        "Repo":  "IllusionMods/AnimationLoader",
+        "Error":  "The remote server returned an error: (403) Forbidden."
+    },
+    {
+        "Repo":  "IllusionMods/CharacterReplacer",
+        "Error":  "The remote server returned an error: (403) Forbidden."
+    },
+    {
+        "Repo":  "ManlyMarco/Illusion_ClothColliders",
+        "Error":  "The remote server returned an error: (403) Forbidden."
+    },
+    {
+        "Repo":  "ManlyMarco/Illusion_ClothingStateMenu",
+        "Error":  "The remote server returned an error: (403) Forbidden."
+    },
+    {
+        "Repo":  "ManlyMarco/MoreAccessoryParents",
+        "Error":  "The remote server returned an error: (403) Forbidden."
+    },
+    {
+        "Repo":  "ManlyMarco/IL_SliderHighlight",
+        "Error":  "The remote server returned an error: (403) Forbidden."
+    },
+    {
+        "Repo":  "ManlyMarco/StudioExtraMoveAxis",
+        "Error":  "The remote server returned an error: (403) Forbidden."
+    },
+    {
+        "Repo":  "ManlyMarco/KK_HeightBar",
+        "Error":  "The remote server returned an error: (403) Forbidden."
+    },
+    {
+        "Repo":  "ManlyMarco/KoikatuGameplayMods",
+        "Error":  "The remote server returned an error: (403) Forbidden."
+    },
+    {
+        "Repo":  "ManlyMarco/IllusionTrapMods",
+        "Error":  "The remote server returned an error: (403) Forbidden."
+    },
+    {
+        "Repo":  "CptGrey/KK_Archetypes",
+        "Error":  "The remote server returned an error: (403) Forbidden."
+    },
+    {
+        "Repo":  "ManlyMarco/KK-HF_Patch",
+        "Error":  "The remote server returned an error: (403) Forbidden."
+    },
+    {
+        "Repo":  "ManlyMarco/Illusion_BrowserFolders",
+        "Error":  "The remote server returned an error: (403) Forbidden."
+    },
+    {
+        "Repo":  "ManlyMarco/KKABMX",
+        "Error":  "The remote server returned an error: (403) Forbidden."
+    }
+]

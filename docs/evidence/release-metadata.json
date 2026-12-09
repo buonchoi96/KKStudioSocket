@@ -1,0 +1,320 @@
+﻿[
+    {
+        "repository":  "IllusionMods/KK_Plugins",
+        "tag":  "v273.1",
+        "published_at":  "2026-11-29T16:53:59Z",
+        "html_url":  "https://github.com/IllusionMods/KK_Plugins/releases/tag/v273.1",
+        "prerelease":  false,
+        "assets":  [
+                       {
+                           "name":  "AI_Plugins_2026-12-02.zip",
+                           "size":  6688190,
+                           "browser_download_url":  "https://github.com/IllusionMods/KK_Plugins/releases/download/v273.1/AI_Plugins_2026-12-02.zip",
+                           "digest":  "sha256:68d2ef5b5230c4f02dcdc88fec61f6635de537327e0f492ea277fdeda79cef7d"
+                       },
+                       {
+                           "name":  "EC_Plugins_2026-12-02.zip",
+                           "size":  968927,
+                           "browser_download_url":  "https://github.com/IllusionMods/KK_Plugins/releases/download/v273.1/EC_Plugins_2026-12-02.zip",
+                           "digest":  "sha256:730484dc154178b2058c3065338cb62047387a1e9f8debff3cf441e493a86de5"
+                       },
+                       {
+                           "name":  "HS2_Plugins_2026-12-02.zip",
+                           "size":  6691273,
+                           "browser_download_url":  "https://github.com/IllusionMods/KK_Plugins/releases/download/v273.1/HS2_Plugins_2026-12-02.zip",
+                           "digest":  "sha256:2841f589e22ee5cbc3b3fd901199be4fdd870378118829b2687476e07ed0338a"
+                       },
+                       {
+                           "name":  "HS_Plugins_2026-12-02.zip",
+                           "size":  907162,
+                           "browser_download_url":  "https://github.com/IllusionMods/KK_Plugins/releases/download/v273.1/HS_Plugins_2026-12-02.zip",
+                           "digest":  "sha256:2858348861f6691cd36694d17eb0f58354b680805366df19dd0e015d6f87d6d9"
+                       },
+                       {
+                           "name":  "KKS_Plugins_2026-12-02.zip",
+                           "size":  2676746,
+                           "browser_download_url":  "https://github.com/IllusionMods/KK_Plugins/releases/download/v273.1/KKS_Plugins_2026-12-02.zip",
+                           "digest":  "sha256:a6d355bd37a33abb539eedf89da8a7078d450e9cbea4161aeb673743da426a12"
+                       },
+                       {
+                           "name":  "KK_Plugins_2026-12-02.zip",
+                           "size":  2421128,
+                           "browser_download_url":  "https://github.com/IllusionMods/KK_Plugins/releases/download/v273.1/KK_Plugins_2026-12-02.zip",
+                           "digest":  "sha256:4c0be777cb0cd5214ac76b64466faef075247085aac5fdaf0179a2d0236ba83b"
+                       },
+                       {
+                           "name":  "PC_Plugins_2026-12-02.zip",
+                           "size":  74117,
+                           "browser_download_url":  "https://github.com/IllusionMods/KK_Plugins/releases/download/v273.1/PC_Plugins_2026-12-02.zip",
+                           "digest":  "sha256:a44d43bfe479fe41fe7445b4fd456b639228804e2ce73ba80d110ba65ab585e0"
+                       },
+                       {
+                           "name":  "PH_Plugins_2026-12-02.zip",
+                           "size":  8472345,
+                           "browser_download_url":  "https://github.com/IllusionMods/KK_Plugins/releases/download/v273.1/PH_Plugins_2026-12-02.zip",
+                           "digest":  "sha256:5fa4f0b53b7d01d3ef8adbbb34f4b667cc71d1542a14aa760a290c5b6f71da8b"
+                       },
+                       {
+                           "name":  "SBPR_Plugins_2026-12-02.zip",
+                           "size":  13395,
+                           "browser_download_url":  "https://github.com/IllusionMods/KK_Plugins/releases/download/v273.1/SBPR_Plugins_2026-12-02.zip",
+                           "digest":  "sha256:5c61ce8d574d783ce2f4a9433700c1642da3ea7ec8542418a0860b71e5030627"
+                       }
+                   ],
+        "notes":  "This release replaces v273 because the zips had some unnecessary plugin dlls of dependencies in them.\r\n\r\n## What\u0027s Changed\r\n* [ME] Fix Keyword copying, fix WebP export by @starstormhun in https://github.com/IllusionMods/KK_Plugins/pull/425\r\n* [ME] Persist selected item in the ItemType Dropdown by @RikkiBalboa in https://github.com/IllusionMods/KK_Plugins/pull/428\r\n* [ME] Allow filtering by category + show categories even after filtering by @RikkiBalboa in https://github.com/IllusionMods/KK_Plugins/pull/427\r\n* [FKIK] Keep the pv copy after LoadAnime with FK+IK by @Clo15 in https://github.com/IllusionMods/KK_Plugins/pull/430\r\n\r\n\r\n**Full Changelog**: https://github.com/IllusionMods/KK_Plugins/compare/v272...v273.1"
+    },
+    {
+        "repository":  "IllusionMods/BepisPlugins",
+        "tag":  "r21.1.4.1",
+        "published_at":  "2026-09-23T20:14:08Z",
+        "html_url":  "https://github.com/IllusionMods/BepisPlugins/releases/tag/r21.1.4.1",
+        "prerelease":  false,
+        "assets":  [
+                       {
+                           "name":  "AC_BepisPlugins_r21.1.4.1.zip",
+                           "size":  110528,
+                           "browser_download_url":  "https://github.com/IllusionMods/BepisPlugins/releases/download/r21.1.4.1/AC_BepisPlugins_r21.1.4.1.zip",
+                           "digest":  "sha256:85448a5e699f663286827d1b025c72e114fb47549850a2ab25756e802503339b"
+                       },
+                       {
+                           "name":  "AI_BepisPlugins_r21.1.4.1.zip",
+                           "size":  412467,
+                           "browser_download_url":  "https://github.com/IllusionMods/BepisPlugins/releases/download/r21.1.4.1/AI_BepisPlugins_r21.1.4.1.zip",
+                           "digest":  "sha256:586cd926f0b5c059a84500787b1ebbf909942218e94f2ed7db7f3206485c33e9"
+                       },
+                       {
+                           "name":  "AL_BepisPlugins_r21.1.4.1.zip",
+                           "size":  84822,
+                           "browser_download_url":  "https://github.com/IllusionMods/BepisPlugins/releases/download/r21.1.4.1/AL_BepisPlugins_r21.1.4.1.zip",
+                           "digest":  "sha256:c68f5999697644c114117dcf0916a40b0f514eb0a0c3a1ea80111035c0a7c66f"
+                       },
+                       {
+                           "name":  "EC_BepisPlugins_r21.1.4.1.zip",
+                           "size":  413417,
+                           "browser_download_url":  "https://github.com/IllusionMods/BepisPlugins/releases/download/r21.1.4.1/EC_BepisPlugins_r21.1.4.1.zip",
+                           "digest":  "sha256:5f3555bfea6d1f09fe905d9399233df5dd2c2325a6dbcbcf2bf61b63069934d1"
+                       },
+                       {
+                           "name":  "HC_BepisPlugins_r21.1.4.1.zip",
+                           "size":  103502,
+                           "browser_download_url":  "https://github.com/IllusionMods/BepisPlugins/releases/download/r21.1.4.1/HC_BepisPlugins_r21.1.4.1.zip",
+                           "digest":  "sha256:d65a33bccceaf741df8ea4370d7229c91be5137db5ee96eef3d73dd95a20f281"
+                       },
+                       {
+                           "name":  "HS2_BepisPlugins_r21.1.4.1.zip",
+                           "size":  413752,
+                           "browser_download_url":  "https://github.com/IllusionMods/BepisPlugins/releases/download/r21.1.4.1/HS2_BepisPlugins_r21.1.4.1.zip",
+                           "digest":  "sha256:c216b821a12798e95e764cdf447c53e557041bb35aeb92a3699e9b509da26ec9"
+                       },
+                       {
+                           "name":  "HS_BepisPlugins_r21.1.4.1.zip",
+                           "size":  41849,
+                           "browser_download_url":  "https://github.com/IllusionMods/BepisPlugins/releases/download/r21.1.4.1/HS_BepisPlugins_r21.1.4.1.zip",
+                           "digest":  "sha256:a0cfbfb67e1c2b4e84a68b17a754ab9d6188a11da3c35be547f5d9d12af94337"
+                       },
+                       {
+                           "name":  "KKS_BepisPlugins_r21.1.4.1.zip",
+                           "size":  448711,
+                           "browser_download_url":  "https://github.com/IllusionMods/BepisPlugins/releases/download/r21.1.4.1/KKS_BepisPlugins_r21.1.4.1.zip",
+                           "digest":  "sha256:7c417121b3f68f143acc44c30195c53b57b6c5488afa6e113a5dd8f1e9d4f7f5"
+                       },
+                       {
+                           "name":  "KK_BepisPlugins_r21.1.4.1.zip",
+                           "size":  431372,
+                           "browser_download_url":  "https://github.com/IllusionMods/BepisPlugins/releases/download/r21.1.4.1/KK_BepisPlugins_r21.1.4.1.zip",
+                           "digest":  "sha256:331a49722d3d7a65d78192a8b61fd9539e13346f5989038c77733fcb43c952be"
+                       },
+                       {
+                           "name":  "PH_BepisPlugins_r21.1.4.1.zip",
+                           "size":  66998,
+                           "browser_download_url":  "https://github.com/IllusionMods/BepisPlugins/releases/download/r21.1.4.1/PH_BepisPlugins_r21.1.4.1.zip",
+                           "digest":  "sha256:69c411418c15c7301b87c45eb3fe8fe4232f7d4ae46ba938b0c7f284f25ba9f4"
+                       },
+                       {
+                           "name":  "SVS_BepisPlugins_r21.1.4.1.zip",
+                           "size":  104422,
+                           "browser_download_url":  "https://github.com/IllusionMods/BepisPlugins/releases/download/r21.1.4.1/SVS_BepisPlugins_r21.1.4.1.zip",
+                           "digest":  "sha256:b988c91ddae99fcb216f06816b44bed3e7f70967b70701cf37d298676930ba87"
+                       }
+                   ],
+        "notes":  "AmanatsuLocation is now supported by the IMGUI patcher and ConfigManager wrapper. It is in the zip that starts with `AL` (don\u0027t confuse it with `AI` which is for AI-Shoujo).\r\n\r\n## What\u0027s Changed\r\n* Port IMGUIModule.Patcher to AmaLoca; Refactoring by @ManlyMarco in https://github.com/IllusionMods/BepisPlugins/pull/244\r\n* ConfigManWrapper - Add AmaLoca support by @ManlyMarco in 677053955a58fae4338c5a8ca7761ede4da9bd34\r\n* ConfigManWrapper - Fix wrong plugin name in SVS and AC by @ManlyMarco in c0c54c509095621d080beb058a94ff67bae932d6\r\n\r\n\r\n**Full Changelog**: https://github.com/IllusionMods/BepisPlugins/compare/r21.1.4...r21.1.4.1"
+    },
+    {
+        "repository":  "IllusionMods/IllusionModdingAPI",
+        "tag":  "v1.48.1",
+        "published_at":  "2026-09-20T21:37:13Z",
+        "html_url":  "https://github.com/IllusionMods/IllusionModdingAPI/releases/tag/v1.48.1",
+        "prerelease":  false,
+        "assets":  [
+                       {
+                           "name":  "AI_ModdingAPI_v1.48.1.zip",
+                           "size":  270885,
+                           "browser_download_url":  "https://github.com/IllusionMods/IllusionModdingAPI/releases/download/v1.48.1/AI_ModdingAPI_v1.48.1.zip",
+                           "digest":  "sha256:50e086af61432511a9ab0409acf5a0117a05be8159469d560e728b48680cf797"
+                       },
+                       {
+                           "name":  "EC_ModdingAPI_v1.48.1.zip",
+                           "size":  198380,
+                           "browser_download_url":  "https://github.com/IllusionMods/IllusionModdingAPI/releases/download/v1.48.1/EC_ModdingAPI_v1.48.1.zip",
+                           "digest":  "sha256:d57c7e1ca93c2094cff87a129541f4df62c7ffeacaaa8d977fb73c4c9ad87d8a"
+                       },
+                       {
+                           "name":  "HS2_ModdingAPI_v1.48.1.zip",
+                           "size":  264743,
+                           "browser_download_url":  "https://github.com/IllusionMods/IllusionModdingAPI/releases/download/v1.48.1/HS2_ModdingAPI_v1.48.1.zip",
+                           "digest":  "sha256:306839acd695744fc4fb466bcc51c43b4edd930faff1266ca6987e15b8831c4b"
+                       },
+                       {
+                           "name":  "KKS_ModdingAPI_v1.48.1.zip",
+                           "size":  321198,
+                           "browser_download_url":  "https://github.com/IllusionMods/IllusionModdingAPI/releases/download/v1.48.1/KKS_ModdingAPI_v1.48.1.zip",
+                           "digest":  "sha256:a1fb479f99b611932b9d0525c195b893eb0ca7a3a788cf47eb38626fd822fd8b"
+                       },
+                       {
+                           "name":  "KK_ModdingAPI_v1.48.1.zip",
+                           "size":  297294,
+                           "browser_download_url":  "https://github.com/IllusionMods/IllusionModdingAPI/releases/download/v1.48.1/KK_ModdingAPI_v1.48.1.zip",
+                           "digest":  "sha256:66df949c7b48acdf18aacc222cbf150017b1f5a54836788a5df47384cf14da2b"
+                       },
+                       {
+                           "name":  "PH_ModdingAPI_v1.48.1.zip",
+                           "size":  227649,
+                           "browser_download_url":  "https://github.com/IllusionMods/IllusionModdingAPI/releases/download/v1.48.1/PH_ModdingAPI_v1.48.1.zip",
+                           "digest":  "sha256:cc7752948757b42f56c7b4a65e9e751313b6867ad9185aa43366878f6bda916f"
+                       }
+                   ],
+        "notes":  "## What\u0027s Changed\r\n* Add \"Always Use Fallback UI\" to Local Texture options by @starstormhun in https://github.com/IllusionMods/IllusionModdingAPI/pull/115\r\n\r\n\r\n**Full Changelog**: https://github.com/IllusionMods/IllusionModdingAPI/compare/v1.48...v1.48.1"
+    },
+    {
+        "repository":  "IllusionMods/IllusionFixes",
+        "tag":  "v22.3",
+        "published_at":  "2026-11-14T17:49:26Z",
+        "html_url":  "https://github.com/IllusionMods/IllusionFixes/releases/tag/v22.3",
+        "prerelease":  false,
+        "assets":  [
+                       {
+                           "name":  "IllusionFixes_AIGirl_v22.3.zip",
+                           "size":  211559,
+                           "browser_download_url":  "https://github.com/IllusionMods/IllusionFixes/releases/download/v22.3/IllusionFixes_AIGirl_v22.3.zip",
+                           "digest":  "sha256:4d5b907d7e2507cbbcf793a4809d04387c3a1977ecc06efc52406c2bf5e1457f"
+                       },
+                       {
+                           "name":  "IllusionFixes_EmotionCreators_v22.3.zip",
+                           "size":  184920,
+                           "browser_download_url":  "https://github.com/IllusionMods/IllusionFixes/releases/download/v22.3/IllusionFixes_EmotionCreators_v22.3.zip",
+                           "digest":  "sha256:3a63897003bdc1fe6a15cebae39a65db1fc87008630fa2002910ce3b7a514b6b"
+                       },
+                       {
+                           "name":  "IllusionFixes_HoneySelect2_v22.3.zip",
+                           "size":  200071,
+                           "browser_download_url":  "https://github.com/IllusionMods/IllusionFixes/releases/download/v22.3/IllusionFixes_HoneySelect2_v22.3.zip",
+                           "digest":  "sha256:2f092084c3df719d15b8ea2d05b4774ead575b016759722895c996cbfb165646"
+                       },
+                       {
+                           "name":  "IllusionFixes_HoneySelect_v22.3.zip",
+                           "size":  27022,
+                           "browser_download_url":  "https://github.com/IllusionMods/IllusionFixes/releases/download/v22.3/IllusionFixes_HoneySelect_v22.3.zip",
+                           "digest":  "sha256:86b9f95cb477b120ec97060704b091370f2a91c774fa4e24cbb8c5877f97d2a5"
+                       },
+                       {
+                           "name":  "IllusionFixes_IL2CPP_v22.3.zip",
+                           "size":  15661,
+                           "browser_download_url":  "https://github.com/IllusionMods/IllusionFixes/releases/download/v22.3/IllusionFixes_IL2CPP_v22.3.zip",
+                           "digest":  "sha256:a35064abd9115c64c0370c69170740302fd2bf8904330749d655f02103a06816"
+                       },
+                       {
+                           "name":  "IllusionFixes_KoikatsuSunshine_v22.3.zip",
+                           "size":  297302,
+                           "browser_download_url":  "https://github.com/IllusionMods/IllusionFixes/releases/download/v22.3/IllusionFixes_KoikatsuSunshine_v22.3.zip",
+                           "digest":  "sha256:6cedcb74c421363dc6b874ca77c49dff32dcc2c83e25381ada4a745d9f7de36e"
+                       },
+                       {
+                           "name":  "IllusionFixes_Koikatsu_v22.3.zip",
+                           "size":  327745,
+                           "browser_download_url":  "https://github.com/IllusionMods/IllusionFixes/releases/download/v22.3/IllusionFixes_Koikatsu_v22.3.zip",
+                           "digest":  "sha256:4d750e4419d1507aa118372819325a17287d216bc1283bc780315265b79bff67"
+                       },
+                       {
+                           "name":  "IllusionFixes_PlayHome_v22.3.zip",
+                           "size":  42504,
+                           "browser_download_url":  "https://github.com/IllusionMods/IllusionFixes/releases/download/v22.3/IllusionFixes_PlayHome_v22.3.zip",
+                           "digest":  "sha256:be99e5e9f68fe5808e10f4f738b8f36f67b068f63a334248481791fa81589b00"
+                       },
+                       {
+                           "name":  "IllusionFixes_SBPR_v22.3.zip",
+                           "size":  27260,
+                           "browser_download_url":  "https://github.com/IllusionMods/IllusionFixes/releases/download/v22.3/IllusionFixes_SBPR_v22.3.zip",
+                           "digest":  "sha256:f19378bb49817622f6c7f397c1051abe561db0732c764a9d2331ca71bd7a48d3"
+                       }
+                   ],
+        "notes":  "## What\u0027s Changed\r\n* [KKS][GT] Fix update jobs accumulating during multi-frame capture by @vea-sa in https://github.com/IllusionMods/IllusionFixes/pull/92\r\n* [KK][Studio] Fix spamming save button breaking the interface by @ManlyMarco in https://github.com/IllusionMods/IllusionFixes/pull/94\r\n\r\n## New Contributors\r\n* @vea-sa made their first contribution in https://github.com/IllusionMods/IllusionFixes/pull/92\r\n\r\n**Full Changelog**: https://github.com/IllusionMods/IllusionFixes/compare/v22.2...v22.3"
+    },
+    {
+        "repository":  "BepInEx/BepInEx",
+        "tag":  "v5.4.23.6",
+        "published_at":  "2026-10-23T23:52:28Z",
+        "html_url":  "https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.6",
+        "prerelease":  false,
+        "assets":  [
+                       {
+                           "name":  "BepInEx_linux_x64_5.4.23.6.zip",
+                           "size":  646739,
+                           "browser_download_url":  "https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.6/BepInEx_linux_x64_5.4.23.6.zip",
+                           "digest":  "sha256:f8ac87a97fb1ef85451c04ace1fddb7dd7eb0b079c179b989d6bc462c98bd365"
+                       },
+                       {
+                           "name":  "BepInEx_linux_x86_5.4.23.6.zip",
+                           "size":  646721,
+                           "browser_download_url":  "https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.6/BepInEx_linux_x86_5.4.23.6.zip",
+                           "digest":  "sha256:eb13b4e9d5422542e586f91f63cbd6cde3a223d5a581b3dec2c40efc4153dfe7"
+                       },
+                       {
+                           "name":  "BepInEx_macos_universal_5.4.23.6.zip",
+                           "size":  663129,
+                           "browser_download_url":  "https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.6/BepInEx_macos_universal_5.4.23.6.zip",
+                           "digest":  "sha256:2e711e21f6570da964fce4654b1976500dbe043f61778bce0008500078564638"
+                       },
+                       {
+                           "name":  "BepInEx_Patcher_5.4.23.6.zip",
+                           "size":  8630,
+                           "browser_download_url":  "https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.6/BepInEx_Patcher_5.4.23.6.zip",
+                           "digest":  "sha256:8802cba763981884dfc6d40fae77f06bf14c7c4c3c20f3f4f0d5bd60e3b7dbbd"
+                       },
+                       {
+                           "name":  "BepInEx_win_x64_5.4.23.6.zip",
+                           "size":  642076,
+                           "browser_download_url":  "https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.6/BepInEx_win_x64_5.4.23.6.zip",
+                           "digest":  "sha256:6c57a714a892efb4e9e1fef63d608a3391f30ec984031c465404e4ee381a0755"
+                       },
+                       {
+                           "name":  "BepInEx_win_x86_5.4.23.6.zip",
+                           "size":  641457,
+                           "browser_download_url":  "https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.6/BepInEx_win_x86_5.4.23.6.zip",
+                           "digest":  "sha256:a4024dafaca5d3784097e34b3c2921415030c0b461e52f30053ed8914be9622d"
+                       }
+                   ],
+        "notes":  "This update mainly aims to improve compatibility with MacOS.\r\n\r\n## What\u0027s Changed\r\n* Change MacOS arch in build script from x64 to universal by @arrowmaster in https://github.com/BepInEx/BepInEx/pull/1268\r\n* v5: Fix HarmonyX version in README by @Zman350x in https://github.com/BepInEx/BepInEx/pull/1287\r\n* Make [Obsolete] text for GetConfigEntries more actionable by @ratijas in https://github.com/BepInEx/BepInEx/pull/1306\r\n* v5: Fix crash on macOS arm64: wrap XTermFix and ConsoleSetOutFix in Utility.TryDo by @brianmiller in https://github.com/BepInEx/BepInEx/pull/1288\r\n* v5: Don\u0027t kill the chainloader when Unity log callbacks are stripped by @ObjectInSpace in https://github.com/BepInEx/BepInEx/pull/1392\r\n* v5: Fix building from BepInEx:master GH workflows by @arrowmaster in https://github.com/BepInEx/BepInEx/pull/1398\r\n* v5: Fix plugin loading on native arm64 macOS by @cdobbyn in https://github.com/BepInEx/BepInEx/pull/1402\r\n* v5: Upgrade UnityDoorstop to version 4.6.0 by @arrowmaster in https://github.com/BepInEx/BepInEx/pull/1419\r\n\r\n## New Contributors\r\n* @Zman350x made their first contribution in https://github.com/BepInEx/BepInEx/pull/1287\r\n* @ratijas made their first contribution in https://github.com/BepInEx/BepInEx/pull/1306\r\n* @brianmiller made their first contribution in https://github.com/BepInEx/BepInEx/pull/1288\r\n* @cdobbyn made their first contribution in https://github.com/BepInEx/BepInEx/pull/1402\r\n\r\n**Full Changelog**: https://github.com/BepInEx/BepInEx/compare/v5.4.23.5...v5.4.23.6\r\n\r\n### ⚠️ BepInEx 5 is in long term support (LTS) mode\r\nBepInEx 5.4 is the last version of BepInEx 5 with major updates. Any BepInEx 5 releases starting version 5.4 will be minor and only contain fixes along with package version updates. Our main development focus now shifts to implementing BepInEx 6.\r\n\r\nFor developers: BepInEx 5 source code is now maintained on [`v5-lts`](https://github.com/BepInEx/BepInEx/tree/v5-lts) branch. In turn `master` branch will start hosting BepInEx 6 source. All PRs regarding BepInEx 5 should be targeting that branch instead of `master`."
+    },
+    {
+        "repository":  "BepInEx/BepInEx.ConfigurationManager",
+        "tag":  "v19.1",
+        "published_at":  "2026-10-24T00:04:46Z",
+        "html_url":  "https://github.com/BepInEx/BepInEx.ConfigurationManager/releases/tag/v19.1",
+        "prerelease":  false,
+        "assets":  [
+                       {
+                           "name":  "BepInEx.ConfigurationManager_BepInEx5_v19.1.zip",
+                           "size":  75086,
+                           "browser_download_url":  "https://github.com/BepInEx/BepInEx.ConfigurationManager/releases/download/v19.1/BepInEx.ConfigurationManager_BepInEx5_v19.1.zip",
+                           "digest":  "sha256:dc10b1e7435dd3e0d32658b3f0f4230ddd71750164963b1095deca3bc3a98275"
+                       },
+                       {
+                           "name":  "BepInEx.ConfigurationManager_IL2CPP_v19.1.zip",
+                           "size":  99935,
+                           "browser_download_url":  "https://github.com/BepInEx/BepInEx.ConfigurationManager/releases/download/v19.1/BepInEx.ConfigurationManager_IL2CPP_v19.1.zip",
+                           "digest":  "sha256:d6838b8fb4fca7da1425a2822d4f77cbad571e35c348a8fb6c8990f2c0ea2aab"
+                       }
+                   ],
+        "notes":  "This update adds translation support and includes translations to various languages. See the readme for usage instructions.\r\n\r\n## What\u0027s Changed\r\n* Russian translation as a plugin-specific AutoTranslator file; measure translated labels correctly by @MikalaiKryvusha in https://github.com/BepInEx/BepInEx.ConfigurationManager/pull/125\r\n* Add WindowSkin: let a separate plugin theme the settings window by @MikalaiKryvusha in https://github.com/BepInEx/BepInEx.ConfigurationManager/pull/126\r\n* Add 23 translations for XUnity.AutoTranslator (CJK, European, Baltic, SE Asian, Swahili) by @MikalaiKryvusha in https://github.com/BepInEx/BepInEx.ConfigurationManager/pull/129\r\n* Add Arabic (ar) translation by @vfggf95565 in https://github.com/BepInEx/BepInEx.ConfigurationManager/pull/128\r\n* Fit the slider value box to its text instead of a fixed 50px by @MikalaiKryvusha in https://github.com/BepInEx/BepInEx.ConfigurationManager/pull/127\r\n* Fix tooltip translation through IMGUI hooks by @angel12538 in https://github.com/BepInEx/BepInEx.ConfigurationManager/pull/131\r\n\r\n## New Contributors\r\n* @MikalaiKryvusha made their first contribution in https://github.com/BepInEx/BepInEx.ConfigurationManager/pull/125\r\n* @vfggf95565 made their first contribution in https://github.com/BepInEx/BepInEx.ConfigurationManager/pull/128\r\n* @angel12538 made their first contribution in https://github.com/BepInEx/BepInEx.ConfigurationManager/pull/131\r\n\r\n**Full Changelog**: https://github.com/BepInEx/BepInEx.ConfigurationManager/compare/v19.0...v19.1"
+    }
+]

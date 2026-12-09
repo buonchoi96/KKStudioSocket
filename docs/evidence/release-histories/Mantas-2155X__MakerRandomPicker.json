@@ -1,0 +1,198 @@
+﻿{
+    "Repo":  "Mantas-2155X/MakerRandomPicker",
+    "FetchedUtc":  "2026-12-08T20:03:52.7495501Z",
+    "Complete":  true,
+    "Releases":  [
+                     {
+                         "Tag":  "v1.3.1",
+                         "Published":  "2024-02-29T10:08:26Z",
+                         "Url":  "https://github.com/Mantas-2155X/MakerRandomPicker/releases/tag/v1.3.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_MakerRandomPicker.dll",
+                                            "size":  24576,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerRandomPicker/releases/download/v1.3.1/AI_MakerRandomPicker.dll",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "EC_MakerRandomPicker.dll",
+                                            "size":  20992,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerRandomPicker/releases/download/v1.3.1/EC_MakerRandomPicker.dll",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_MakerRandomPicker.dll",
+                                            "size":  24576,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerRandomPicker/releases/download/v1.3.1/HS2_MakerRandomPicker.dll",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_MakerRandomPicker.dll",
+                                            "size":  20992,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerRandomPicker/releases/download/v1.3.1/KKS_MakerRandomPicker.dll",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_MakerRandomPicker.dll",
+                                            "size":  20992,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerRandomPicker/releases/download/v1.3.1/KK_MakerRandomPicker.dll",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "PH_MakerRandomPicker.dll",
+                                            "size":  7680,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerRandomPicker/releases/download/v1.3.1/PH_MakerRandomPicker.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.3.0",
+                         "Published":  "2022-01-26T22:47:39Z",
+                         "Url":  "https://github.com/Mantas-2155X/MakerRandomPicker/releases/tag/v1.3.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_MakerRandomPicker.zip",
+                                            "size":  9403,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerRandomPicker/releases/download/v1.3.0/AI_MakerRandomPicker.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "EC_MakerRandomPicker.zip",
+                                            "size":  9684,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerRandomPicker/releases/download/v1.3.0/EC_MakerRandomPicker.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_MakerRandomPicker.zip",
+                                            "size":  9418,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerRandomPicker/releases/download/v1.3.0/HS2_MakerRandomPicker.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_MakerRandomPicker.zip",
+                                            "size":  9700,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerRandomPicker/releases/download/v1.3.0/KKS_MakerRandomPicker.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_MakerRandomPicker.zip",
+                                            "size":  9596,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerRandomPicker/releases/download/v1.3.0/KK_MakerRandomPicker.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "PH_MakerRandomPicker.zip",
+                                            "size":  3967,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerRandomPicker/releases/download/v1.3.0/PH_MakerRandomPicker.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.2.0",
+                         "Published":  "2021-09-02T09:36:39Z",
+                         "Url":  "https://github.com/Mantas-2155X/MakerRandomPicker/releases/tag/v1.2.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_MakerRandomPicker.zip",
+                                            "size":  9401,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerRandomPicker/releases/download/v1.2.0/AI_MakerRandomPicker.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "EC_MakerRandomPicker.zip",
+                                            "size":  5241,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerRandomPicker/releases/download/v1.2.0/EC_MakerRandomPicker.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_MakerRandomPicker.zip",
+                                            "size":  9416,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerRandomPicker/releases/download/v1.2.0/HS2_MakerRandomPicker.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_MakerRandomPicker.zip",
+                                            "size":  5280,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerRandomPicker/releases/download/v1.2.0/KKS_MakerRandomPicker.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_MakerRandomPicker.zip",
+                                            "size":  5161,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerRandomPicker/releases/download/v1.2.0/KK_MakerRandomPicker.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "PH_MakerRandomPicker.zip",
+                                            "size":  3966,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerRandomPicker/releases/download/v1.2.0/PH_MakerRandomPicker.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.1.0",
+                         "Published":  "2021-08-30T19:58:13Z",
+                         "Url":  "https://github.com/Mantas-2155X/MakerRandomPicker/releases/tag/v1.1.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_MakerRandomPicker.zip",
+                                            "size":  5246,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerRandomPicker/releases/download/v1.1.0/AI_MakerRandomPicker.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "EC_MakerRandomPicker.zip",
+                                            "size":  5236,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerRandomPicker/releases/download/v1.1.0/EC_MakerRandomPicker.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_MakerRandomPicker.zip",
+                                            "size":  5254,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerRandomPicker/releases/download/v1.1.0/HS2_MakerRandomPicker.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_MakerRandomPicker.zip",
+                                            "size":  5278,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerRandomPicker/releases/download/v1.1.0/KKS_MakerRandomPicker.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_MakerRandomPicker.zip",
+                                            "size":  5159,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerRandomPicker/releases/download/v1.1.0/KK_MakerRandomPicker.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "PH_MakerRandomPicker.zip",
+                                            "size":  3964,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerRandomPicker/releases/download/v1.1.0/PH_MakerRandomPicker.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.0.0",
+                         "Published":  "2021-08-28T15:44:16Z",
+                         "Url":  "https://github.com/Mantas-2155X/MakerRandomPicker/releases/tag/v1.0.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_MakerRandomPicker.zip",
+                                            "size":  5351,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerRandomPicker/releases/download/v1.0.0/AI_MakerRandomPicker.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_MakerRandomPicker.zip",
+                                            "size":  5361,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/MakerRandomPicker/releases/download/v1.0.0/HS2_MakerRandomPicker.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     }
+                 ]
+}

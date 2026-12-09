@@ -1,0 +1,20 @@
+﻿{
+    "Repo":  "KoikDaisy/KK_FixationalEyeMovementVR",
+    "FetchedUtc":  "2026-12-08T20:06:48.5730455Z",
+    "Complete":  true,
+    "Releases":  [
+                     {
+                         "Tag":  "v1.0.0",
+                         "Published":  "2021-05-10T22:23:58Z",
+                         "Url":  "https://github.com/KoikDaisy/KK_FixationalEyeMovementVR/releases/tag/v1.0.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_FixationalEyeMovementVR.v1.0.0.zip",
+                                            "size":  5928,
+                                            "browser_download_url":  "https://github.com/KoikDaisy/KK_FixationalEyeMovementVR/releases/download/v1.0.0/KK_FixationalEyeMovementVR.v1.0.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     }
+                 ]
+}

@@ -1,0 +1,31 @@
+﻿{
+    "Repo":  "ManlyMarco/KK_PantyFairy",
+    "FetchedUtc":  "2026-12-08T19:40:41.1448832Z",
+    "Complete":  true,
+    "Releases":  [
+                     {
+                         "Tag":  "v1.0.2",
+                         "Published":  "2022-01-10T21:05:14Z",
+                         "Url":  "https://github.com/ManlyMarco/KK_PantyFairy/releases/tag/v1.0.2",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.0.1",
+                         "Published":  "2022-01-05T00:05:29Z",
+                         "Url":  "https://github.com/ManlyMarco/KK_PantyFairy/releases/tag/v1.0.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.0",
+                         "Published":  "2021-04-23T02:56:31Z",
+                         "Url":  "https://github.com/ManlyMarco/KK_PantyFairy/releases/tag/v1.0",
+                         "Assets":  [
+
+                                    ]
+                     }
+                 ]
+}

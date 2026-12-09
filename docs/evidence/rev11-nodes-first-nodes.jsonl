@@ -1,0 +1,18 @@
+{"test": "nodes_discovery", "status": "PASS"}
+{"test": "nodes_open", "status": "PASS"}
+{"test": "nodes_validation", "status": "PASS"}
+{"test": "native_constraint_creation", "status": "PASS", "mode": "position", "row": 0}
+{"test": "native_constraint_search_select_and_conflict_guard", "status": "PASS", "mode": "position"}
+{"test": "native_constraint_drive", "status": "PASS", "mode": "position", "child": {"objectId": 1, "position": [5.0, 5.0, 6.0], "rotation": [0.0, 9.999999, 0.0], "scale": [1.00000012, 1.0, 1.00000012], "localPosition": [5.0, 5.0, 6.0], "localRotation": [0.0, 9.999999, 0.0]}}
+{"test": "native_constraint_disable_restores_child", "status": "PASS", "mode": "position", "child": {"objectId": 1, "position": [-2.0, -1.0, 0.0], "rotation": [0.0, 9.999999, 0.0], "scale": [1.00000012, 1.0, 1.00000012], "localPosition": [-2.0, -1.0, 0.0], "localRotation": [0.0, 9.999999, 0.0]}}
+{"test": "native_constraint_reenable", "status": "PASS", "mode": "position"}
+{"test": "native_constraint_remove_restores_child", "status": "PASS", "mode": "position"}
+{"test": "native_constraint_creation", "status": "PASS", "mode": "rotation", "row": 0}
+{"test": "native_constraint_search_select_and_conflict_guard", "status": "PASS", "mode": "rotation"}
+{"test": "native_constraint_drive", "status": "PASS", "mode": "rotation", "child": {"objectId": 1, "position": [-2.0, -1.0, 0.0], "rotation": [0.0, 60.0000076, 0.0], "scale": [1.0, 1.0, 1.0], "localPosition": [-2.0, -1.0, 0.0], "localRotation": [0.0, 60.0000076, 0.0]}}
+{"test": "native_constraint_disable_restores_child", "status": "PASS", "mode": "rotation", "child": {"objectId": 1, "position": [-2.0, -1.0, 0.0], "rotation": [0.0, 9.999998, 0.0], "scale": [1.00000012, 1.0, 1.00000012], "localPosition": [-2.0, -1.0, 0.0], "localRotation": [0.0, 9.999998, 0.0]}}
+{"test": "native_constraint_reenable", "status": "PASS", "mode": "rotation"}
+{"test": "native_constraint_remove_restores_child", "status": "PASS", "mode": "rotation"}
+{"test": "native_constraint_creation", "status": "PASS", "mode": "scale", "row": 0}
+{"test": "native_constraint_search_select_and_conflict_guard", "status": "PASS", "mode": "scale"}
+{"test": "nodes_scene_window_restored", "status": "PASS"}

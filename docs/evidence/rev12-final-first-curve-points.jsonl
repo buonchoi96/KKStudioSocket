@@ -1,0 +1,7 @@
+{"test": "timeline_native_owner_header_expand_collapse", "status": "PASS"}
+{"test": "timeline_native_curve_add_point", "status": "PASS", "curve": [{"time": 0.0, "value": 0.0, "inTangent": 0.0, "outTangent": 1.0}, {"time": 0.5, "value": 0.2, "inTangent": 0.0, "outTangent": 0.0}, {"time": 1.0, "value": 1.0, "inTangent": 1.0, "outTangent": 0.0}], "fov": 34.0}
+{"test": "timeline_curve_selection_and_endpoint_guard", "status": "PASS"}
+{"test": "timeline_native_curve_time_value_callbacks", "status": "PASS", "curve": [{"time": 0.0, "value": 0.0, "inTangent": 0.0, "outTangent": 1.0}, {"time": 0.75, "value": 0.8, "inTangent": 0.0, "outTangent": 0.0}, {"time": 1.0, "value": 1.0, "inTangent": 1.0, "outTangent": 0.0}]}
+{"test": "timeline_native_curve_tangent_callbacks_and_interpolation", "status": "PASS", "curve": [{"time": 0.0, "value": 0.0, "inTangent": 0.0, "outTangent": 1.0}, {"time": 0.75, "value": 0.8, "inTangent": 1.0, "outTangent": -1.0}, {"time": 1.0, "value": 1.0, "inTangent": 1.0, "outTangent": 0.0}]}
+{"test": "timeline_native_curve_remove_point_and_interpolation", "status": "PASS"}
+{"test": "timeline_curve_fixture_cleanup", "status": "PASS"}

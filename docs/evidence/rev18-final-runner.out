@@ -1,0 +1,51 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+scene-settings-category PASS assertions=17
+gebo-config PASS assertions=17
+native-workspace PASS assertions=9
+native-hierarchy PASS assertions=4
+native-lighting PASS assertions=25
+custom-masking PASS assertions=7
+light-manager PASS assertions=4
+item-layer-multi PASS assertions=6
+config PASS assertions=16
+scalar PASS assertions=13
+timeline PASS assertions=24
+transform PASS assertions=22
+editor PASS assertions=11
+timeline-filter PASS assertions=11
+curve-points PASS assertions=7
+timeline-multi-speed PASS assertions=10
+timeline-groups-cross PASS assertions=11
+timeline-clipboard PASS assertions=9
+timeline-nested PASS assertions=10
+timeline-trim PASS assertions=13
+timeline-persistence PASS assertions=6
+quickaccess PASS assertions=15
+quickaccess-scroll PASS assertions=6
+material PASS assertions=39
+material-clipboard PASS assertions=10
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\material_editor_persistence.py", line 115, in <module>
+    asyncio.run(main())
+    ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\material_editor_persistence.py", line 54, in main
+    assert state["objectCount"]==0 and state["slots"]==[],state
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'objectCount': 0, 'slots': ['50f231181a5249f9a7c05231381a92cd', '7b39bb0f6f6a414081656e23b01c18b3']}
+Unchanged user scene hashes: 125
+Restored 21 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261209-080015312

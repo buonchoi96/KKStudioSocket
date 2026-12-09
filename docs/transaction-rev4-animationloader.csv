@@ -1,0 +1,3 @@
+﻿"Operation","Package","Source","Target","Before","After"
+"copy","AnimationLoader 1.1.3.4 + isolated JSON","F:\Source Projects\KKStudioSocket\bin\updates\compat-animationloader-json\AnimationLoader.Koikatu.dll","D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\AnimationLoader.Koikatu.dll","255980A45DBB405A3D23D5CEEA92667FF8F8E695F0DA51EA2DEDDB338A9FC20E","86623676B1D3EFDA5182C0382C78F1A1446124F5D43E29B7242829E4338D3283"
+"copy","AnimationLoader private Newtonsoft.Json 13.0.4 net35","F:\Source Projects\KKStudioSocket\bin\updates\compat-animationloader-json\KKAnimationLoader.Json.dll","D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKAnimationLoader.Json.dll","","6D60652CA4A20D3C93B0E5CB8AD7A73CFAC71E9119BC12B1ADDD7AD2AC5CADCF"

@@ -1,0 +1,15 @@
+﻿# Revision 20 source and runtime evidence
+
+## KKPE 2.22 lifetime compatibility
+
+Pinned source: https://github.com/IllusionMods/HSPlugins/blob/ecff1b4143fd47a20dcd66d0f592965da8a8a336/PoseEditor.Core/AMModules/BlendShapesEditor.cs . OnParentage schedules RefreshSkinnedMeshRendererList on the persistent main window; refresh traverses _parent.transform. Installed KKPE 2.22.0.0 / HSPE.HSPE Cecil ABI matches AdvancedModeModule._parent and native void refresh method. Rev19 exception followed sibling spawn/subtree deletion. Version- and ABI-specific Harmony prefix skips only Unity-null owner; live-owner exceptions are not swallowed. rev20-lifetime-focus: 42 PASS groups, zero matched errors, four pipelined native subtree cycles; installed and exercised guard logged.
+
+## RendererEditor 1.6.0
+
+Pinned source: https://github.com/IllusionMods/HSPlugins/blob/ecff1b4143fd47a20dcd66d0f592965da8a8a336/LegacyPlugins/RendererEditor/RendererEditor.cs and ShaderProperty.cs. Installed Cecil confirms SetMaterialDirty(Material, MaterialData&, ATargetData), TryResetMaterial, EnableKeyword/DisableKeyword and EditablePair<string> renderType. Native inline drawer semantics plus native dirty records, actual Unity readback, exact material identity and visible stock cube guards. RenderType/keyword tokens bounded to 64 ASCII letters/digits/underscore; eight distinct introduced keyword names per process. rev20-appearance-focus: 32 PASS groups, zero matched diagnostics. Actual Transparent -> TransparentCutout, introduced keyword add/remove/idempotence, native save/load and independent reset preserving unrelated edits. Boolean/Vector4, shader filter and renderer-only persistence verified again. Enum test tried six loaded ordinary item shaders using temporary Material Editor shader changes, restoring shader before proceeding; no supported unique Enum row. Original keyword disable also unverified (baseline empty). No mixed-plugin persistence claim.
+
+## Authoritative rev20-full
+
+48 scripts / 535 PASS groups, empty test/runner stderr, zero matched BepInEx/Unity diagnostics. Native Unity configuration dialog on runner-owned PID 9832 accepted with exact HWND ownership check and BM_CLICK, no settings changed. One Studio process served entire suite. All four scoped compatibility hooks installed and exercised. 125 user scene hashes unchanged, 21 private snapshots, 21 specified states restored. Backup bin/ui-regression-pretest-20261209-083103238; navigation fixture removed, Studio closed, port free.
+KK DLL SHA256 F5455ECDBEFAD12EC9FA9F0011EE274874F262E00DB46688D3105AFA72D32BFA; isolated JSON SHA256 82EA58EB6FC1B542E7956AA89782864AC8A30846619698F6943B383247AF3FD1. Coverage 617 PASS (+15), 62 UNIMPLEMENTED, 12 IMPLEMENTED_UNVERIFIED, 209 UNMAPPED. RendererEditor 38 PASS. Not complete denominator. KK runtime only; no third-party upgrades, release audit still 40 unresolved.
+Post-run runner improvements: bounded native owned startup dialog auto-confirmation, strict stderr/assertion/diagnostic exit policy. Syntax checked; automatic confirmation branch not yet verified (rev20-full used manual native confirmation).

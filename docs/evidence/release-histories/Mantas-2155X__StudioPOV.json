@@ -1,0 +1,100 @@
+﻿{
+    "Repo":  "Mantas-2155X/StudioPOV",
+    "FetchedUtc":  "2026-12-08T19:40:33.9964435Z",
+    "Complete":  true,
+    "Releases":  [
+                     {
+                         "Tag":  "v1.1.1",
+                         "Published":  "2020-06-27T20:13:26Z",
+                         "Url":  "https://github.com/Mantas-2155X/StudioPOV/releases/tag/v1.1.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_StudioPOV.zip",
+                                            "size":  5392,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioPOV/releases/download/v1.1.1/AI_StudioPOV.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_StudioPOV.zip",
+                                            "size":  5406,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioPOV/releases/download/v1.1.1/HS2_StudioPOV.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioPOV.zip",
+                                            "size":  5339,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioPOV/releases/download/v1.1.1/KK_StudioPOV.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "PH_StudioPOV.zip",
+                                            "size":  5426,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioPOV/releases/download/v1.1.1/PH_StudioPOV.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.1.0",
+                         "Published":  "2020-06-17T18:55:33Z",
+                         "Url":  "https://github.com/Mantas-2155X/StudioPOV/releases/tag/v1.1.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_StudioPOV.zip",
+                                            "size":  5229,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioPOV/releases/download/v1.1.0/AI_StudioPOV.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_StudioPOV.zip",
+                                            "size":  5252,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioPOV/releases/download/v1.1.0/HS2_StudioPOV.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioPOV.zip",
+                                            "size":  5166,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioPOV/releases/download/v1.1.0/KK_StudioPOV.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "PH_StudioPOV.zip",
+                                            "size":  5254,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioPOV/releases/download/v1.1.0/PH_StudioPOV.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.0.0",
+                         "Published":  "2020-05-30T21:28:13Z",
+                         "Url":  "https://github.com/Mantas-2155X/StudioPOV/releases/tag/v1.0.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_StudioPOV.zip",
+                                            "size":  4686,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioPOV/releases/download/v1.0.0/AI_StudioPOV.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_StudioPOV.zip",
+                                            "size":  4695,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioPOV/releases/download/v1.0.0/HS2_StudioPOV.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioPOV.zip",
+                                            "size":  4661,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioPOV/releases/download/v1.0.0/KK_StudioPOV.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "PH_StudioPOV.zip",
+                                            "size":  4750,
+                                            "browser_download_url":  "https://github.com/Mantas-2155X/StudioPOV/releases/download/v1.0.0/PH_StudioPOV.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     }
+                 ]
+}

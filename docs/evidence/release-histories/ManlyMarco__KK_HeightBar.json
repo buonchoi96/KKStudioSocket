@@ -1,0 +1,173 @@
+﻿{
+    "Repo":  "ManlyMarco/KK_HeightBar",
+    "FetchedUtc":  "2026-12-08T19:40:40.6905434Z",
+    "Complete":  true,
+    "Releases":  [
+                     {
+                         "Tag":  "v4.0",
+                         "Published":  "2025-06-25T18:46:51Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_HeightBar/releases/tag/v4.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_HeightBar_v4.0.0.0.zip",
+                                            "size":  19058,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_HeightBar/releases/download/v4.0/AI_HeightBar_v4.0.0.0.zip",
+                                            "digest":  "sha256:afec4df0c821885f1639f13ae19f27f831369682b5fd90434895a3df372c809a"
+                                        },
+                                        {
+                                            "name":  "EC_HeightBar_v4.0.0.0.zip",
+                                            "size":  19138,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_HeightBar/releases/download/v4.0/EC_HeightBar_v4.0.0.0.zip",
+                                            "digest":  "sha256:fc2c923e8e583313e1bd90c9a2ea407f4a34af089189cae64c393e4102b0fc14"
+                                        },
+                                        {
+                                            "name":  "HS2_HeightBar_v4.0.0.0.zip",
+                                            "size":  19076,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_HeightBar/releases/download/v4.0/HS2_HeightBar_v4.0.0.0.zip",
+                                            "digest":  "sha256:8816938debee48331a27ef2843d893c2b819d5b11d8b6b348f369b4f456399be"
+                                        },
+                                        {
+                                            "name":  "KKS_HeightBar_v4.0.0.0.zip",
+                                            "size":  19497,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_HeightBar/releases/download/v4.0/KKS_HeightBar_v4.0.0.0.zip",
+                                            "digest":  "sha256:b6d6b6ddba8cb7f61f2204b3a0e2170ee3b732b7f47426cde801099e328ff21b"
+                                        },
+                                        {
+                                            "name":  "KK_HeightBar_v4.0.0.0.zip",
+                                            "size":  18616,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_HeightBar/releases/download/v4.0/KK_HeightBar_v4.0.0.0.zip",
+                                            "digest":  "sha256:c8c6a3baa55f796053fe71db1cdb852b2f08dc14f9bc7f642b626ed773994fa6"
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v3.4.1",
+                         "Published":  "2025-03-05T20:08:13Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_HeightBar/releases/tag/v3.4.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_HeightBar_v3.4.1.0.zip",
+                                            "size":  17363,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_HeightBar/releases/download/v3.4.1/AI_HeightBar_v3.4.1.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "EC_HeightBar_v3.4.1.0.zip",
+                                            "size":  17519,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_HeightBar/releases/download/v3.4.1/EC_HeightBar_v3.4.1.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_HeightBar_v3.4.1.0.zip",
+                                            "size":  17394,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_HeightBar/releases/download/v3.4.1/HS2_HeightBar_v3.4.1.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_HeightBar_v3.4.1.0.zip",
+                                            "size":  18251,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_HeightBar/releases/download/v3.4.1/KKS_HeightBar_v3.4.1.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_HeightBar_v3.4.1.0.zip",
+                                            "size":  17060,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_HeightBar/releases/download/v3.4.1/KK_HeightBar_v3.4.1.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v3.4",
+                         "Published":  "2021-10-23T21:53:46Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_HeightBar/releases/tag/v3.4",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v3.3hs2",
+                         "Published":  "2020-06-16T17:23:47Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_HeightBar/releases/tag/v3.3hs2",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v3.3",
+                         "Published":  "2020-04-10T19:31:30Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_HeightBar/releases/tag/v3.3",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v3.2",
+                         "Published":  "2019-12-10T20:17:50Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_HeightBar/releases/tag/v3.2",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v3.1",
+                         "Published":  "2019-10-16T13:10:09Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_HeightBar/releases/tag/v3.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "HeightBar.dll",
+                                            "size":  13312,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_HeightBar/releases/download/v3.1/HeightBar.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v3.0",
+                         "Published":  "2019-10-15T21:33:04Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_HeightBar/releases/tag/v3.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "HeightBar.dll",
+                                            "size":  11776,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_HeightBar/releases/download/v3.0/HeightBar.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.0.2",
+                         "Published":  "2019-08-28T19:33:05Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_HeightBar/releases/tag/v2.0.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "HeightBar.dll",
+                                            "size":  7680,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_HeightBar/releases/download/v2.0.2/HeightBar.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.0.1",
+                         "Published":  "2019-06-16T01:10:45Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_HeightBar/releases/tag/v2.0.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "HeightBar.dll",
+                                            "size":  7680,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/Illusion_HeightBar/releases/download/v2.0.1/HeightBar.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.0",
+                         "Published":  "2019-03-10T21:23:10Z",
+                         "Url":  "https://github.com/ManlyMarco/Illusion_HeightBar/releases/tag/v2.0",
+                         "Assets":  [
+
+                                    ]
+                     }
+                 ]
+}

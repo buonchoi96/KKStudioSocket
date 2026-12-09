@@ -1,0 +1,5 @@
+F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1 : Cannot convert 'System.Object[]' to the type 
+'System.String' required by parameter 'ChildPath'. Specified method is not supported.
+    + CategoryInfo          : InvalidArgument: (:) [Invoke-UiRegression.ps1], ParameterBindingException
+    + FullyQualifiedErrorId : CannotConvertArgument,Invoke-UiRegression.ps1
+ 

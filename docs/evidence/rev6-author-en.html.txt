@@ -1,0 +1,247 @@
+﻿<h2>
+	<a href="/Koikatu/coordinate-load-option" target="_blank">
+		Coordinate Load Option
+	</a>
+</h2>
+<p>
+	When loading costume cards,
+	<span style="color: var(--yellow-fg)">you can choose the specific items to load</span>, including individual selection of accessories.
+</p>
+<video src="/Koikatu/preview/demo1.mp4" aria-title="Coordinate Load Option video" autoplay="" controls="" loop="" muted=""></video>
+
+<hr/>
+
+<h2>
+	<a href="/Koikatu/studio-transgender-loading" target="_blank">Studio Transgender Loading
+	</a>
+</h2>
+
+<p>
+	Implements the Studio
+	<span style="color: var(--yellow-fg)">crossgender character replacement</span>
+	function.
+</p>
+
+
+<a href="/Koikatu/preview/demo2.gif"><img src="/Koikatu/preview/demo2.gif"/></a>
+
+<hr/>
+<h2>
+	<a href="/Koikatu/studio-simple-color-on-girls" target="_blank">Studio Simple Color On Girls
+	</a>
+</h2>
+<p>
+	Enables
+	<span style="color: var(--yellow-fg)">monochrome</span>
+	function support for
+	<span style="color: var(--yellow-fg)">females</span>.
+</p>
+
+
+<a href="/Koikatu/preview/demo3.gif"><img src="/Koikatu/preview/demo3.gif"/></a>
+
+<hr/>
+<h2>
+	<a href="/Koikatu/studio-chara-only-load-body" target="_blank">Studio Chara Only Load Body
+	</a>
+</h2>
+<p>
+	Keep clothes and accessories,
+	<span style="color: var(--yellow-fg)">only replace the character</span>.
+</p>
+<a href="/Koikatu/preview/demo4.gif" target="_blank"><img alt="image" src="/Koikatu/preview/demo4.gif"/></a>
+
+<hr/>
+<h2>
+	<a href="/Koikatu/studio-reflect-fk-fix" target="_blank">Studio Reflect FK Fix
+	</a>
+</h2>
+<p>
+	Fixed the issue where the "IKâFK" function would reset gestures and neck, and added a function to copy the current neck direction to FK "âFK (Neck)".
+</p>
+<video src="/Koikatu/preview/demo5-1.mp4" autoplay="" controls="" loop="" muted=""></video>
+<video src="/Koikatu/preview/demo5-2.mp4" autoplay="" controls="" loop="" muted=""></video>
+
+<hr/>
+<h2>
+	<a href="/Koikatu/studio-text-plugin" target="_blank">Studio Text Plugin
+	</a>
+</h2>
+<p>
+	Add
+	<span style="color: var(--yellow-fg)">text objects</span>
+	in Studio.
+</p>
+<video src="/Koikatu/preview/demo6.mp4" autoplay="" controls="" loop="" muted=""></video>
+
+<hr/>
+<h2>
+	<a href="/Koikatu/studio-auto-close-loading-scene-window" target="_blank">Studio Auto Close Loading Scene Window
+	</a>
+</h2>
+<p>
+	In the Studio Load Scene window, you can
+	<span style="color: var(--yellow-fg)">automatically close the window</span>
+	after Import or Load.
+</p>
+<a href="/Koikatu/preview/demo7.png" target="_blank"><img alt="image" src="/Koikatu/preview/demo7.png"/></a>
+
+<hr/>
+<h2>
+	<a href="/Koikatu/plugin-list-tool" target="_blank">
+		Plugin List Tool
+	</a>
+</h2>
+<p>
+	Export the list of BepInEx plugins and IPA plugins that are currently
+	<span style="color: var(--yellow-fg)">
+		<b>loaded</b>
+	</span>
+	in the game.
+</p>
+<a href="/Koikatu/preview/demo8.png" target="_blank"><img alt="image" src="/Koikatu/preview/demo8.png"/></a>
+
+<hr/>
+<h2>
+	<a href="/Koikatu/fbi-open-up" target="_blank">
+		FBI Open Up!</a>
+</h2>
+<p>
+	This plugin can change body to template chara according to the original chara. The default behavior is
+	<span style="color: var(--yellow-fg)">lolify</span>, which can also be used to
+	<span style="color: var(--yellow-fg)">chibify</span>.
+</p>
+<iframe class="youtube-embed" src="https://www.youtube-nocookie.com/embed/0-286KH6ZQA" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+
+<hr/>
+<h2>
+	<a href="/Koikatu/chara-overlays-based-on-coordinate" target="_blank">
+		Chara Overlays Based On Coordinate
+	</a>
+</h2>
+<p>
+	Make all character Overlays (Iris, Face, Body Overlay) change with the costume, reflected in the character save and costume save files.
+</p>
+<video src="/Koikatu/preview/demo10-2.mp4" autoplay="" controls="" loop="" muted=""></video>
+
+<hr/>
+<h2>
+	<a href="/Koikatu/png-capture-size-modifier" target="_blank">PNG Capture Size Modifier
+	</a>
+</h2>
+<p>
+	<span style="color: var(--yellow-fg)">Adjustable photo size for all PNG saves</span>, adjust the number of display columns in the file selector in Maker, enlarge the selected preview of the Studio SceneData selector, and add watermark corners to PNG saves.
+</p>
+<a href="/Koikatu/preview/demo11.png"><img src="/Koikatu/preview/demo11.png"/></a>
+<a href="/Koikatu/preview/demo11-1.png"><img src="/Koikatu/preview/demo11-1.png"/></a>
+<hr/>
+<h2>
+	<a href="/Koikatu/studio-chika-replacer" target="_blank">Studio Chika Replacer
+	</a>
+</h2>
+<p>
+	Replace all female characters in Studio with Chika (default character) with one click, and
+	<span style="color: var(--yellow-fg)">retain the original character's body shape data</span>.
+</p>
+<a href="/Koikatu/preview/demo12.gif"><img src="/Koikatu/preview/demo12.gif"/></a>
+<hr/>
+<h2>
+	<a href="/Koikatu/studio-chara-light-linked-to-camera" target="_blank">Studio Chara Light Linked To Camera
+	</a>
+</h2>
+<p>
+	Link the rotation value between Studio character light and the camera, see the preview comparison for details.
+</p>
+<video src="/Koikatu/preview/demo13.mp4" autoplay="" controls="" loop="" muted=""></video>
+<hr/>
+<h2>
+	<a href="/Koikatu/studio-dual-screen" target="_blank">Studio Dual Screen
+	</a>
+</h2>
+<p>
+	Enable Studio's second monitor function.
+	<b>
+		<span style="color: var(--yellow-fg)">A physical dual monitor setup is required to use this feature</span>.
+	</b>
+</p>
+<iframe class="youtube-embed" src="https://www.youtube-nocookie.com/embed/zrIIoW44bsQ" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+<hr/>
+<h2>
+	<a href="/Koikatu/studio-save-workspace-order-fix" target="_blank">Studio Save Workspace Order Fix
+	</a>
+</h2>
+<p>
+	In Studio's save logic, the object order in the first layer of the workspace is
+	<span style="color: var(--yellow-fg)">saved in the order they are added â changed to save in the actual order</span>.
+</p>
+<a href="/Koikatu/preview/demo16.png"><img src="/Koikatu/preview/demo16.png"/></a>
+<hr/>
+<h2>
+	<a href="/Koikatu/studio-body-overwrite-script" target="_blank">Studio Body Overwrite Script
+	</a>
+</h2>
+<p>
+	One-click
+	<span style="color: var(--yellow-fg)">overwrite</span>
+	character body.
+</p>
+<video class="" src="/Koikatu/preview/demo15.mp4" aria-title="Studio Body Overwrite Script video" autoplay="" controls="" loop="" muted=""></video>
+
+<hr/>
+<h2>
+	<a href="/Koikatu/transparent-background" target="_blank">
+		Transparent Background
+	</a>
+</h2>
+<p>
+	<span style="color: var(--yellow-fg)">Transparent window and background</span>, you can display and click things under the window.
+</p>
+<iframe class="youtube-embed" src="https://www.youtube-nocookie.com/embed/1ooTUL_F4_s" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+<hr/>
+<h2>
+	<a href="/Koikatu/save-load-compression" target="_blank">
+		Save Load Compression
+	</a>
+</h2>
+<p>
+	Use LZMA to
+	<span style="color: var(--yellow-fg)">compress</span>
+	CharaFile, CoordinateFile, and Studio SceneData saves.
+</p>
+<a href="/Koikatu/preview/demo18.png"><img src="/Koikatu/preview/demo18.png"/></a>
+<hr/>
+<h2>
+	<a href="/Koikatu/coordinate-capture-pose-unlock" target="_blank">
+		Coordinate Capture Pose Unlock
+	</a>
+</h2>
+<p>
+	<span style="color: var(--yellow-fg)">Remove</span>
+	the
+	<span style="color: var(--yellow-fg)">pose restriction</span>
+	when taking pictures of costume saves.
+</p>
+<a href="/Koikatu/preview/demo19.jpg"><img src="/Koikatu/preview/demo19.jpg"/></a>
+<hr/>
+<h2>
+	<a href="/Koikatu/studio-menu-scrolling-text" target="_blank">Studio Menu Scrolling Text
+	</a>
+</h2>
+<p>
+	Add a
+	<span style="color: var(--yellow-fg)">scrolling display function</span>
+	to the add item list in Studio, and display custom text in the category list.
+</p>
+<video class="" src="/Koikatu/preview/demo20.mp4" aria-title="Studio Menu Scrolling Text video" autoplay="" controls="" loop="" muted=""></video>
+<hr/>
+<h2>
+	<a href="/Koikatu/what-are-you-saying" target="_blank">
+		What are you saying?
+	</a>
+</h2>
+<p>
+	The most useless work of the year. The core function is
+	<span style="color: var(--yellow-fg)">to make you not understand what they are saying</span>.
+</p>
+<a href="/Koikatu/preview/demo21.png"><img src="/Koikatu/preview/demo21.png"/></a>
+

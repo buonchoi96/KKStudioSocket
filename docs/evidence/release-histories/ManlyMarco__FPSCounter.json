@@ -1,0 +1,188 @@
+﻿{
+    "Repo":  "ManlyMarco/FPSCounter",
+    "FetchedUtc":  "2026-12-08T19:27:32.7976380Z",
+    "Complete":  true,
+    "Releases":  [
+                     {
+                         "Tag":  "v3.3.2",
+                         "Published":  "2026-06-29T23:16:03Z",
+                         "Url":  "https://github.com/ManlyMarco/FPSCounter/releases/tag/v3.3.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "FPSCounter_Bep5_v3.3.2.zip",
+                                            "size":  27932,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/FPSCounter/releases/download/v3.3.2/FPSCounter_Bep5_v3.3.2.zip",
+                                            "digest":  "sha256:de4152bc238b199f3514c468dfe829ef0e2dcb42a8b41ececfbbe0464938ad99"
+                                        },
+                                        {
+                                            "name":  "FPSCounter_Bep6_IL2CPP_v3.3.2.zip",
+                                            "size":  37207,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/FPSCounter/releases/download/v3.3.2/FPSCounter_Bep6_IL2CPP_v3.3.2.zip",
+                                            "digest":  "sha256:477e7e168c798a3278e1497d8076f30ab97c3a9a76ee00b42251ad274cb12be5"
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v3.3.1",
+                         "Published":  "2025-09-27T18:26:10Z",
+                         "Url":  "https://github.com/ManlyMarco/FPSCounter/releases/tag/v3.3.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "FPSCounter_Bep5_v3.3.1.zip",
+                                            "size":  27825,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/FPSCounter/releases/download/v3.3.1/FPSCounter_Bep5_v3.3.1.zip",
+                                            "digest":  "sha256:203260c52372082d0246a887d4b73d4fb51a64420f614feebfa0ea96f4f77058"
+                                        },
+                                        {
+                                            "name":  "FPSCounter_Bep6_IL2CPP_v3.3.1.zip",
+                                            "size":  37145,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/FPSCounter/releases/download/v3.3.1/FPSCounter_Bep6_IL2CPP_v3.3.1.zip",
+                                            "digest":  "sha256:183abbbba0c89c922d6470c87a4d907d58dacadeeae420e24102a56d122bf34a"
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v3.3",
+                         "Published":  "2025-04-22T09:45:01Z",
+                         "Url":  "https://github.com/ManlyMarco/FPSCounter/releases/tag/v3.3",
+                         "Assets":  [
+                                        {
+                                            "name":  "FPSCounter_v3.3.zip",
+                                            "size":  27645,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/FPSCounter/releases/download/v3.3/FPSCounter_v3.3.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v3.2",
+                         "Published":  "2025-04-06T10:41:49Z",
+                         "Url":  "https://github.com/ManlyMarco/FPSCounter/releases/tag/v3.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "FPSCounter_v3.2.zip",
+                                            "size":  27566,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/FPSCounter/releases/download/v3.2/FPSCounter_v3.2.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v3.1",
+                         "Published":  "2020-09-20T00:31:00Z",
+                         "Url":  "https://github.com/ManlyMarco/FPSCounter/releases/tag/v3.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "FPSCounter_v3.1.zip",
+                                            "size":  18461,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/FPSCounter/releases/download/v3.1/FPSCounter_v3.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v3.0",
+                         "Published":  "2020-04-07T17:47:56Z",
+                         "Url":  "https://github.com/ManlyMarco/FPSCounter/releases/tag/v3.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "FPSCounter_v3.0.zip",
+                                            "size":  15020,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/FPSCounter/releases/download/v3.0/FPSCounter_v3.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.2",
+                         "Published":  "2020-01-06T23:37:42Z",
+                         "Url":  "https://github.com/ManlyMarco/FPSCounter/releases/tag/v2.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "FPSCounter_v2.2.zip",
+                                            "size":  13018,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/FPSCounter/releases/download/v2.2/FPSCounter_v2.2.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.1.1",
+                         "Published":  "2019-12-08T10:58:24Z",
+                         "Url":  "https://github.com/ManlyMarco/FPSCounter/releases/tag/v2.1.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "FPSCounter_v2.1.1.zip",
+                                            "size":  12858,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/FPSCounter/releases/download/v2.1.1/FPSCounter_v2.1.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.1",
+                         "Published":  "2019-11-26T23:38:15Z",
+                         "Url":  "https://github.com/ManlyMarco/FPSCounter/releases/tag/v2.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "FPSCounter_v2.1.zip",
+                                            "size":  12832,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/FPSCounter/releases/download/v2.1/FPSCounter_v2.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.0RC1",
+                         "Published":  "2019-09-14T17:56:19Z",
+                         "Url":  "https://github.com/ManlyMarco/FPSCounter/releases/tag/v2.0RC1",
+                         "Assets":  [
+                                        {
+                                            "name":  "FPSCounter.dll",
+                                            "size":  19968,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/FPSCounter/releases/download/v2.0RC1/FPSCounter.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.3",
+                         "Published":  "2019-02-09T21:50:39Z",
+                         "Url":  "https://github.com/ManlyMarco/FPSCounter/releases/tag/v1.3",
+                         "Assets":  [
+                                        {
+                                            "name":  "FPSCounter.dll",
+                                            "size":  9728,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/FPSCounter/releases/download/v1.3/FPSCounter.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.2",
+                         "Published":  "2018-05-31T14:45:25Z",
+                         "Url":  "https://github.com/ManlyMarco/FPSCounter/releases/tag/v1.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "FPS.Counter.MarC0.v1.2.zip",
+                                            "size":  3877,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/FPSCounter/releases/download/v1.2/FPS.Counter.MarC0.v1.2.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.1",
+                         "Published":  "2018-05-15T17:08:18Z",
+                         "Url":  "https://github.com/ManlyMarco/FPSCounter/releases/tag/v1.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "FPSCounter.v1.1.zip",
+                                            "size":  4170,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/FPSCounter/releases/download/v1.1/FPSCounter.v1.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     }
+                 ]
+}
