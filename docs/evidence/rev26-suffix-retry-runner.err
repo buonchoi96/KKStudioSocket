@@ -1,0 +1,7 @@
+nodes-channel failed (1)
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:150 char:64
++ ... ntent $out;Get-Content $err;throw "$name failed ($($proc.ExitCode))"}
++                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (nodes-channel failed (1):String) [], RuntimeException
+    + FullyQualifiedErrorId : nodes-channel failed (1)
+ 

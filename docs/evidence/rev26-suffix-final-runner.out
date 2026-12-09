@@ -1,0 +1,38 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+material-persistence PASS assertions=9
+material-persistence-extended PASS assertions=15
+material-identity PASS assertions=4
+nodes PASS assertions=28
+nodes-draft PASS assertions=6
+nodes-advanced PASS assertions=7
+nodes-channel PASS assertions=11
+nodes-persistence PASS assertions=4
+nodes-lookat PASS assertions=6
+nodes-lifecycle PASS assertions=24
+item-layer PASS assertions=5
+scene-settings-layer PASS assertions=10
+renderer-editor PASS assertions=9
+renderer-material PASS assertions=21
+renderer-enum PASS assertions=1
+studio-addon-lite PASS assertions=11
+studio-addon-history PASS assertions=7
+studio-addon-multi PASS assertions=23
+camera-frame-mask PASS assertions=3
+discovery PASS assertions=5
+roundtrip PASS assertions=2
+native-light-persistence PASS assertions=3
+mask-persistence PASS assertions=4
+timeline-persistence PASS assertions=6
+gebo-camera-navigation PASS assertions=22
+Unchanged user scene hashes: 125
+Restored 21 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261209-112342547
+Studio running: False
+Port listening: False
+Matched errors: 0
+Unity matched exceptions: 0

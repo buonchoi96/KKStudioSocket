@@ -1,0 +1,17 @@
+{"test": "gebo_config_boolean", "status": "PASS", "adapter": "studioInitialCamera", "name": "Enabled"}
+{"test": "gebo_config_boolean", "status": "PASS", "adapter": "studioInitialCamera", "name": "SaveInitialCameraConfig"}
+{"test": "gebo_config_boolean", "status": "PASS", "adapter": "studioInitialCamera", "name": "CreateStudioCameraObjectConfig"}
+{"test": "gebo_config_boolean", "status": "PASS", "adapter": "studioInitialCamera", "name": "PreserveCameraDuringAutosaveConfig"}
+{"test": "gebo_config_shortcut", "status": "PASS", "adapter": "studioInitialCamera", "name": "SelectInitialCameraShortcut", "actual": "F10 + LeftShift + LeftControl"}
+{"test": "gebo_config_shortcut", "status": "PASS", "adapter": "studioInitialCamera", "name": "SelectPreviousInitialCameraShortcut", "actual": "F10 + LeftShift + LeftControl"}
+{"test": "gebo_config_shortcut", "status": "PASS", "adapter": "studioInitialCamera", "name": "SelectNextInitialCameraShortcut", "actual": "F10 + LeftShift + LeftControl"}
+{"test": "gebo_config_fixed_scope", "status": "PASS", "adapter": "studioInitialCamera"}
+{"test": "gebo_config_restore", "status": "PASS", "adapter": "studioInitialCamera"}
+{"test": "gebo_config_boolean", "status": "PASS", "adapter": "studioSceneNavigation", "name": "NotificationSoundsEnabled"}
+{"test": "gebo_config_boolean", "status": "PASS", "adapter": "studioSceneNavigation", "name": "TrackLastLoadedSceneEnabled"}
+{"test": "gebo_config_boolean", "status": "PASS", "adapter": "studioSceneNavigation", "name": "RestoreLoaderPage"}
+{"test": "gebo_config_shortcut", "status": "PASS", "adapter": "studioSceneNavigation", "name": "NavigateNextSceneShortcut", "actual": "F10 + LeftShift + LeftControl"}
+{"test": "gebo_config_shortcut", "status": "PASS", "adapter": "studioSceneNavigation", "name": "NavigatePrevSceneShortcut", "actual": "F10 + LeftShift + LeftControl"}
+{"test": "gebo_config_shortcut", "status": "PASS", "adapter": "studioSceneNavigation", "name": "ReloadCurrentSceneShortcut", "actual": "F10 + LeftShift + LeftControl"}
+{"test": "gebo_config_fixed_scope", "status": "PASS", "adapter": "studioSceneNavigation"}
+{"test": "gebo_config_restore", "status": "PASS", "adapter": "studioSceneNavigation"}

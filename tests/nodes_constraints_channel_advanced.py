@@ -43,7 +43,7 @@ async def main():
                     await req("prepareRootDraft",**base,option=channel)
                     await req("setChannelAdvanced",**base,category="not-a-channel",option="factor",number=1,expect="invalid_value")
                     await req("setChannelAdvanced",**base,category=channel,option="factor",number=5,expect="invalid_value")
-                    payload={"factor":dict(number=.5 if channel=="rotation" else 2),"mirror":dict(value=True),"axes":dict(vector=[1,0,1]),"damping":dict(number=4)}[mode]
+                    payload={"factor":dict(number=.5 if channel=="rotation" else 2),"mirror":dict(value=True),"axes":dict(vector=[1,0,1]),"damping":dict(number=2 if channel=="rotation" else 1.5)}[mode]
                     draft=await req("setChannelAdvanced",**base,category=channel,option=mode,**payload)
                     c=await req("addDraft",**base)
                     adv=await req("advancedState",**key(c),category=channel)
@@ -57,8 +57,20 @@ async def main():
                         await update(p,scale=[2,2,2])
                         expected={"factor":[4,4,4],"mirror":[.5,.5,.5],"axes":[2,1.5,2],"damping":[2,2,2]}[mode]
                     if mode=="damping":
-                        first=(await req("readRoot",objectId=ch))[channel]
-                        assert not near(first,expected,channel),first
+                        # Native factor is 1-exp(-damp*deltaTime). Use a wider
+                        # observation interval on slow hosts, not a relaxed endpoint.
+                        axis=1 if channel=="rotation" else 0
+                        margin=.1 if channel=="rotation" else .03
+                        deadline=time.monotonic()+4
+                        intermediate=None
+                        while time.monotonic()<deadline:
+                            first=(await req("readRoot",objectId=ch))[channel]
+                            if start[axis]+margin<first[axis]<expected[axis]-margin:
+                                intermediate=first
+                                break
+                            assert not near(first,expected,channel),("Missed native damping observation interval",first)
+                            await asyncio.sleep(.03)
+                        assert intermediate is not None,first
                     actual=await observe(ch,channel,expected)
                     c=await req("setEnabled",**key(c),value=False)
                     await observe(ch,channel,baseline)

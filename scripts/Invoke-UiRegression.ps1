@@ -12,10 +12,13 @@ param(
     [switch]$ShowStartupDialog,
     [switch]$FocusNodes,
     [switch]$FocusQuickAccess,
+    [switch]$FocusPostMaterial,
+    [ValidateRange(90,300)][int]$TestTimeoutSeconds=90,
     [ValidateRange(30,360)][int]$StartupTimeoutSeconds=180
 )
 $ErrorActionPreference='Stop'
 if($VerifyNavigationRestart -and -not $FocusGeBo){throw 'Restart diagnostic requires FocusGeBo'}
+if($FocusPostMaterial -and ($FocusGeBo -or $FocusSceneSettings -or $FocusAddonLite -or $FocusTimeline -or $FocusRenderer -or $FocusLifetime -or $FocusProjectorCatalog -or $FocusNodes -or $FocusQuickAccess)){throw 'FocusPostMaterial is a standalone suffix diagnostic'}
 Set-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
 $root=(Get-Location).Path
 $game=(Resolve-Path -LiteralPath $GamePath).Path
@@ -125,7 +128,7 @@ function Run-Test([string]$name,[string[]]$testArgs,[Diagnostics.Process]$studio
         $proc=Start-Process -FilePath $python -ArgumentList $argline -NoNewWindow -PassThru -RedirectStandardOutput $out -RedirectStandardError $err
     } finally {$env:KKSTUDIOSOCKET_SMOKE_TIMEOUT=$priorSmokeTimeout}
     $null=$proc.Handle
-    $timeout=if($name -eq 'config'){150000}elseif($name -match '^(restart-)?smoke$'){($StartupTimeoutSeconds+30)*1000}else{90000}
+    $timeout=if($name -eq 'config'){[Math]::Max(150,$TestTimeoutSeconds)*1000}elseif($name -match '^(restart-)?smoke$'){($StartupTimeoutSeconds+30)*1000}else{$TestTimeoutSeconds*1000}
     if($name -match '^(restart-)?smoke$' -and $null -ne $studioProcess){
         $watch=[Diagnostics.Stopwatch]::StartNew()
         $confirmed=$false
@@ -171,18 +174,21 @@ try{
     try{if($ShowStartupDialog){$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -ArgumentList '-show-screen-selector' -WorkingDirectory $game -PassThru}else{$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -WorkingDirectory $game -PassThru}}finally{$env:KKSTUDIOSOCKET_FIXTURE_DIR=$previousFixtureDir;$env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$previousNavFixtureDir}
     $p.Id|Set-Content bin\agent-studio.pid
     Run-Test 'smoke' @('tests\smoke.py') $p
-    if((-not $FocusGeBo -or $FocusSceneSettings) -and -not $FocusAddonLite -and -not $FocusTimeline -and -not $FocusRenderer -and -not $FocusLifetime -and -not $FocusProjectorCatalog -and -not $FocusNodes -and -not $FocusQuickAccess){Run-Test 'scene-settings-category' @('tests\scene_settings_category.py')}
+    if((-not $FocusGeBo -or $FocusSceneSettings) -and -not $FocusAddonLite -and -not $FocusTimeline -and -not $FocusRenderer -and -not $FocusLifetime -and -not $FocusProjectorCatalog -and -not $FocusNodes -and -not $FocusQuickAccess -and -not $FocusPostMaterial){Run-Test 'scene-settings-category' @('tests\scene_settings_category.py')}
     if($FocusAddonLite){Run-Test 'studio-addon-multi' @('tests\studio_addon_lite_multi.py')}
     if($FocusNodes){Run-Test 'nodes-lookat' @('tests\nodes_constraints_lookat.py');Run-Test 'nodes-lifecycle' @('tests\nodes_constraints_lifecycle.py');Run-Test 'nodes-channel' @('tests\nodes_constraints_channel_advanced.py')}
     if($FocusProjectorCatalog){Run-Test 'projector-catalog' @('tests\renderer_projector_catalog.py')}
-    if($FocusQuickAccess){Run-Test 'quickaccess' @('tests\quick_access_box_ui.py');Run-Test 'quickaccess-scroll' @('tests\quick_access_box_scroll.py')}
+    if($FocusQuickAccess){Run-Test 'quickaccess' @('tests\quick_access_box_ui.py');Run-Test 'quickaccess-scroll' @('tests\quick_access_box_scroll.py');Run-Test 'quickaccess-grouping' @('tests\quick_access_box_mod_grouping.py')}
     if($FocusLifetime){Run-Test 'quickaccess' @('tests\quick_access_box_ui.py');Run-Test 'renderer-editor' @('tests\renderer_editor_ui.py');Run-Test 'renderer-material' @('tests\renderer_editor_material.py');Run-Test 'renderer-enum' @('tests\renderer_editor_enum.py')}
     if($FocusRenderer){Run-Test 'renderer-editor' @('tests\renderer_editor_ui.py');Run-Test 'renderer-material' @('tests\renderer_editor_material.py');Run-Test 'renderer-enum' @('tests\renderer_editor_enum.py')}
     if($FocusTimeline){Run-Test 'timeline-clipboard' @('tests\timeline_clipboard.py');Run-Test 'timeline-nested' @('tests\timeline_nested_groups.py');Run-Test 'timeline-trim' @('tests\timeline_appearance_trim.py');Run-Test 'timeline-persistence' @('tests\timeline_persistence.py')}
     if(-not $FocusSceneSettings -and -not $FocusAddonLite -and -not $FocusTimeline -and -not $FocusRenderer -and -not $FocusLifetime -and -not $FocusProjectorCatalog -and -not $FocusNodes -and -not $FocusQuickAccess){
+    if(-not $FocusPostMaterial){
     Run-Test 'gebo-config' @('tests\gebo_scene_config.py')
     Run-Test 'browser-folders-nested' @('tests\browser_folders_nested.py',$navFixtureDir)
+    }
     if(-not $FocusGeBo){
+    if(-not $FocusPostMaterial){
     Run-Test 'native-workspace' @('tests\native_workspace_ui.py')
     Run-Test 'native-hierarchy' @('tests\native_workspace_hierarchy.py')
     Run-Test 'native-lighting' @('tests\native_lighting_ui.py')
@@ -203,8 +209,10 @@ try{
     Run-Test 'timeline-trim' @('tests\timeline_appearance_trim.py')
     Run-Test 'quickaccess' @('tests\quick_access_box_ui.py')
     Run-Test 'quickaccess-scroll' @('tests\quick_access_box_scroll.py')
+    Run-Test 'quickaccess-grouping' @('tests\quick_access_box_mod_grouping.py')
     Run-Test 'material' @('tests\material_editor_ui.py')
     Run-Test 'material-clipboard' @('tests\material_editor_clipboard.py')
+    }
     Run-Test 'material-persistence' @('tests\material_editor_persistence.py')
     Run-Test 'material-persistence-extended' @('tests\material_editor_persistence_extended.py')
     Run-Test 'material-identity' @('tests\material_editor_identity_persistence.py')

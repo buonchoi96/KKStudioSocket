@@ -327,3 +327,7 @@ Authoritative rev24-final-full: 51 scripts / 572 PASS groups, zero matched diagn
 ### Revision 25 regression
 
 Authoritative rev25-final-full: 51 scripts / 575 PASS groups, zero matched diagnostics. QuickAccessBox toolbar uses actual KKAPI click subject and icon readback; Add menu uses actual native Button callback; geometry uses exact native overlay draggable RectTransform with screen-bound checks and exact restoration. The geometry test does not claim resize or restart persistence. 125 scene hashes, 21 file states and 26 private fixture snapshots verified. Startup guards remain installed-only.
+
+### Revision 26 regression
+
+52 unique scripts / 584 verified groups across prefix and clean suffix on exact same deployed binary, not an uninterrupted full run. Whole-mod grouping uses bounded exact membership and optimistic token guards; native directional row navigation and thumbnail observation verified. FocusQuickAccess now includes grouping script. FocusPostMaterial is a standalone suffix diagnostic; TestTimeoutSeconds is bounded 90..300, default 90, config at least 150. Never count a timed-out script even if it emits assertions. Damping test uses slower coefficients to capture an actual intermediate native transform while retaining endpoint tolerance. 125 scene hashes and 21 exact file states restored; final suffix 26 private snapshots.

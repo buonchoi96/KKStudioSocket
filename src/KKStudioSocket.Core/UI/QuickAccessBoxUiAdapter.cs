@@ -2,6 +2,8 @@ using System;
 using System.Collections;
 using System.Linq;
 using System.Reflection;
+using System.Security.Cryptography;
+using System.Text;
 using BepInEx;
 using BepInEx.Bootstrap;
 using BepInEx.Logging;
@@ -18,7 +20,7 @@ namespace KKStudioSocket.UI
         private const string Guid = "KK_QuickAccessBox";
         private const BindingFlags Flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
         private static readonly string[] Actions = { "state", "open", "close", "toolbarState", "setToolbarOpen", "addMenuState", "setAddMenuOpen", "windowGeometry", "moveWindow", "search", "filter", "results",
-            "focusSearch", "scrollState", "scroll", "selectVisible", "selectFirstVisible", "openContext", "closeContext", "printItemInfo", "setFavorite", "setHidden", "searchCategory", "searchMod", "spawn", "spawnChild", "spawnSibling" };
+            "focusSearch", "scrollState", "scroll", "selectVisible", "selectFirstVisible", "renderedRowState", "navigateRow", "openContext", "closeContext", "printItemInfo", "setFavorite", "setHidden", "modGroupingState", "setModGrouping", "searchCategory", "searchMod", "spawn", "spawnChild", "spawnSibling" };
         public string Id { get { return "quickAccessBox"; } }
 
         private static BaseUnityPlugin Manager()
@@ -92,6 +94,8 @@ namespace KKStudioSocket.UI
                     scroll.StopMovement();
                     scroll.verticalNormalizedPosition = (float)cmd.number.Value;
                     return ScrollState(ui);
+                case "renderedRowState": return RenderedRowState(ui,cmd);
+                case "navigateRow": return NavigateRow(m,ui,cmd);
                 case "selectVisible":
                     var selectedItem = FindResult(ui, cmd);
                     var virtualList = Field(ui, "_simpleVirtualList");
@@ -118,6 +122,8 @@ namespace KKStudioSocket.UI
                     Call(Field(ui, "_contextMenu"), "SetMenuVisibility", new[] { typeof(bool) }, new object[] { false });
                     return State(m, ui);
                 case "printItemInfo": return PrintItemInfo(m,ui,cmd);
+                case "modGroupingState": return ModGroupingState(m,ui,cmd);
+                case "setModGrouping": return SetModGrouping(m,ui,cmd);
                 case "setFavorite": case "setHidden":
                     return Grouping(m, ui, cmd);
                 case "searchCategory": case "searchMod":
@@ -291,6 +297,64 @@ namespace KKStudioSocket.UI
             return new { position = scroll.verticalNormalizedPosition, total = items.Count, dirty, firstRow = first, renderedCount = rendered.Length,
                 firstItemKey = rendered.FirstOrDefault(), lastItemKey = rendered.LastOrDefault() };
         }
+        private static Component ExactRenderedRow(object ui,UiCommand cmd)
+        {
+            var item=FindResult(ui,cmd);
+            if((bool)Field(Field(ui,"_simpleVirtualList"),"_dirty"))
+                throw new UiCommandException("list_not_ready","Wait for native list to render");
+            var entries=Rendered(ui).Where(e=>ReferenceEquals(Get(e,"CurrentItem"),item)).Take(2).ToArray();
+            if(entries.Length!=1)
+                throw new UiCommandException("item_not_rendered","Expected one exact rendered native row");
+            return entries[0];
+        }
+        private static object RenderedRowState(object ui,UiCommand cmd)
+        {
+            var entry=ExactRenderedRow(ui,cmd);
+            var item=Get(entry,"CurrentItem");
+            var icon=Field(entry,"Icon") as Image;
+            var background=Field(entry,"Background") as Image;
+            var label=Field(entry,"TextItem") as Text;
+            var group=Field(entry,"TextGroup") as Text;
+            var category=Field(entry,"TextCategory") as Text;
+            var button=entry.GetComponent<Button>();
+            if(icon==null||background==null||label==null||group==null||category==null||button==null)
+                throw new UiCommandException("unsupported_layout","Native rendered row components unavailable");
+            var sprite=icon.sprite;
+            var color=background.color;
+            return new { itemKey=Key(item), name=label.text, group=group.text, category=category.text,
+                selected=EventSystem.current!=null&&EventSystem.current.currentSelectedGameObject==entry.gameObject,
+                interactable=button.IsActive()&&button.IsInteractable(),
+                backgroundColor=new[]{color.r,color.g,color.b,color.a},
+                thumbnailPresent=sprite!=null, thumbnailVisible=icon.IsActive()&&icon.enabled&&sprite!=null,
+                thumbnailSize=sprite==null?null:new[]{sprite.rect.width,sprite.rect.height},
+                iconRectSize=new[]{icon.rectTransform.rect.width,icon.rectTransform.rect.height} };
+        }
+        private static object NavigateRow(object m,object ui,UiCommand cmd)
+        {
+            if(cmd.option!="up"&&cmd.option!="down")
+                throw new UiCommandException("invalid_value","Use option up or down");
+            var entry=ExactRenderedRow(ui,cmd);
+            var events=EventSystem.current;
+            if(events==null||events.currentSelectedGameObject!=entry.gameObject)
+                throw new UiCommandException("selection_mismatch","Expected exact currently selected rendered row");
+            var button=entry.GetComponent<Button>();
+            if(button==null||!button.IsActive()||!button.IsInteractable())
+                throw new UiCommandException("control_disabled","Native row button unavailable");
+            // Unity Selectable's actual directional-navigation resolver, followed
+            // by native selection. Never synthesize keyboard/pointer input.
+            var next=cmd.option=="up"?button.FindSelectableOnUp():button.FindSelectableOnDown();
+            if(next==null||!next.IsActive()||!next.IsInteractable())
+                throw new UiCommandException("control_disabled","No enabled native navigation target");
+            var rows=Rendered(ui).ToArray();
+            int index=Array.IndexOf(rows,entry), target=index+(cmd.option=="up"?-1:1);
+            if(index<0||target<0||target>=rows.Length||rows[target].gameObject!=next.gameObject)
+                throw new UiCommandException("control_disabled","Native navigation leaves rendered row scope");
+            var expected=Key(Get(rows[target],"CurrentItem"));
+            next.Select();
+            if(events.currentSelectedGameObject!=next.gameObject)
+                throw new UiCommandException("unexpected_readback","Native directional selection failed");
+            return new { selectedItemKey=expected, direction=cmd.option, row=target };
+        }
         private static string Key(object item) { return (string)Get(item, "NewCacheId"); }
         private static object FindResult(object ui, UiCommand cmd)
         {
@@ -380,6 +444,95 @@ namespace KKStudioSocket.UI
             finally{logger.LogEvent-=listener;}
             if(!observed)throw new UiCommandException("unexpected_readback","Native item info message was not emitted");
             return new { itemKey=Key(item),description,logged=true };
+        }
+
+        private sealed class ModMembership
+        {
+            internal string Guid, Category, Token;
+            internal object Group;
+            internal string[] Catalog, Members;
+            internal bool HasEntry;
+            internal object Describe()
+            {
+                return new { modGuid=Guid, category=Category, token=Token,
+                    catalogKeys=Catalog, memberKeys=Members, hasEntry=HasEntry,
+                    staleCount=Members.Except(Catalog,StringComparer.Ordinal).Count() };
+            }
+        }
+        private static string MembershipToken(ModMembership state)
+        {
+            // Length framing and ordinal sorting avoid ambiguous concatenation.
+            var data=new StringBuilder();
+            Action<string> append=v=>data.Append(v.Length).Append(':').Append(v);
+            append(state.Guid);append(state.Category);append(state.HasEntry?"1":"0");
+            append(state.Catalog.Length.ToString(System.Globalization.CultureInfo.InvariantCulture));
+            foreach(var key in state.Catalog)append(key);
+            append(state.Members.Length.ToString(System.Globalization.CultureInfo.InvariantCulture));
+            foreach(var key in state.Members)append(key);
+            using(var sha=SHA256.Create())
+                return BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(data.ToString()))).Replace("-","");
+        }
+        private static ModMembership ReadModMembership(object m,object ui,UiCommand cmd)
+        {
+            if(cmd.category!="favorite"&&cmd.category!="hidden")
+                throw new UiCommandException("invalid_value","Use category favorite or hidden");
+            if(string.IsNullOrEmpty(cmd.guid)||cmd.guid.Length>256)
+                throw new UiCommandException("invalid_value","Expected exact nonempty mod GUID");
+            var item=FindResult(ui,cmd);
+            if(!string.Equals((string)Get(item,"GUID"),cmd.guid,StringComparison.Ordinal))
+                throw new UiCommandException("selection_mismatch","Expected exact current result mod GUID");
+            var list=Get(m,"ItemList") as IEnumerable;
+            if(list==null)throw new UiCommandException("plugin_not_ready","Native item catalog unavailable");
+            var catalog=list.Cast<object>().Where(x=>string.Equals((string)Get(x,"GUID"),cmd.guid,StringComparison.Ordinal))
+                .Take(201).Select(Key).OrderBy(k=>k,StringComparer.Ordinal).ToArray();
+            if(catalog.Length==0||catalog.Length>200)
+                throw new UiCommandException("unsupported_group_size","Expected 1..200 native catalog entries for the exact mod");
+            if(catalog.Any(k=>string.IsNullOrEmpty(k)||k.Length>1024)||
+                catalog.Distinct(StringComparer.Ordinal).Count()!=catalog.Length||!catalog.Contains(Key(item)))
+                throw new UiCommandException("unsupported_layout","Native mod catalog identity is ambiguous");
+            var group=Get(m,cmd.category=="favorite"?"Favorited":"Blacklisted");
+            if(group==null||group.GetType().FullName!="KK_QuickAccessBox.ItemGrouping")
+                throw new UiCommandException("unsupported_layout","Native grouping unavailable");
+            var dict=Field(group,"_items") as IDictionary;
+            if(dict==null)throw new UiCommandException("unsupported_layout","Native grouping dictionary unavailable");
+            bool hasEntry=dict.Contains(cmd.guid);
+            var set=hasEntry?dict[cmd.guid] as IEnumerable:null;
+            if(hasEntry&&set==null)throw new UiCommandException("unsupported_layout","Native grouping membership unavailable");
+            var members=hasEntry?set.Cast<string>().Take(201).OrderBy(k=>k,StringComparer.Ordinal).ToArray():new string[0];
+            if(members.Length>200||members.Any(k=>string.IsNullOrEmpty(k)||k.Length>1024))
+                throw new UiCommandException("unsupported_group_size","Native stored membership exceeds safe bounds");
+            if(catalog.Any(k=>(bool)Call(group,"Check",new[]{typeof(string),typeof(string)},new object[]{cmd.guid,k})!=members.Contains(k,StringComparer.Ordinal)))
+                throw new UiCommandException("unexpected_readback","Native grouping Check disagrees with stored membership");
+            var state=new ModMembership{Guid=cmd.guid,Category=cmd.category,Group=group,Catalog=catalog,Members=members,HasEntry=hasEntry};
+            state.Token=MembershipToken(state);
+            return state;
+        }
+        private static object ModGroupingState(object m,object ui,UiCommand cmd)
+        {
+            return ReadModMembership(m,ui,cmd).Describe();
+        }
+        private static object SetModGrouping(object m,object ui,UiCommand cmd)
+        {
+            if(!cmd.value.HasValue)throw new UiCommandException("invalid_value","Expected boolean value");
+            var state=ReadModMembership(m,ui,cmd);
+            if(!string.Equals(cmd.option,state.Token,StringComparison.Ordinal))
+                throw new UiCommandException("selection_mismatch","Read current modGroupingState and supply its exact token as option");
+            // Native AddMod retains stale keys; RemoveMod removes the entire exact GUID key.
+            var expected=cmd.value.Value?state.Members.Union(state.Catalog,StringComparer.Ordinal).OrderBy(k=>k,StringComparer.Ordinal).ToArray():new string[0];
+            if(expected.Length>200)throw new UiCommandException("unsupported_group_size","Resulting membership would exceed 200 entries");
+            if(!expected.SequenceEqual(state.Members)||state.HasEntry!=cmd.value.Value)
+                Call(state.Group,cmd.value.Value?"AddMod":"RemoveMod",new[]{typeof(string)},new object[]{state.Guid});
+            // The selected row can disappear when the native filter refreshes. Verify the
+            // actual dictionary directly instead of resolving the old result again.
+            var dict=Field(state.Group,"_items") as IDictionary;
+            bool hasEntry=dict.Contains(state.Guid);
+            var actual=hasEntry?((IEnumerable)dict[state.Guid]).Cast<string>().OrderBy(k=>k,StringComparer.Ordinal).ToArray():new string[0];
+            if(hasEntry!=cmd.value.Value||!actual.SequenceEqual(expected)||
+                state.Catalog.Any(k=>(bool)Call(state.Group,"Check",new[]{typeof(string),typeof(string)},new object[]{state.Guid,k})!=cmd.value.Value))
+                throw new UiCommandException("unexpected_readback","Native mod-wide grouping mismatch");
+            state.Members=actual;state.HasEntry=hasEntry;state.Token=MembershipToken(state);
+            Call(Field(ui,"_contextMenu"),"SetMenuVisibility",new[]{typeof(bool)},new object[]{false});
+            return state.Describe();
         }
 
         private static object Grouping(object m, object ui, UiCommand cmd)

@@ -40,6 +40,31 @@ async def main():
             assert top["firstItemKey"]==(await result_at(0))["itemKey"]
             assert top["lastItemKey"]==(await result_at(top["renderedCount"]-1))["itemKey"]
             passed("quickaccess_native_top_rendered_rows",state=top)
+            first=await result_at(0)
+            second=await result_at(1)
+            assert (await req("selectVisible",itemKey=first["itemKey"]))["selectedItemKey"]==first["itemKey"]
+            row=await req("renderedRowState",itemKey=first["itemKey"])
+            assert row["itemKey"]==first["itemKey"] and row["name"]==first["name"] and row["group"]==first["group"] and row["category"]==first["category"],row
+            assert row["selected"] and row["interactable"] and all(v>0 for v in row["iconRectSize"]),row
+            await req("navigateRow",itemKey=second["itemKey"],option="down",expect="selection_mismatch")
+            await req("navigateRow",itemKey=first["itemKey"],option="sideways",expect="invalid_value")
+            await req("navigateRow",itemKey=first["itemKey"],option="up",expect="control_disabled")
+            down=await req("navigateRow",itemKey=first["itemKey"],option="down")
+            assert down["selectedItemKey"]==second["itemKey"] and (await req("state"))["selectedItemKey"]==second["itemKey"],down
+            up=await req("navigateRow",itemKey=second["itemKey"],option="up")
+            assert up["selectedItemKey"]==first["itemKey"] and (await req("state"))["selectedItemKey"]==first["itemKey"],up
+            passed("quickaccess_native_directional_navigation")
+            # Find a real loaded thumbnail among the rendered native rows.
+            thumbnail=None
+            for i in range(top["renderedCount"]):
+                item=await result_at(i)
+                row=await req("renderedRowState",itemKey=item["itemKey"])
+                if row["thumbnailPresent"] and row["thumbnailVisible"]:
+                    assert all(v>0 for v in row["thumbnailSize"]),row
+                    thumbnail=row
+                    break
+            assert thumbnail is not None,"No actual native thumbnail in stock rendered range"
+            passed("quickaccess_native_rendered_thumbnail",size=thumbnail["thumbnailSize"])
             await req("scroll",number=0)
             bottom=await settled(0)
             assert bottom["firstRow"]>0 and bottom["firstRow"]+bottom["renderedCount"]==bottom["total"],bottom
@@ -47,6 +72,7 @@ async def main():
             assert bottom["lastItemKey"]==(await result_at(bottom["total"]-1))["itemKey"]
             passed("quickaccess_native_bottom_rendered_rows",state=bottom)
             await req("selectVisible",itemKey=top["firstItemKey"],expect="item_not_rendered")
+            await req("renderedRowState",itemKey=top["firstItemKey"],expect="item_not_rendered")
             selected=await req("selectVisible",itemKey=bottom["lastItemKey"])
             assert selected["selectedItemKey"]==bottom["lastItemKey"],selected
             await req("scroll",number=-.1,expect="invalid_value")

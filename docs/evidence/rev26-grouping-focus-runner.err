@@ -1,0 +1,7 @@
+quickaccess-grouping failed (1)
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:147 char:64
++ ... ntent $out;Get-Content $err;throw "$name failed ($($proc.ExitCode))"}
++                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (quickaccess-grouping failed (1):String) [], RuntimeException
+    + FullyQualifiedErrorId : quickaccess-grouping failed (1)
+ 

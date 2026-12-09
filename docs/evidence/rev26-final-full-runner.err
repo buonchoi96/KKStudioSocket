@@ -1,0 +1,7 @@
+material-persistence timed out
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:145 char:9
++         throw "$name timed out"
++         ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (material-persistence timed out:String) [], RuntimeException
+    + FullyQualifiedErrorId : material-persistence timed out
+ 
