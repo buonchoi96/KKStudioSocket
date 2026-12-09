@@ -20,6 +20,7 @@ param(
     [switch]$FocusNativeSound,
     [switch]$FocusNativeOptionLight,
     [switch]$FocusNativeOptionNested,
+    [switch]$FocusNativeRouteEdit,
     [switch]$FocusNativeExit,
     [ValidateRange(90,300)][int]$TestTimeoutSeconds=90,
     [ValidateRange(30,360)][int]$StartupTimeoutSeconds=180
@@ -193,7 +194,7 @@ try{
         if(Get-NetTCPConnection -LocalPort 8765 -State Listen -ErrorAction SilentlyContinue){throw 'Listener remains after native exit'}
         '{"test":"native_exit_confirm_process_exit","status":"PASS","exitCode":0,"portListening":false}' | Set-Content (Join-Path $evidence "$EvidencePrefix-native-exit-terminal.jsonl") -Encoding UTF8
         Write-Host 'native-exit-terminal PASS assertions=1'
-    }elseif($FocusNativeOptionNested){Run-Test 'native-option-nested' @('tests\native_option_nested.py')}elseif($FocusNativeOptionLight){Run-Test 'native-option-light' @('tests\native_option_light.py');Run-Test 'native-config-colors' @('tests\native_config_colors.py')}elseif($FocusNativeSound){Run-Test 'native-sound' @('tests\native_sound_ui.py');Run-Test 'native-config-audio' @('tests\native_config_audio.py')}elseif($FocusNativeSystem){Run-Test 'native-system' @('tests\native_system_ui.py');Run-Test 'native-system-advanced' @('tests\native_system_advanced.py')}elseif($FocusNativeIntegration){
+    }elseif($FocusNativeRouteEdit){Run-Test 'native-route-edit' @('tests\native_route_edit.py');Run-Test 'native-route-playback' @('tests\native_route_playback.py')}elseif($FocusNativeOptionNested){Run-Test 'native-option-nested' @('tests\native_option_nested.py')}elseif($FocusNativeOptionLight){Run-Test 'native-option-light' @('tests\native_option_light.py');Run-Test 'native-config-colors' @('tests\native_config_colors.py')}elseif($FocusNativeSound){Run-Test 'native-sound' @('tests\native_sound_ui.py');Run-Test 'native-config-audio' @('tests\native_config_audio.py')}elseif($FocusNativeSystem){Run-Test 'native-system' @('tests\native_system_ui.py');Run-Test 'native-system-advanced' @('tests\native_system_advanced.py')}elseif($FocusNativeIntegration){
         Run-Test 'gebo-config' @('tests\gebo_scene_config.py')
         Run-Test 'browser-folders-nested' @('tests\browser_folders_nested.py',$navFixtureDir)
         Run-Test 'native-scene-init' @('tests\native_scene_init.py')
@@ -226,6 +227,8 @@ try{
     Run-Test 'native-option-light' @('tests\native_option_light.py')
     Run-Test 'native-config-colors' @('tests\native_config_colors.py')
     Run-Test 'native-option-nested' @('tests\native_option_nested.py')
+    Run-Test 'native-route-edit' @('tests\native_route_edit.py')
+    Run-Test 'native-route-playback' @('tests\native_route_playback.py')
     Run-Test 'native-hierarchy' @('tests\native_workspace_hierarchy.py')
     Run-Test 'native-lighting' @('tests\native_lighting_ui.py')
     Run-Test 'custom-masking' @('tests\studio_custom_masking_ui.py')

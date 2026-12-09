@@ -1,0 +1,8 @@
+{"test": "native_route_playback_inventory", "status": "OBSERVED", "state": {"total": 2, "items": [{"row": 0, "objectId": 25, "name": "Route", "modelName": "\u30eb\u30fc\u30c8", "points": 3, "playing": false, "ended": false, "index": 0, "position": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "sprite": 0, "indicator": [1.0, 1.0, 1.0, 1.0], "playEnabled": true, "selectEnabled": true, "selected": true}, {"row": 1, "objectId": 0, "name": "Route", "modelName": "\u30eb\u30fc\u30c8", "points": 3, "playing": false, "ended": false, "index": 0, "position": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "sprite": 0, "indicator": [1.0, 1.0, 1.0, 1.0], "playEnabled": true, "selectEnabled": true, "selected": false}], "playAllEnabled": true, "restartAllEnabled": true, "stopAllEnabled": true}}
+{"test": "native_route_list_select", "status": "PASS"}
+{"test": "native_route_list_play", "status": "PASS", "position": [0.08404892, 0.0, 0.02101223]}
+{"test": "native_route_list_stop", "status": "PASS"}
+{"test": "native_route_play_all", "status": "PASS"}
+{"test": "native_route_restart_all", "status": "PASS"}
+{"test": "native_route_stop_all", "status": "PASS"}
+{"test": "native_route_playback_cleanup", "status": "PASS"}

@@ -1,0 +1,7 @@
+{"test": "native_route_edit_inventory", "status": "OBSERVED", "state": {"objectId": 0, "name": "\u30eb\u30fc\u30c8", "treeName": "Route", "inputName": "\u30eb\u30fc\u30c8", "nameEnabled": true, "loop": true, "loopToggle": true, "loopEnabled": true, "visibleLine": true, "lineToggle": true, "lineEnabled": true, "lineActive": true, "expectedActive": true, "orient": 0, "orientation": "None", "orientChoices": [{"row": 0, "value": true, "enabled": true, "name": "Toggle Orient None"}, {"row": 1, "value": false, "enabled": true, "name": "Toggle Orient XY"}, {"row": 2, "value": false, "enabled": true, "name": "Toggle Orient Y"}], "color": [0.0, 0.0, 1.0, 1.0], "swatch": [0.0, 0.0, 1.0, 1.0], "renderColor": [0.0, 0.0, 1.0, 1.0], "colorEnabled": true, "playing": false}}
+{"test": "native_route_name", "status": "PASS"}
+{"test": "native_route_toggle", "status": "PASS", "control": "loop"}
+{"test": "native_route_toggle", "status": "PASS", "control": "visibleLine"}
+{"test": "native_route_orient_setting", "status": "PASS", "row": 0}
+{"test": "native_route_orient_setting", "status": "PASS", "row": 1}
+{"test": "native_route_orient_setting", "status": "PASS", "row": 2}

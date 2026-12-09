@@ -37,6 +37,9 @@
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeOptionUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeOptionUiAdapter.Nested.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeRouteUiAdapter.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\NativeRouteUiAdapter.Edit.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\NativeRouteUiAdapter.Point.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\NativeRouteUiAdapter.Playback.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeCameraLightUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeSystemUiAdapter.Extras.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeExitUiAdapter.cs" />

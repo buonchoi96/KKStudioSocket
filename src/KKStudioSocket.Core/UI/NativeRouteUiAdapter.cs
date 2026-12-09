@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Reflection;
 using UnityEngine;
@@ -10,7 +10,7 @@ using KKStudioSocket.Models.Requests;
 namespace KKStudioSocket.UI
 {
     // Native route creation and selected route controls.
-    internal sealed class NativeRouteUiAdapter : IUiAdapter
+    internal sealed partial class NativeRouteUiAdapter : IUiAdapter
     {
         public string Id {get{return "nativeRoute";}}
 #if KK
@@ -25,7 +25,7 @@ namespace KKStudioSocket.UI
         }
         private static global::Studio.Studio Studio(){return global::Studio.Studio.Instance;}
         private static bool Loaded(string name){return SceneManager.GetSceneByName(name).isLoaded;}
-        private static bool Busy(){return Loaded("StudioCheck")||Loaded("StudioExit")||Loaded("StudioNotification")||Loaded("StudioSceneLoad")||StudioSaveLoadApi.LoadInProgress||StudioSaveLoadApi.ImportInProgress||Studio().colorPalette.visible;}
+        private static bool ModalBusy(){return Loaded("StudioCheck")||Loaded("StudioExit")||Loaded("StudioNotification")||Loaded("StudioSceneLoad")||StudioSaveLoadApi.LoadInProgress||StudioSaveLoadApi.ImportInProgress;}
         private static bool Enabled(Selectable b){return b!=null&&b.gameObject.activeInHierarchy&&b.IsInteractable();}
         private static void Demand(bool ok){if(!ok)throw new UiCommandException("control_disabled","Native route control not available");}
         private static global::Studio.OCIRoute Route(UiCommand cmd)
@@ -83,7 +83,7 @@ namespace KKStudioSocket.UI
         public object Describe()
         {
 #if KK
-            return new{id=Id,available=global::Studio.Studio.Instance!=null,actions=new[]{"state","create","addPoint"}};
+            return new{id=Id,available=global::Studio.Studio.Instance!=null,actions=new[]{"state","create","addPoint","editState","setName","setLoop","setVisibleLine","setOrient","paletteState","openColor","setColor","closeColor","pointState","selectPoint","playbackList","selectRow","setPlaying","playAll","restartAll","stopAll","setPointSpeedSlider","setPointSpeedInput","setPointEase","setPointConnection","setPointLink"}};
 #else
             return new{id=Id,available=false,code="unsupported_game"};
 #endif
@@ -93,7 +93,19 @@ namespace KKStudioSocket.UI
 #if KK
             if(Studio()==null)throw new UiCommandException("plugin_not_ready","Studio not ready");
             if(cmd.action=="state")return State(Route(cmd));
-            Demand(!Busy());
+            if(cmd.action=="editState")return EditState(Route(cmd));
+            if(cmd.action=="pointState")return PointState(Point(cmd));
+            if(cmd.action=="playbackList")return PlaybackList(cmd);
+            if(cmd.action=="paletteState")return PaletteState(Route(cmd));
+            Demand(!ModalBusy());
+            if(cmd.action=="openColor")return OpenColor(Route(cmd));
+            if(cmd.action=="setColor"||cmd.action=="closeColor")return ChangeColor(Route(cmd),cmd);
+            Demand(!Palette().visible);
+            if(cmd.action=="setName"||cmd.action=="setLoop"||cmd.action=="setVisibleLine"||cmd.action=="setOrient")return Edit(Route(cmd),cmd);
+            if(cmd.action=="setPointSpeedSlider"||cmd.action=="setPointSpeedInput"||cmd.action=="setPointEase"||cmd.action=="setPointConnection"||cmd.action=="setPointLink")return EditPoint(Point(cmd),cmd);
+            if(cmd.action=="selectPoint")return SelectPoint(cmd);
+            if(cmd.action=="selectRow"||cmd.action=="setPlaying")return ListAction(cmd);
+            if(cmd.action=="playAll"||cmd.action=="restartAll"||cmd.action=="stopAll")return AllAction(cmd);
             if(cmd.action=="create")return Create(cmd);
             if(cmd.action=="addPoint")return AddPoint(Route(cmd),cmd);
             throw new UiCommandException("unknown_action","Unknown native route action");

@@ -1,0 +1,44 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+{"test": "native_route_edit_inventory", "status": "OBSERVED", "state": {"objectId": 0, "name": "\u30eb\u30fc\u30c8", "treeName": "Route", "inputName": "\u30eb\u30fc\u30c8", "nameEnabled": true, "loop": true, "loopToggle": true, "loopEnabled": true, "visibleLine": true, "lineToggle": true, "lineEnabled": true, "lineActive": true, "expectedActive": true, "orient": 0, "orientation": "None", "orientChoices": [{"row": 0, "value": true, "enabled": true, "name": "Toggle Orient None"}, {"row": 1, "value": false, "enabled": true, "name": "Toggle Orient XY"}, {"row": 2, "value": false, "enabled": true, "name": "Toggle Orient Y"}], "color": [0.0, 0.0, 1.0, 1.0], "swatch": [0.0, 0.0, 1.0, 1.0], "renderColor": [0.0, 0.0, 1.0, 1.0], "renderColorCount": 16, "renderColorMatches": true, "colorEnabled": true, "playing": false}}
+{"test": "native_route_name", "status": "PASS"}
+{"test": "native_route_toggle", "status": "PASS", "control": "loop"}
+{"test": "native_route_toggle", "status": "PASS", "control": "visibleLine"}
+{"test": "native_route_orient_setting", "status": "PASS", "row": 0}
+{"test": "native_route_orient_setting", "status": "PASS", "row": 1}
+{"test": "native_route_orient_setting", "status": "PASS", "row": 2}
+{"test": "native_route_color", "status": "PASS", "renderVerified": true}
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\native_route_edit.py", line 133, in <module>
+    if __name__=="__main__":asyncio.run(main())
+                            ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_route_edit.py", line 85, in main
+    await select(pid)
+  File "F:\Source Projects\KKStudioSocket\tests\native_route_edit.py", line 26, in select
+    await workspace("select",objectIds=[key])
+  File "F:\Source Projects\KKStudioSocket\tests\native_route_edit.py", line 20, in workspace
+    async def workspace(action,**p):return await ui("nativeWorkspace",action,**p)
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_route_edit.py", line 18, in ui
+    async def ui(adapter,action,**p):return await raw(type="ui",adapter=adapter,action=action,**p)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_route_edit.py", line 16, in raw
+    assert r["type"]=="success",r
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'type': 'error', 'command': 'ui', 'adapter': 'nativeWorkspace', 'action': 'select', 'code': 'object_not_found', 'message': 'Use exact current tree objectId'}
+Unchanged user scene hashes: 130
+Restored 24 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261209-215834510
