@@ -390,3 +390,5 @@ Authoritative revision 27 final continuous regression: rev27-final-full, 54 scri
 - Native Pose Load trial must pause animation via exact speed input, await post-frame ticket readback, require full model key and normalized time delta <=.001; restore prior speed. Do not count a synchronous native callback as success.
 
 - For DAT mode focused E2E use -FocusNativeRegistration -VerifyNativePoseDat, runner inherits KKSTUDIOSOCKET_VERIFY_POSE_LOAD=1 and KKSTUDIOSOCKET_EXPECT_POSE_FORMAT=dat. Runner backs up original PoseTools config, temporarily sets PNG=false before launch and restores exact bytes on terminal shutdown (25 manifest states instead of 24). Never modify config during normal API requests.
+
+- Rev55 DAT focus requires no trial environment flag: use -FocusNativeRegistration -VerifyNativePoseDat with KKSTUDIOSOCKET_EXPECT_POSE_FORMAT=dat, unset KKSTUDIOSOCKET_VERIFY_POSE_LOAD. Assert actual normal route and exact config restoration.

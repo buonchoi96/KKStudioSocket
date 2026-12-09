@@ -568,7 +568,9 @@ async def main():
                             args=dict(option="pose",row=t["row"],name=t["name"],itemKey=t["itemKey"],filter=t["sha256"],number=button(q,"load")["row"],value=True,search=live["modelKey"])
                             abi=await reg("poseLoadAbi")
                             print(json.dumps(dict(test="native_pose_load_abi",status="OBSERVED",sex=sex,abi=abi)),flush=True)
-                            if abi["supported"] and (save_format=="png" or abi["trialEnabled"]):
+                            if os.environ.get("KKSTUDIOSOCKET_EXPECT_POSE_FORMAT"):
+                                assert abi["supported"] and abi[save_format+"Enabled"] and not abi["trialEnabled"],abi
+                            if abi["supported"] and abi[save_format+"Enabled"]:
                                 await reg("loadPoseRegistration",**dict(args,search="stale"),expect="target_changed")
                                 loaded=await reg("loadPoseRegistration",**args)
                                 assert loaded["pending"] and not loaded["verified"],loaded
@@ -583,7 +585,7 @@ async def main():
                                 assert restored["ik"]==model["ik"] and restored["fk"]==model["fk"] and restored["anime"]==model["anime"] and digest(saved_pose_path)==saved_pose_hash
                                 passed("native_pose_load_"+save_format,sex=sex)
                             else:
-                                await reg("loadPoseRegistration",**args,expect="unsupported_layout" if abi["trialEnabled"] else "unsupported_control")
+                                await reg("loadPoseRegistration",**args,expect="unsupported_layout")
                                 assert (await reg("poseModel"))["modelKey"]==live["modelKey"]
                                 ik=await ik_panel();ik=await ik_toggle(ik,"body",model["ik"][1]);assert ik["modelKey"]==model["modelKey"]
                                 await reopen_pose()

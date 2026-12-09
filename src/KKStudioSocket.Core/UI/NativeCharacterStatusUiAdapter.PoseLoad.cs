@@ -69,7 +69,7 @@ namespace KKStudioSocket.UI
             RegistrationOwner(ctrl,"pose",true);var plugin=PoseToolsPluginType();bool supported=false;
             try{if(plugin!=null){RequirePoseLoadAbi(plugin);RequirePoseClickLoadAbi();supported=true;}}catch(UiCommandException){}
             var t=typeof(global::Studio.PauseCtrl).GetNestedType("FileInfo",BindingFlags.Public|BindingFlags.NonPublic);
-            return new{supported,pngEnabled=supported,trialEnabled=PoseLoadTrialEnabled(),clickLoad=PosePatchReport(typeof(global::Studio.PauseRegistrationList).GetMethod("OnClickLoad",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance,null,Type.EmptyTypes,null)),load=PosePatchReport(typeof(global::Studio.PauseCtrl).GetMethod("Load",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Static,null,new[]{typeof(OCIChar),typeof(string)},null)),fileLoad=PosePatchReport(t.GetMethod("Load",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance,null,new[]{typeof(BinaryReader),typeof(int)},null)),apply=PosePatchReport(t.GetMethod("Apply",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance,null,new[]{typeof(OCIChar)},null))};
+            return new{supported,pngEnabled=supported,datEnabled=supported,trialEnabled=PoseLoadTrialEnabled(),clickLoad=PosePatchReport(typeof(global::Studio.PauseRegistrationList).GetMethod("OnClickLoad",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance,null,Type.EmptyTypes,null)),load=PosePatchReport(typeof(global::Studio.PauseCtrl).GetMethod("Load",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Static,null,new[]{typeof(OCIChar),typeof(string)},null)),fileLoad=PosePatchReport(t.GetMethod("Load",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance,null,new[]{typeof(BinaryReader),typeof(int)},null)),apply=PosePatchReport(t.GetMethod("Apply",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance,null,new[]{typeof(OCIChar)},null))};
         }
         private static bool PoseAnimeAvailable(int[] ids)
         {
@@ -117,7 +117,7 @@ namespace KKStudioSocket.UI
             using(var stream=new FileStream(t.Path,FileMode.Open,FileAccess.Read,FileShare.Read))
             {
                 Require(RegistrationHash(stream)==trusted.Hash,"target_changed","Native saved pose changed");
-                bool png=Path.GetExtension(t.Path).Equals(".png",StringComparison.OrdinalIgnoreCase);Require(png||PoseLoadTrialEnabled(),"unsupported_control","DAT Load remains an explicit runner trial");
+                bool png=Path.GetExtension(t.Path).Equals(".png",StringComparison.OrdinalIgnoreCase);
                 expected=ReadPoseModel(stream,png,t.Name,o.oiCharInfo.sex,out extensionBytes);
                 Require(PoseModelKey(expected)==trusted.ModelKey && extensionBytes>0 && extensionBytes<=65536,"unsupported_file","Verified native pose payload differs");
                 Require(expected.Anime.SequenceEqual(before.Anime) && PoseAnimeAvailable(expected.Anime),"unsupported_state","Same available native animation required for verified pose load");
