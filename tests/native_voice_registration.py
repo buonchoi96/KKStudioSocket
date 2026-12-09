@@ -478,6 +478,38 @@ async def main():
                             passed("native_pose_delete_confirm",sex=sex)
                             # Actual native Save through the installed PoseTools PNG writer.
                             # Verify stable native model, PNG header and selected exact file identity.
+                            # Exercise exact native IK controls on stock character before saving.
+                            async def ik_panel():
+                                roots=await reg("registrationRoots")
+                                return await reg("openIKPanel",row=1,number=roots["kinematic"])
+                            async def ik_toggle(state,option,value,**kw):
+                                t=next(x for x in state["toggles"] if x["option"]==option)
+                                assert t["bound"] and t["enabled"],t
+                                args=dict(option=option,row=t["row"],number=int(t["value"]),itemKey=state["modelKey"],value=value);args.update(kw)
+                                return await reg("setIKToggle",**args)
+                            async def reopen_pose():
+                                roots=await reg("registrationRoots")
+                                q=await reg("openPoseRegistration",row=roots["poseRow"],number=roots["kinematic"])
+                                assert q["active"] and q["objectId"]==actor
+                            ik=await ik_panel();assert ik["consistent"] and len(ik["flags"])==5,ik
+                            original_ik=ik["enabled"]
+                            await ik_toggle(ik,"function",not original_ik,itemKey="stale",expect="target_changed")
+                            ik=await ik_toggle(ik,"function",True)
+                            assert ik["enabled"] and ik["consistent"],ik
+                            passed("native_ik_function",sex=sex)
+                            original_flags=ik["flags"][:]
+                            for idx,option in enumerate(("body","rightLeg","leftLeg","rightHand","leftHand")):
+                                prev=ik["flags"][:];expected=prev[:];expected[idx]=not expected[idx]
+                                changed=await ik_toggle(ik,option,expected[idx]);assert changed["flags"]==expected and changed["consistent"],changed
+                                ik=await ik_toggle(changed,option,prev[idx]);assert ik["flags"]==prev and ik["consistent"],ik
+                                passed("native_ik_group",sex=sex,group=option)
+                            ik=await ik_toggle(ik,"all",False);assert not any(ik["flags"]) and ik["consistent"],ik
+                            ik=await ik_toggle(ik,"all",True);assert all(ik["flags"]) and ik["consistent"],ik
+                            for idx,option in enumerate(("body","rightLeg","leftLeg","rightHand","leftHand")):
+                                if ik["flags"][idx]!=original_flags[idx]:ik=await ik_toggle(ik,option,original_flags[idx])
+                            assert ik["flags"]==original_flags
+                            passed("native_ik_all",sex=sex)
+                            await reopen_pose()
                             model=await reg("poseModel")
                             assert len(model["anime"])==3 and len(model["ik"])==6 and len(model["fk"])==8 and len(model["expression"])==4
                             label=pose_name+"_Native"
@@ -502,6 +534,33 @@ async def main():
                             await reg("selectRegistration",option="pose",row=item["row"],name=label,itemKey=item["itemKey"],number=cat["selected"])
                             assert (await reg("registrationSelected",option="pose"))["sha256"]==saved_pose_hash
                             passed("native_pose_png_select",sex=sex)
+                            # Change real native IK model after save; return and load exact trusted file.
+                            ik=await ik_panel();assert ik["modelKey"]==model["modelKey"],ik
+                            changed=await ik_toggle(ik,"body",not ik["flags"][0]);assert changed["modelKey"]!=model["modelKey"]
+                            await reopen_pose()
+                            live=await reg("poseModel");assert live["modelKey"]==changed["modelKey"]
+                            cat=await reg("registrationCatalog",option="pose",search=label,limit=5)
+                            item=cat["items"][0]
+                            if not item["selected"]:await reg("selectRegistration",option="pose",row=item["row"],name=label,itemKey=item["itemKey"],number=cat["selected"])
+                            t=await reg("registrationSelected",option="pose");q=await registration("pose")
+                            args=dict(option="pose",row=t["row"],name=t["name"],itemKey=t["itemKey"],filter=t["sha256"],number=button(q,"load")["row"],value=True,search=live["modelKey"])
+                            abi=await reg("poseLoadAbi")
+                            print(json.dumps(dict(test="native_pose_load_abi",status="OBSERVED",sex=sex,abi=abi)),flush=True)
+                            if abi["supported"] and abi["trialEnabled"]:
+                                await reg("loadPoseRegistration",**dict(args,search="stale"),expect="target_changed")
+                                loaded=await reg("loadPoseRegistration",**args)
+                                restored=await reg("poseModel")
+                                assert loaded["changed"] and loaded["previousModelKey"]==live["modelKey"] and loaded["modelKey"]==model["modelKey"] and restored["modelKey"]==model["modelKey"],(loaded,restored)
+                                assert restored["ik"]==model["ik"] and restored["fk"]==model["fk"] and restored["anime"]==model["anime"] and digest(saved_pose_path)==saved_pose_hash
+                                passed("native_pose_load_png",sex=sex)
+                            else:
+                                await reg("loadPoseRegistration",**args,expect="unsupported_layout" if abi["trialEnabled"] else "unsupported_control")
+                                assert (await reg("poseModel"))["modelKey"]==live["modelKey"]
+                                ik=await ik_panel();ik=await ik_toggle(ik,"body",model["ik"][1]);assert ik["modelKey"]==model["modelKey"]
+                                await reopen_pose()
+                                cat=await reg("registrationCatalog",option="pose",search=label,limit=5);item=cat["items"][0]
+                                if not item["selected"]:await reg("selectRegistration",option="pose",row=item["row"],name=label,itemKey=item["itemKey"],number=cat["selected"])
+                                print(json.dumps(dict(test="native_pose_load_guard",status="OBSERVED",sex=sex)),flush=True)
                             t,d=await begin_pose_delete()
                             await reg("resolveRegistrationDelete",option="pose",itemKey=d["token"],value=False)
                             await pose_modal(False)
@@ -519,6 +578,9 @@ async def main():
                                     for _ in range(80):
                                         if not (await reg("registrationDeleteState",option="pose"))["visible"]:break
                                         await asyncio.sleep(.1)
+                                cleanup_roots=await reg("registrationRoots")
+                                if cleanup_roots["kinematic"]!=7:
+                                    await reg("openPoseRegistration",row=cleanup_roots["poseRow"],number=cleanup_roots["kinematic"])
                                 q=await folders()
                                 if not q["atRoot"]:
                                     assert q["folderCount"]==1 and q["items"][0]["parent"],"Unexpected pose folder; preserve state"

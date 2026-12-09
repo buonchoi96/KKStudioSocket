@@ -384,3 +384,5 @@ Authoritative revision 27 final continuous regression: rev27-final-full, 54 scri
 - Registration E2E also creates a unique owned pose subdirectory and header-only DAT metadata fixture for PoseTools navigation, selection and native delete cancel/confirm. Never load the header-only fixture or enter existing user folders. Restore root, remove only exact fixture bytes and empty owned directory, verify full original pose manifest.
 
 - Native pose PNG save E2E uses actual stock fixture callback, no arbitrary pose or screenshot artifact retained; checks exact native model/PNG/KKEx payload, stale model key, exact saved row SHA256, native cancel/confirm deletion and full manifest.
+
+- Rev51 default registration regression verifies native IK group controls and fail-closed unverified Pose Load; opt-in KKSTUDIOSOCKET_VERIFY_POSE_LOAD=1 inherited by runner and fixture ID enables the experimental readback trial. Do not promote failed partial fixture runs or weaken exact model readback.

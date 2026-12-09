@@ -1,0 +1,77 @@
+Studio FIFO acquired: single-agent-rev51-pose-load-focus2 (PID 8544)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+{"test": "native_registration_load_ready", "status": "OBSERVED", "sex": "male", "selected": 1, "delayed": false, "loadEnabled": true}
+{"test": "native_registration_roots", "status": "OBSERVED", "sex": "male", "data": {"selected": -1, "kinematic": -1, "voiceRow": 3, "poseRootRow": 1, "poseRow": 7, "voiceActive": false, "voiceRegistrationActive": false, "poseActive": false, "rootButtons": [{"row": 1, "bound": true, "enabled": true}, {"row": 3, "bound": true, "enabled": true}], "poseBound": true, "poseEnabled": false}}
+{"test": "native_voice_root", "status": "PASS", "sex": "male"}
+{"test": "native_voice_expansion", "status": "PASS", "sex": "male"}
+{"test": "native_voice_repeat", "status": "PASS", "sex": "male"}
+{"test": "native_voice_registration_open", "status": "PASS", "sex": "male"}
+{"test": "native_registration_name", "status": "PASS", "sex": "male", "kind": "voice"}
+{"test": "native_voice_registration_save", "status": "PASS", "sex": "male", "bytes": 46}
+{"test": "native_voice_registration_select", "status": "PASS", "sex": "male"}
+{"test": "native_voice_registration_load_nonempty", "status": "PASS", "sex": "male"}
+{"test": "native_voice_registration_import", "status": "PASS", "sex": "male"}
+{"test": "native_voice_registration_save_nonempty", "status": "PASS", "sex": "male", "bytes": 76}
+{"test": "native_voice_row_select", "status": "PASS", "sex": "male"}
+{"test": "native_voice_row_delete", "status": "PASS", "sex": "male"}
+{"test": "native_voice_row_delete_all", "status": "PASS", "sex": "male"}
+{"test": "native_voice_registration_load_replace", "status": "PASS", "sex": "male"}
+{"test": "native_voice_registration_delete_cancel", "status": "PASS", "sex": "male"}
+{"test": "native_voice_registration_delete_confirm", "status": "PASS", "sex": "male"}
+{"test": "native_registration_close", "status": "PASS", "sex": "male", "kind": "voice"}
+{"test": "native_pose_root", "status": "OBSERVED", "sex": "male", "data": {"selected": 1, "kinematic": -1, "voiceRow": 3, "poseRootRow": 1, "poseRow": 7, "voiceActive": false, "voiceRegistrationActive": false, "poseActive": false, "rootButtons": [{"row": 1, "bound": true, "enabled": true}, {"row": 3, "bound": true, "enabled": true}], "poseBound": true, "poseEnabled": true}}
+{"test": "native_pose_open", "status": "PASS", "sex": "male"}
+{"test": "native_pose_catalog_readonly", "status": "PASS", "sex": "male", "rows": 0}
+{"test": "native_pose_folder_child", "status": "PASS", "sex": "male"}
+{"test": "native_pose_file_select", "status": "PASS", "sex": "male"}
+{"test": "native_pose_delete_cancel", "status": "PASS", "sex": "male"}
+{"test": "native_pose_delete_confirm", "status": "PASS", "sex": "male"}
+{"test": "native_ik_function", "status": "PASS", "sex": "male"}
+{"test": "native_ik_group", "status": "PASS", "sex": "male", "group": "body"}
+{"test": "native_ik_group", "status": "PASS", "sex": "male", "group": "rightLeg"}
+{"test": "native_ik_group", "status": "PASS", "sex": "male", "group": "leftLeg"}
+{"test": "native_ik_group", "status": "PASS", "sex": "male", "group": "rightHand"}
+{"test": "native_ik_group", "status": "PASS", "sex": "male", "group": "leftHand"}
+{"test": "native_ik_all", "status": "PASS", "sex": "male"}
+{"test": "native_pose_save_png", "status": "PASS", "sex": "male", "bytes": 19041, "extensionBytes": 200}
+{"test": "native_pose_png_select", "status": "PASS", "sex": "male"}
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\native_voice_registration.py", line 612, in <module>
+    asyncio.run(main())
+    ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_voice_registration.py", line 547, in main
+    await reg("loadPoseRegistration",**dict(args,search="stale"),expect="target_changed")
+  File "F:\Source Projects\KKStudioSocket\tests\native_voice_registration.py", line 152, in reg
+    return await status(action, objectId=actor, **p)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_voice_registration.py", line 46, in status
+    return await ui("nativeCharacterStatus", action, **p)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_voice_registration.py", line 37, in ui
+    return await raw(type="ui", adapter=adapter, action=action, **p)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_voice_registration.py", line 31, in raw
+    assert r["type"] == "error" and r["code"] == expect, r
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'type': 'error', 'command': 'ui', 'adapter': 'nativeCharacterStatus', 'action': 'loadPoseRegistration', 'code': 'unsupported_layout', 'message': 'Unknown native pose Load patch set'}
+Unchanged user card hashes: 82
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+Restored 24 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261210-045606960
+WARNING: Studio FIFO owner retained for single-agent-rev51-pose-load-focus2; do not clear automatically. Inspect runner
+ evidence and process identity.

@@ -1,0 +1,21 @@
+﻿{
+    "session":  "single-agent-rev51-pose-load-focus2",
+    "runnerPid":  8544,
+    "startTicks":  "639324501117921002",
+    "ticket":  "d8c2c706d40c4e3fb806059945c5566b",
+    "matchingLiveProcesses":  0,
+    "listenerCount":  0,
+    "exactRestorationRows":  24,
+    "cardHashes":  82,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "poseFileCount":  972,
+    "poseManifestMarker":  "not emitted because test failed; no manifest assertion failure",
+    "voiceDirectoryAbsent":  true,
+    "fixtureDirs":  0,
+    "runtimeMatchedErrors":  0,
+    "unityMatchedExceptions":  0,
+    "outcome":  "reconciled-terminal-failure",
+    "authorization":  "Single-agent operator objective, own completed runner",
+    "utc":  "2026-12-09T22:02:53.2528536Z"
+}

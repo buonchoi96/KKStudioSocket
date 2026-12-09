@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -177,7 +177,7 @@ namespace KKStudioSocket.UI
             Require(published!=null && PoseCurrentDirectory().Equals(current,StringComparison.OrdinalIgnoreCase),"unexpected_readback","Native pose directory restore differs");
             var live=(IList)Field(r,"listPath");var nodes=(IDictionary)Field(r,"dicNode");var match=Enumerable.Range(0,live.Count).Where(i=>Path.GetFullPath((string)live[i]).Equals(published,StringComparison.OrdinalIgnoreCase)).ToArray();
             Require(match.Length==1 && nodes[match[0]] is StudioNode && RegistrationLabel((StudioNode)nodes[match[0]])==cmd.name && RegistrationRowBinding((StudioNode)nodes[match[0]],r,match[0],"pose"),"unexpected_readback","Native pose refreshed row differs");
-            var savedFile=RegistrationFile(current,published,true);return new{row=match[0],name=cmd.name,itemKey=RegistrationKey(savedFile,(StudioNode)nodes[match[0]]),sha256=RegistrationHash(published),bytes=savedFile.Length,modelKey,extensionBytes,format="png"};
+            var savedFile=RegistrationFile(current,published,true);var savedHash=RegistrationHash(published);RememberPoseSave(published,savedHash,modelKey,o);return new{row=match[0],name=cmd.name,itemKey=RegistrationKey(savedFile,(StudioNode)nodes[match[0]]),sha256=savedHash,bytes=savedFile.Length,modelKey,extensionBytes,format="png"};
         }
 #endif
     }
