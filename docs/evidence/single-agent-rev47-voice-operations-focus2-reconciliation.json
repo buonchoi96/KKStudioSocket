@@ -1,0 +1,28 @@
+﻿{
+    "session":  "single-agent-rev47-voice-operations-focus2",
+    "runnerPid":  22588,
+    "startTicks":  "639324451313428755",
+    "ticket":  "fcf4869afd154f2db7ead4e65e2df04c",
+    "matchingLiveProcesses":  0,
+    "listenerCount":  0,
+    "exactRestorationRows":  24,
+    "cardHashes":  82,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "poseFileCount":  972,
+    "poseHashRecheck":  "not completed after diagnostic failure",
+    "voiceDirectoryAbsent":  true,
+    "ownedFixtureFilesRemoved":  4,
+    "ownedFixtureHashes":  [
+                               "bdd8e8eeaf9c77a2aef327cd95f9631e48101af0df34dff3cdedc1b1b69f5666",
+                               "73977bd3481be4680cf754c23869480b05c42796a6d929712e11b8893cf1a9f4",
+                               "c0a1811d7bfc2eb72ebd7995f114e259b31694fc2895e77b2dd522b20f27f9f5",
+                               "90c7dbb1025961e3e979514f7cee70356391932ee9a4403c56fe874009a2b279"
+                           ],
+    "runtimeMatchedErrors":  2,
+    "diagnosticCause":  "Wrong global CheckScene type in probe; two adapter NullReferenceExceptions",
+    "unityMatchedExceptions":  0,
+    "outcome":  "reconciled-terminal-failure",
+    "authorization":  "Single-agent operator objective, own completed runner",
+    "utc":  "2026-12-09T20:42:09.3875914Z"
+}

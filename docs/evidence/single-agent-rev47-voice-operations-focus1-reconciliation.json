@@ -1,0 +1,19 @@
+﻿{
+    "session":  "single-agent-rev47-voice-operations-focus1",
+    "runnerPid":  20448,
+    "startTicks":  "639324446197539119",
+    "ticket":  "7f26f152e61b4a918b2e2330b0090128",
+    "matchingLiveProcesses":  0,
+    "listenerCount":  0,
+    "exactRestorationRows":  24,
+    "cardHashes":  82,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "poseFileCount":  972,
+    "voiceDirectoryAbsent":  true,
+    "runtimeMatchedErrors":  0,
+    "unityMatchedExceptions":  0,
+    "outcome":  "reconciled-terminal-failure",
+    "authorization":  "Single-agent operator objective, own completed runner",
+    "utc":  "2026-12-09T20:30:33.6337462Z"
+}

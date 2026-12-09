@@ -3,6 +3,7 @@ import asyncio
 import hashlib
 import json
 import pathlib
+import struct
 import shutil
 import sys
 
@@ -238,6 +239,7 @@ async def main():
                             b=value.encode("utf-8");assert len(b)<128
                             return bytes([len(b)])+b
                         expected_data=serialized_string("【voice】")+serialized_string(label)+bytes(4)
+                        owned_bytes={expected_data}
                         try:
                             q=await registration("voice")
                             q=await reg("setRegistrationName",option="voice",row=q["nameRow"],search=q["name"],name=label)
@@ -264,14 +266,108 @@ async def main():
                             q=await reg("registrationCatalog",option="voice",search=label,limit=1)
                             assert q["items"][0]["selected"] and q["items"][0]["itemKey"]==item["itemKey"],q
                             passed("native_voice_registration_select",sex=sex)
+                            # Use only opaque native metadata IDs, never resolve or play audio assets.
+                            metadata=await reg("voiceMetadata",limit=2)
+                            assert not metadata["playing"] and metadata["count"]==0 and metadata["catalogTotal"]>=2,metadata
+                            first,second=metadata["catalog"]
+                            assert first!=second
+                            def voice_bytes(display,rows):
+                                return serialized_string("\u3010voice\u3011")+serialized_string(display)+struct.pack("<i",len(rows))+b"".join(struct.pack("<iii",*row) for row in rows)
+                            labels=[label+"_A",label+"_B"]
+                            fixture_paths=[]
+                            for suffix,display,rows in zip(("A","B"),labels,([first],[second])):
+                                data=voice_bytes(display,rows)
+                                owned_bytes.add(data)
+                                f=voice_dir/(label+"_"+suffix+".dat")
+                                with f.open("xb") as out:out.write(data)
+                                fixture_paths.append(f)
+                            await change("registration",False)
+                            await change("registration",True)
+                            async def choose_registration(display):
+                                cat=await reg("registrationCatalog",option="voice",search=display,limit=10)
+                                item=next(x for x in cat["items"] if x["name"]==display)
+                                assert item["bound"] and item["enabled"]
+                                await reg("selectRegistration",option="voice",row=item["row"],name=item["name"],itemKey=item["itemKey"],number=cat["selected"])
+                                t=await reg("registrationSelected",option="voice")
+                                assert t["itemKey"]==item["itemKey"] and t["name"]==display
+                                return t
+                            async def operation_args(target,method):
+                                q=await registration("voice")
+                                b=button(q,method);assert b["enabled"] and b["bound"],q
+                                return dict(option="voice",row=target["row"],name=target["name"],itemKey=target["itemKey"],filter=target["sha256"],number=b["row"],value=True)
+                            t=await choose_registration(labels[0])
+                            assert t["sha256"]==digest(fixture_paths[0])
+                            args=await operation_args(t,"load")
+                            await reg("loadVoiceRegistration",**dict(args,filter="stale"),expect="target_changed")
+                            assert (await reg("voiceMetadata",limit=2))["count"]==0
+                            q=await reg("loadVoiceRegistration",**args)
+                            assert q["count"]==1 and q["previousCount"]==0 and not q["append"] and not q["playing"],q
+                            m=await reg("voiceMetadata",limit=2)
+                            assert m["rows"]==[first] and not m["playing"] and (await voice())["rowCount"]==1,m
+                            passed("native_voice_registration_load_nonempty",sex=sex)
+                            t=await choose_registration(labels[1])
+                            q=await reg("importVoiceRegistration",**await operation_args(t,"import"))
+                            m=await reg("voiceMetadata",limit=3)
+                            assert q["count"]==2 and q["previousCount"]==1 and q["append"] and m["rows"]==[first,second] and not m["playing"] and (await voice())["rowCount"]==2,(q,m)
+                            passed("native_voice_registration_import",sex=sex)
+                            nonempty_label=label+"_Saved"
+                            data=voice_bytes(nonempty_label,[first,second]);owned_bytes.add(data)
+                            q=await registration("voice")
+                            q=await reg("setRegistrationName",option="voice",row=q["nameRow"],search=q["name"],name=nonempty_label)
+                            before_save=manifest(voice_dir)
+                            saved_nonempty=await reg("saveVoiceRegistration",option="voice",row=button(q,"save")["row"],name=nonempty_label,number=q["rowCount"],value=True)
+                            after_save=manifest(voice_dir);added=set(after_save)-set(before_save)
+                            assert len(added)==1 and all(after_save[k]==v for k,v in before_save.items())
+                            assert saved_nonempty["voiceCount"]==2 and (voice_dir/next(iter(added))).read_bytes()==data
+                            passed("native_voice_registration_save_nonempty",sex=sex,bytes=saved_nonempty["bytes"])
+                            t=await choose_registration(label)
+                            q=await reg("loadVoiceRegistration",**await operation_args(t,"load"))
+                            assert q["previousCount"]==2 and q["count"]==0 and (await voice())["rowCount"]==0 and not (await reg("voiceMetadata",limit=2))["rows"],q
+                            passed("native_voice_registration_load_replace",sex=sex)
+                            async def modal(visible):
+                                for _ in range(80):
+                                    d=await reg("registrationDeleteState",option="voice")
+                                    if visible and d["visible"] and d["exact"] and d["yesEnabled"] and d["noEnabled"]:return d
+                                    if not visible and not d["visible"] and not d["pending"]:return d
+                                    await asyncio.sleep(.1)
+                                raise AssertionError("Native registration modal did not reach requested state: "+str(d))
+                            t=await choose_registration(labels[0]);before_delete=manifest(voice_dir)
+                            await reg("beginRegistrationDelete",**await operation_args(t,"delete"))
+                            d=await modal(True);assert d["selectionMatches"] and d["sha256"]==t["sha256"],d
+                            await reg("resolveRegistrationDelete",option="voice",itemKey="stale",value=True,expect="confirmation_required")
+                            q=await reg("resolveRegistrationDelete",option="voice",itemKey=d["token"],value=False)
+                            assert not q["confirmed"]
+                            await modal(False)
+                            assert manifest(voice_dir)==before_delete
+                            passed("native_voice_registration_delete_cancel",sex=sex)
+                            t=await choose_registration(labels[0]);args=await operation_args(t,"delete")
+                            await reg("beginRegistrationDelete",**args)
+                            d=await modal(True);assert d["selectionMatches"] and d["itemKey"]==t["itemKey"],d
+                            await reg("resolveRegistrationDelete",option="voice",itemKey=d["token"],row=t["row"],name="stale",filter=t["sha256"],value=True,expect="selection_mismatch")
+                            q=await reg("resolveRegistrationDelete",option="voice",itemKey=d["token"],row=t["row"],name=t["itemKey"],filter=t["sha256"],value=True)
+                            assert q["confirmed"]
+                            await modal(False)
+                            assert not fixture_paths[0].exists() and manifest(voice_dir)=={k:v for k,v in before_delete.items() if k!=fixture_paths[0].name}
+                            cat=await reg("registrationCatalog",option="voice",search=labels[0],limit=10)
+                            assert cat["matched"]==0,cat
+                            passed("native_voice_registration_delete_confirm",sex=sex)
                         finally:
-                            # Remove only the exact newly generated empty-list fixture bytes.
-                            # Do not touch any preexisting or uncertain file.
-                            for relative in set(manifest(voice_dir))-set(files_before):
-                                candidate=voice_dir/relative
-                                if candidate.is_file() and candidate.read_bytes()==expected_data:
-                                    candidate.unlink()
-                            assert manifest(voice_dir)==files_before,"Voice fixture cleanup mismatch"
+                            try:
+                                # If an owned modal is still visible, cancel before file cleanup.
+                                d=await reg("registrationDeleteState",option="voice")
+                                if d["exact"] and d["noEnabled"]:
+                                    await reg("resolveRegistrationDelete",option="voice",itemKey=d["token"],value=False)
+                                    for _ in range(80):
+                                        if not (await reg("registrationDeleteState",option="voice"))["visible"]:break
+                                        await asyncio.sleep(.1)
+                            finally:
+                                # Remove only exact newly generated fixture bytes.
+                                # Do not touch any preexisting or uncertain file.
+                                for relative in set(manifest(voice_dir))-set(files_before):
+                                    candidate=voice_dir/relative
+                                    if candidate.is_file() and candidate.read_bytes() in owned_bytes:
+                                        candidate.unlink()
+                                assert manifest(voice_dir)==files_before,"Voice fixture cleanup mismatch"
                         await close("voice")
                         if not original_expanded:await change("expansion",False)
                         q=await open_root("pose")

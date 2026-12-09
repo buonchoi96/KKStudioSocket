@@ -22,7 +22,7 @@ namespace KKStudioSocket.UI
         {
 #if KK
             return new { id = Id, available = global::Studio.Studio.Instance != null,
-                actions = new[] { "roots", "openStatus", "state", "setSection", "setChoice", "registrationRoots", "openRegistrationRoot", "openPoseRegistration", "voiceState", "changeVoice", "registrationState", "setRegistrationName", "closeRegistration", "registrationCatalog", "selectRegistration", "saveVoiceRegistration" } };
+                actions = new[] { "roots", "openStatus", "state", "setSection", "setChoice", "registrationRoots", "openRegistrationRoot", "openPoseRegistration", "voiceState", "changeVoice", "registrationState", "setRegistrationName", "closeRegistration", "registrationCatalog", "selectRegistration", "saveVoiceRegistration", "voiceMetadata", "registrationSelected", "loadVoiceRegistration", "importVoiceRegistration", "beginRegistrationDelete", "registrationDeleteState", "resolveRegistrationDelete" } };
 #else
             return new { id = Id, available = false, code = "unsupported_game" };
 #endif
@@ -31,6 +31,13 @@ namespace KKStudioSocket.UI
         public object Execute(UiCommand cmd)
         {
 #if KK
+            if(cmd.action=="registrationDeleteState")return RegistrationDeleteState(cmd);
+            if(cmd.action=="resolveRegistrationDelete")return ResolveRegistrationDelete(cmd);
+            if(pendingRegistrationDelete!=null)
+            {
+                RegistrationDeleteState(cmd);
+                Require(pendingRegistrationDelete==null,"busy","Resolve pending native registration confirmation first");
+            }
             var ctrl = Controller(cmd);
             switch (cmd.action)
             {
@@ -50,6 +57,11 @@ namespace KKStudioSocket.UI
                 case "registrationCatalog": return RegistrationCatalog(ctrl, cmd);
                 case "selectRegistration": GuardMutation(); return SelectRegistration(ctrl, cmd);
                 case "saveVoiceRegistration": GuardMutation(); return SaveVoiceRegistration(ctrl, cmd);
+                case "voiceMetadata": return VoiceMetadata(ctrl,cmd);
+                case "registrationSelected": return RegistrationSelected(ctrl,cmd);
+                case "loadVoiceRegistration": GuardMutation(); return ApplyVoiceRegistration(ctrl,cmd,false);
+                case "importVoiceRegistration": GuardMutation(); return ApplyVoiceRegistration(ctrl,cmd,true);
+                case "beginRegistrationDelete": GuardMutation(); return BeginRegistrationDelete(ctrl,cmd);
                 default: throw new UiCommandException("unknown_action", "Use ui discover");
             }
 #else
