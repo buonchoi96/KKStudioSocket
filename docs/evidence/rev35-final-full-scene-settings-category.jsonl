@@ -1,0 +1,17 @@
+{"test": "native_scene_settings_category_open", "status": "PASS", "state": {"expanded": true, "active": true, "headerActive": true, "headerSprite": "sp_sn_09_00_03", "selected": 1, "effectsIndex": 1, "menuVisible": true, "effectsVisible": true, "layoutHeight": 100.0, "controls": [{"name": "MapMasking", "active": true, "interactable": true}, {"name": "NearClipPlane", "active": true, "interactable": true}, {"name": "FarClipPlane", "active": true, "interactable": true}, {"name": "ShadowDistance", "active": true, "interactable": true}]}}
+{"test": "native_scene_settings_category_expand_collapse", "status": "PASS"}
+{"test": "native_scene_settings_slider", "status": "PASS", "name": "FarClipPlane", "value": 45000.7}
+{"test": "native_scene_settings_input_over_slider", "status": "PASS", "name": "FarClipPlane", "value": 187500.0}
+{"test": "native_scene_settings_slider_after_overflow", "status": "PASS", "name": "FarClipPlane"}
+{"test": "native_scene_settings_reset_button", "status": "PASS", "name": "FarClipPlane"}
+{"test": "native_scene_settings_slider", "status": "PASS", "name": "NearClipPlane", "value": 2.008}
+{"test": "native_scene_settings_input_over_slider", "status": "PASS", "name": "NearClipPlane", "value": 12.5}
+{"test": "native_scene_settings_slider_after_overflow", "status": "PASS", "name": "NearClipPlane"}
+{"test": "native_scene_settings_reset_button", "status": "PASS", "name": "NearClipPlane"}
+{"test": "native_scene_settings_slider", "status": "PASS", "name": "ShadowDistance", "value": 300.7}
+{"test": "native_scene_settings_input_over_slider", "status": "PASS", "name": "ShadowDistance", "value": 1250.0}
+{"test": "native_scene_settings_slider_after_overflow", "status": "PASS", "name": "ShadowDistance"}
+{"test": "native_scene_settings_reset_button", "status": "PASS", "name": "ShadowDistance"}
+{"test": "native_scene_settings_toggle", "status": "PASS"}
+{"test": "native_scene_settings_category_close", "status": "PASS"}
+{"test": "native_scene_settings_category_cleanup", "status": "PASS"}

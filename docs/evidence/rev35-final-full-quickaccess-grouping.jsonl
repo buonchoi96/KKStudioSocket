@@ -1,0 +1,7 @@
+{"test": "mod_grouping_exact_identity_and_stale_guard", "status": "PASS", "catalogCount": 7}
+{"test": "native_mod_group_add", "status": "PASS", "category": "favorite", "catalogCount": 7}
+{"test": "native_mod_group_remove", "status": "PASS", "category": "favorite", "catalogCount": 7}
+{"test": "native_mod_group_add", "status": "PASS", "category": "hidden", "catalogCount": 7}
+{"test": "native_mod_group_remove", "status": "PASS", "category": "hidden", "catalogCount": 7}
+{"test": "mod_grouping_exact_restore", "status": "PASS", "catalogCount": 7}
+{"test": "mod_grouping_fixture_cleanup", "status": "PASS"}

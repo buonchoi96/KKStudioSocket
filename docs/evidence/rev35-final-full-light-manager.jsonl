@@ -1,0 +1,4 @@
+{"test": "light_manager_native_spot_panel", "status": "PASS", "state": {"objectId": 9, "kind": "Spot", "selected": true, "panelVisible": true, "targetText": "None", "speedText": "1", "tracking": false, "targetAlive": false}}
+{"test": "light_manager_native_guard", "status": "PASS"}
+{"test": "light_manager_empty_apply", "status": "PASS"}
+{"test": "light_manager_fixture_cleanup", "status": "PASS"}

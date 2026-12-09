@@ -1,0 +1,14 @@
+{"test": "native_config_audio_inventory", "status": "OBSERVED", "rows": [{"row": 0, "id": "master", "modelEnabled": true, "modelVolume": 100, "effectiveGain": 1.0, "toggle": true, "slider": 100.0, "min": 0.0, "max": 100.0, "toggleVisible": true, "sliderVisible": true, "toggleEnabled": true, "sliderEnabled": true, "sliderInteractable": true, "eventSubscribers": 1}, {"row": 1, "id": "bgm", "modelEnabled": true, "modelVolume": 40, "effectiveGain": 0.399999976, "toggle": true, "slider": 40.0, "min": 0.0, "max": 100.0, "toggleVisible": true, "sliderVisible": true, "toggleEnabled": true, "sliderEnabled": true, "sliderInteractable": true, "eventSubscribers": 1}, {"row": 2, "id": "gameSE", "modelEnabled": true, "modelVolume": 70, "effectiveGain": 0.7, "toggle": true, "slider": 70.0, "min": 0.0, "max": 100.0, "toggleVisible": true, "sliderVisible": true, "toggleEnabled": true, "sliderEnabled": true, "sliderInteractable": true, "eventSubscribers": 1}, {"row": 3, "id": "systemSE", "modelEnabled": true, "modelVolume": 50, "effectiveGain": 0.5, "toggle": true, "slider": 50.0, "min": 0.0, "max": 100.0, "toggleVisible": true, "sliderVisible": true, "toggleEnabled": true, "sliderEnabled": true, "sliderInteractable": true, "eventSubscribers": 1}, {"row": 4, "id": "env", "modelEnabled": true, "modelVolume": 80, "effectiveGain": 0.799999952, "toggle": true, "slider": 80.0, "min": 0.0, "max": 100.0, "toggleVisible": true, "sliderVisible": true, "toggleEnabled": true, "sliderEnabled": true, "sliderInteractable": true, "eventSubscribers": 1}, {"row": 5, "id": "voice", "modelEnabled": true, "modelVolume": 100, "effectiveGain": 1.0, "toggle": true, "slider": 100.0, "min": 0.0, "max": 100.0, "toggleVisible": true, "sliderVisible": true, "toggleEnabled": true, "sliderEnabled": true, "sliderInteractable": true, "eventSubscribers": 1}]}
+{"test": "native_config_audio_toggle", "status": "PASS", "channel": "master"}
+{"test": "native_config_audio_volume", "status": "PASS", "channel": "master"}
+{"test": "native_config_audio_toggle", "status": "PASS", "channel": "bgm"}
+{"test": "native_config_audio_volume", "status": "PASS", "channel": "bgm"}
+{"test": "native_config_audio_toggle", "status": "PASS", "channel": "gameSE"}
+{"test": "native_config_audio_volume", "status": "PASS", "channel": "gameSE"}
+{"test": "native_config_audio_toggle", "status": "PASS", "channel": "systemSE"}
+{"test": "native_config_audio_volume", "status": "PASS", "channel": "systemSE"}
+{"test": "native_config_audio_toggle", "status": "PASS", "channel": "env"}
+{"test": "native_config_audio_volume", "status": "PASS", "channel": "env"}
+{"test": "native_config_audio_toggle", "status": "PASS", "channel": "voice"}
+{"test": "native_config_audio_volume", "status": "PASS", "channel": "voice"}
+{"test": "native_config_audio_restoration", "status": "PASS"}

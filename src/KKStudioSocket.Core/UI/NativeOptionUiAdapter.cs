@@ -11,7 +11,7 @@ using KKStudioSocket.Models.Requests;
 
 namespace KKStudioSocket.UI
 {
-    internal sealed class NativeOptionUiAdapter : IUiAdapter
+    internal sealed partial class NativeOptionUiAdapter : IUiAdapter
     {
         public string Id {get{return "nativeOption";}}
 #if KK
@@ -32,7 +32,7 @@ namespace KKStudioSocket.UI
         }
         private static bool Enabled(Selectable b){return b!=null&&b.gameObject.activeInHierarchy&&b.IsInteractable();}
         private static bool Loaded(string name){return SceneManager.GetSceneByName(name).isLoaded;}
-        private static bool Busy(){return Loaded("StudioCheck")||Loaded("StudioExit")||Loaded("StudioNotification")||Loaded("StudioSceneLoad")||StudioSaveLoadApi.LoadInProgress||StudioSaveLoadApi.ImportInProgress||global::Studio.Studio.Instance.colorPalette.visible;}
+        private static bool ModalBusy(){return Loaded("StudioCheck")||Loaded("StudioExit")||Loaded("StudioNotification")||Loaded("StudioSceneLoad")||StudioSaveLoadApi.LoadInProgress||StudioSaveLoadApi.ImportInProgress;}
         private static void Demand(bool ok){if(!ok)throw new UiCommandException("control_disabled","Native Option control not interactable");}
         private static bool Near(float a,float b){return Math.Abs(a-b)<.001f;}
         private sealed class Scalar
@@ -172,7 +172,7 @@ namespace KKStudioSocket.UI
         public object Describe()
         {
 #if KK
-            return new{id=Id,available=global::Studio.Studio.Instance!=null,actions=new[]{"scalars","choices","guideScale","setSlider","setInput","setChoice"}};
+            return new{id=Id,available=global::Studio.Studio.Instance!=null,actions=new[]{"scalars","choices","guideScale","setSlider","setInput","setChoice","sections","setSection","routeWidth","setRouteSlider","setRouteInput","nestedChoices","setNestedChoice","fkLine","setFKLine","fkColors","fkItemCatalog","fkItemGuides","fkPalette","openFKColor","setFKColor","closeFKColor"}};
 #else
             return new{id=Id,available=false,code="unsupported_game"};
 #endif
@@ -184,7 +184,22 @@ namespace KKStudioSocket.UI
             if(cmd.action=="scalars")return Scalars.Select(s=>ScalarState(c,s)).ToArray();
             if(cmd.action=="choices")return Choices.Select(g=>ChoiceState(c,g)).ToArray();
             if(cmd.action=="guideScale")return GuideScale(cmd);
-            Demand(!Busy());
+            if(cmd.action=="sections")return Sections.Select(id=>SectionState(c,id)).ToArray();
+            if(cmd.action=="routeWidth")return RouteWidthState(c);
+            if(cmd.action=="nestedChoices")return new[]{"routeLimit","startupLoad"}.Select(id=>NestedChoice(c,id)).ToArray();
+            if(cmd.action=="fkLine")return FKLine(c);
+            if(cmd.action=="fkColors")return Enumerable.Range(0,FKColors.Length).Select(i=>ColorState(c,i)).ToArray();
+            if(cmd.action=="fkPalette")return FKPalette(c);
+            if(cmd.action=="fkItemCatalog")return FKItemCatalog(cmd);
+            if(cmd.action=="fkItemGuides")return FKItemGuides(cmd);
+            Demand(!ModalBusy());
+            if(cmd.action=="openFKColor")return OpenFK(c,cmd);
+            if(cmd.action=="setFKColor"||cmd.action=="closeFKColor")return UpdateFK(c,cmd);
+            Demand(!Palette().visible);
+            if(cmd.action=="setSection")return SetSection(c,cmd);
+            if(cmd.action=="setRouteSlider"||cmd.action=="setRouteInput")return SetWidth(c,cmd);
+            if(cmd.action=="setNestedChoice")return SetNestedChoice(c,cmd);
+            if(cmd.action=="setFKLine")return SetFKLine(c,cmd);
             if(cmd.action=="setSlider"||cmd.action=="setInput")return SetScalar(c,cmd);
             if(cmd.action=="setChoice")return SetChoice(c,cmd);
             throw new UiCommandException("unknown_action","Unknown native Option action");
