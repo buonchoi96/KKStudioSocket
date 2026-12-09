@@ -382,3 +382,5 @@ Authoritative revision 27 final continuous regression: rev27-final-full, 54 scri
 - Registration focused test includes native VoicePlayNode select, selected row delete, earlier-row guard and DeleteAll under exact whole-list confirmation, with metadata-only fixture restoration.
 
 - Registration E2E also creates a unique owned pose subdirectory and header-only DAT metadata fixture for PoseTools navigation, selection and native delete cancel/confirm. Never load the header-only fixture or enter existing user folders. Restore root, remove only exact fixture bytes and empty owned directory, verify full original pose manifest.
+
+- Native pose PNG save E2E uses actual stock fixture callback, no arbitrary pose or screenshot artifact retained; checks exact native model/PNG/KKEx payload, stale model key, exact saved row SHA256, native cancel/confirm deletion and full manifest.

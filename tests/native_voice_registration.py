@@ -414,6 +414,7 @@ async def main():
                         pose_dir.mkdir(exist_ok=False)
                         pose_name="SocketPose_"+fixture_id[-12:]+"_"+sex
                         pose_file=pose_dir/"owned_metadata.dat"
+                        saved_pose_path=None; saved_pose_hash=None
                         pose_bytes=serialized_string("\u3010pose\u3011")+struct.pack("<ii",101,0 if sex=="male" else 1)+serialized_string(pose_name)
                         with pose_file.open("xb") as out:out.write(pose_bytes)
                         q=await open_root("pose")
@@ -475,6 +476,41 @@ async def main():
                             await pose_modal(False)
                             assert not pose_file.exists() and (await folders())["fileCount"]==0
                             passed("native_pose_delete_confirm",sex=sex)
+                            # Actual native Save through the installed PoseTools PNG writer.
+                            # Verify stable native model, PNG header and selected exact file identity.
+                            model=await reg("poseModel")
+                            assert len(model["anime"])==3 and len(model["ik"])==6 and len(model["fk"])==8 and len(model["expression"])==4
+                            label=pose_name+"_Native"
+                            q=await registration("pose")
+                            q=await reg("setRegistrationName",option="pose",row=q["nameRow"],search=q["name"],name=label)
+                            d=await folders();b=button(q,"save")
+                            args=dict(row=b["row"],number=q["rowCount"],name=label,filter=d["folderKey"],itemKey=model["modelKey"],value=True)
+                            await reg("savePoseRegistration",**dict(args,itemKey="stale"),expect="target_changed")
+                            assert not any(pose_dir.iterdir())
+                            saved=await reg("savePoseRegistration",**args)
+                            files=list(pose_dir.iterdir());assert len(files)==1 and files[0].is_file()
+                            saved_pose_path=files[0];saved_pose_hash=digest(saved_pose_path)
+                            assert saved["format"]=="png" and saved["sha256"]==saved_pose_hash and saved["bytes"]==saved_pose_path.stat().st_size and saved["extensionBytes"]>0,saved
+                            assert saved["modelKey"]==model["modelKey"] and (await reg("poseModel"))["modelKey"]==model["modelKey"]
+                            assert saved_pose_path.name.startswith(label+"_") and saved_pose_path.suffix==".png"
+                            with saved_pose_path.open("rb") as f:assert f.read(8)==bytes((137,80,78,71,13,10,26,10))
+                            assert (await folders())["folderKey"]==d["folderKey"]
+                            passed("native_pose_save_png",sex=sex,bytes=saved["bytes"],extensionBytes=saved["extensionBytes"])
+                            cat=await reg("registrationCatalog",option="pose",search=label,limit=5)
+                            assert cat["total"]==1 and cat["matched"]==1
+                            item=cat["items"][0];assert item["bound"] and item["enabled"] and item["itemKey"]==saved["itemKey"]
+                            await reg("selectRegistration",option="pose",row=item["row"],name=label,itemKey=item["itemKey"],number=cat["selected"])
+                            assert (await reg("registrationSelected",option="pose"))["sha256"]==saved_pose_hash
+                            passed("native_pose_png_select",sex=sex)
+                            t,d=await begin_pose_delete()
+                            await reg("resolveRegistrationDelete",option="pose",itemKey=d["token"],value=False)
+                            await pose_modal(False)
+                            assert digest(saved_pose_path)==saved_pose_hash
+                            t,d=await begin_pose_delete()
+                            await reg("resolveRegistrationDelete",option="pose",itemKey=d["token"],row=t["row"],name=t["itemKey"],filter=t["sha256"],value=True)
+                            await pose_modal(False)
+                            assert not saved_pose_path.exists() and (await folders())["fileCount"]==0
+                            passed("native_pose_png_delete",sex=sex)
                         finally:
                             try:
                                 d=await reg("registrationDeleteState",option="pose")
@@ -489,6 +525,7 @@ async def main():
                                     q=await navigate(q,q["items"][0]);assert q["atRoot"],"Root restore failed"
                             finally:
                                 if pose_file.exists() and pose_file.read_bytes()==pose_bytes:pose_file.unlink()
+                                if saved_pose_path is not None and saved_pose_path.is_file() and digest(saved_pose_path)==saved_pose_hash:saved_pose_path.unlink()
                                 if pose_dir.exists() and not any(pose_dir.iterdir()):pose_dir.rmdir()
                         assert not pose_dir.exists()
                         passed("native_pose_folder_parent",sex=sex)

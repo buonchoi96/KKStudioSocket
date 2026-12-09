@@ -22,7 +22,7 @@ namespace KKStudioSocket.UI
         {
 #if KK
             return new { id = Id, available = global::Studio.Studio.Instance != null,
-                actions = new[] { "roots", "openStatus", "state", "setSection", "setChoice", "registrationRoots", "openRegistrationRoot", "openPoseRegistration", "voiceState", "changeVoice", "registrationState", "setRegistrationName", "closeRegistration", "registrationCatalog", "selectRegistration", "saveVoiceRegistration", "voiceMetadata", "registrationSelected", "loadVoiceRegistration", "importVoiceRegistration", "beginRegistrationDelete", "registrationDeleteState", "resolveRegistrationDelete", "voiceRows", "changeVoiceRow", "poseFolders", "navigatePoseFolder" } };
+                actions = new[] { "roots", "openStatus", "state", "setSection", "setChoice", "registrationRoots", "openRegistrationRoot", "openPoseRegistration", "voiceState", "changeVoice", "registrationState", "setRegistrationName", "closeRegistration", "registrationCatalog", "selectRegistration", "saveVoiceRegistration", "voiceMetadata", "registrationSelected", "loadVoiceRegistration", "importVoiceRegistration", "beginRegistrationDelete", "registrationDeleteState", "resolveRegistrationDelete", "voiceRows", "changeVoiceRow", "poseFolders", "navigatePoseFolder", "poseModel", "savePoseRegistration" } };
 #else
             return new { id = Id, available = false, code = "unsupported_game" };
 #endif
@@ -62,6 +62,8 @@ namespace KKStudioSocket.UI
                 case "changeVoiceRow": GuardMutation(); return ChangeVoiceRow(ctrl,cmd);
                 case "poseFolders": return PoseFolders(ctrl,cmd);
                 case "navigatePoseFolder": GuardMutation(); return NavigatePoseFolder(ctrl,cmd);
+                case "poseModel": return PoseModelState(ctrl);
+                case "savePoseRegistration": GuardMutation(); return SavePoseRegistration(ctrl,cmd);
                 case "registrationSelected": return RegistrationSelected(ctrl,cmd);
                 case "loadVoiceRegistration": GuardMutation(); return ApplyVoiceRegistration(ctrl,cmd,false);
                 case "importVoiceRegistration": GuardMutation(); return ApplyVoiceRegistration(ctrl,cmd,true);
