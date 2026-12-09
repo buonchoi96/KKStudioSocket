@@ -1,0 +1,4 @@
+{"test": "native_material_clone_persistence", "status": "PASS", "name": "m_koi_stu_kihon01_02.MECopy1"}
+{"test": "native_material_rename_persistence", "status": "PASS", "name": "KKSocketPersistRename"}
+{"test": "native_material_clone_removal_and_rename_reset_persistence", "status": "PASS"}
+{"test": "identity_persistence_fixture_cleanup", "status": "PASS"}

@@ -1,0 +1,187 @@
+"""Native scene serializer and native browser; only runner-owned stock cube files."""
+import asyncio,hashlib,json,os,pathlib,re,stat,sys,time
+import websockets
+
+def digest(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest().upper()
+def ordinary(p):
+    return p.is_dir() and not (p.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT)
+
+async def main():
+    folder=pathlib.Path(sys.argv[1])
+    assert folder.is_absolute() and re.fullmatch(r"KKStudioSocket_Fixture_[0-9a-f]{32}",folder.name)
+    assert folder.parent.name.lower()=="scene" and ordinary(folder) and ordinary(folder.parent) and not list(folder.iterdir())
+    stage_baseline={p.name for p in folder.parent.parent.glob("KKStudioSocket_Stage_*")}
+    owned={}
+    async with websockets.connect("ws://127.0.0.1:8765/ws",open_timeout=3) as ws:
+        async def raw(expect=None,**p):
+            await ws.send(json.dumps(p))
+            r=json.loads(await asyncio.wait_for(ws.recv(),30))
+            if expect:
+                assert r["type"]=="error" and r["code"]==expect,r
+                return
+            assert r["type"]=="success",r
+            return r.get("data",r)
+        async def ui(a,action,**p):return await raw(type="ui",adapter=a,action=action,**p)
+        async def native(action,**p):return await ui("nativeScene",action,**p)
+        async def nav(action,**p):return await ui("studioSceneNavigation",action,**p)
+        async def menu(**p):return await ui("nativeWorkspace","setTab",**p)
+        async def tree():return await raw(type="tree")
+        async def until(fn,check,timeout=25):
+            end=time.monotonic()+timeout
+            while True:
+                s=await fn()
+                if check(s):return s
+                assert time.monotonic()<end,s
+                await asyncio.sleep(.15)
+        def passed(test,**p):print(json.dumps(dict(test=test,status="PASS",**p)),flush=True)
+        original=await ui("nativeWorkspace","menu")
+        assert await tree()==[]
+        try:
+            await menu(option="none")
+            await native("openBrowser",expect="window_closed")
+            folders=await native("folders",limit=200)
+            target=next(x for x in folders["items"] if x["name"]==folder.name)
+            await menu(option="system")
+            await native("saveNew",itemKey=target["itemKey"],objectIds=[],expect="confirmation_required")
+            await native("saveNew",itemKey="invalid",objectIds=[],value=True,expect="folder_not_found")
+            r=await raw(type="add",command="item",group=0,category=0,itemId=1);oid=r["objectId"]
+            await menu(option="system")
+            await native("saveNew",itemKey=target["itemKey"],objectIds=[],value=True,expect="selection_mismatch")
+            await native("saveNew",itemKey=target["itemKey"],objectIds=[oid,oid],value=True,expect="selection_mismatch")
+            assert not list(folder.iterdir())
+            passed("native_scene_save_guards")
+            async def save(pos):
+                await raw(type="update",command="transform",id=oid,pos=pos)
+                await asyncio.sleep(.2)
+                s=await native("saveNew",itemKey=target["itemKey"],objectIds=[oid],value=True)
+                assert s["objectCount"]==1 and s["folderKey"]==target["itemKey"]
+                assert re.fullmatch(r"KKStudioSocket_[0-9a-f]{32}\.png",s["name"]),s
+                p=folder/s["name"]
+                assert p.is_file() and not(p.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT)
+                assert p.stat().st_size==s["bytes"] and digest(p)==s["sha256"] and p.read_bytes()[:8]==b"\x89PNG\r\n\x1a\n",s
+                owned[p]=s["sha256"]
+                return s,p
+            first,p1=await save([1,2,3])
+            second,p2=await save([4,5,6])
+            assert p1!=p2 and digest(p1)==first["sha256"] and digest(p2)==second["sha256"] and first["sha256"]!=second["sha256"]
+            assert len(list(folder.iterdir()))==2
+            passed("native_scene_save_new_roundtrip_files",sizes=[first["bytes"],second["bytes"]])
+            # Duplicate only the verified fixture bytes to exercise native page boundary.
+            for i in range(11):
+                p=folder/("native-page-%02d.png"%i)
+                with p.open("xb") as f:f.write(p1.read_bytes())
+                owned[p]=first["sha256"]
+                assert digest(p)==owned[p]
+            await native("openBrowser")
+            await until(lambda:native("state"),lambda s:s["browserVisible"])
+            # BrowserFolders only sets up the disposable directory. The native adapter
+            # itself has no dependency on its API or GeBo.
+            f=await nav("folders",limit=200)
+            if not f["atRoot"]:
+                await nav("setFolder",name=f["currentKey"],itemKey="root")
+                f=await nav("folders",limit=200)
+            dest=next(x for x in f["items"] if x["name"]==folder.name)
+            await nav("setFolder",name=f["currentKey"],itemKey=dest["itemKey"])
+            s=await until(lambda:native("state"),lambda s:s["total"]==13 and s["pages"]==2)
+            passed("native_scene_browser_open",total=s["total"],pages=s["pages"])
+            await native("saveNew",itemKey=target["itemKey"],objectIds=[oid],value=True,expect="control_disabled")
+            await native("setPage",row=s["page"],destination=12,number=0,expect="selection_mismatch")
+            await native("setPage",row=s["page"],destination=13,number=2,expect="invalid_value")
+            seen={}
+            for page in (0,1):
+                s=await native("state")
+                await native("setPage",row=s["page"],destination=13,number=page)
+                items=(await native("pageItems"))["items"]
+                actual=[x for x in items if x.get("itemKey")]
+                assert len(actual)==(12 if page==0 else 1),actual
+                assert all(x["available"] and x["width"]>0 and x["height"]>0 for x in actual),actual
+                assert all(x["row"]//12==page for x in actual)
+                seen.update({x["name"]:x for x in actual})
+                x=actual[0]
+                await native("selectThumbnail",row=x["row"],itemKey="stale",expect="selection_mismatch")
+                await native("selectThumbnail",row=(12 if page==0 else 0),itemKey=x["itemKey"],expect="target_not_found")
+                p=await native("selectThumbnail",row=x["row"],itemKey=x["itemKey"])
+                assert p["visible"] and p["exact"] and p["itemKey"]==x["itemKey"] and p["width"]==x["width"] and p["height"]==x["height"]
+                assert p["loadEnabled"] and p["importEnabled"] and p["deleteEnabled"] and p["cancelEnabled"],p
+                await native("closeBrowser",expect="preview_open")
+                await native("cancelThumbnail",row=x["row"],itemKey="stale",expect="selection_mismatch")
+                assert not(await native("cancelThumbnail",row=x["row"],itemKey=x["itemKey"]))["visible"]
+            assert len(seen)==13 and seen[first["name"]]["itemKey"]==first["itemKey"] and seen[second["name"]]["itemKey"]==second["itemKey"]
+            passed("native_scene_page_boundary",pages=2,files=13)
+            passed("native_scene_preview_and_cancel",pages=2)
+            # Use native adapter load/import, without GeBo execution.
+            async def select_file(saved):
+                s=await native("state")
+                if not s["browserVisible"]:
+                    await menu(option="system")
+                    await native("openBrowser")
+                    s=await until(lambda:native("state"),lambda s:s["browserVisible"])
+                assert s["total"]==13,s
+                row=seen[saved["name"]]
+                await native("setPage",row=s["page"],destination=13,number=row["row"]//12)
+                await native("selectThumbnail",row=row["row"],itemKey=row["itemKey"])
+                return dict(row=row["row"],itemKey=row["itemKey"])
+            args=await select_file(first)
+            await native("executePreview",**args,option="load",objectIds=[oid],expect="confirmation_required")
+            await native("executePreview",**args,option="load",objectIds=[],value=True,expect="selection_mismatch")
+            await native("executePreview",row=args["row"],itemKey="stale",option="load",objectIds=[oid],value=True,expect="selection_mismatch")
+            # Same length and timestamp but different bytes must not pass the content guard.
+            stat0=p1.stat();original_bytes=p1.read_bytes()
+            try:
+                p1.write_bytes(original_bytes[:-1]+bytes([original_bytes[-1]^1]))
+                os.utime(p1,ns=(stat0.st_atime_ns,stat0.st_mtime_ns))
+                assert p1.stat().st_mtime_ns==stat0.st_mtime_ns and p1.stat().st_size==stat0.st_size
+                await native("executePreview",**args,option="load",objectIds=[oid],value=True,expect="target_changed")
+            finally:
+                p1.write_bytes(original_bytes)
+                os.utime(p1,ns=(stat0.st_atime_ns,stat0.st_mtime_ns))
+            assert digest(p1)==first["sha256"]
+            passed("native_scene_load_identity_guards")
+            r=await native("executePreview",**args,option="load",objectIds=[oid],value=True)
+            assert r["pending"] and r["operation"]=="load",r
+            result=await until(lambda:native("operation"),lambda s:not s["pending"])
+            assert result["result"]=="completed" and result["loadedObjects"]==1,result
+            nodes=await until(tree,lambda n:len(n)==1 and all(abs(a-b)<.01 for a,b in zip(n[0]["objectInfo"]["transform"]["pos"],[1,2,3])))
+            loaded_id=nodes[0]["objectInfo"]["id"]
+            passed("native_scene_saved_file_reload",objectCount=len(nodes))
+            args=await select_file(second)
+            r=await native("executePreview",**args,option="import",objectIds=[loaded_id],value=True)
+            assert r["pending"] and r["operation"]=="import",r
+            result=await until(lambda:native("operation"),lambda s:not s["pending"])
+            assert result["result"]=="completed" and result["loadedObjects"]==1,result
+            nodes=await until(tree,lambda n:len(n)==2)
+            def position(n):return n["objectInfo"]["transform"]["pos"]
+            assert any(n["objectInfo"]["id"]==loaded_id and all(abs(a-b)<.01 for a,b in zip(position(n),[1,2,3])) for n in nodes),nodes
+            imported=next(n for n in nodes if n["objectInfo"]["id"]!=loaded_id)
+            assert all(abs(a-b)<.01 for a,b in zip(position(imported),[4,5,6])),imported
+            passed("native_scene_preview_import",objectCount=2)
+            await menu(option="system")
+            await native("openBrowser")
+            await until(lambda:native("state"),lambda s:s["browserVisible"])
+            f=await nav("folders")
+            if not f["atRoot"]:await nav("setFolder",name=f["currentKey"],itemKey="root")
+            await native("closeBrowser")
+            await until(lambda:native("state"),lambda s:not s["browserVisible"] and not s["loaderSceneLoaded"])
+            passed("native_scene_browser_close")
+
+        finally:
+            s=await native("state")
+            if s["browserVisible"]:
+                if s["previewVisible"]:
+                    p=await native("preview")
+                    if p["exact"]:await native("cancelThumbnail",row=p["row"],itemKey=p["itemKey"])
+                f=await nav("folders")
+                if not f["atRoot"]:await nav("setFolder",name=f["currentKey"],itemKey="root")
+                await native("closeBrowser")
+                await until(lambda:native("state"),lambda s:not s["browserVisible"] and not s["loaderSceneLoaded"])
+            for n in await tree():await raw(type="delete",id=n["objectInfo"]["id"])
+            await menu(option=original["tab"])
+            assert await tree()==[]
+            for p,sha in owned.items():
+                assert p.parent==folder and p.is_file() and digest(p)==sha,p
+                assert not(p.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT)
+                p.unlink()
+            assert not list(folder.iterdir()),"Preserve unexpected fixture entries"
+            assert {p.name for p in folder.parent.parent.glob("KKStudioSocket_Stage_*")}==stage_baseline,"Unexpected staging artifact; preserve for inspection"
+if __name__=="__main__":asyncio.run(main())

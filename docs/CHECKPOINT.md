@@ -1,3 +1,20 @@
+# KKStudioSocket goal checkpoint - revision 29
+
+Overall INCOMPLETE. Entry checkpoint Rev28 0e24bf8; retain prior release reconciliation and all verified work. No third-party upgrades in this revision.
+
+NativeScene production adapter now provides guarded saveNew, native browser open/close, paging, thumbnails, preview/cancel, load/import, and file/object identity validation. Nine new runtime groups passed. Save serializes into a unique same-volume sibling staging directory outside the scene root and publishes without replacement; this avoids BrowserFolders save redirection. Native original Save button notification and native delete confirmation remain unimplemented. Coverage: 688 PASS (+9), 59 UNIMPLEMENTED, 11 IMPLEMENTED_UNVERIFIED, 209 UNMAPPED. Native 67 PASS plus one remaining aggregate row; static inventory is not a full functional denominator.
+
+Evidence: rev29-final-fixed completed 55/56 scripts / 595 PASS assertion groups; final GeBo resume test failed due to shared fixture directory and stale tracked filename. Split native and GeBo test fixture directories without changing production DLL or plugin history semantics. rev29-native-integration then passed all 6 scripts / 61 groups (smoke 2, GeBo config 17, nested folders 6, native init 5, native scene browser 9, GeBo navigation 22), including the previously failing path, with 130 user scene hashes unchanged, 22 exact preference/cache states restored, no remaining Studio/listener, zero matched BepInEx or Unity errors. Full uninterrupted rerun with isolated fixtures still pending; do not claim 56/56 uninterrupted. Historical redirection failure recovered exact generated test file into private backup and verified original scene manifest restored. See docs/rev29-source-evidence.md and evidence/rev29-native-integration-runner.out.
+
+Native follow-up audit: all 55 root ABI families / 244 static fields classified into 7 implementation areas, no static-only PASS claims. docs/native-ui-gap-audit.csv and docs/native-ui-followup-audit.md capture the backlog and exact delete/system callback mapping.
+
+Next: run full regression with isolated fixtures before expanding further; implement guarded native delete modal (exact browser/row/file SHA256 and fully qualified CheckScene callback identities; test disposable fixtures only), save notification/original button parity as appropriate, then System effects, Sound, Camera/Map and manipulate panels. Preserve all user scene files and exact configuration/cache states. Continue native-first goal order.
+
+---
+
+## Historical checkpoint (Rev28)
+
+
 # KKStudioSocket goal checkpoint - revision 28
 
 Overall INCOMPLETE. Operator reordered goal: native UI first, then installed-plugin upgrades, missing popular plugin installation, and installed-plugin UI adapters. Entry checkpoint Rev27 de16ffc, clean origin/main. No third-party upgrades this turn; prior release reconciliation remains 149/202 exact release assembly hashes, 8 sampled variants, 40 unresolved, 3 runtime-partial patches, 1 static-only patch, 1 local project.
@@ -650,7 +667,7 @@ Continue Phase 1. After the public API rate window resets, group release lookup 
 
 ## Historical revision 2 and revision 1 checkpoints
 
-# KKStudioSocket goal checkpoint — revision 2
+# KKStudioSocket goal checkpoint â€” revision 2
 
 ## Current verified state
 

@@ -15,6 +15,7 @@ param(
     [switch]$FocusPostMaterial,
     [switch]$FocusConfig,
     [switch]$FocusNative,
+    [switch]$FocusNativeIntegration,
     [ValidateRange(90,300)][int]$TestTimeoutSeconds=90,
     [ValidateRange(30,360)][int]$StartupTimeoutSeconds=180
 )
@@ -169,14 +170,24 @@ $navFixtureDir=Join-Path (Join-Path $game 'UserData\studio\scene') ('KKStudioSoc
 if(Test-Path -LiteralPath $navFixtureDir){throw 'Navigation fixture directory exists'}
 New-Item -ItemType Directory -Path $navFixtureDir|Out-Null
 $previousNavFixtureDir=$env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR
+$nativeFixtureDir=$null
 $p=$null
 try{
     $env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$navFixtureDir
+    $nativeFixtureDir=Join-Path (Join-Path $game 'UserData\studio\scene') ('KKStudioSocket_Fixture_'+[Guid]::NewGuid().ToString('N'))
+    if(Test-Path -LiteralPath $nativeFixtureDir){throw 'Native fixture directory exists'}
+    New-Item -ItemType Directory -Path $nativeFixtureDir|Out-Null
     $env:KKSTUDIOSOCKET_FIXTURE_DIR=$fixtureDir
     try{if($ShowStartupDialog){$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -ArgumentList '-show-screen-selector' -WorkingDirectory $game -PassThru}else{$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -WorkingDirectory $game -PassThru}}finally{$env:KKSTUDIOSOCKET_FIXTURE_DIR=$previousFixtureDir;$env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$previousNavFixtureDir}
     $p.Id|Set-Content bin\agent-studio.pid
     Run-Test 'smoke' @('tests\smoke.py') $p
-    if($FocusNative){Run-Test 'native-scene-init' @('tests\native_scene_init.py')}else{
+    if($FocusNativeIntegration){
+        Run-Test 'gebo-config' @('tests\gebo_scene_config.py')
+        Run-Test 'browser-folders-nested' @('tests\browser_folders_nested.py',$navFixtureDir)
+        Run-Test 'native-scene-init' @('tests\native_scene_init.py')
+        Run-Test 'native-scene-browser' @('tests\native_scene_browser.py',$nativeFixtureDir)
+        Run-Test 'gebo-camera-navigation' @('tests\gebo_camera_navigation.py')
+    }elseif($FocusNative){Run-Test 'native-scene-init' @('tests\native_scene_init.py');Run-Test 'native-scene-browser' @('tests\native_scene_browser.py',$nativeFixtureDir)}else{
     if((-not $FocusGeBo -or $FocusSceneSettings) -and -not $FocusAddonLite -and -not $FocusTimeline -and -not $FocusRenderer -and -not $FocusLifetime -and -not $FocusProjectorCatalog -and -not $FocusNodes -and -not $FocusQuickAccess -and -not $FocusPostMaterial -and -not $FocusConfig){Run-Test 'scene-settings-category' @('tests\scene_settings_category.py')}
     if($FocusAddonLite){Run-Test 'studio-addon-multi' @('tests\studio_addon_lite_multi.py')}
     if($FocusNodes){Run-Test 'nodes-lookat' @('tests\nodes_constraints_lookat.py');Run-Test 'nodes-lifecycle' @('tests\nodes_constraints_lifecycle.py');Run-Test 'nodes-channel' @('tests\nodes_constraints_channel_advanced.py')}
@@ -195,6 +206,7 @@ try{
     if(-not $FocusPostMaterial){
     Run-Test 'native-workspace' @('tests\native_workspace_ui.py')
     Run-Test 'native-scene-init' @('tests\native_scene_init.py')
+    Run-Test 'native-scene-browser' @('tests\native_scene_browser.py',$nativeFixtureDir)
     Run-Test 'native-hierarchy' @('tests\native_workspace_hierarchy.py')
     Run-Test 'native-lighting' @('tests\native_lighting_ui.py')
     Run-Test 'custom-masking' @('tests\studio_custom_masking_ui.py')
@@ -292,6 +304,13 @@ try{
         [pscustomobject]@{Path=$row.Path;OriginallyPresent=$row.Present;OriginalSHA256=$row.SHA256;Restored=$true}
     })
     $restored|Export-Csv (Join-Path $evidence "$EvidencePrefix-cache-restoration.csv") -NoTypeInformation -Encoding UTF8
+    # Native test removes only its own verified files. Never delete an unexpected artifact.
+    if($nativeFixtureDir -and (Test-Path -LiteralPath $nativeFixtureDir)){
+        $nativeDir=Get-Item -LiteralPath $nativeFixtureDir
+        if($nativeDir.Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'Native fixture directory became a reparse point'}
+        if(@(Get-ChildItem -LiteralPath $nativeFixtureDir -Force).Count){throw 'Native fixture directory not empty; preserving for inspection'}
+        Remove-Item -LiteralPath $nativeFixtureDir
+    }
     # Remove only the runner-owned generated fixture PNGs, never arbitrary user files.
     if(Test-Path -LiteralPath $navFixtureDir){
         $dir=Get-Item -LiteralPath $navFixtureDir

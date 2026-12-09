@@ -1,0 +1,10 @@
+# Native UI follow-up source audit
+
+## Delete confirmation (unimplemented)
+Cecil inspection of the installed Studio.SceneLoadScene confirms OnClickDelete assigns Studio.CheckScene.sprite and static UnityAction callbacks OnSelectDeleteYes/No, then reserves the additive StudioCheck scene. Yes unloads that modal, reads listPath[select] at execution time, calls File.Delete, hides canvasWork and refreshes InitInfo/SetPage. No only unloads the modal. Reuse fully qualified Studio.CheckScene identity, validate both callback targets and method names, bind a per-modal token to the browser instance and the captured row, ordinary path, scene key and SHA256; reject stale selection/content. Verify cancel and confirm on separate disposable files only; no user scene deletion during E2E. A native callback check is not an atomic filesystem identity guarantee against concurrent external edits.
+
+## System effects (unimplemented)
+SystemButtonCtrl has commonInfo/select and OnClickSelect(int), and nested effect controllers: amplifyColorEffectInfo (LUT, blend/reset), amplifyOcculusionEffectInfo (enable, color, radius/reset), bloomInfo (enable, intensity, threshold, blur/reset), dofInfo (enable, focal size, aperture/reset), vignetteInfo (enable), fogInfo (enable, color, height, start distance/reset), sunShaftsInfo (enable, threshold/shaft colors, caster), selfShadowInfo (enable), etcInfo (face normal/shadow, ramp, ambient shadow, line color/width/reset). Native InputCombination exposes slider, input and default button; EffectInfo has active and OnClickActive. This is static source mapping, not functional verification; inspect actual active controls, native callbacks and model state before PASS.
+
+## Inventory planning
+native-ui-gap-audit.csv assigns all 55 root families / 244 static UI fields to seven implementation areas. No row is marked PASS; the inventory is separate from functional matrix and excludes dynamic runtime instances. Prior partial adapters remain verified only for their existing control rows.

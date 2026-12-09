@@ -1,0 +1,6 @@
+User scene file manifest changed unexpectedly; inspect manifests
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:312 char:63
++ ... -join '|')){throw 'User scene file manifest changed unexpectedly; ins ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (User scene file...spect manifests:String) [], RuntimeException
+    + FullyQualifiedErrorId : User scene file manifest changed unexpectedly; inspect manifests
