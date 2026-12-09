@@ -1,0 +1,36 @@
+{"test": "native_registration_load_ready", "status": "OBSERVED", "sex": "male", "selected": 1, "delayed": false, "loadEnabled": true}
+{"test": "native_registration_roots", "status": "OBSERVED", "sex": "male", "data": {"selected": -1, "kinematic": -1, "voiceRow": 3, "poseRootRow": 1, "poseRow": 7, "voiceActive": false, "voiceRegistrationActive": false, "poseActive": false, "rootButtons": [{"row": 1, "bound": true, "enabled": true}, {"row": 3, "bound": true, "enabled": true}], "poseBound": true, "poseEnabled": false}}
+{"test": "native_voice_root", "status": "PASS", "sex": "male"}
+{"test": "native_voice_expansion", "status": "PASS", "sex": "male"}
+{"test": "native_voice_repeat", "status": "PASS", "sex": "male"}
+{"test": "native_voice_registration_open", "status": "PASS", "sex": "male"}
+{"test": "native_registration_name", "status": "PASS", "sex": "male", "kind": "voice"}
+{"test": "native_voice_registration_save", "status": "PASS", "sex": "male", "bytes": 46}
+{"test": "native_voice_registration_select", "status": "PASS", "sex": "male"}
+{"test": "native_voice_registration_load_nonempty", "status": "PASS", "sex": "male"}
+{"test": "native_voice_registration_import", "status": "PASS", "sex": "male"}
+{"test": "native_voice_registration_save_nonempty", "status": "PASS", "sex": "male", "bytes": 76}
+{"test": "native_voice_row_select", "status": "PASS", "sex": "male"}
+{"test": "native_voice_row_delete", "status": "PASS", "sex": "male"}
+{"test": "native_voice_row_delete_all", "status": "PASS", "sex": "male"}
+{"test": "native_voice_registration_load_replace", "status": "PASS", "sex": "male"}
+{"test": "native_voice_registration_delete_cancel", "status": "PASS", "sex": "male"}
+{"test": "native_voice_registration_delete_confirm", "status": "PASS", "sex": "male"}
+{"test": "native_registration_close", "status": "PASS", "sex": "male", "kind": "voice"}
+{"test": "native_pose_root", "status": "OBSERVED", "sex": "male", "data": {"selected": 1, "kinematic": -1, "voiceRow": 3, "poseRootRow": 1, "poseRow": 7, "voiceActive": false, "voiceRegistrationActive": false, "poseActive": false, "rootButtons": [{"row": 1, "bound": true, "enabled": true}, {"row": 3, "bound": true, "enabled": true}], "poseBound": true, "poseEnabled": true}}
+{"test": "native_pose_open", "status": "PASS", "sex": "male"}
+{"test": "native_pose_catalog_readonly", "status": "PASS", "sex": "male", "rows": 0}
+{"test": "native_pose_folder_child", "status": "PASS", "sex": "male"}
+{"test": "native_pose_file_select", "status": "PASS", "sex": "male"}
+{"test": "native_pose_delete_cancel", "status": "PASS", "sex": "male"}
+{"test": "native_pose_delete_confirm", "status": "PASS", "sex": "male"}
+{"test": "native_ik_function", "status": "PASS", "sex": "male"}
+{"test": "native_ik_group", "status": "PASS", "sex": "male", "group": "body"}
+{"test": "native_ik_group", "status": "PASS", "sex": "male", "group": "rightLeg"}
+{"test": "native_ik_group", "status": "PASS", "sex": "male", "group": "leftLeg"}
+{"test": "native_ik_group", "status": "PASS", "sex": "male", "group": "rightHand"}
+{"test": "native_ik_group", "status": "PASS", "sex": "male", "group": "leftHand"}
+{"test": "native_ik_all", "status": "PASS", "sex": "male"}
+{"test": "native_pose_save_png", "status": "PASS", "sex": "male", "bytes": 19034, "extensionBytes": 200}
+{"test": "native_pose_png_select", "status": "PASS", "sex": "male"}
+{"test": "native_pose_load_abi", "status": "OBSERVED", "sex": "male", "abi": {"supported": true, "trialEnabled": true, "clickLoad": {"prefix": [], "postfix": ["CharaStateX.Koikatu.AnimationPatch::PoseLoadPatch@keelhauled.charastatex.harmony"], "transpiler": [], "finalizer": []}, "load": {"prefix": ["ExtensibleSaveFormat.ExtendedSave+Hooks::PauseCtrl_Load@com.bepis.bepinex.extendedsave", "CameraFrameMask.Koikatu.CameraFrameMask::MaskFramesPatch@harmony-auto-42484169-513a-431d-9957-684f92a30e24", "KK_Plugins.PoseTools.Hooks::PauseCtrl_Load@harmony-auto-42a51b0d-ec55-4b32-a068-50e636409395"], "postfix": [], "transpiler": [], "finalizer": []}, "fileLoad": {"prefix": [], "postfix": ["ExtensibleSaveFormat.ExtendedSave+Hooks::PauseCtrl_FileInfo_Load@com.bepis.bepinex.extendedsave"], "transpiler": [], "finalizer": []}, "apply": {"prefix": ["IllusionFixes.PoseLoad+Hooks::PauseCtrl_FileInfo_Apply@harmony-auto-c37d254e-ff11-4b0e-8e65-06f9561a15b8"], "postfix": ["KK_Plugins.FKIK+Hooks::Apply@harmony-auto-9bbf87aa-a19b-47ef-8106-0e030cd5a515"], "transpiler": [], "finalizer": []}}}

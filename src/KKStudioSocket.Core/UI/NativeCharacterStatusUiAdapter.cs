@@ -22,7 +22,7 @@ namespace KKStudioSocket.UI
         {
 #if KK
             return new { id = Id, available = global::Studio.Studio.Instance != null,
-                actions = new[] { "roots", "openStatus", "state", "setSection", "setChoice", "registrationRoots", "openRegistrationRoot", "openPoseRegistration", "voiceState", "changeVoice", "registrationState", "setRegistrationName", "closeRegistration", "registrationCatalog", "selectRegistration", "saveVoiceRegistration", "voiceMetadata", "registrationSelected", "loadVoiceRegistration", "importVoiceRegistration", "beginRegistrationDelete", "registrationDeleteState", "resolveRegistrationDelete", "voiceRows", "changeVoiceRow", "poseFolders", "navigatePoseFolder", "poseModel", "savePoseRegistration", "loadPoseRegistration", "poseLoadAbi", "openIKPanel", "ikState", "setIKToggle" } };
+                actions = new[] { "roots", "openStatus", "state", "setSection", "setChoice", "registrationRoots", "openRegistrationRoot", "openPoseRegistration", "voiceState", "changeVoice", "registrationState", "setRegistrationName", "closeRegistration", "registrationCatalog", "selectRegistration", "saveVoiceRegistration", "voiceMetadata", "registrationSelected", "loadVoiceRegistration", "importVoiceRegistration", "beginRegistrationDelete", "registrationDeleteState", "resolveRegistrationDelete", "voiceRows", "changeVoiceRow", "poseFolders", "navigatePoseFolder", "poseModel", "savePoseRegistration", "loadPoseRegistration", "poseLoadAbi", "openIKPanel", "ikState", "setIKToggle", "openAnimationPanel", "animationSpeedState", "setAnimationSpeed", "poseLoadReadback" } };
 #else
             return new { id = Id, available = false, code = "unsupported_game" };
 #endif
@@ -69,6 +69,10 @@ namespace KKStudioSocket.UI
                 case "openIKPanel": GuardMutation(); return OpenIKPanel(ctrl,cmd);
                 case "ikState": return IKState(ctrl);
                 case "setIKToggle": GuardMutation(); return SetIKToggle(ctrl,cmd);
+                case "openAnimationPanel": GuardMutation(); return OpenAnimationPanel(ctrl,cmd);
+                case "animationSpeedState": return AnimationSpeedState(ctrl);
+                case "setAnimationSpeed": GuardMutation(); return SetAnimationSpeed(ctrl,cmd);
+                case "poseLoadReadback": return PoseLoadReadback(ctrl,cmd);
                 case "registrationSelected": return RegistrationSelected(ctrl,cmd);
                 case "loadVoiceRegistration": GuardMutation(); return ApplyVoiceRegistration(ctrl,cmd,false);
                 case "importVoiceRegistration": GuardMutation(); return ApplyVoiceRegistration(ctrl,cmd,true);

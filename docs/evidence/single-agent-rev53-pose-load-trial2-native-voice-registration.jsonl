@@ -1,0 +1,90 @@
+{"test": "native_registration_load_ready", "status": "OBSERVED", "sex": "male", "selected": 1, "delayed": false, "loadEnabled": true}
+{"test": "native_registration_roots", "status": "OBSERVED", "sex": "male", "data": {"selected": -1, "kinematic": -1, "voiceRow": 3, "poseRootRow": 1, "poseRow": 7, "voiceActive": false, "voiceRegistrationActive": false, "poseActive": false, "rootButtons": [{"row": 1, "bound": true, "enabled": true}, {"row": 3, "bound": true, "enabled": true}], "poseBound": true, "poseEnabled": false}}
+{"test": "native_voice_root", "status": "PASS", "sex": "male"}
+{"test": "native_voice_expansion", "status": "PASS", "sex": "male"}
+{"test": "native_voice_repeat", "status": "PASS", "sex": "male"}
+{"test": "native_voice_registration_open", "status": "PASS", "sex": "male"}
+{"test": "native_registration_name", "status": "PASS", "sex": "male", "kind": "voice"}
+{"test": "native_voice_registration_save", "status": "PASS", "sex": "male", "bytes": 46}
+{"test": "native_voice_registration_select", "status": "PASS", "sex": "male"}
+{"test": "native_voice_registration_load_nonempty", "status": "PASS", "sex": "male"}
+{"test": "native_voice_registration_import", "status": "PASS", "sex": "male"}
+{"test": "native_voice_registration_save_nonempty", "status": "PASS", "sex": "male", "bytes": 76}
+{"test": "native_voice_row_select", "status": "PASS", "sex": "male"}
+{"test": "native_voice_row_delete", "status": "PASS", "sex": "male"}
+{"test": "native_voice_row_delete_all", "status": "PASS", "sex": "male"}
+{"test": "native_voice_registration_load_replace", "status": "PASS", "sex": "male"}
+{"test": "native_voice_registration_delete_cancel", "status": "PASS", "sex": "male"}
+{"test": "native_voice_registration_delete_confirm", "status": "PASS", "sex": "male"}
+{"test": "native_registration_close", "status": "PASS", "sex": "male", "kind": "voice"}
+{"test": "native_pose_root", "status": "OBSERVED", "sex": "male", "data": {"selected": 1, "kinematic": -1, "voiceRow": 3, "poseRootRow": 1, "poseRow": 7, "voiceActive": false, "voiceRegistrationActive": false, "poseActive": false, "rootButtons": [{"row": 1, "bound": true, "enabled": true}, {"row": 3, "bound": true, "enabled": true}], "poseBound": true, "poseEnabled": true}}
+{"test": "native_pose_open", "status": "PASS", "sex": "male"}
+{"test": "native_pose_catalog_readonly", "status": "PASS", "sex": "male", "rows": 0}
+{"test": "native_pose_folder_child", "status": "PASS", "sex": "male"}
+{"test": "native_pose_file_select", "status": "PASS", "sex": "male"}
+{"test": "native_pose_delete_cancel", "status": "PASS", "sex": "male"}
+{"test": "native_pose_delete_confirm", "status": "PASS", "sex": "male"}
+{"test": "native_ik_function", "status": "PASS", "sex": "male"}
+{"test": "native_ik_group", "status": "PASS", "sex": "male", "group": "body"}
+{"test": "native_ik_group", "status": "PASS", "sex": "male", "group": "rightLeg"}
+{"test": "native_ik_group", "status": "PASS", "sex": "male", "group": "leftLeg"}
+{"test": "native_ik_group", "status": "PASS", "sex": "male", "group": "rightHand"}
+{"test": "native_ik_group", "status": "PASS", "sex": "male", "group": "leftHand"}
+{"test": "native_ik_all", "status": "PASS", "sex": "male"}
+{"test": "native_animation_speed_pause", "status": "PASS", "sex": "male"}
+{"test": "native_pose_save_png", "status": "PASS", "sex": "male", "bytes": 19042, "extensionBytes": 200}
+{"test": "native_pose_png_select", "status": "PASS", "sex": "male"}
+{"test": "native_pose_load_abi", "status": "OBSERVED", "sex": "male", "abi": {"supported": true, "trialEnabled": true, "clickLoad": {"prefix": [], "postfix": ["CharaStateX.Koikatu.AnimationPatch::PoseLoadPatch@keelhauled.charastatex.harmony"], "transpiler": [], "finalizer": []}, "load": {"prefix": ["ExtensibleSaveFormat.ExtendedSave+Hooks::PauseCtrl_Load@com.bepis.bepinex.extendedsave", "CameraFrameMask.Koikatu.CameraFrameMask::MaskFramesPatch@harmony-auto-0ea9d8a7-a609-4bb0-a008-66f25c35fbad", "KK_Plugins.PoseTools.Hooks::PauseCtrl_Load@harmony-auto-cca7022b-22c9-40a7-9b07-29d9e561092b"], "postfix": [], "transpiler": [], "finalizer": []}, "fileLoad": {"prefix": [], "postfix": ["ExtensibleSaveFormat.ExtendedSave+Hooks::PauseCtrl_FileInfo_Load@com.bepis.bepinex.extendedsave"], "transpiler": [], "finalizer": []}, "apply": {"prefix": ["IllusionFixes.PoseLoad+Hooks::PauseCtrl_FileInfo_Apply@harmony-auto-f2c56c74-d93b-47bc-bdcd-9f356bd45790"], "postfix": ["KK_Plugins.FKIK+Hooks::Apply@harmony-auto-ff7a4838-a8e1-48e3-93c3-a8ff4e3ca885"], "transpiler": [], "finalizer": []}}}
+{"test": "native_pose_load_png", "status": "PASS", "sex": "male"}
+{"test": "native_pose_png_delete", "status": "PASS", "sex": "male"}
+{"test": "native_animation_speed_restore", "status": "PASS", "sex": "male"}
+{"test": "native_pose_folder_parent", "status": "PASS", "sex": "male"}
+{"test": "native_registration_name", "status": "PASS", "sex": "male", "kind": "pose"}
+{"test": "native_pose_close_disabled_guard", "status": "PASS", "sex": "male"}
+{"test": "native_registration_selection_guard", "status": "PASS", "sex": "male"}
+{"test": "native_registration_load_ready", "status": "OBSERVED", "sex": "female", "selected": 34, "delayed": false, "loadEnabled": true}
+{"test": "native_registration_roots", "status": "OBSERVED", "sex": "female", "data": {"selected": -1, "kinematic": 7, "voiceRow": 3, "poseRootRow": 1, "poseRow": 7, "voiceActive": false, "voiceRegistrationActive": false, "poseActive": false, "rootButtons": [{"row": 1, "bound": true, "enabled": true}, {"row": 3, "bound": true, "enabled": true}], "poseBound": true, "poseEnabled": false}}
+{"test": "native_voice_root", "status": "PASS", "sex": "female"}
+{"test": "native_voice_expansion", "status": "PASS", "sex": "female"}
+{"test": "native_voice_repeat", "status": "PASS", "sex": "female"}
+{"test": "native_voice_registration_open", "status": "PASS", "sex": "female"}
+{"test": "native_registration_name", "status": "PASS", "sex": "female", "kind": "voice"}
+{"test": "native_voice_registration_save", "status": "PASS", "sex": "female", "bytes": 48}
+{"test": "native_voice_registration_select", "status": "PASS", "sex": "female"}
+{"test": "native_voice_registration_load_nonempty", "status": "PASS", "sex": "female"}
+{"test": "native_voice_registration_import", "status": "PASS", "sex": "female"}
+{"test": "native_voice_registration_save_nonempty", "status": "PASS", "sex": "female", "bytes": 78}
+{"test": "native_voice_row_select", "status": "PASS", "sex": "female"}
+{"test": "native_voice_row_delete", "status": "PASS", "sex": "female"}
+{"test": "native_voice_row_delete_all", "status": "PASS", "sex": "female"}
+{"test": "native_voice_registration_load_replace", "status": "PASS", "sex": "female"}
+{"test": "native_voice_registration_delete_cancel", "status": "PASS", "sex": "female"}
+{"test": "native_voice_registration_delete_confirm", "status": "PASS", "sex": "female"}
+{"test": "native_registration_close", "status": "PASS", "sex": "female", "kind": "voice"}
+{"test": "native_pose_root", "status": "OBSERVED", "sex": "female", "data": {"selected": 1, "kinematic": 7, "voiceRow": 3, "poseRootRow": 1, "poseRow": 7, "voiceActive": false, "voiceRegistrationActive": false, "poseActive": true, "rootButtons": [{"row": 1, "bound": true, "enabled": true}, {"row": 3, "bound": true, "enabled": true}], "poseBound": true, "poseEnabled": true}}
+{"test": "native_pose_open", "status": "PASS", "sex": "female"}
+{"test": "native_pose_catalog_readonly", "status": "PASS", "sex": "female", "rows": 0}
+{"test": "native_pose_folder_child", "status": "PASS", "sex": "female"}
+{"test": "native_pose_file_select", "status": "PASS", "sex": "female"}
+{"test": "native_pose_delete_cancel", "status": "PASS", "sex": "female"}
+{"test": "native_pose_delete_confirm", "status": "PASS", "sex": "female"}
+{"test": "native_ik_function", "status": "PASS", "sex": "female"}
+{"test": "native_ik_group", "status": "PASS", "sex": "female", "group": "body"}
+{"test": "native_ik_group", "status": "PASS", "sex": "female", "group": "rightLeg"}
+{"test": "native_ik_group", "status": "PASS", "sex": "female", "group": "leftLeg"}
+{"test": "native_ik_group", "status": "PASS", "sex": "female", "group": "rightHand"}
+{"test": "native_ik_group", "status": "PASS", "sex": "female", "group": "leftHand"}
+{"test": "native_ik_all", "status": "PASS", "sex": "female"}
+{"test": "native_animation_speed_pause", "status": "PASS", "sex": "female"}
+{"test": "native_pose_save_png", "status": "PASS", "sex": "female", "bytes": 19268, "extensionBytes": 200}
+{"test": "native_pose_png_select", "status": "PASS", "sex": "female"}
+{"test": "native_pose_load_abi", "status": "OBSERVED", "sex": "female", "abi": {"supported": true, "trialEnabled": true, "clickLoad": {"prefix": [], "postfix": ["CharaStateX.Koikatu.AnimationPatch::PoseLoadPatch@keelhauled.charastatex.harmony"], "transpiler": [], "finalizer": []}, "load": {"prefix": ["ExtensibleSaveFormat.ExtendedSave+Hooks::PauseCtrl_Load@com.bepis.bepinex.extendedsave", "CameraFrameMask.Koikatu.CameraFrameMask::MaskFramesPatch@harmony-auto-0ea9d8a7-a609-4bb0-a008-66f25c35fbad", "KK_Plugins.PoseTools.Hooks::PauseCtrl_Load@harmony-auto-cca7022b-22c9-40a7-9b07-29d9e561092b"], "postfix": [], "transpiler": [], "finalizer": []}, "fileLoad": {"prefix": [], "postfix": ["ExtensibleSaveFormat.ExtendedSave+Hooks::PauseCtrl_FileInfo_Load@com.bepis.bepinex.extendedsave"], "transpiler": [], "finalizer": []}, "apply": {"prefix": ["IllusionFixes.PoseLoad+Hooks::PauseCtrl_FileInfo_Apply@harmony-auto-f2c56c74-d93b-47bc-bdcd-9f356bd45790"], "postfix": ["KK_Plugins.FKIK+Hooks::Apply@harmony-auto-ff7a4838-a8e1-48e3-93c3-a8ff4e3ca885"], "transpiler": [], "finalizer": []}}}
+{"test": "native_pose_load_png", "status": "PASS", "sex": "female"}
+{"test": "native_pose_png_delete", "status": "PASS", "sex": "female"}
+{"test": "native_animation_speed_restore", "status": "PASS", "sex": "female"}
+{"test": "native_pose_folder_parent", "status": "PASS", "sex": "female"}
+{"test": "native_registration_name", "status": "PASS", "sex": "female", "kind": "pose"}
+{"test": "native_pose_close_disabled_guard", "status": "PASS", "sex": "female"}
+{"test": "native_registration_selection_guard", "status": "PASS", "sex": "female"}
+{"test": "native_registration_cleanup", "status": "PASS"}
+{"test": "native_registration_manifest", "status": "PASS", "counts": [0, 972]}

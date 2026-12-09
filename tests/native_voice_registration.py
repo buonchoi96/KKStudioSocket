@@ -509,6 +509,21 @@ async def main():
                                 if ik["flags"][idx]!=original_flags[idx]:ik=await ik_toggle(ik,option,original_flags[idx])
                             assert ik["flags"]==original_flags
                             passed("native_ik_all",sex=sex)
+                            async def speed_panel():
+                                state=await reg("registrationRoots")
+                                return await reg("openAnimationPanel",row=2,number=state["selected"])
+                            async def set_speed(state,value,**kw):
+                                assert state["bound"] and state["enabled"] and state["consistent"],state
+                                args=dict(row=state["row"],number=state["speed"],destination=value);args.update(kw)
+                                return await reg("setAnimationSpeed",**args)
+                            speed=await speed_panel();original_speed=speed["speed"]
+                            await set_speed(speed,0,row=0,expect="selection_mismatch")
+                            speed=await set_speed(speed,0)
+                            assert speed["speed"]==0 and speed["animatorSpeed"]==0 and speed["consistent"],speed
+                            passed("native_animation_speed_pause",sex=sex)
+                            await asyncio.sleep(.15)
+                            rr=await reg("registrationRoots")
+                            await reg("openRegistrationRoot",option="pose",row=rr["poseRootRow"],number=rr["selected"])
                             await reopen_pose()
                             model=await reg("poseModel")
                             assert len(model["anime"])==3 and len(model["ik"])==6 and len(model["fk"])==8 and len(model["expression"])==4
@@ -549,6 +564,13 @@ async def main():
                             if abi["supported"] and abi["trialEnabled"]:
                                 await reg("loadPoseRegistration",**dict(args,search="stale"),expect="target_changed")
                                 loaded=await reg("loadPoseRegistration",**args)
+                                assert loaded["pending"] and not loaded["verified"],loaded
+                                token=loaded["token"]
+                                for _ in range(80):
+                                    loaded=await reg("poseLoadReadback",itemKey=token)
+                                    if not loaded["pending"]:break
+                                    await asyncio.sleep(.06)
+                                assert loaded["verified"] and loaded["frames"]>=2 and loaded["timeDelta"]<=.001,loaded
                                 restored=await reg("poseModel")
                                 assert loaded["changed"] and loaded["previousModelKey"]==live["modelKey"] and loaded["modelKey"]==model["modelKey"] and restored["modelKey"]==model["modelKey"],(loaded,restored)
                                 assert restored["ik"]==model["ik"] and restored["fk"]==model["fk"] and restored["anime"]==model["anime"] and digest(saved_pose_path)==saved_pose_hash
@@ -570,6 +592,13 @@ async def main():
                             await pose_modal(False)
                             assert not saved_pose_path.exists() and (await folders())["fileCount"]==0
                             passed("native_pose_png_delete",sex=sex)
+                            speed=await speed_panel()
+                            speed=await set_speed(speed,original_speed)
+                            assert abs(speed["speed"]-original_speed)<.001 and speed["consistent"]
+                            passed("native_animation_speed_restore",sex=sex)
+                            rr=await reg("registrationRoots")
+                            await reg("openRegistrationRoot",option="pose",row=rr["poseRootRow"],number=rr["selected"])
+                            await reopen_pose()
                         finally:
                             try:
                                 d=await reg("registrationDeleteState",option="pose")
@@ -579,7 +608,10 @@ async def main():
                                         if not (await reg("registrationDeleteState",option="pose"))["visible"]:break
                                         await asyncio.sleep(.1)
                                 cleanup_roots=await reg("registrationRoots")
-                                if cleanup_roots["kinematic"]!=7:
+                                if cleanup_roots["selected"]!=1:
+                                    await reg("openRegistrationRoot",option="pose",row=cleanup_roots["poseRootRow"],number=cleanup_roots["selected"])
+                                    cleanup_roots=await reg("registrationRoots")
+                                if cleanup_roots["kinematic"]!=7 or not cleanup_roots["poseActive"]:
                                     await reg("openPoseRegistration",row=cleanup_roots["poseRow"],number=cleanup_roots["kinematic"])
                                 q=await folders()
                                 if not q["atRoot"]:

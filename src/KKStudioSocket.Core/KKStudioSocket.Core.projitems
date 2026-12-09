@@ -39,6 +39,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeCharacterStatusUiAdapter.PoseSave.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeCharacterStatusUiAdapter.PoseLoad.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeCharacterStatusUiAdapter.IK.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\NativeCharacterStatusUiAdapter.Animation.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeSceneUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeSystemUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeSoundUiAdapter.cs" />

@@ -77,10 +77,39 @@ namespace KKStudioSocket.UI
             var categories=groups==null?null:groups[ids[0]] as IDictionary;var items=categories==null?null:categories[ids[1]] as IDictionary;
             return items!=null && items.Contains(ids[2]) && items[ids[2]]!=null;
         }
+        private sealed class PendingPoseReadback
+        {
+            public string Token,OldKey,ExpectedKey,Hash;
+            public OCIChar Owner;
+            public RegistrationTarget Target;
+            public PoseModelSnapshot Expected;
+            public int Frame,ExtensionBytes;
+            public float Start;
+        }
+        private static PendingPoseReadback pendingPoseReadback;
+        private static object PoseLoadReadback(MPCharCtrl ctrl,UiCommand cmd)
+        {
+            var p=pendingPoseReadback;Require(p!=null&&cmd.itemKey==p.Token&&object.ReferenceEquals(Field(ctrl,"m_OCIChar"),p.Owner),"selection_mismatch","Use exact pending pose load ticket and character");
+            try
+            {
+                Require(SameRegistrationTarget(p.Target,SelectedRegistration(ctrl,"pose")),"target_changed","Native selected pose changed before readback");
+                Require(p.Owner.animeSpeed==0f&&NativeBodyAnimator(p.Owner).speed==0f,"target_changed","Native animation must stay paused until readback");
+                var actual=CapturePoseModel(p.Owner);var key=PoseModelKey(actual);int frames=UnityEngine.Time.frameCount-p.Frame;float delta=Math.Abs(actual.Time-p.Expected.Time);
+                if(frames>=2&&key==p.ExpectedKey&&delta<=0.001f)
+                {
+                    pendingPoseReadback=null;return new{pending=false,verified=true,previousModelKey=p.OldKey,modelKey=key,changed=p.OldKey!=key,sha256=p.Hash,extensionBytes=p.ExtensionBytes,frames,timeDelta=delta};
+                }
+                if(frames>=60||UnityEngine.Time.realtimeSinceStartup-p.Start>5f)throw new UiCommandException("unexpected_readback","Native pose post-frame readback differs: "+PoseDifference(p.Expected,actual));
+                return new{pending=true,verified=false,token=p.Token,frames,timeDelta=delta};
+            }
+            catch{pendingPoseReadback=null;throw;}
+        }
         private static object LoadPoseRegistration(MPCharCtrl ctrl,UiCommand cmd)
         {
             Require(PoseLoadTrialEnabled(),"unsupported_control","Pose Load mutation is not verified; available only in explicit runner trial");Require(cmd.option=="pose","invalid_value","Use pose registration");var plugin=PoseToolsPluginType();Require(plugin!=null,"unsupported_control","Known PoseTools Load ABI required");RequirePoseLoadAbi(plugin);RequirePoseClickLoadAbi();
             Require(!UnityEngine.Input.GetKey(UnityEngine.KeyCode.LeftControl) && !UnityEngine.Input.GetKey(UnityEngine.KeyCode.RightControl),"busy","Release Ctrl to avoid pose conversion");RequirePoseClickLoadAbi();var t=ConfirmRegistrationTarget(ctrl,cmd,"Load");var o=(OCIChar)Field(ctrl,"m_OCIChar");Require(GuideObjectManager.Instance.selectObjectKey.SequenceEqual(new[]{o.objectInfo.dicKey}),"selection_mismatch","Exact single guide key required for CharaStateX Load postfix");var before=CapturePoseModel(o);
+            Require(o.animeSpeed==0f&&NativeBodyAnimator(o).speed==0f,"unsupported_state","Pause native animation speed before exact pose load verification");
+            Require(pendingPoseReadback==null||UnityEngine.Time.realtimeSinceStartup-pendingPoseReadback.Start>5f,"busy","Finish pending native pose readback first");pendingPoseReadback=null;
             string oldKey=PoseModelKey(before);Require(cmd.search==oldKey,"target_changed","Confirm current native target pose model key");
             var trusted=trustedPoseSaves.SingleOrDefault(x=>x.Path.Equals(t.Path,StringComparison.OrdinalIgnoreCase) && x.Hash==t.Hash && object.ReferenceEquals(x.Owner,o));
             Require(trusted!=null,"unsupported_file","Only exact native pose saves verified by this adapter in this runtime on this character can be loaded");
@@ -95,10 +124,11 @@ namespace KKStudioSocket.UI
                 Require(expected.IKValues.Keys.OrderBy(x=>x).SequenceEqual(before.IKValues.Keys.OrderBy(x=>x)) && expected.FKValues.Keys.OrderBy(x=>x).SequenceEqual(before.FKValues.Keys.OrderBy(x=>x)),"unsupported_state","Native pose rig keys differ");
                 ((Button)Field(t.Owner,"buttonLoad")).onClick.Invoke();
                 var after=CapturePoseModel(o);
-                Require(PoseModelKey(after)==trusted.ModelKey && Math.Abs(after.Time-expected.Time)<=0.15f,"unexpected_readback","Native loaded pose differs; re-query actual state: "+PoseDifference(expected,after));
+                Require(PoseModelKey(after)==trusted.ModelKey,"unexpected_readback","Native loaded base model differs; re-query actual state: "+PoseDifference(expected,after));
                 Require(SameRegistrationTarget(t,SelectedRegistration(ctrl,"pose")),"unexpected_readback","Native selected pose changed during Load");
             }
-            return new{previousModelKey=oldKey,modelKey=trusted.ModelKey,changed=oldKey!=trusted.ModelKey,sha256=t.Hash,extensionBytes};
+            pendingPoseReadback=new PendingPoseReadback{Token=Guid.NewGuid().ToString("N"),OldKey=oldKey,ExpectedKey=trusted.ModelKey,Hash=t.Hash,Owner=o,Target=t,Expected=expected,Frame=UnityEngine.Time.frameCount,Start=UnityEngine.Time.realtimeSinceStartup,ExtensionBytes=extensionBytes};
+            return new{pending=true,verified=false,token=pendingPoseReadback.Token,previousModelKey=oldKey,expectedModelKey=trusted.ModelKey};
         }
 #endif
     }
