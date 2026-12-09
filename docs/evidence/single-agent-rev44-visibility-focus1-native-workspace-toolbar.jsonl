@@ -1,0 +1,8 @@
+{"test": "native_toolbar_inventory", "status": "OBSERVED", "data": {"objectIds": [], "guideIds": [], "visible": true, "visibility": {"flag": true, "canvasEnabled": true, "canvasActive": true, "spriteIndex": 0, "consistent": true, "visible": true, "reopen": {"row": 199666, "name": "Button List", "bound": true, "enabled": true}}, "buttons": [{"option": "parent", "row": 201756, "name": "Button Parent", "bound": true, "enabled": false, "supported": true}, {"option": "remove", "row": 201410, "name": "Button Remove", "bound": true, "enabled": false, "supported": true}, {"option": "copy", "row": 204202, "name": "Button Copy", "bound": true, "enabled": false, "supported": true}, {"option": "duplicate", "row": 201362, "name": "Button Duplicate", "bound": true, "enabled": false, "supported": true}, {"option": "delete", "row": 205646, "name": "Button Delete", "bound": true, "enabled": false, "supported": true}, {"option": "close", "row": 202486, "name": "Button Close", "bound": true, "enabled": true, "supported": true}]}}
+{"test": "native_toolbar_visibility_roundtrip", "status": "PASS"}
+{"test": "native_toolbar_parent", "status": "PASS"}
+{"test": "native_toolbar_remove", "status": "PASS", "guideSelectionRetained": true}
+{"test": "native_toolbar_copy", "status": "PASS", "retainedGuideCount": 2}
+{"test": "native_toolbar_duplicate", "status": "PASS", "clone": 7}
+{"test": "native_toolbar_delete", "status": "PASS"}
+{"test": "native_toolbar_cleanup", "status": "PASS"}

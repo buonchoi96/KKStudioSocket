@@ -50,13 +50,35 @@ async def main():
         async def same_transform(a,b):
             x,y=await transform(a),await transform(b)
             assert all(near(x[k],y[k]) for k in ("pos","rot","scale")),(x,y)
+        async def visibility(target,**kw):
+            state=await work("toolbarState")
+            v=state["visibility"]
+            b=v["reopen"] if target else next(x for x in state["buttons"] if x["option"]=="close")
+            assert b["bound"] and v["consistent"],state
+            p=dict(row=b["row"],name=b["name"],number=int(v["flag"]),value=target)
+            p.update(kw)
+            return await work("setToolbarVisible",**p)
+        def check_visibility(state,visible):
+            v=state["visibility"]
+            assert state["visible"]==v["visible"]==v["flag"]==v["canvasEnabled"]==visible,v
+            assert v["canvasActive"] and v["consistent"] and v["spriteIndex"]==(0 if visible else 1),v
+            if not visible:assert not any(b["enabled"] for b in state["buttons"]),state
         assert await tree()==[]
         initial=await work("menu")
+        initial_visible=(await work("toolbarState"))["visible"]
         try:
             state=await work("toolbarState")
             print(json.dumps(dict(test="native_toolbar_inventory",status="OBSERVED",data=state)),flush=True)
             assert {x["option"] for x in state["buttons"]}=={"parent","remove","copy","duplicate","delete","close"}
             assert all(x["bound"] for x in state["buttons"]),state
+            if not initial_visible:check_visibility(await visibility(True),True)
+            check_visibility(await visibility(False,number=0,expect="selection_mismatch") or await work("toolbarState"),True)
+            check_visibility(await visibility(False),False)
+            check_visibility(await visibility(False),False)
+            await visibility(True,name="stale",expect="selection_mismatch")
+            check_visibility(await work("toolbarState"),False)
+            check_visibility(await visibility(True),True)
+            passed("native_toolbar_visibility_roundtrip")
             folder=(await raw(type="add",command="folder",name="Socket Toolbar Parent"))["objectId"]
             a=(await raw(type="add",command="item",group=0,category=0,itemId=1))["objectId"]
             b=(await raw(type="add",command="item",group=0,category=0,itemId=1))["objectId"]
@@ -104,6 +126,7 @@ async def main():
             assert await transform(sentinel)==untouched;passed("native_toolbar_delete")
         finally:
             for n in reversed(await tree()):await raw(type="delete",id=n["objectInfo"]["id"])
+            if (await work("toolbarState"))["visible"]!=initial_visible:check_visibility(await visibility(initial_visible),initial_visible)
             await work("setTab",option=initial["tab"])
             assert await tree()==[]
         passed("native_toolbar_cleanup")

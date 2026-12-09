@@ -196,7 +196,7 @@ namespace KKStudioSocket.UI
         private static string[] ToolbarActions()
         {
 #if KK
-            return new[]{"toolbarState","invokeToolbar"};
+            return new[]{"toolbarState","invokeToolbar","setToolbarVisible"};
 #else
             return new string[0];
 #endif
@@ -207,6 +207,7 @@ namespace KKStudioSocket.UI
 #if KK
             if(cmd.action=="toolbarState")return ToolbarState();
             if(cmd.action=="invokeToolbar")return InvokeToolbar(cmd);
+            if(cmd.action=="setToolbarVisible")return SetToolbarVisible(cmd);
 #endif
             if(cmd.action=="initState")return InitState();
             if(cmd.action=="openInit")return OpenInit(cmd);

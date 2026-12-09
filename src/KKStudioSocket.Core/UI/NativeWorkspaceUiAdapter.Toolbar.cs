@@ -63,18 +63,102 @@ namespace KKStudioSocket.UI
             if (GuideObjectManager.Instance == null) throw new UiCommandException("plugin_not_ready", "Native guides unavailable");
             return (GuideObjectManager.Instance.selectObjects ?? new GuideObject[0]).Where(g => g != null).Select(g => g.dicKey).ToArray();
         }
+        private sealed class ToolbarWindow
+        {
+            public Canvas canvas;
+            public Image image;
+            public Sprite[] sprites;
+            public bool flag;
+            public Button reopen;
+            public bool Visible { get { return flag && canvas.enabled && canvas.gameObject.activeInHierarchy; } }
+            public int SpriteIndex { get { return Array.IndexOf(sprites, image.sprite); } }
+            public bool Consistent { get { return flag == canvas.enabled && SpriteIndex == (flag ? 0 : 1); } }
+        }
+        private static bool ToolbarReopenBinding(Button b, global::StudioScene scene)
+        {
+            if (b == null) return false;
+            var e = b.onClick;
+            var calls = ToolbarField(ToolbarField(e, "m_PersistentCalls"), "m_Calls") as IList;
+            if (calls == null || calls.Count != e.GetPersistentEventCount()) return false;
+            int count = 0;
+            for (int i = 0; i < calls.Count; i++)
+            {
+                if (e.GetPersistentTarget(i) != scene || e.GetPersistentMethodName(i) != "OnClickDraw") continue;
+                var call = calls[i];
+                if (ToolbarField(call, "m_Mode").ToString() == "Int" &&
+                    (int)ToolbarField(ToolbarField(call, "m_Arguments"), "m_IntArgument") == 1) count++;
+            }
+            return count == 1;
+        }
+        private static ToolbarWindow ReadToolbarWindow(WorkspaceCtrl c)
+        {
+            var scene = ToolbarField(c, "studioScene") as global::StudioScene;
+            ToolbarRequire(scene != null, "unsupported_layout", "Native StudioScene missing");
+            var draw = ToolbarField(scene, "drawInfo");
+            var canvas = ToolbarField(draw, "canvasList") as Canvas;
+            var image = ToolbarField(draw, "imageWork") as Image;
+            var sprites = ToolbarField(draw, "spriteWork") as Sprite[];
+            var flags = ToolbarField(StudioInstance().workInfo, "visibleFlags") as bool[];
+            ToolbarRequire(canvas != null && image != null && sprites != null && sprites.Length >= 2 && sprites[0] != null && sprites[1] != null && flags != null && flags.Length > 1,
+                "unsupported_layout", "Native workspace draw state missing");
+            // The exact image and its ancestors identify the native toggle. Never guess by label.
+            var candidates = image.GetComponentsInParent<Button>(true).Where(b => ToolbarReopenBinding(b, scene)).Distinct().ToArray();
+            return new ToolbarWindow { canvas = canvas, image = image, sprites = sprites, flag = flags[1], reopen = candidates.Length == 1 ? candidates[0] : null };
+        }
+        private static object ToolbarVisibilityState(ToolbarWindow w)
+        {
+            var b = w.reopen;
+            return new { flag = w.flag, canvasEnabled = w.canvas.enabled, canvasActive = w.canvas.gameObject.activeInHierarchy,
+                spriteIndex = w.SpriteIndex, consistent = w.Consistent, visible = w.Visible,
+                reopen = new { row = b == null ? 0 : b.GetInstanceID(), name = b == null ? null : b.gameObject.name,
+                    bound = b != null, enabled = b != null && b.gameObject.activeInHierarchy && b.IsInteractable() } };
+        }
+        private static void ToolbarBusyGuard()
+        {
+            var s = StudioInstance();
+            ToolbarRequire(!StudioSaveLoadApi.LoadInProgress && !StudioSaveLoadApi.ImportInProgress &&
+                !new[] { "StudioExit", "StudioCheck", "StudioSceneLoad", "StudioNotification" }.Any(SceneLoaded) &&
+                !s.colorPalette.visible && !global::Studio.Map.Instance.isLoading, "busy", "Finish the current Studio operation");
+        }
+        private static object SetToolbarVisible(UiCommand cmd)
+        {
+            ToolbarBusyGuard();
+            var c = ToolbarController();
+            var w = ReadToolbarWindow(c);
+            ToolbarRequire(cmd.value.HasValue && cmd.number == (w.flag ? 1 : 0) && w.Consistent && w.canvas.gameObject.activeInHierarchy,
+                "selection_mismatch", "Use exact observed workspace visibility flag and a desired boolean");
+            ToolbarRequire(w.reopen != null, "unsupported_layout", "Exact native workspace reopen binding unavailable");
+            var close = ToolbarField(c, "buttonClose") as Button;
+            var b = cmd.value.Value ? w.reopen : close;
+            ToolbarRequire(b != null && cmd.row == b.GetInstanceID() && cmd.name == b.gameObject.name &&
+                (cmd.value.Value || ToolbarBinding(c, b, "Close")), "selection_mismatch", "Use exact live visibility button identity");
+            if (cmd.value.Value != w.flag)
+            {
+                ToolbarRequire(b.gameObject.activeInHierarchy && b.IsInteractable(), "control_disabled", "Native visibility button disabled");
+                var before = CurrentIds();
+                var selection = ToolbarSelection().Select(o => o.objectInfo.dicKey).ToArray();
+                var guides = ToolbarGuideIds();
+                b.onClick.Invoke();
+                w = ReadToolbarWindow(c);
+                ToolbarRequire(w.flag == cmd.value.Value && w.Consistent && w.Visible == cmd.value.Value &&
+                    before.SequenceEqual(CurrentIds()) && selection.SequenceEqual(ToolbarSelection().Select(o => o.objectInfo.dicKey)) && guides.SequenceEqual(ToolbarGuideIds()),
+                    "unexpected_readback", "Native workspace visibility or selection readback mismatch; re-query before retry");
+            }
+            return ToolbarState();
+        }
         private static object ToolbarState()
         {
             var c = ToolbarController();
+            var w = ReadToolbarWindow(c);
             return new {
                 objectIds = ToolbarSelection().Select(o => o.objectInfo.dicKey).ToArray(),
-                guideIds = ToolbarGuideIds(), visible = c.gameObject.activeInHierarchy,
+                guideIds = ToolbarGuideIds(), visible = w.Visible, visibility = ToolbarVisibilityState(w),
                 buttons = ToolbarKinds.Select(k => {
                     var b = Field(c, "button" + k) as Button;
                     return new { option = k.ToLowerInvariant(), row = b == null ? 0 : b.GetInstanceID(),
                         name = b == null ? null : b.gameObject.name, bound = ToolbarBinding(c, b, k),
-                        enabled = b != null && b.gameObject.activeInHierarchy && b.IsInteractable(),
-                        supported = k != "Close" };
+                        enabled = w.Visible && b != null && b.gameObject.activeInHierarchy && b.IsInteractable(),
+                        supported = k != "Close" || w.reopen != null };
                 }).ToArray()
             };
         }
@@ -106,12 +190,11 @@ namespace KKStudioSocket.UI
         private static object InvokeToolbar(UiCommand cmd)
         {
             var s = StudioInstance();
-            ToolbarRequire(!StudioSaveLoadApi.LoadInProgress && !StudioSaveLoadApi.ImportInProgress &&
-                !new[] { "StudioExit", "StudioCheck", "StudioSceneLoad", "StudioNotification" }.Any(SceneLoaded) &&
-                !s.colorPalette.visible && !global::Studio.Map.Instance.isLoading, "busy", "Finish the current Studio operation");
+            ToolbarBusyGuard();
             var kind = ToolbarKinds.SingleOrDefault(k => k.ToLowerInvariant() == cmd.option);
             ToolbarRequire(kind != null && kind != "Close", "invalid_value", "Use a supported toolbar option");
             var c = ToolbarController();
+            ToolbarRequire(ReadToolbarWindow(c).Visible, "control_disabled", "Native workspace is hidden");
             var button = Field(c, "button" + kind) as Button;
             ToolbarRequire(button != null && cmd.row == button.GetInstanceID() && cmd.name == button.gameObject.name &&
                 ToolbarBinding(c, button, kind), "selection_mismatch", "Use exact live native toolbar button identity");
