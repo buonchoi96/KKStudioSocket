@@ -26,7 +26,8 @@ param(
     [switch]$FocusNativeCharacter,
     [switch]$FocusNativeExit,
     [ValidateRange(90,300)][int]$TestTimeoutSeconds=90,
-    [ValidateRange(30,360)][int]$StartupTimeoutSeconds=180
+    [ValidateRange(30,360)][int]$StartupTimeoutSeconds=180,
+    [ValidateRange(1,86400)][int]$QueueWaitSeconds=900
 )
 $ErrorActionPreference='Stop'
 if($VerifyNavigationRestart -and -not $FocusGeBo){throw 'Restart diagnostic requires FocusGeBo'}
@@ -34,6 +35,11 @@ if($FocusPostMaterial -and ($FocusGeBo -or $FocusSceneSettings -or $FocusAddonLi
 Set-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
 $root=(Get-Location).Path
 $game=(Resolve-Path -LiteralPath $GamePath).Path
+. (Join-Path $PSScriptRoot 'StudioRuntimeQueue.ps1')
+$queueDirectory=Join-Path $root 'docs\agent-reports\runtime-queue'
+$queueOwner=Enter-StudioRuntimeQueue $queueDirectory $EvidencePrefix $QueueWaitSeconds
+Write-Host "Studio FIFO acquired: $EvidencePrefix (PID $PID)"
+try {
 # Windows may retain a terminated process entry while another handle is held.
 # Ignore only a kernel-confirmed exited entry with no open handles; uncertainty
 # or a live process remains a hard block for deployment/restoration.
@@ -433,4 +439,12 @@ $unityErrors=@(Get-Content (Join-Path $evidence "$EvidencePrefix-unity-exception
 'Unity matched exceptions: '+$unityErrors
 if($studioRunning -or $portListening -or $matchedErrors -ne 0 -or $unityErrors -ne 0){
     throw 'Regression failed runtime diagnostics or process cleanup'
+}
+    Exit-StudioRuntimeQueue $queueDirectory $queueOwner ('docs/evidence/'+$EvidencePrefix+'-cache-restoration.csv; verified process/port cleanup and diagnostics')
+    Write-Host "Studio FIFO released: $EvidencePrefix"
+}catch{
+    # A failed or interrupted run may have surviving children or incomplete restoration.
+    # Keep the durable owner until an operator verifies identity, process tree and cleanup.
+    Write-Warning "Studio FIFO owner retained for $EvidencePrefix; do not clear automatically. Inspect runner evidence and process identity."
+    throw
 }

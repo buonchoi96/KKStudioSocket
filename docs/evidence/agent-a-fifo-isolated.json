@@ -1,0 +1,34 @@
+﻿[
+    {
+        "test":  "persistent-owner",
+        "status":  "PASS"
+    },
+    {
+        "test":  "fifo-enqueue-order",
+        "status":  "PASS"
+    },
+    {
+        "test":  "wrong-ticket-rejected",
+        "status":  "PASS"
+    },
+    {
+        "test":  "timeout-only-removes-own-ticket",
+        "status":  "PASS"
+    },
+    {
+        "test":  "owner-retained-during-wait",
+        "status":  "PASS"
+    },
+    {
+        "test":  "fifo-terminal-order",
+        "status":  "PASS"
+    },
+    {
+        "test":  "queue-empty-after-release",
+        "status":  "PASS"
+    },
+    {
+        "test":  "abandoned-owner-fails-closed",
+        "status":  "PASS"
+    }
+]

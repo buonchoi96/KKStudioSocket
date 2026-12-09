@@ -345,3 +345,6 @@ FodyWeavers.xsd
 .venv/
 
 .claude/
+
+# Local Studio runtime coordination state
+docs/agent-reports/runtime-queue/
