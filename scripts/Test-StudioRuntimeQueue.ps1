@@ -47,6 +47,10 @@ try{
     $state=Read-State
     Assert-Queue ((@($state.history|Where-Object {$_.outcome -eq 'verified-terminal'}).session -join ',') -ceq 'A,B,C') 'fifo-terminal-order'
     Assert-Queue ($null -eq $state.owner -and @($state.pending).Count -eq 0) 'queue-empty-after-release'
+    $failed=Enter-StudioRuntimeQueue $dir 'terminal-test-failure' 2
+    Exit-StudioRuntimeQueue $dir $failed 'synthetic-confirmed-cleanup' -Outcome verified-terminal-test-failure
+    $state=Read-State
+    Assert-Queue ($null -eq $state.owner -and $state.history[-1].outcome -ceq 'verified-terminal-test-failure') 'terminal-test-failure-is-not-pass'
     $crash=Start-Job -ArgumentList $helper,$dir -ScriptBlock {
         param($helper,$dir);$ErrorActionPreference='Stop';. $helper
         Enter-StudioRuntimeQueue $dir 'abandoned-owner' 2|Out-Null

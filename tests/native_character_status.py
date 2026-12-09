@@ -47,13 +47,10 @@ async def main():
         await work("setTab", option="add")
         original_panel = (await add("panels"))["selected"]
         try:
+            # Publish both fixture cards before initializing either native browser.
             for sex in ("male", "female"):
-                actor = None
-                cube = None
                 expected = f"{fixture_id}_{sex}_0.png"
                 src, dest = stage / expected, game / "UserData" / "chara" / sex / expected
-                # Full suite reuses the stock fixtures published by the browser regression.
-                # A focused run generates its own fixtures before opening either browser.
                 if src.exists() or dest.exists():
                     assert src.is_file() and dest.is_file() and digest(src) == digest(dest)
                 else:
@@ -62,7 +59,10 @@ async def main():
                     with src.open("rb") as a, dest.open("xb") as b:
                         shutil.copyfileobj(a, b)
                     assert digest(src) == digest(dest)
-                # Publish both sexes before the respective native list is initialized.
+            for sex in ("male", "female"):
+                actor = None
+                cube = None
+                expected = f"{fixture_id}_{sex}_0.png"
                 await work("setTab", option="add")
                 panels = await add("panels")
                 row = next(x["row"] for x in panels["panels"] if x["id"] == "character:" + str(int(sex == "female")))
@@ -102,10 +102,27 @@ async def main():
                     break
                 else:
                     raise AssertionError("Exact native stock card row did not become selectable")
-                # Obtain the selected row again; load requires its current row number.
-                cat = await add("characterCatalog", option=sex, search=fixture_id, limit=10)
-                card = next(x for x in cat["items"] if x["file"] == expected)
-                assert card["selected"] and card["bound"] and card["enabled"], card
+                # Select starts a native delay/coroutine. The previous test called Load
+                # while it was still active. Poll the exact readiness/readback, not a
+                # fixed sleep, and never retry a mutating load after dispatch.
+                for _ in range(80):
+                    cat = await add("characterCatalog", option=sex, search=fixture_id, limit=10)
+                    card = next((x for x in cat["items"] if x["file"] == expected), None)
+                    state = cat["state"]
+                    if (card and card["selected"] and card["bound"] and card["enabled"]
+                            and card.get("itemKey") and not state["delayed"] and state["loadEnabled"]
+                            and state["selected"] == card["row"]):
+                        break
+                    await asyncio.sleep(.25)
+                else:
+                    raise AssertionError("Native stock card Load never became ready")
+                # Independently observe both selection systems and the exact empty scene.
+                sel = await work("selection")
+                assert not sel["objectIds"] and not sel["guideIds"], sel
+                assert await raw(type="tree") == []
+                print(json.dumps(dict(test="native_character_status_load_ready", status="OBSERVED",
+                                      sex=sex, selected=state["selected"],
+                                      delayed=state["delayed"], loadEnabled=state["loadEnabled"])), flush=True)
                 args = dict(option=sex, row=card["row"], name=card["file"], itemKey=card["itemKey"])
                 actor = (await add("loadCharacter", **args, number=card["row"], value=True, objectIds=[]))["objectId"]
                 try:

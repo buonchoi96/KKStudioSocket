@@ -1,0 +1,8 @@
+﻿{
+    "ticket":  "d882cd7f62e343fbbd1a54a35da5add1",
+    "session":  "agent-c-character-status-focus",
+    "outcome":  "reconciled-terminal-failure",
+    "evidence":  "docs/evidence/agent-c-character-status-failure-reconciliation.json; 24 exact restorations revalidated; no live owner/child/game/listener",
+    "authorization":  "Operator resumed blocked goal at revision 3 after documented specific recovery requirement",
+    "utc":  "2026-12-09T17:43:39.6091321Z"
+}

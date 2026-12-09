@@ -67,13 +67,13 @@ function Enter-StudioRuntimeQueue {
 }
 
 function Exit-StudioRuntimeQueue {
-    param([string]$Directory,$Identity,[string]$Evidence)
+    param([string]$Directory,$Identity,[string]$Evidence,[ValidateSet('verified-terminal','verified-terminal-test-failure')][string]$Outcome='verified-terminal')
     if([string]::IsNullOrWhiteSpace($Evidence)){throw 'Terminal evidence is required to release Studio runtime'}
     Invoke-StudioQueueTransaction $Directory {
         param($state)
         $currentTicks=(Get-Process -Id $PID).StartTime.ToUniversalTime().Ticks.ToString()
         if($null -eq $state.owner -or $state.owner.ticket -cne $Identity.ticket -or $state.owner.pid -ne $PID -or $state.owner.processStartTicks -cne $currentTicks){throw 'Studio queue owner identity mismatch; lock preserved'}
-        $state.history=@($state.history|Where-Object {$null -ne $_})+@([pscustomobject]@{ticket=$Identity.ticket;session=$Identity.session;outcome='verified-terminal';evidence=$Evidence;utc=[DateTime]::UtcNow.ToString('o')})
+        $state.history=@($state.history|Where-Object {$null -ne $_})+@([pscustomobject]@{ticket=$Identity.ticket;session=$Identity.session;outcome=$Outcome;evidence=$Evidence;utc=[DateTime]::UtcNow.ToString('o')})
         $state.owner=$null
     }
 }

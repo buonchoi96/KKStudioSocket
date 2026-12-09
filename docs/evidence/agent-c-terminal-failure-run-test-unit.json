@@ -1,0 +1,8 @@
+﻿{
+    "test":  "run-test-terminal-assertion-classification",
+    "status":  "PASS",
+    "terminalExitCode":  1,
+    "identityRecorded":  true,
+    "matchingProcessCount":  0,
+    "notGameRuntime":  true
+}

@@ -41,6 +41,10 @@ $game=(Resolve-Path -LiteralPath $GamePath).Path
 $queueDirectory=Join-Path $root 'docs\agent-reports\runtime-queue'
 $queueOwner=Enter-StudioRuntimeQueue $queueDirectory $EvidencePrefix $QueueWaitSeconds
 Write-Host "Studio FIFO acquired: $EvidencePrefix (PID $PID)"
+$queueReleased=$false
+$script:knownTestFailure=$null
+$script:runnerTestIds=@()
+$script:runnerStudioIds=@()
 try {
 # Windows may retain a terminated process entry while another handle is held.
 # Ignore only a kernel-confirmed exited entry with no open handles; uncertainty
@@ -148,6 +152,7 @@ function Run-Test([string]$name,[string[]]$testArgs,[Diagnostics.Process]$studio
         $proc=Start-Process -FilePath $python -ArgumentList $argline -NoNewWindow -PassThru -RedirectStandardOutput $out -RedirectStandardError $err
     } finally {$env:KKSTUDIOSOCKET_SMOKE_TIMEOUT=$priorSmokeTimeout}
     $null=$proc.Handle
+    $script:runnerTestIds+=@($proc.Id)
     $timeout=if($name -eq 'config'){[Math]::Max(150,$TestTimeoutSeconds)*1000}elseif($name -match '^(restart-)?smoke$'){($StartupTimeoutSeconds+30)*1000}else{$TestTimeoutSeconds*1000}
     if($name -match '^(restart-)?smoke$' -and $null -ne $studioProcess){
         $watch=[Diagnostics.Stopwatch]::StartNew()
@@ -167,7 +172,19 @@ function Run-Test([string]$name,[string[]]$testArgs,[Diagnostics.Process]$studio
         $proc.WaitForExit(10000)|Out-Null
         throw "$name timed out"
     }
-    if($proc.ExitCode -ne 0){Get-Content $out;Get-Content $err;throw "$name failed ($($proc.ExitCode))"}
+    if($proc.ExitCode -ne 0){
+        Get-Content $out;Get-Content $err
+        $message="$name failed ($($proc.ExitCode))"
+        # Only the dedicated, known stock-fixture Status regression can use clean
+        # assertion-failure release. Timeouts, unexpected errors, and other paths
+        # remain fail-closed. A failed test is never recorded as a PASS.
+        if($FocusNativeCharacterStatus -and $name -ceq 'native-character-status' -and
+            $proc.HasExited -and $proc.ExitCode -eq 1 -and
+            (Get-Content -LiteralPath $err -Raw) -match '(?m)^AssertionError:'){
+            $script:knownTestFailure=[pscustomobject]@{test=$name;pid=$proc.Id;startTicks=$proc.StartTime.ToUniversalTime().Ticks.ToString();exitCode=$proc.ExitCode;message=$message}
+        }
+        throw $message
+    }
     if((Get-Item -LiteralPath $err).Length -ne 0){Get-Content $err;throw "$name produced stderr"}
     $pass=@(Get-Content $out|ForEach-Object {$_|ConvertFrom-Json}|Where-Object status -eq PASS)
     if($pass.Count -eq 0){throw "$name produced no verified assertion groups"}
@@ -235,6 +252,7 @@ try{
     New-Item -ItemType Directory -Path $nativeFixtureDir|Out-Null
     $env:KKSTUDIOSOCKET_FIXTURE_DIR=$fixtureDir
     try{if($ShowStartupDialog){$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -ArgumentList '-show-screen-selector' -WorkingDirectory $game -PassThru}else{$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -WorkingDirectory $game -PassThru}}finally{$env:KKSTUDIOSOCKET_FIXTURE_DIR=$previousFixtureDir;$env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$previousNavFixtureDir}
+    $script:runnerStudioIds+=@($p.Id)
     $p.Id|Set-Content bin\agent-studio.pid
     Run-Test 'smoke' @('tests\smoke.py') $p
     if($FocusNativeExit){
@@ -349,6 +367,7 @@ try{
         $env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$navFixtureDir
         $env:KKSTUDIOSOCKET_FIXTURE_DIR=$fixtureDir
         try{if($ShowStartupDialog){$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -ArgumentList '-show-screen-selector' -WorkingDirectory $game -PassThru}else{$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -WorkingDirectory $game -PassThru}}finally{$env:KKSTUDIOSOCKET_FIXTURE_DIR=$previousFixtureDir;$env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$previousNavFixtureDir}
+        $script:runnerStudioIds+=@($p.Id)
         $p.Id|Set-Content bin\agent-studio.pid
         Run-Test 'restart-smoke' @('tests\smoke.py') $p
         Run-Test 'gebo-navigation-restart' @('tests\gebo_navigation_restart.py',(Split-Path -Leaf $navFixtureDir))
@@ -357,6 +376,10 @@ try{
     }
     }
 }
+}catch{
+    # Continue into normal final verification only for the exact test failure
+    # observed after its process exited. Cleanup exceptions still propagate.
+    if($null -eq $script:knownTestFailure -or $_.Exception.Message -cne $script:knownTestFailure.message){throw}
 }finally{
     Close-OwnedStudio $p
     $p=$null
@@ -442,11 +465,37 @@ $unityErrors=@(Get-Content (Join-Path $evidence "$EvidencePrefix-unity-exception
 if($studioRunning -or $portListening -or $matchedErrors -ne 0 -or $unityErrors -ne 0){
     throw 'Regression failed runtime diagnostics or process cleanup'
 }
+    if($null -ne $script:knownTestFailure){
+        # All test processes returned from WaitForExit; Studio cleanup and exact
+        # manifest restoration above succeeded. Independently fail closed if
+        # any owned runtime process or direct descendant is still visible.
+        $owned=@($script:runnerTestIds)+@($script:runnerStudioIds)
+        $parents=@($PID)+$owned
+        $live=@(Get-CimInstance Win32_Process -ErrorAction Stop | Where-Object {
+            $_.ProcessId -in $owned -or $_.ParentProcessId -in $parents
+        })
+        if($live.Count){throw 'Owned process/child still visible after test failure; preserve FIFO owner'}
+        if($restored.Count -ne $rows.Count -or @($restored|Where-Object {-not $_.Restored}).Count){throw 'Exact restoration evidence incomplete'}
+        $failureFile=Join-Path $evidence "$EvidencePrefix-terminal-test-failure.json"
+        [pscustomobject]@{
+            session=$EvidencePrefix;outcome='verified-terminal-test-failure';test=$script:knownTestFailure
+            ownedTestCount=$script:runnerTestIds.Count;ownedStudioCount=$script:runnerStudioIds.Count
+            matchingLiveProcesses=$live.Count;portListening=$portListening;restorationRows=$restored.Count
+            cardHashes=$cardAfter.Count;mediaHashes=$mediaAfter.Count;sceneHashes=$sceneAfter.Count
+            matchedErrors=$matchedErrors;unityErrors=$unityErrors
+        }|ConvertTo-Json -Depth 5|Set-Content -LiteralPath $failureFile -Encoding UTF8
+        Exit-StudioRuntimeQueue $queueDirectory $queueOwner ('docs/evidence/'+$EvidencePrefix+'-terminal-test-failure.json; exact cleanup and diagnostics verified') -Outcome verified-terminal-test-failure
+        $queueReleased=$true
+        Write-Host "Studio FIFO released after verified terminal test failure: $EvidencePrefix"
+        throw $script:knownTestFailure.message
+    }
     Exit-StudioRuntimeQueue $queueDirectory $queueOwner ('docs/evidence/'+$EvidencePrefix+'-cache-restoration.csv; verified process/port cleanup and diagnostics')
+    $queueReleased=$true
     Write-Host "Studio FIFO released: $EvidencePrefix"
 }catch{
-    # A failed or interrupted run may have surviving children or incomplete restoration.
-    # Keep the durable owner until an operator verifies identity, process tree and cleanup.
-    Write-Warning "Studio FIFO owner retained for $EvidencePrefix; do not clear automatically. Inspect runner evidence and process identity."
+    # Keep durable ownership for any ambiguous, interrupted or unclean run.
+    if(-not $queueReleased){
+        Write-Warning "Studio FIFO owner retained for $EvidencePrefix; do not clear automatically. Inspect runner evidence and process identity."
+    }
     throw
 }
