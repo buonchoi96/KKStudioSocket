@@ -1,0 +1,58 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+native-system PASS assertions=51
+{"test": "native_system_panel_transition", "status": "PASS", "panel": "Config"}
+{"test": "native_system_panel_transition", "status": "PASS", "panel": "Effect"}
+{"test": "native_system_panel_transition", "status": "PASS", "panel": "Option"}
+{"test": "native_system_panel_transition", "status": "PASS", "panel": "Light"}
+{"test": "native_system_panel_disabled_guard", "status": "PASS", "panel": "Filter"}
+{"test": "native_system_panel_transition", "status": "PASS", "panel": "Logo"}
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\native_system_advanced.py", line 73, in main
+    p=await req("closeColor",itemKey=token)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_system_advanced.py", line 19, in req
+    async def req(action,**p):return await ui("nativeSystem",action,**p)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_system_advanced.py", line 18, in ui
+    async def ui(adapter,action,**p):return await raw(type="ui",adapter=adapter,action=action,**p)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_system_advanced.py", line 16, in raw
+    assert r["type"]=="success",r
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'type': 'error', 'command': 'ui', 'adapter': 'nativeSystem', 'action': 'closeColor', 'code': 'control_disabled', 'message': 'Native control not interactable'}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\native_system_advanced.py", line 147, in <module>
+    if __name__=="__main__":asyncio.run(main())
+                            ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_system_advanced.py", line 121, in main
+    await req("closeColor",itemKey=p["token"])
+  File "F:\Source Projects\KKStudioSocket\tests\native_system_advanced.py", line 19, in req
+    async def req(action,**p):return await ui("nativeSystem",action,**p)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_system_advanced.py", line 18, in ui
+    async def ui(adapter,action,**p):return await raw(type="ui",adapter=adapter,action=action,**p)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_system_advanced.py", line 16, in raw
+    assert r["type"]=="success",r
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'type': 'error', 'command': 'ui', 'adapter': 'nativeSystem', 'action': 'closeColor', 'code': 'control_disabled', 'message': 'Native control not interactable'}
+Unchanged user scene hashes: 130
+Restored 22 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261209-201101423

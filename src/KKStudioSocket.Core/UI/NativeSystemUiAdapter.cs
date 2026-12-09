@@ -12,7 +12,7 @@ using Studio;
 namespace KKStudioSocket.UI
 {
     // Explicitly mapped native System panels and effects.
-    internal sealed class NativeSystemUiAdapter : IUiAdapter
+    internal sealed partial class NativeSystemUiAdapter : IUiAdapter
     {
         public string Id {get{return "nativeSystem";}}
 #if KK
@@ -104,7 +104,13 @@ namespace KKStudioSocket.UI
             new Effect("ace","amplifyColorEffectInfo","amplifyColorEffect",null,
                 new Scalar("blend","icBlend","aceBlend","BlendAmount",0f,1f)),
             new Effect("aoe","amplifyOcculusionEffectInfo","amplifyOcclusionEffect",null,
-                new Scalar("radius","icRadius","aoeRadius","Radius",0f,1f))
+                new Scalar("radius","icRadius","aoeRadius","Radius",0f,1f)),
+            new Effect("sun","sunShaftsInfo","_sunShafts","enableSunShafts"),
+            new Effect("etc","etcInfo",null,null,
+                new Scalar("ambientShadow","icAmbientShadow","ambientShadowG","_ambientshadowG",0f,1f),
+                new Scalar("lineColor","icLineColor","lineColorG","_LineColorG",0f,1f),
+                new Scalar("lineWidth","icLineWidth","lineWidthG","_linewidthG",0f,1f)),
+            new Effect("selfShadow","selfShadowInfo",null,null)
         };
 
         private static Effect FindEffect(string id)
@@ -119,13 +125,13 @@ namespace KKStudioSocket.UI
             var combo=Field(c,s.field);var slider=(Slider)Field(combo,"slider");
             var input=(InputField)Field(combo,"input");var reset=(Button)Field(combo,"buttonDefault");
             return new{id=s.id,value=slider.value,text=input.text,min=Math.Max(slider.minValue,s.inputMin),max=Math.Min(slider.maxValue,s.inputMax),sliderMin=slider.minValue,sliderMax=slider.maxValue,
-                model=Convert.ToSingle(Field(Instance().sceneInfo,s.model)),render=Convert.ToSingle(Field(r,s.render)),
+                model=Convert.ToSingle(Field(Instance().sceneInfo,s.model)),render=ReadScalar(r,s),defaultValue=ConfiguredDefault(s),
                 sliderEnabled=Enabled(slider),inputEnabled=Enabled(input),resetEnabled=Enabled(reset),wholeNumbers=slider.wholeNumbers};
         }
         private static object EffectState(SystemButtonCtrl m,Effect e)
         {
-            var c=Field(m,e.controller);var r=(Behaviour)Field(m,e.component);
-            if(r==null)throw new UiCommandException("plugin_not_ready","Native effect component unavailable");
+            var c=Field(m,e.controller);var r=e.component==null?null:(Behaviour)Field(m,e.component);
+            if(e.component!=null&&r==null)throw new UiCommandException("plugin_not_ready","Native effect component unavailable");
             var toggle=e.enabledModel==null?null:(Toggle)Field(c,"toggleEnable");
             return new{id=e.id,panel=EffectPanel(m,c),expanded=Expanded(c),expandEnabled=Enabled(ButtonOf(c)),
                 visible=((GameObject)Field(c,"obj")).activeInHierarchy,
@@ -146,7 +152,7 @@ namespace KKStudioSocket.UI
         public object Describe()
         {
 #if KK
-            return new{id=Id,available=global::Studio.Studio.Instance!=null,actions=new[]{"panels","setPanel","effects","effectState","setExpanded","setToggle","setSlider","setInput","reset"}};
+            return new{id=Id,available=global::Studio.Studio.Instance!=null,actions=new[]{"panels","setPanel","effects","effectState","setExpanded","setToggle","setSlider","setInput","reset","colorState","paletteState","openColor","setColor","closeColor","dropdown","setDropdown","casterState","setCaster","diagnosticToggles"}};
 #else
             return new{id=Id,available=false,code="unsupported_game"};
 #endif
@@ -159,7 +165,9 @@ namespace KKStudioSocket.UI
             if(cmd.action=="panels")return PanelState(m);
             if(cmd.action=="effects")return Effects.Select(e=>EffectState(m,e)).ToArray();
             if(cmd.action=="effectState")return EffectState(m,FindEffect(cmd.name));
+            if(IsExtraAction(cmd.action))return ExecuteExtra(m,cmd);
             Demand(!Busy());
+            Demand(!Instance().colorPalette.visible);
             if(cmd.action=="setPanel")
             {
                 var panels=Panels(m);int selected=Selected(m);
@@ -177,7 +185,7 @@ namespace KKStudioSocket.UI
                 return PanelState(m);
             }
             var e0=FindEffect(cmd.name);var c=Field(m,e0.controller);
-            var r=(Behaviour)Field(m,e0.component);
+            var r=e0.component==null?null:(Behaviour)Field(m,e0.component);
             Demand(Selected(m)==EffectPanel(m,c)&&Group(Panels(m).GetValue(Selected(m))).interactable);
             if(cmd.action=="setExpanded")
             {
@@ -206,14 +214,14 @@ namespace KKStudioSocket.UI
                 var v=Number(cmd,slider,sc);
                 if(cmd.action=="setSlider"){Demand(Enabled(slider));slider.value=v;}
                 else{Demand(Enabled(input));input.text=v.ToString("R",CultureInfo.CurrentCulture);if(e0.id=="ace"||e0.id=="aoe")input.onEndEdit.Invoke(input.text);}
-                if(!Near(Convert.ToSingle(Field(Instance().sceneInfo,sc.model)),v)||!Near(Convert.ToSingle(Field(r,sc.render)),v)||!Near(slider.value,v))
-                    throw new UiCommandException("unexpected_readback",string.Format(CultureInfo.InvariantCulture,"{0}.{1}: requested {2}, model {3}, render {4}, slider {5}, slider bounds [{6},{7}]",e0.id,sc.id,v,Field(Instance().sceneInfo,sc.model),Field(r,sc.render),slider.value,slider.minValue,slider.maxValue));
+                if(!Near(Convert.ToSingle(Field(Instance().sceneInfo,sc.model)),v)||!Near(ReadScalar(r,sc),v)||!Near(slider.value,v))
+                    throw new UiCommandException("unexpected_readback",string.Format(CultureInfo.InvariantCulture,"{0}.{1}: requested {2}, model {3}, render {4}, slider {5}, slider bounds [{6},{7}]",e0.id,sc.id,v,Field(Instance().sceneInfo,sc.model),ReadScalar(r,sc),slider.value,slider.minValue,slider.maxValue));
             }
             else if(cmd.action=="reset")
             {
-                var b=(Button)Field(combo,"buttonDefault");Demand(Enabled(b));b.onClick.Invoke();
+                var b=(Button)Field(combo,"buttonDefault");Demand(Enabled(b));var configured=ConfiguredDefault(sc);b.onClick.Invoke();
                 var v=Convert.ToSingle(Field(Instance().sceneInfo,sc.model));
-                if(!Near(slider.value,v)||!Near(Convert.ToSingle(Field(r,sc.render)),v))
+                if(!Near(slider.value,v)||!Near(ReadScalar(r,sc),v)||(configured.HasValue&&!Near(configured.Value,v)))
                     throw new UiCommandException("unexpected_readback","Native reset model/render mismatch");
             }
             else throw new UiCommandException("unknown_action","Unknown native System action");

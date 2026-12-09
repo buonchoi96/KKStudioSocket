@@ -1,3 +1,18 @@
+# KKStudioSocket goal checkpoint - revision 32
+
+Overall INCOMPLETE. Entry Rev31 370eee7. NativeSystem extras: SunShafts enable/expansion/caster, Etc expansion and ambientShadow/lineColor/lineWidth slider/input/reset with actual global shader and configured default readback, SelfShadow expansion. Five exact owner shared palette RGB controls (AOE tint, Fog, Sun threshold/shafts, Etc ambient), per-open token tied to palette instance/delegate, actual canvas open and native reactive close. ACE LUT and Etc Ramp actual option IDs/loaded texture, changed-value and restoration verified. Config/Option/Light/Logo panel transitions and disabled Filter guard verified. Two focused failures retained: unavailable native btnClose and title-dependent re-click; native visible property closes and clears callback. rev32-native-system-reactive focused 3 scripts/68 groups PASS. Read-only diagnostic AOE UI/model/render true, SelfShadow UI/model true quality 2; faceNormal/faceShadow UI true but model false. No mutations or speculative compatibility correction of these four toggles. Palette opening verifies actual canvas; external canvas hiding while retaining callback remains untested.
+
+Authoritative rev32-final-full: 59/59 uninterrupted scripts, 688 PASS groups, zero matched BepInEx/Unity diagnostics, all test stderr empty, 130 preexisting scene hashes unchanged, 22 exact preference/cache states restored, Studio closed and listener free. Backup bin/ui-regression-pretest-20261209-202215275. Installed/staged KK DLL SHA256 A8CB8A786785DCC2598FD0C547926C70071A8DC3FE0F2391E0FEC5E7A011936D; isolated JSON SHA256 82EA58EB6FC1B542E7956AA89782864AC8A30846619698F6943B383247AF3FD1. All verified again after previous response timeout; no repeat regression required. No third-party upgrades or KKS runtime claim.
+
+Coverage 759 PASS (+26), 140 UNIMPLEMENTED, 11 IMPLEMENTED_UNVERIFIED, 209 UNMAPPED; 1119 total. Native 138 PASS / 82 UNIMPLEMENTED in enumerated matrix. 77 new source-only callbacks across 10 System/Sound root families; source inventory reproducible SHA256 7C315B0FFD7320E97F1FD268486CD4C1609CD13FBEBA7C589107AD51F728A660. Denominator is not exhaustive. See docs/rev32-source-evidence.md, docs/native-system-sound-plan.md, docs/native-system-sound-callbacks.csv.
+
+Next: native-first; implement actual System Config/Option/CameraLight and Sound tab controls from native-system-sound-plan.md; independently probe AOE/SelfShadow/faceNormal/faceShadow consistency before patching. Preserve 59-script/688-group baseline and dedicated terminal exit verification, exact scene/config/cache restoration. Do not repeat verified Rev32 operations.
+
+---
+
+## Historical checkpoint (Rev31)
+
+
 # KKStudioSocket goal checkpoint - revision 31
 
 Overall INCOMPLETE. Entry Rev30 15e6834. NativeSystem adapter maps actual System panel hierarchy and six effect sections: Bloom, DOF, Fog, Vignette, ACE blend and AOE radius. Four toggle callbacks, nine scalar controls (slider/input/reset), six expansion instances and effect panel selection yield 38 new PASS rows. Verified UI/SceneInfo/render component readback and restoration. Two historical focused failures resolved: Fog start distance slider 0–500 vs text clamp 0–50 (effective intersection); ACE/AOE input uses onEndEdit rather than onValueChanged used by Bloom/DOF/Fog. Focused final 2 scripts/41 groups including smoke. AOE enable, SelfShadow, SunShafts, Etc, LUT/palette and other panel transitions remain gaps.

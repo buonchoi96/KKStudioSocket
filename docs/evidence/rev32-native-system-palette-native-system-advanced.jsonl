@@ -1,0 +1,6 @@
+{"test": "native_system_panel_transition", "status": "PASS", "panel": "Config"}
+{"test": "native_system_panel_transition", "status": "PASS", "panel": "Effect"}
+{"test": "native_system_panel_transition", "status": "PASS", "panel": "Option"}
+{"test": "native_system_panel_transition", "status": "PASS", "panel": "Light"}
+{"test": "native_system_panel_disabled_guard", "status": "PASS", "panel": "Filter"}
+{"test": "native_system_panel_transition", "status": "PASS", "panel": "Logo"}

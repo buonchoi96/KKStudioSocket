@@ -347,3 +347,5 @@ Authoritative revision 27 final continuous regression: rev27-final-full, 54 scri
 
 - Native System scalar controls may have inconsistent raw slider and text-callback bounds. Derive effective bounds from installed native IL and actual slider range; verify UI, SceneInfo and renderer independently. Fog start distance is 0–500 raw slider and 0–50 text clamp in the verified KK layout. Verify exact InputField wiring: ACE/AOE use onEndEdit, Bloom/DOF/Fog use onValueChanged. Do not bypass native callbacks to force a readback PASS.
 - Native Exit must be verified in an isolated runner-owned process via -FocusNativeExit, including process exit code and listener closure before cleanup. Never infer exit success from a WebSocket acknowledgement, or count a cleanup kill as native exit PASS.
+
+- Native System palette ownership requires exact SampleColor.actUpdateColor target, method and per-open delegate identity; title text is localization-sensitive. Verify native canvas, renderer/model/swatch; use native reactive close only for adapter-owned palette. Preserve RGB-only alpha semantics. Treat source callback inventories as source mapping, not functional coverage.

@@ -36,7 +36,7 @@ async def main():
             assert p["selected"]==effect_panel and p["panels"][effect_panel]["visible"] and p["panels"][effect_panel]["interactable"],p
             passed("native_system_panel_discovery_and_selection",panels=p)
             effects=await req("effects")
-            assert {e["id"] for e in effects}=={"bloom","dof","fog","vignette","ace","aoe"},effects
+            assert {e["id"] for e in effects}=={"bloom","dof","fog","vignette","ace","aoe","sun","etc","selfShadow"},effects
             defaults={"bloom":{"intensity":.4,"threshold":.6,"blur":.8},"dof":{"aperture":.6},"fog":{"height":1,"startDistance":0},"ace":{"blend":0},"aoe":{"radius":.1}}
             for e in effects:
                 name=e["id"];initial[name]=e
@@ -72,7 +72,7 @@ async def main():
                     assert_value(s,k,w)
                     passed("native_system_effect_input",effect=name,control=k)
                     s=await req("reset",name=name,option=k)
-                    expected=defaults.get(name,{}).get(k,scalar(s,k)["model"])
+                    expected=defaults.get(name,{}).get(k,x.get("defaultValue",scalar(s,k)["model"]))
                     assert_value(s,k,expected)
                     passed("native_system_effect_reset",effect=name,control=k)
                 for x in e["scalars"]:await req("setSlider",name=name,option=x["id"],number=x["model"])
