@@ -1,0 +1,199 @@
+"""Native character Status verification using runner-owned stock fixtures only."""
+import asyncio
+import hashlib
+import json
+import pathlib
+import shutil
+import sys
+
+import websockets
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest().upper()
+
+
+async def main():
+    fixture_id, stage_arg, game_arg = sys.argv[1:]
+    stage, game = pathlib.Path(stage_arg), pathlib.Path(game_arg)
+    assert fixture_id.startswith("KKStudioSocket_Fixture_")
+    async with websockets.connect("ws://127.0.0.1:8765/ws", open_timeout=4) as ws:
+        async def raw(expect=None, **p):
+            await ws.send(json.dumps(p))
+            r = json.loads(await asyncio.wait_for(ws.recv(), 35))
+            if expect:
+                assert r["type"] == "error" and r["code"] == expect, r
+                return
+            assert r["type"] == "success", r
+            return r.get("data", r)
+
+        async def ui(adapter, action, **p):
+            return await raw(type="ui", adapter=adapter, action=action, **p)
+
+        async def add(action, **p):
+            return await ui("nativeAdd", action, **p)
+
+        async def work(action, **p):
+            return await ui("nativeWorkspace", action, **p)
+
+        async def status(action, **p):
+            return await ui("nativeCharacterStatus", action, **p)
+
+        def passed(test, **p):
+            print(json.dumps(dict(test=test, status="PASS", **p)), flush=True)
+
+        assert await raw(type="tree") == []
+        original = await work("menu")
+        await work("setTab", option="add")
+        original_panel = (await add("panels"))["selected"]
+        try:
+            for sex in ("male", "female"):
+                actor = None
+                cube = None
+                expected = f"{fixture_id}_{sex}_0.png"
+                src, dest = stage / expected, game / "UserData" / "chara" / sex / expected
+                # Full suite reuses the stock fixtures published by the browser regression.
+                # A focused run generates its own fixtures before opening either browser.
+                if src.exists() or dest.exists():
+                    assert src.is_file() and dest.is_file() and digest(src) == digest(dest)
+                else:
+                    q = await add("generateCardFixture", option=sex, row=0, filter="stock", value=True, objectIds=[])
+                    assert q["name"] == expected and digest(src) == q["sha256"]
+                    with src.open("rb") as a, dest.open("xb") as b:
+                        shutil.copyfileobj(a, b)
+                    assert digest(src) == digest(dest)
+                # Publish both sexes before the respective native list is initialized.
+                await work("setTab", option="add")
+                panels = await add("panels")
+                row = next(x["row"] for x in panels["panels"] if x["id"] == "character:" + str(int(sex == "female")))
+                if panels["selected"] != row:
+                    await add("setPanel", row=panels["selected"], number=row)
+                for _ in range(40):
+                    try:
+                        cat = await add("characterCatalog", option=sex, search=fixture_id, limit=10)
+                        if not cat["state"]["delayed"]:
+                            break
+                    except AssertionError as err:
+                        if "not_ready" not in str(err):
+                            raise
+                    await asyncio.sleep(.25)
+                else:
+                    raise AssertionError("Native browser not ready")
+                selected = (await work("selection"))["objectIds"]
+                if selected:
+                    await work("clearSelection", objectIds=selected)
+                # Native list initialization or another native selection transition can
+                # rebuild rows. Acquire the exact live token only after selection clears.
+                # Retry only an explicit stale-token rejection, never a load mutation.
+                for attempt in range(8):
+                    cat = await add("characterCatalog", option=sex, search=fixture_id, limit=10)
+                    card = next(x for x in cat["items"] if x["file"] == expected)
+                    if cat["state"]["delayed"] or not card["bound"] or not card["enabled"] or not card.get("itemKey"):
+                        await asyncio.sleep(.25)
+                        continue
+                    args = dict(option=sex, row=card["row"], name=card["file"], itemKey=card["itemKey"])
+                    try:
+                        await add("selectCharacter", **args, number=cat["state"]["selected"])
+                    except AssertionError as err:
+                        if "selection_mismatch" not in str(err) or attempt == 7:
+                            raise
+                        await asyncio.sleep(.25)
+                        continue
+                    break
+                else:
+                    raise AssertionError("Exact native stock card row did not become selectable")
+                # Obtain the selected row again; load requires its current row number.
+                cat = await add("characterCatalog", option=sex, search=fixture_id, limit=10)
+                card = next(x for x in cat["items"] if x["file"] == expected)
+                assert card["selected"] and card["bound"] and card["enabled"], card
+                args = dict(option=sex, row=card["row"], name=card["file"], itemKey=card["itemKey"])
+                actor = (await add("loadCharacter", **args, number=card["row"], value=True, objectIds=[]))["objectId"]
+                try:
+                    for _ in range(40):
+                        model = await add("characterObjectState", objectId=actor)
+                        if model["rendererCount"] > 0 and model["bodyRendererCount"] > 0:
+                            break
+                        await asyncio.sleep(.25)
+                    else:
+                        raise AssertionError("Stock character model not ready")
+                    cube = (await raw(type="add", command="item", group=0, category=0, itemId=1))["objectId"]
+                    await raw(type="update", command="transform", id=cube, pos=[3, 7, -2])
+                    sentinel = await work("readNode", objectId=cube)
+                    await work("select", objectIds=[cube])
+                    await work("setTab", option="manipulate")
+                    await status("roots", objectId=actor, expect="selection_mismatch")
+                    await status("roots", objectId=cube, expect="object_not_found")
+                    await work("select", objectIds=[actor])
+                    await work("setTab", option="manipulate")
+                    roots = await status("roots", objectId=actor)
+                    row = roots["statusRow"]
+                    assert roots["objectId"] == actor
+                    assert roots["roots"][row]["bound"] and roots["roots"][row]["enabled"], roots
+                    await status("openStatus", objectId=actor, row=row, number=9999, expect="selection_mismatch")
+                    await status("openStatus", objectId=actor, row=row, number=roots["selected"])
+                    read = await status("roots", objectId=actor)
+                    assert read["selected"] == row
+                    assert [x["row"] for x in read["roots"] if x["active"]] == [row], read
+                    assert [x["row"] for x in read["roots"] if x["selected"]] == [row], read
+                    passed("native_character_status_root", sex=sex)
+                    initial = await status("state", objectId=actor)
+                    assert initial["objectId"] == actor
+                    print(json.dumps(dict(test="native_character_status_inventory", status="OBSERVED", sex=sex, data=initial)), flush=True)
+                    for section in initial["sections"]:
+                        if not section["enabled"]:
+                            continue
+                        assert section["bound"], section
+                        async def section_state():
+                            return next(s for s in (await status("state", objectId=actor))["sections"] if s["name"] == section["name"])
+                        try:
+                            await status("setSection", objectId=actor, option=section["name"], value=not section["open"])
+                            changed = await section_state()
+                            assert changed["open"] == changed["visible"] == (not section["open"]) and changed["spriteMatches"], changed
+                        finally:
+                            await status("setSection", objectId=actor, option=section["name"], value=section["open"])
+                        restored = await section_state()
+                        assert restored["open"] == restored["visible"] == section["open"] and restored["spriteMatches"], restored
+                        passed("native_character_status_section", sex=sex, section=section["name"])
+                    for option in ("coordinate", "shoes"):
+                        async def choice_state():
+                            return next(c for c in (await status("state", objectId=actor))["choices"] if c["option"] == option)
+                        choice = await choice_state()
+                        old = choice["current"]
+                        candidates = [r["row"] for r in choice["rows"] if r["enabled"] and r["bound"] and r["row"] != old]
+                        assert candidates, choice
+                        assert choice["rows"][old]["enabled"] and choice["rows"][old]["bound"], choice
+                        row = candidates[0]
+                        await status("setChoice", objectId=actor, option=option, row=row, number=9999, expect="selection_mismatch")
+                        try:
+                            await status("setChoice", objectId=actor, option=option, row=row, number=old)
+                            observed = await choice_state()
+                            assert observed["current"] == row and [r["row"] for r in observed["rows"] if r["selected"]] == [row], observed
+                        finally:
+                            current = (await choice_state())["current"]
+                            if current != old:
+                                await status("setChoice", objectId=actor, option=option, row=old, number=current)
+                        restored = await choice_state()
+                        assert restored["current"] == old and [r["row"] for r in restored["rows"] if r["selected"]] == [old], restored
+                        assert (await add("characterObjectState", objectId=actor))["file"] == expected
+                        passed("native_character_status_choice", sex=sex, option=option)
+                    assert (await work("readNode", objectId=cube))["worldPosition"] == sentinel["worldPosition"]
+                    await work("select", objectIds=[actor, cube])
+                    await status("state", objectId=actor, expect="selection_mismatch")
+                    passed("native_character_status_selection_guard", sex=sex)
+                finally:
+                    if cube is not None:
+                        await raw(type="delete", id=cube)
+                    if actor is not None:
+                        await raw(type="delete", id=actor)
+                assert await raw(type="tree") == []
+        finally:
+            await work("setTab", option="add")
+            panel = await add("panels")
+            if panel["selected"] != original_panel:
+                await add("setPanel", row=panel["selected"], number=original_panel)
+            await work("setTab", option=original["tab"])
+        passed("native_character_status_cleanup")
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
