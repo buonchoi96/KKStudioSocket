@@ -2,6 +2,7 @@
 import asyncio
 import hashlib
 import json
+import os
 import pathlib
 import struct
 import shutil
@@ -531,24 +532,30 @@ async def main():
                             q=await registration("pose")
                             q=await reg("setRegistrationName",option="pose",row=q["nameRow"],search=q["name"],name=label)
                             d=await folders();b=button(q,"save")
-                            args=dict(row=b["row"],number=q["rowCount"],name=label,filter=d["folderKey"],itemKey=model["modelKey"],value=True)
+                            save_format=d["saveFormat"];assert save_format in ("png","dat")
+                            assert save_format==os.environ.get("KKSTUDIOSOCKET_EXPECT_POSE_FORMAT",save_format),"Unexpected native save format"
+                            args=dict(option=save_format,row=b["row"],number=q["rowCount"],name=label,filter=d["folderKey"],itemKey=model["modelKey"],value=True)
                             await reg("savePoseRegistration",**dict(args,itemKey="stale"),expect="target_changed")
                             assert not any(pose_dir.iterdir())
                             saved=await reg("savePoseRegistration",**args)
                             files=list(pose_dir.iterdir());assert len(files)==1 and files[0].is_file()
                             saved_pose_path=files[0];saved_pose_hash=digest(saved_pose_path)
-                            assert saved["format"]=="png" and saved["sha256"]==saved_pose_hash and saved["bytes"]==saved_pose_path.stat().st_size and saved["extensionBytes"]>0,saved
+                            assert saved["format"]==save_format and saved["sha256"]==saved_pose_hash and saved["bytes"]==saved_pose_path.stat().st_size and saved["extensionBytes"]>0,saved
                             assert saved["modelKey"]==model["modelKey"] and (await reg("poseModel"))["modelKey"]==model["modelKey"]
-                            assert saved_pose_path.name.startswith(label+"_") and saved_pose_path.suffix==".png"
-                            with saved_pose_path.open("rb") as f:assert f.read(8)==bytes((137,80,78,71,13,10,26,10))
+                            assert saved_pose_path.suffix=="."+save_format
+                            if save_format=="png":
+                                assert saved_pose_path.name.startswith(label+"_")
+                                with saved_pose_path.open("rb") as f:assert f.read(8)==bytes((137,80,78,71,13,10,26,10))
+                            else:
+                                assert saved_pose_path.read_bytes().startswith(serialized_string("\u3010pose\u3011"))
                             assert (await folders())["folderKey"]==d["folderKey"]
-                            passed("native_pose_save_png",sex=sex,bytes=saved["bytes"],extensionBytes=saved["extensionBytes"])
+                            passed("native_pose_save_"+save_format,sex=sex,bytes=saved["bytes"],extensionBytes=saved["extensionBytes"])
                             cat=await reg("registrationCatalog",option="pose",search=label,limit=5)
                             assert cat["total"]==1 and cat["matched"]==1
                             item=cat["items"][0];assert item["bound"] and item["enabled"] and item["itemKey"]==saved["itemKey"]
                             await reg("selectRegistration",option="pose",row=item["row"],name=label,itemKey=item["itemKey"],number=cat["selected"])
                             assert (await reg("registrationSelected",option="pose"))["sha256"]==saved_pose_hash
-                            passed("native_pose_png_select",sex=sex)
+                            passed("native_pose_"+save_format+"_select",sex=sex)
                             # Change real native IK model after save; return and load exact trusted file.
                             ik=await ik_panel();assert ik["modelKey"]==model["modelKey"],ik
                             changed=await ik_toggle(ik,"body",not ik["flags"][0]);assert changed["modelKey"]!=model["modelKey"]
@@ -561,7 +568,7 @@ async def main():
                             args=dict(option="pose",row=t["row"],name=t["name"],itemKey=t["itemKey"],filter=t["sha256"],number=button(q,"load")["row"],value=True,search=live["modelKey"])
                             abi=await reg("poseLoadAbi")
                             print(json.dumps(dict(test="native_pose_load_abi",status="OBSERVED",sex=sex,abi=abi)),flush=True)
-                            if abi["supported"] and abi["trialEnabled"]:
+                            if abi["supported"] and (save_format=="png" or abi["trialEnabled"]):
                                 await reg("loadPoseRegistration",**dict(args,search="stale"),expect="target_changed")
                                 loaded=await reg("loadPoseRegistration",**args)
                                 assert loaded["pending"] and not loaded["verified"],loaded
@@ -574,7 +581,7 @@ async def main():
                                 restored=await reg("poseModel")
                                 assert loaded["changed"] and loaded["previousModelKey"]==live["modelKey"] and loaded["modelKey"]==model["modelKey"] and restored["modelKey"]==model["modelKey"],(loaded,restored)
                                 assert restored["ik"]==model["ik"] and restored["fk"]==model["fk"] and restored["anime"]==model["anime"] and digest(saved_pose_path)==saved_pose_hash
-                                passed("native_pose_load_png",sex=sex)
+                                passed("native_pose_load_"+save_format,sex=sex)
                             else:
                                 await reg("loadPoseRegistration",**args,expect="unsupported_layout" if abi["trialEnabled"] else "unsupported_control")
                                 assert (await reg("poseModel"))["modelKey"]==live["modelKey"]
@@ -591,7 +598,7 @@ async def main():
                             await reg("resolveRegistrationDelete",option="pose",itemKey=d["token"],row=t["row"],name=t["itemKey"],filter=t["sha256"],value=True)
                             await pose_modal(False)
                             assert not saved_pose_path.exists() and (await folders())["fileCount"]==0
-                            passed("native_pose_png_delete",sex=sex)
+                            passed("native_pose_"+save_format+"_delete",sex=sex)
                             speed=await speed_panel()
                             speed=await set_speed(speed,original_speed)
                             assert abs(speed["speed"]-original_speed)<.001 and speed["consistent"]

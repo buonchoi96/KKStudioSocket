@@ -388,3 +388,5 @@ Authoritative revision 27 final continuous regression: rev27-final-full, 54 scri
 - Rev51 default registration regression verifies native IK group controls and fail-closed unverified Pose Load; opt-in KKSTUDIOSOCKET_VERIFY_POSE_LOAD=1 inherited by runner and fixture ID enables the experimental readback trial. Do not promote failed partial fixture runs or weaken exact model readback.
 
 - Native Pose Load trial must pause animation via exact speed input, await post-frame ticket readback, require full model key and normalized time delta <=.001; restore prior speed. Do not count a synchronous native callback as success.
+
+- For DAT mode focused E2E use -FocusNativeRegistration -VerifyNativePoseDat, runner inherits KKSTUDIOSOCKET_VERIFY_POSE_LOAD=1 and KKSTUDIOSOCKET_EXPECT_POSE_FORMAT=dat. Runner backs up original PoseTools config, temporarily sets PNG=false before launch and restores exact bytes on terminal shutdown (25 manifest states instead of 24). Never modify config during normal API requests.

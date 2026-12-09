@@ -27,6 +27,7 @@ param(
     [switch]$FocusNativeCharacter,
     [switch]$FocusNativeCharacterStatus,
     [switch]$FocusNativeRegistration,
+    [switch]$VerifyNativePoseDat,
     [switch]$FocusMaterialCharacter,
     [switch]$FocusNativeExit,
     [ValidateRange(90,300)][int]$TestTimeoutSeconds=90,
@@ -34,6 +35,7 @@ param(
     [ValidateRange(1,86400)][int]$QueueWaitSeconds=900
 )
 $ErrorActionPreference='Stop'
+if($VerifyNativePoseDat -and -not $FocusNativeRegistration){throw 'VerifyNativePoseDat requires FocusNativeRegistration'}
 if($VerifyNavigationRestart -and -not $FocusGeBo){throw 'Restart diagnostic requires FocusGeBo'}
 if($FocusPostMaterial -and ($FocusGeBo -or $FocusSceneSettings -or $FocusAddonLite -or $FocusTimeline -or $FocusRenderer -or $FocusLifetime -or $FocusProjectorCatalog -or $FocusNodes -or $FocusQuickAccess -or $FocusConfig)){throw 'FocusPostMaterial is a standalone suffix diagnostic'}
 Set-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
@@ -66,6 +68,11 @@ if($LASTEXITCODE -ne 0){throw 'Build/deploy failed'}
 $backup=Join-Path $root ('bin\ui-regression-pretest-'+(Get-Date -Format yyyyMMdd-HHmmssfff))
 New-Item -ItemType Directory -Path $backup -Force|Out-Null
 $paths=@('BepInEx\cache\KK_QuickAccessBox.cache','BepInEx\cache\KK_QuickAccessBox.recents','BepInEx\cache\KK_QuickAccessBox.faves','BepInEx\cache\KK_QuickAccessBox.blacklist','BepInEx\config\KK_QuickAccessBox.cfg','BepInEx\config\com.joan6694.illusionplugins.nodesconstraints.cfg','BepInEx\config\com.joan6694.illusionplugins.timeline.cfg','BepInEx\config\com.deathweasel.bepinex.materialeditor.cfg','BepInEx\config\com.gebo.BepInEx.StudioSceneInitialCamera.cfg','BepInEx\config\com.gebo.BepInEx.StudioSceneNavigation.cfg','UserData\config\system.xml','UserData\config\voice.xml','UserData\studio\option.xml','UserData\studio\work.dat','BepInEx\config\com.bepis.bepinex.configurationmanager.cfg','BepInEx\config\MarC0.FPSCounter.cfg','BepInEx\config\RendererEditor.cfg','BepInEx\config\keelhauled.studioaddonlite.cfg','BepInEx\config\com.deathweasel.bepinex.studiocustommasking.cfg','BepInEx\cache\StudioSceneNavigation.LastLoadedScene.data','BepInEx\config\com.gebo.BepInEx.StudioSceneNavigation.LastLoadedScene.data','UserData\studio\StudioSceneNavigation.LastLoadedScene.data','BepInEx\config\marco.FolderBrowser.cfg','BepInEx\config\com.bepis.bepinex.screenshotmanager.cfg')
+$poseConfigRel='BepInEx\config\com.deathweasel.bepinex.posefolders.cfg'
+if($VerifyNativePoseDat){
+    if(-not (Test-Path -LiteralPath (Join-Path $game $poseConfigRel) -PathType Leaf)){throw 'PoseTools config missing'}
+    $paths+=@($poseConfigRel)
+}
 $rows=@(foreach($rel in $paths){
     $target=Join-Path $game $rel
     $present=Test-Path -LiteralPath $target
@@ -246,6 +253,16 @@ try{
         }finally{$stream.Dispose()}
         $record.Hash=(Get-FileHash -LiteralPath $path).Hash
     }
+    }
+    if($VerifyNativePoseDat){
+        $poseConfig=Join-Path $game $poseConfigRel
+        $row=@($rows|Where-Object Path -ceq $poseConfig)
+        if($row.Count -ne 1 -or -not $row[0].Present -or (Get-FileHash -LiteralPath $poseConfig).Hash -cne $row[0].SHA256){throw 'Exact original PoseTools config backup required'}
+        $config=[IO.File]::ReadAllText($poseConfig)
+        $pattern='(?m)^Save pose data as png = (true|false)(?=\r?$)'
+        if([regex]::Matches($config,$pattern).Count -ne 1){throw 'Unknown PoseTools PNG configuration layout'}
+        [IO.File]::WriteAllText($poseConfig,[regex]::Replace($config,$pattern,'Save pose data as png = false'),[Text.UTF8Encoding]::new($false))
+        Write-Host 'PoseTools DAT fixture mode: exact original config backed up for terminal restoration'
     }
     if($cardEnabled){$env:KKSTUDIOSOCKET_CARD_FIXTURE_ID=$cardFixtureId}
     $env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$navFixtureDir

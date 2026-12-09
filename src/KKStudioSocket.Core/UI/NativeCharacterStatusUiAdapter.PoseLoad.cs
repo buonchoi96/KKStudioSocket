@@ -69,7 +69,7 @@ namespace KKStudioSocket.UI
             RegistrationOwner(ctrl,"pose",true);var plugin=PoseToolsPluginType();bool supported=false;
             try{if(plugin!=null){RequirePoseLoadAbi(plugin);RequirePoseClickLoadAbi();supported=true;}}catch(UiCommandException){}
             var t=typeof(global::Studio.PauseCtrl).GetNestedType("FileInfo",BindingFlags.Public|BindingFlags.NonPublic);
-            return new{supported,trialEnabled=PoseLoadTrialEnabled(),clickLoad=PosePatchReport(typeof(global::Studio.PauseRegistrationList).GetMethod("OnClickLoad",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance,null,Type.EmptyTypes,null)),load=PosePatchReport(typeof(global::Studio.PauseCtrl).GetMethod("Load",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Static,null,new[]{typeof(OCIChar),typeof(string)},null)),fileLoad=PosePatchReport(t.GetMethod("Load",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance,null,new[]{typeof(BinaryReader),typeof(int)},null)),apply=PosePatchReport(t.GetMethod("Apply",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance,null,new[]{typeof(OCIChar)},null))};
+            return new{supported,pngEnabled=supported,trialEnabled=PoseLoadTrialEnabled(),clickLoad=PosePatchReport(typeof(global::Studio.PauseRegistrationList).GetMethod("OnClickLoad",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance,null,Type.EmptyTypes,null)),load=PosePatchReport(typeof(global::Studio.PauseCtrl).GetMethod("Load",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Static,null,new[]{typeof(OCIChar),typeof(string)},null)),fileLoad=PosePatchReport(t.GetMethod("Load",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance,null,new[]{typeof(BinaryReader),typeof(int)},null)),apply=PosePatchReport(t.GetMethod("Apply",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance,null,new[]{typeof(OCIChar)},null))};
         }
         private static bool PoseAnimeAvailable(int[] ids)
         {
@@ -106,7 +106,7 @@ namespace KKStudioSocket.UI
         }
         private static object LoadPoseRegistration(MPCharCtrl ctrl,UiCommand cmd)
         {
-            Require(PoseLoadTrialEnabled(),"unsupported_control","Pose Load mutation is not verified; available only in explicit runner trial");Require(cmd.option=="pose","invalid_value","Use pose registration");var plugin=PoseToolsPluginType();Require(plugin!=null,"unsupported_control","Known PoseTools Load ABI required");RequirePoseLoadAbi(plugin);RequirePoseClickLoadAbi();
+            Require(cmd.option=="pose","invalid_value","Use pose registration");var plugin=PoseToolsPluginType();Require(plugin!=null,"unsupported_control","Known PoseTools Load ABI required");RequirePoseLoadAbi(plugin);RequirePoseClickLoadAbi();
             Require(!UnityEngine.Input.GetKey(UnityEngine.KeyCode.LeftControl) && !UnityEngine.Input.GetKey(UnityEngine.KeyCode.RightControl),"busy","Release Ctrl to avoid pose conversion");RequirePoseClickLoadAbi();var t=ConfirmRegistrationTarget(ctrl,cmd,"Load");var o=(OCIChar)Field(ctrl,"m_OCIChar");Require(GuideObjectManager.Instance.selectObjectKey.SequenceEqual(new[]{o.objectInfo.dicKey}),"selection_mismatch","Exact single guide key required for CharaStateX Load postfix");var before=CapturePoseModel(o);
             Require(o.animeSpeed==0f&&NativeBodyAnimator(o).speed==0f,"unsupported_state","Pause native animation speed before exact pose load verification");
             Require(pendingPoseReadback==null||UnityEngine.Time.realtimeSinceStartup-pendingPoseReadback.Start>5f,"busy","Finish pending native pose readback first");pendingPoseReadback=null;
@@ -117,7 +117,7 @@ namespace KKStudioSocket.UI
             using(var stream=new FileStream(t.Path,FileMode.Open,FileAccess.Read,FileShare.Read))
             {
                 Require(RegistrationHash(stream)==trusted.Hash,"target_changed","Native saved pose changed");
-                bool png=Path.GetExtension(t.Path).Equals(".png",StringComparison.OrdinalIgnoreCase);
+                bool png=Path.GetExtension(t.Path).Equals(".png",StringComparison.OrdinalIgnoreCase);Require(png||PoseLoadTrialEnabled(),"unsupported_control","DAT Load remains an explicit runner trial");
                 expected=ReadPoseModel(stream,png,t.Name,o.oiCharInfo.sex,out extensionBytes);
                 Require(PoseModelKey(expected)==trusted.ModelKey && extensionBytes>0 && extensionBytes<=65536,"unsupported_file","Verified native pose payload differs");
                 Require(expected.Anime.SequenceEqual(before.Anime) && PoseAnimeAvailable(expected.Anime),"unsupported_state","Same available native animation required for verified pose load");

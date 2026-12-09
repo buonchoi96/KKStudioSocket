@@ -127,7 +127,9 @@ namespace KKStudioSocket.UI
         private static object SavePoseRegistration(MPCharCtrl ctrl,UiCommand cmd)
         {
             var r=RegistrationOwner(ctrl,"pose",true);var plugin=PoseToolsPluginType();
-            Require(plugin!=null && PoseConfigBool(plugin,"ConfigSavePng") && PoseConfigBool(plugin,"ConfigPoseNamePrefix"),"unsupported_control","Verified PoseTools PNG/name-prefix configuration required");RequirePoseSaveAbi(plugin);
+            Require(plugin!=null,"unsupported_control","Known PoseTools save ABI required");RequirePoseSaveAbi(plugin);
+            bool png=PoseConfigBool(plugin,"ConfigSavePng");string format=png?"png":"dat";
+            Require((cmd.option==format || (png&&string.IsNullOrEmpty(cmd.option))) && (!png||PoseConfigBool(plugin,"ConfigPoseNamePrefix")),"unsupported_control","Confirm current PoseTools save format and PNG name-prefix configuration");
             var current=PoseCurrentDirectory();var input=(InputField)Field(r,"inputName");var button=(Button)Field(r,"buttonSave");var paths=(IList)Field(r,"listPath");
             Require(input!=null && button!=null && cmd.row==button.GetInstanceID() && cmd.number==paths.Count && cmd.value==true && cmd.name==input.text && cmd.filter==PoseFolderKey(current,r.GetInstanceID()) && ExactButton(button,r,"OnClickSave"),"selection_mismatch","Confirm exact current pose folder, name, count and native Save button");
             Require(Enabled(button),"control_disabled","Native pose Save unavailable");
@@ -154,17 +156,25 @@ namespace KKStudioSocket.UI
                 reservedRegistrationTime=stamp;reservedRegistrationCalls=0;Require((string)method.Invoke(null,null)==stamp && reservedRegistrationCalls==1,"unsupported_layout","Native fallback timestamp preflight failed");reservedRegistrationCalls=0;
                 directoryField.SetValue(null,new DirectoryInfo(stage));Require(PoseCurrentDirectory().Equals(stage,StringComparison.OrdinalIgnoreCase),"unexpected_readback","Pose stage routing differs");
                 button.onClick.Invoke();
-                Require(reservedRegistrationCalls==0 && new FileInfo(fallback).Length==0,"save_failed","PoseTools fell back to native DAT writer; preserve uncertain output");
+                var files=Directory.GetFileSystemEntries(stage);FileInfo f;
+                if(png)
+                {
+                    Require(reservedRegistrationCalls==0 && new FileInfo(fallback).Length==0,"save_failed","PoseTools fell back to native DAT writer; preserve uncertain output");
+                    Require(files.Length==1 && File.Exists(files[0]),"unexpected_readback","Expected exactly one native staged PNG");f=RegistrationFile(stage,files[0],true);
+                    Require(f.Extension.Equals(".png",StringComparison.OrdinalIgnoreCase) && f.Name.StartsWith(cmd.name+"_",StringComparison.Ordinal),"unexpected_readback","Native pose PNG filename differs");
+                }
+                else
+                {
+                    Require(reservedRegistrationCalls==1 && files.Length==0 && new FileInfo(fallback).Length>0,"save_failed","Expected exactly one reserved native DAT write; preserve uncertain output");f=RegistrationFile(root,fallback,true);
+                }
                 reservedRegistrationTime=null;
-                var files=Directory.GetFileSystemEntries(stage);Require(files.Length==1 && File.Exists(files[0]),"unexpected_readback","Expected exactly one native staged pose file");var f=RegistrationFile(stage,files[0],true);
-                Require(f.Extension.Equals(".png",StringComparison.OrdinalIgnoreCase) && f.Name.StartsWith(cmd.name+"_",StringComparison.Ordinal),"unexpected_readback","Native pose PNG filename differs");
                 using(var stream=new FileStream(f.FullName,FileMode.Open,FileAccess.Read,FileShare.Read))
                 {
-                    var saved=ReadPoseModel(stream,true,cmd.name,o.oiCharInfo.sex,out extensionBytes);
+                    var saved=ReadPoseModel(stream,png,cmd.name,o.oiCharInfo.sex,out extensionBytes);
                     Require(PoseModelKey(saved)==modelKey && Math.Abs(saved.Time-model.Time)<=0.05f && extensionBytes>0,"unexpected_readback","Native saved pose model or extension differs");
                 }
                 Require(PoseModelKey(CapturePoseModel(o))==modelKey,"unexpected_readback","Native pose changed during save");
-                published=Path.Combine(current,f.Name);Require(!File.Exists(published)&&!Directory.Exists(published),"save_failed","Native pose destination already exists");File.Move(f.FullName,published);
+                published=Path.Combine(current,f.Name);if(!published.Equals(f.FullName,StringComparison.OrdinalIgnoreCase)){Require(!File.Exists(published)&&!Directory.Exists(published),"save_failed","Native pose destination already exists");File.Move(f.FullName,published);}
             }
             finally
             {
@@ -177,7 +187,7 @@ namespace KKStudioSocket.UI
             Require(published!=null && PoseCurrentDirectory().Equals(current,StringComparison.OrdinalIgnoreCase),"unexpected_readback","Native pose directory restore differs");
             var live=(IList)Field(r,"listPath");var nodes=(IDictionary)Field(r,"dicNode");var match=Enumerable.Range(0,live.Count).Where(i=>Path.GetFullPath((string)live[i]).Equals(published,StringComparison.OrdinalIgnoreCase)).ToArray();
             Require(match.Length==1 && nodes[match[0]] is StudioNode && RegistrationLabel((StudioNode)nodes[match[0]])==cmd.name && RegistrationRowBinding((StudioNode)nodes[match[0]],r,match[0],"pose"),"unexpected_readback","Native pose refreshed row differs");
-            var savedFile=RegistrationFile(current,published,true);var savedHash=RegistrationHash(published);RememberPoseSave(published,savedHash,modelKey,o);return new{row=match[0],name=cmd.name,itemKey=RegistrationKey(savedFile,(StudioNode)nodes[match[0]]),sha256=savedHash,bytes=savedFile.Length,modelKey,extensionBytes,format="png"};
+            var savedFile=RegistrationFile(current,published,true);var savedHash=RegistrationHash(published);RememberPoseSave(published,savedHash,modelKey,o);return new{row=match[0],name=cmd.name,itemKey=RegistrationKey(savedFile,(StudioNode)nodes[match[0]]),sha256=savedHash,bytes=savedFile.Length,modelKey,extensionBytes,format};
         }
 #endif
     }

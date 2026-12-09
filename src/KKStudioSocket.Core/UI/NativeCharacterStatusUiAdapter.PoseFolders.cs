@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -106,7 +106,7 @@ namespace KKStudioSocket.UI
             var r=RegistrationOwner(ctrl,"pose",true);var plugin=PoseToolsPluginType();string current=PoseCurrentDirectory();
             Require(cmd.offset>=0 && cmd.limit>0 && cmd.limit<=100,"invalid_value","Use pose folder pagination up to 100");
             var rows=plugin==null?new PoseFolderEntry[0]:PoseFolderEntries(r,plugin,current);
-            return new{available=plugin!=null,folderKey=PoseFolderKey(current,r.GetInstanceID()),atRoot=current.Equals(PoseBaseDirectory(),StringComparison.OrdinalIgnoreCase),folderCount=rows.Length,fileCount=((IList)Field(r,"listPath")).Count,selected=(int)Field(r,"select"),items=rows.Skip(cmd.offset).Take(cmd.limit).Select(x=>new{row=x.Row,name=x.Name,itemKey=x.Key,nodeId=x.Node.GetInstanceID(),buttonId=x.Button.GetInstanceID(),parent=x.Parent,enabled=Enabled(x.Button)}).ToArray()};
+            return new{available=plugin!=null,saveFormat=plugin!=null&&PoseConfigBool(plugin,"ConfigSavePng")?"png":"dat",folderKey=PoseFolderKey(current,r.GetInstanceID()),atRoot=current.Equals(PoseBaseDirectory(),StringComparison.OrdinalIgnoreCase),folderCount=rows.Length,fileCount=((IList)Field(r,"listPath")).Count,selected=(int)Field(r,"select"),items=rows.Skip(cmd.offset).Take(cmd.limit).Select(x=>new{row=x.Row,name=x.Name,itemKey=x.Key,nodeId=x.Node.GetInstanceID(),buttonId=x.Button.GetInstanceID(),parent=x.Parent,enabled=Enabled(x.Button)}).ToArray()};
         }
         private static object NavigatePoseFolder(MPCharCtrl ctrl,UiCommand cmd)
         {
