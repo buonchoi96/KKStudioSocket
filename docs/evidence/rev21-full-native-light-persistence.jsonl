@@ -1,0 +1,3 @@
+{"test": "native_light_properties_persistence", "status": "PASS", "light": {"objectId": 0, "assetId": 2, "name": "Spotlight", "kind": "Spot", "target": "All", "selected": false, "enabled": false, "intensity": 1.42, "range": 15.5, "spotAngle": 52.0, "color": [0.15, 0.3, 0.65, 1.0], "shadows": "None", "renderMode": "Auto", "visible": true, "guideVisible": true, "saved": {"enabled": false, "intensity": 1.42, "range": 15.5, "spotAngle": 52.0, "color": [0.15, 0.3, 0.65, 1.0], "shadow": false, "drawTarget": false}}}
+{"test": "native_light_fixture_shape_guard", "status": "PASS"}
+{"test": "native_light_persistence_cleanup", "status": "PASS"}

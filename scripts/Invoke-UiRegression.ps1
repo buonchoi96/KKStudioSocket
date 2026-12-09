@@ -7,7 +7,9 @@ param(
     [switch]$FocusAddonLite,
     [switch]$FocusTimeline,
     [switch]$FocusRenderer,
-    [switch]$FocusLifetime
+    [switch]$FocusLifetime,
+    [switch]$FocusProjectorCatalog,
+    [switch]$ShowStartupDialog
 )
 $ErrorActionPreference='Stop'
 if($VerifyNavigationRestart -and -not $FocusGeBo){throw 'Restart diagnostic requires FocusGeBo'}
@@ -122,16 +124,18 @@ $p=$null
 try{
     $env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$navFixtureDir
     $env:KKSTUDIOSOCKET_FIXTURE_DIR=$fixtureDir
-    try{$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -WorkingDirectory $game -PassThru}finally{$env:KKSTUDIOSOCKET_FIXTURE_DIR=$previousFixtureDir;$env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$previousNavFixtureDir}
+    try{if($ShowStartupDialog){$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -ArgumentList '-show-screen-selector' -WorkingDirectory $game -PassThru}else{$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -WorkingDirectory $game -PassThru}}finally{$env:KKSTUDIOSOCKET_FIXTURE_DIR=$previousFixtureDir;$env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$previousNavFixtureDir}
     $p.Id|Set-Content bin\agent-studio.pid
     Run-Test 'smoke' @('tests\smoke.py') $p
-    if((-not $FocusGeBo -or $FocusSceneSettings) -and -not $FocusAddonLite -and -not $FocusTimeline -and -not $FocusRenderer -and -not $FocusLifetime){Run-Test 'scene-settings-category' @('tests\scene_settings_category.py')}
+    if((-not $FocusGeBo -or $FocusSceneSettings) -and -not $FocusAddonLite -and -not $FocusTimeline -and -not $FocusRenderer -and -not $FocusLifetime -and -not $FocusProjectorCatalog){Run-Test 'scene-settings-category' @('tests\scene_settings_category.py')}
     if($FocusAddonLite){Run-Test 'studio-addon-multi' @('tests\studio_addon_lite_multi.py')}
+    if($FocusProjectorCatalog){Run-Test 'projector-catalog' @('tests\renderer_projector_catalog.py')}
     if($FocusLifetime){Run-Test 'quickaccess' @('tests\quick_access_box_ui.py');Run-Test 'renderer-editor' @('tests\renderer_editor_ui.py');Run-Test 'renderer-material' @('tests\renderer_editor_material.py');Run-Test 'renderer-enum' @('tests\renderer_editor_enum.py')}
     if($FocusRenderer){Run-Test 'renderer-editor' @('tests\renderer_editor_ui.py');Run-Test 'renderer-material' @('tests\renderer_editor_material.py');Run-Test 'renderer-enum' @('tests\renderer_editor_enum.py')}
     if($FocusTimeline){Run-Test 'timeline-clipboard' @('tests\timeline_clipboard.py');Run-Test 'timeline-nested' @('tests\timeline_nested_groups.py');Run-Test 'timeline-trim' @('tests\timeline_appearance_trim.py');Run-Test 'timeline-persistence' @('tests\timeline_persistence.py')}
-    if(-not $FocusSceneSettings -and -not $FocusAddonLite -and -not $FocusTimeline -and -not $FocusRenderer -and -not $FocusLifetime){
+    if(-not $FocusSceneSettings -and -not $FocusAddonLite -and -not $FocusTimeline -and -not $FocusRenderer -and -not $FocusLifetime -and -not $FocusProjectorCatalog){
     Run-Test 'gebo-config' @('tests\gebo_scene_config.py')
+    Run-Test 'browser-folders-nested' @('tests\browser_folders_nested.py',$navFixtureDir)
     if(-not $FocusGeBo){
     Run-Test 'native-workspace' @('tests\native_workspace_ui.py')
     Run-Test 'native-hierarchy' @('tests\native_workspace_hierarchy.py')
@@ -198,7 +202,7 @@ try{
         Write-Host 'First session closed; BepInEx/Unity matched errors 0/0'
         $env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$navFixtureDir
         $env:KKSTUDIOSOCKET_FIXTURE_DIR=$fixtureDir
-        try{$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -WorkingDirectory $game -PassThru}finally{$env:KKSTUDIOSOCKET_FIXTURE_DIR=$previousFixtureDir;$env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$previousNavFixtureDir}
+        try{if($ShowStartupDialog){$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -ArgumentList '-show-screen-selector' -WorkingDirectory $game -PassThru}else{$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -WorkingDirectory $game -PassThru}}finally{$env:KKSTUDIOSOCKET_FIXTURE_DIR=$previousFixtureDir;$env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$previousNavFixtureDir}
         $p.Id|Set-Content bin\agent-studio.pid
         Run-Test 'restart-smoke' @('tests\smoke.py') $p
         Run-Test 'gebo-navigation-restart' @('tests\gebo_navigation_restart.py',(Split-Path -Leaf $navFixtureDir))

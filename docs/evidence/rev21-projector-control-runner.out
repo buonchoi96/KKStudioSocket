@@ -1,0 +1,33 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+{"test": "native_projector_catalog", "status": "PASS", "total": 12, "stockCount": 0, "exactCandidates": [{"itemKey": "00000009-00000100-00694004-22EF9B4D", "name": "[J694] Projector Add", "group": "2D Effects", "category": "Projectors", "groupNo": 9, "categoryNo": 100, "slot": 100005465, "modGuid": "com.joan6694.projectors", "stock": false, "sfx": false, "favorite": false, "hidden": false}]}
+{"test": "projector_catalog_cleanup", "status": "PASS"}
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\renderer_projector_catalog.py", line 139, in <module>
+    if __name__=="__main__":asyncio.run(main())
+                            ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\renderer_projector_catalog.py", line 57, in main
+    r=await raw(type="add",command="item",group=candidate["groupNo"],
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                category=candidate["categoryNo"],itemId=candidate["slot"])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\renderer_projector_catalog.py", line 17, in raw
+    assert r["type"]=="success",r
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'message': 'Add item error: Object reference not set to an instance of an object', 'type': 'error'}
+Unchanged user scene hashes: 125
+Restored 21 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261209-084818308

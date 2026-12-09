@@ -1,0 +1,2 @@
+{"test": "native_projector_catalog", "status": "PASS", "total": 12, "stockCount": 0, "exactCandidates": [{"itemKey": "00000009-00000100-00694004-22EF9B4D", "name": "[J694] Projector Add", "group": "2D Effects", "category": "Projectors", "groupNo": 9, "categoryNo": 100, "slot": 100005465, "modGuid": "com.joan6694.projectors", "stock": false, "sfx": false, "favorite": false, "hidden": false}]}
+{"test": "projector_catalog_cleanup", "status": "PASS"}

@@ -1,0 +1,7 @@
+projector-catalog failed (1)
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:103 char:64
++ ... ntent $out;Get-Content $err;throw "$name failed ($($proc.ExitCode))"}
++                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (projector-catalog failed (1):String) [], RuntimeException
+    + FullyQualifiedErrorId : projector-catalog failed (1)
+ 

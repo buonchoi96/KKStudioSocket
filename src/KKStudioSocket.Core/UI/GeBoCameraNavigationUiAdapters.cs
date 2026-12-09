@@ -313,8 +313,14 @@ namespace KKStudioSocket.UI
         private static object Folders(UiCommand cmd)
         {
             var tree=FolderTree();var root=Root(tree);var current=CurrentFolder(tree);var children=Children(root,current);
-            return new{currentKey=FolderKey(current),atRoot=current.Equals(root,StringComparison.OrdinalIgnoreCase),
-                name=Path.GetFileName(current),total=children.Length,items=children.Skip(cmd.offset).Take(cmd.limit).Select(p=>new{name=Path.GetFileName(p),itemKey=FolderKey(p)}).ToArray()};
+            bool atRoot=current.Equals(root,StringComparison.OrdinalIgnoreCase);
+            var parent=atRoot?null:Directory.GetParent(current);
+            var depth=atRoot?0:current.Substring(root.Length+1).Split(Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar).Length;
+            var items=children.Skip(cmd.offset).Take(cmd.limit).Select(p=>new{name=Path.GetFileName(p),itemKey=FolderKey(p)}).ToArray();
+            return new{currentKey=FolderKey(current),atRoot,depth,
+                parentKey=parent==null?null:FolderKey(parent.FullName),
+                name=Path.GetFileName(current),total=children.Length,items,
+                nextOffset=(long)cmd.offset+items.Length<children.Length?(int?)(cmd.offset+items.Length):null};
         }
         private static void SetFolder(UiCommand cmd)
         {
@@ -613,13 +619,20 @@ namespace KKStudioSocket.UI
             if(cmd.action=="pageItems")
             {
                 // Compact metadata only; never return scene image bytes or full paths.
-                var start=page*12;var count=Math.Max(0,Math.Min(12,paths.Length-start));
-                return new{page,pages,total=paths.Length,items=Enumerable.Range(start,count).Select(i=>new{row=i,slot=i-start,exists=File.Exists(paths[i]),itemKey=SceneKey(paths[i])}).Skip(cmd.offset).Take(cmd.limit).ToArray()};
+                // Empty folders can leave the native loader page at -1. Never index a
+                // stale/negative page or invent scene rows while the list refreshes.
+                var start=(long)page*12;
+                var rows=page>=0&&page<pages&&start>=0&&start<paths.Length
+                    ?Enumerable.Range((int)start,Math.Min(12,paths.Length-(int)start))
+                    :Enumerable.Empty<int>();
+                return new{page,pages,total=paths.Length,items=rows.Skip(cmd.offset).Take(cmd.limit)
+                    .Select(i=>new{row=i,slot=i-(int)start,exists=File.Exists(paths[i]),itemKey=SceneKey(paths[i])}).ToArray()};
             }
             if(cmd.action=="setPage")
             {
                 if(cmd.row!=page||cmd.destination!=paths.Length)
                     throw new UiCommandException("selection_mismatch","Use current page as row and total as destination");
+                if(paths.Length==0||pages<=0)throw new UiCommandException("control_disabled","No scene pages in current folder");
                 var target=GeBoSceneUi.Integer(cmd.number,0,pages-1);
                 if(target!=page)GeBoSceneUi.Call(typeof(SceneLoadScene),browser,"SetPage",new[]{typeof(int)},target);
                 if((int)GeBoSceneUi.StaticField(typeof(SceneLoadScene),"page")!=target)

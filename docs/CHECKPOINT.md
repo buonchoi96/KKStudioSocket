@@ -1,3 +1,19 @@
+# KKStudioSocket goal checkpoint - revision 21
+
+Overall INCOMPLETE. Phase 1 remains 149/202 exact release assembly hashes, 8 sampled variants, 40 unresolved reconciliations, 3 runtime-partial compatibility patches, 1 static-only patch and 1 local project. No third-party DLL upgrade. Phases 2-4 remain incomplete.
+
+Verified rev21-full: 49 scripts / 541 PASS groups, all stderr empty, zero matched BepInEx/Unity diagnostics. BrowserFolders native nested hierarchy, immediate child pagination, depth/parentKey/nextOffset readback, two positive parent transitions, root boundary, empty page readback and mutation guard. Reproduced actual page=-1/pages=0 in an empty native folder; fixed negative/stale page indexing and rejected setPage when empty. Exact root/key/reparse protections retained. All four prior scoped compatibility hooks exercised. 125 user scene hashes unchanged, 21 specified file states restored, 21 private snapshots; backup bin/ui-regression-pretest-20261209-085539065. Studio closed, port free. KK DLL 5AD85166F5EE74006EC4FB0F4CCF6134D6024917D29562DC77EF1A61D4778576; isolated JSON 82EA58EB6FC1B542E7956AA89782864AC8A30846619698F6943B383247AF3FD1. Coverage 623 PASS (+6), 62 UNIMPLEMENTED, 11 IMPLEMENTED_UNVERIFIED, 209 UNMAPPED summaries. BrowserFolders 10 PASS. Not a complete denominator; KK runtime only.
+
+Owned native startup recovery actually confirmed Play! on exact PID and passed smoke under forced selector; separate diagnostic had Autosave.OnApplicationFocus and KKAPI.GlobalTooltips startup exceptions. No clean-startup claim for forced selector. Source causes mapped; installed ABI and narrow guard need investigation. Projector catalog 12 results/zero stock; exact installed ordinary effects asset [J694] Projector Add could not spawn via low-level native add or QuickAccessBox native CreateItem. Both failed runs preserved user data and empty scene. Reverted speculative projector/modded-spawn production changes. Keep read-only diagnostic; do not repeat these failed spawn paths without new evidence.
+
+Next: inspect installed Autosave and KKAPI startup ABI, determine safe early initialization guard (do not suppress broad exceptions), then continue ordinary native UI coverage via Light Manager target fixture, NodesConstraints smoothing/look-at/nested graph, other BrowserFolders contexts or RendererEditor texture controls. Continue release reconciliation without downgrades/repeated failed lookups. Preserve 49-script full regression, four scoped compatibility hooks, 125 user scene hashes and 21 file states, 21 private slot cap, isolated JSON pipeline. Read AGENTS.md, reuse Studio across compatible isolated tests. PASS only after native runtime verification.
+
+Evidence: docs/rev21-source-evidence.md, docs/evidence/rev21-full-*, docs/evidence/rev21-projector-*, docs/evidence/rev21-browser-folders-focus-*, docs/coverage-matrix.csv, MODELS.md.
+
+Operator workflow: at end of each turn stage tracked and non-ignored untracked changes, review for sensitive/private artifacts, commit and push fork origin/main, never force push. Verify remote HEAD and clean tree before report.
+
+## Historical checkpoints
+
 # KKStudioSocket goal checkpoint - revision 20
 
 Overall INCOMPLETE. Phase 1 remains 149/202 exact release assembly hashes, 8 sampled variants, 40 unresolved reconciliations, 3 runtime-partial compatibility patches, 1 static-only patch and 1 local project. No new third-party DLL updates. Phases 2-4 remain incomplete. Read AGENTS.md; reuse Studio for compatible isolated tests.

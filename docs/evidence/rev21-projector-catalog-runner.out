@@ -1,0 +1,15 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+Accepted existing Unity startup configuration for runner-owned PID 24072
+smoke PASS assertions=2
+projector-catalog PASS assertions=2
+Unchanged user scene hashes: 125
+Restored 21 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261209-084525929
+Studio running: False
+Port listening: False
+Matched errors: 0
+Unity matched exceptions: 2
