@@ -1,0 +1,15 @@
+{"test": "serialized_extended_property", "status": "PASS", "kind": "RendererEnabled", "category": null, "value": false, "slot": "89750d43d6e245659a3bae571ac10d23"}
+{"test": "serialized_extended_property", "status": "PASS", "kind": "RendererReceiveShadows", "category": null, "value": false, "slot": "89750d43d6e245659a3bae571ac10d23"}
+{"test": "serialized_extended_property", "status": "PASS", "kind": "RendererShadowCastingMode", "category": null, "value": 2, "slot": "89750d43d6e245659a3bae571ac10d23"}
+{"test": "serialized_extended_property", "status": "PASS", "kind": "ShaderRenderQueue", "category": null, "value": 2450, "slot": "89750d43d6e245659a3bae571ac10d23"}
+{"test": "serialized_extended_property", "status": "PASS", "kind": "TextureOffsetScale", "category": "Offset", "value": [0.25, 0.75], "slot": "89750d43d6e245659a3bae571ac10d23"}
+{"test": "serialized_extended_property", "status": "PASS", "kind": "TextureOffsetScale", "category": "Scale", "value": [0.25, 0.75], "slot": "89750d43d6e245659a3bae571ac10d23"}
+{"test": "serialized_extended_property_reset", "status": "PASS", "kind": "RendererEnabled", "category": null, "value": true, "slot": "0a0375a35ca648669d763d4f6d4814a3"}
+{"test": "serialized_extended_property_reset", "status": "PASS", "kind": "RendererReceiveShadows", "category": null, "value": true, "slot": "0a0375a35ca648669d763d4f6d4814a3"}
+{"test": "serialized_extended_property_reset", "status": "PASS", "kind": "RendererShadowCastingMode", "category": null, "value": 1, "slot": "0a0375a35ca648669d763d4f6d4814a3"}
+{"test": "serialized_extended_property_reset", "status": "PASS", "kind": "ShaderRenderQueue", "category": null, "value": 4907, "slot": "0a0375a35ca648669d763d4f6d4814a3"}
+{"test": "serialized_extended_property_reset", "status": "PASS", "kind": "TextureOffsetScale", "category": "Offset", "value": [0.0, 0.0], "slot": "0a0375a35ca648669d763d4f6d4814a3"}
+{"test": "serialized_extended_property_reset", "status": "PASS", "kind": "TextureOffsetScale", "category": "Scale", "value": [1.0, 1.0], "slot": "0a0375a35ca648669d763d4f6d4814a3"}
+{"test": "serialized_shader", "status": "PASS", "shader": "Shader Forge/main_item_studio", "slot": "d87757f8590943a68a18097b1bee8d9c"}
+{"test": "serialized_shader_reset", "status": "PASS", "shader": "Shader Forge/main_item_studio_alpha", "slot": "ea2c7ab2ece34772a1661065941002c9"}
+{"test": "extended_persistence_fixture_cleanup", "status": "PASS"}

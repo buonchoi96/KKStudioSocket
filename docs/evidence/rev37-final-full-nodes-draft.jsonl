@@ -1,0 +1,6 @@
+{"test": "native_draft_endpoint_setup", "status": "PASS"}
+{"test": "native_draft_offset_alias_and_validation", "status": "PASS"}
+{"test": "native_draft_add_and_drive", "status": "PASS"}
+{"test": "native_disabled_draft_update_and_drive", "status": "PASS"}
+{"test": "native_adjacent_order_and_independent_drivers", "status": "PASS"}
+{"test": "native_draft_fixture_cleanup", "status": "PASS"}

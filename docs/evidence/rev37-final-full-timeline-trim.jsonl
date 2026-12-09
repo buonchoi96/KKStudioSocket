@@ -1,0 +1,13 @@
+{"test": "native_track_alias", "status": "PASS", "trackId": -1360497416, "alias": "Fixture Camera"}
+{"test": "native_track_color", "status": "PASS", "trackId": -1360497416, "state": {"trackId": -1360497416, "row": 0, "name": "Fixture Camera", "alias": "Fixture Camera", "color": [0.2, 0.4, 0.8, 1.0], "background": [0.2, 0.4, 0.8, 1.0], "grid": [0.2, 0.4, 0.8, 0.825], "textColor": [1.0, 1.0, 1.0, 1.0]}}
+{"test": "native_track_appearance_reset", "status": "PASS", "trackId": -1360497416}
+{"test": "native_track_alias", "status": "PASS", "trackId": 343692105, "alias": "Fixture Position"}
+{"test": "native_track_color", "status": "PASS", "trackId": 343692105, "state": {"trackId": 343692105, "row": 1, "name": "Fixture Position", "alias": "Fixture Position", "color": [0.2, 0.4, 0.8, 1.0], "background": [0.2, 0.4, 0.8, 1.0], "grid": [0.2, 0.4, 0.8, 0.825], "textColor": [1.0, 1.0, 1.0, 1.0]}}
+{"test": "native_track_appearance_reset", "status": "PASS", "trackId": 343692105}
+{"test": "native_trim_range_overlay", "status": "PASS", "state": {"available": true, "hasRange": true, "start": 1.0, "end": 5.0, "selecting": false, "dragging": false, "overlayVisible": true, "width": 119.7, "duration": 8.0}}
+{"test": "native_trim_cursor_edges", "status": "PASS"}
+{"test": "native_trim_from_selected_keys", "status": "PASS"}
+{"test": "native_trim_plan_and_confirmation", "status": "PASS", "plan": {"itemKey": "B96DEC2E6CDEC5CDA2EBE9811D7F8B2124B5727ED0F069868C657150F758EC49", "start": 1.0, "end": 5.0, "duration": 8.0, "removed": 4, "added": 4, "tracks": [{"trackId": -1360497416, "removed": 2, "added": 2, "resultTimes": [1.0, 2.0, 4.0, 5.0]}, {"trackId": 343692105, "removed": 2, "added": 2, "resultTimes": [1.0, 2.0, 4.0, 5.0]}]}}
+{"test": "native_trim_keep_times_and_boundary_samples", "status": "PASS", "samples": {"1": [40.0, [2.0, 4.0, 6.0]], "1.5": [45.0, [3.0, 6.0, 9.0]], "2": [50.0, [4.0, 8.0, 12.0]], "3": [60.0, [6.0, 12.0, 18.0]], "4": [70.0, [8.0, 16.0, 24.0]], "4.5": [75.0, [9.0, 18.0, 27.0]], "5": [80.0, [10.0, 20.0, 30.0]]}}
+{"test": "native_trim_move_to_start_and_duration", "status": "PASS"}
+{"test": "native_trim_fixture_cleanup", "status": "PASS"}

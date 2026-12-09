@@ -1,0 +1,168 @@
+"""Verify actual native Add panel, catalog rows and creation on stock fixtures."""
+import asyncio,json
+import websockets
+
+async def main():
+    async with websockets.connect("ws://127.0.0.1:8765/ws",open_timeout=4) as ws:
+        async def raw(expect=None,**p):
+            await ws.send(json.dumps(p));r=json.loads(await asyncio.wait_for(ws.recv(),25))
+            if expect:
+                assert r["type"]=="error" and r["code"]==expect,r
+                return
+            assert r["type"]=="success",r
+            return r.get("data",r)
+        async def add(action,**p):return await raw(type="ui",adapter="nativeAdd",action=action,**p)
+        async def workspace(action,**p):return await raw(type="ui",adapter="nativeWorkspace",action=action,**p)
+        def passed(test,**p):print(json.dumps(dict(test=test,status="PASS",**p)),flush=True)
+        assert await raw(type="tree")==[]
+        root=await workspace("menu")
+        await workspace("setTab",option="add")
+        p0=await add("panels")
+        print(json.dumps(dict(test="native_add_panels_inventory",status="OBSERVED",state=p0)),flush=True)
+        ids=[]
+        async def panel(kind):
+            await workspace("setTab",option="add")
+            p=await add("panels")
+            row=next(x for x in p["panels"] if x["id"]==kind)
+            assert row["enabled"] and row["bindingVerified"],row
+            p=await add("setPanel",row=p["selected"],number=row["row"])
+            assert p["selected"]==row["row"] and next(x for x in p["panels"] if x["row"]==row["row"])["visible"],p
+            return p
+        async def delete(oid):
+            await raw(type="delete",id=oid);ids.remove(oid)
+            await workspace("setTab",option="add")
+        async def choose_group(g):
+            a=await add("groups",limit=200)
+            r=next(x for x in a["items"] if x["id"]==g)
+            return await add("selectGroup",row=g,name=r["name"],number=a["selected"],limit=200)
+        async def choose_category(g,c):
+            a=await add("categories",limit=200)
+            assert a["group"]==g,a
+            r=next(x for x in a["page"]["items"] if x["id"]==c)
+            return await add("selectCategory",row=c,name=r["name"],number=a["page"]["selected"],parentId=g,limit=200)
+        map0=None
+        maprows=[]
+        async def wait_map(target):
+            for _ in range(100):
+                m=await add("mapState")
+                if not m["loading"] and m["map"]==m["loadedId"]==target and m["root"]==(target!=-1):return m
+                await asyncio.sleep(.15)
+            raise AssertionError(("map not ready",target,m))
+        async def set_map(target):
+            await panel("map")
+            m=await add("mapState")
+            r=next(x for x in maprows if x["id"]==target)
+            await add("setMap",row=target,name=r["name"],number=m["map"],value=True,objectIds=ids)
+            return await wait_map(target)
+        try:
+            await add("setPanel",row=999,number=0,expect="selection_mismatch")
+            for p in p0["panels"]:
+                if not p["enabled"] or not p["bindingVerified"]:
+                    print(json.dumps(dict(test="native_add_panel_unverified",status="OBSERVED",state=p)),flush=True)
+                    continue
+                q=await add("panels")
+                q=await add("setPanel",row=q["selected"],number=p["row"])
+                assert q["selected"]==p["row"] and next(x for x in q["panels"] if x["row"]==p["row"])["visible"],q
+                passed("native_add_panel",control=p["id"],row=p["row"])
+            q=await add("panels")
+            if q["selected"]>=0:
+                q=await add("setPanel",row=q["selected"],number=-1)
+                assert q["selected"]==-1 and not any(x["visible"] for x in q["panels"]),q
+                passed("native_add_panel_close")
+            await panel("item")
+            g0=await add("groups",limit=200)
+            print(json.dumps(dict(test="native_add_groups_inventory",status="OBSERVED",state={"selected":g0["selected"],"total":g0["total"],"items":g0["items"][:3]})),flush=True)
+            g=next(x for x in g0["items"] if x["id"]==0)
+            await add("selectGroup",row=0,name=g["name"],number=999,expect="selection_mismatch")
+            await add("selectGroup",row=0,name="__stale__",number=g0["selected"],expect="selection_mismatch")
+            others=[x for x in g0["items"] if x["id"]!=0 and x["enabled"]]
+            if others:
+                q=await choose_group(others[0]["id"])
+                assert q["group"]==others[0]["id"],q
+            q=await choose_group(0)
+            assert q["group"]==0,q
+            assert (await add("groups",limit=200))["selected"]==0
+            passed("native_add_item_group")
+            c0=await add("categories",limit=200)
+            print(json.dumps(dict(test="native_add_categories_inventory",status="OBSERVED",state=c0)),flush=True)
+            c=next(x for x in c0["page"]["items"] if x["id"]==0)
+            await add("selectCategory",row=0,name=c["name"],number=c0["page"]["selected"],parentId=999,expect="selection_mismatch")
+            others=[x for x in c0["page"]["items"] if x["id"]!=0 and x["enabled"]]
+            if others:
+                q=await choose_category(0,others[0]["id"])
+                assert q["category"]==others[0]["id"],q
+            q=await choose_category(0,0)
+            assert q["group"]==q["category"]==0,q
+            passed("native_add_item_category")
+            a=await add("items",limit=200)
+            print(json.dumps(dict(test="native_add_items_inventory",status="OBSERVED",group=a["group"],category=a["category"],total=a["page"]["total"],items=a["page"]["items"][:8])),flush=True)
+            item=next((x for x in a["page"]["items"] if x["id"]==1),None)
+            assert item is not None,a["page"]["total"]
+            q=await add("items",limit=1,offset=1)
+            assert q["page"]["total"]==a["page"]["total"] and q["page"]["items"]==a["page"]["items"][1:2],q
+            passed("native_add_item_discovery")
+            await add("addItem",row=1,name=item["name"],parentId=0,number=0,value=True,objectIds=[999],expect="selection_mismatch")
+            q=await add("addItem",row=1,name=item["name"],parentId=0,number=0,value=True,objectIds=[])
+            ids.append(q["objectId"])
+            assert q["type"]=="OCIItem" and q["group"]==q["category"]==0 and q["catalogId"]==1 and q["rendererCount"]>0,q
+            passed("native_add_item_create",catalogId=1,rendererCount=q["rendererCount"])
+            await delete(ids[0])
+
+            await panel("light")
+            lights=await add("lights",limit=200)
+            print(json.dumps(dict(test="native_add_lights_inventory",status="OBSERVED",state=lights)),flush=True)
+            for r in lights["items"]:
+                if r["id"] not in (0,1,2) or not r["enabled"]:continue
+                q=await add("addLight",row=r["id"],name=r["name"],value=True,objectIds=ids)
+                ids.append(q["objectId"])
+                assert q["type"]=="OCILight" and q["catalogId"]==r["id"] and q["lightCount"]>0,q
+                passed("native_add_light_create",row=r["id"])
+                await delete(ids[0])
+            await panel("map")
+            maps=await add("maps",limit=200)
+            maprows=maps["items"]
+            map0=await add("mapState")
+            print(json.dumps(dict(test="native_add_map_inventory",status="OBSERVED",state=map0,total=maps["total"],items=maprows[:12])),flush=True)
+            none=next(x for x in maprows if x["id"]==-1)
+            assert map0["map"]==map0["loadedId"]==-1 and not map0["root"],map0
+            await add("setMap",row=-1,name=none["name"],number=999,value=True,objectIds=[],expect="selection_mismatch")
+            # Restrict fixture to known ordinary stock map labels and small IDs.
+            safe={"教室","教室1","教室２","公園","校門","学校","通学路","廊下","屋上","グラウンド","体育館",
+                  "Classroom","Classroom 1","Park","School Gate","School","Hallway","Rooftop","Gymnasium","Schoolyard","School Grounds"}
+            candidates=[r for r in maprows if 0<=r["id"]<30 and r["name"] in safe and r["enabled"]]
+            if candidates:
+                r=candidates[0]
+                m=await set_map(r["id"])
+                assert m["active"] and m["rendererCount"]>0,m
+                await panel("map")
+                assert (await add("maps"))["selected"]==r["id"]
+                passed("native_add_map_load",row=r["id"],renderers=m["rendererCount"],mobRenderers=m["mobRendererCount"])
+                m=await set_map(-1)
+                assert not m["root"] and m["rendererCount"]==0,m
+                passed("native_add_map_clear")
+            else:
+                await set_map(-1)
+                passed("native_add_map_none_guard")
+            await workspace("setTab",option="add")
+            rows=await add("directButtons")
+            print(json.dumps(dict(test="native_add_direct_inventory",status="OBSERVED",items=rows)),flush=True)
+            for r in rows:
+                if not r["enabled"]:continue
+                await add("addDirect",row=r["row"],name=r["name"],option=r["method"],value=True,objectIds=[999],expect="selection_mismatch")
+                q=await add("addDirect",row=r["row"],name=r["name"],option=r["method"],value=True,objectIds=ids)
+                ids.append(q["objectId"])
+                passed("native_add_direct",method=r["method"],type=q["type"])
+                await delete(ids[0])
+        finally:
+            for oid in list(reversed(ids)):await delete(oid)
+            if map0 and (await add("mapState"))["map"]!=map0["map"]:
+                await panel("map")
+                await set_map(map0["map"])
+            await workspace("setTab",option="add")
+            p=await add("panels")
+            if p["selected"]!=p0["selected"]:
+                await add("setPanel",row=p["selected"],number=p0["selected"])
+            await workspace("setTab",option=root["tab"])
+            assert await raw(type="tree")==[]
+        passed("native_add_cleanup")
+if __name__=="__main__":asyncio.run(main())
