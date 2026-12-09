@@ -37,7 +37,7 @@ namespace KKStudioSocket.UI
         {
             var r=RegistrationOwner(ctrl,option,true);var paths=(IList)Field(r,"listPath");var nodes=(IDictionary)Field(r,"dicNode");int i=(int)Field(r,"select");
             Require(paths!=null && nodes!=null && i>=0 && i<paths.Count && nodes[i] is StudioNode,"selection_mismatch","Select an exact native registration row first");
-            var n=(StudioNode)nodes[i];var f=RegistrationFile(RegistrationDirectory(option),paths[i]);
+            var n=(StudioNode)nodes[i];var f=RegistrationFile(RegistrationDirectory(option),paths[i],option=="pose");
             Require((bool)Field(n,"m_Select") && RegistrationRowBinding(n,r,i,option) && nodes.Values.Cast<StudioNode>().Count(x=>(bool)Field(x,"m_Select"))==1,"selection_mismatch","Native registration selection differs");
             Require(f.Length<=8*1024*1024,"unsupported_file","Registration file exceeds bounded readback size");
             return new RegistrationTarget{Owner=r,Option=option,Path=f.FullName,Key=RegistrationKey(f,n),Name=RegistrationLabel(n),Row=i,ObjectId=((OCIChar)Field(ctrl,"m_OCIChar")).objectInfo.dicKey,Hash=RegistrationHash(f.FullName)};

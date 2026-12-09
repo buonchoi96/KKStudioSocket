@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Linq;
 using System.IO;
@@ -20,15 +20,16 @@ namespace KKStudioSocket.UI
 #if KK
         private static string RegistrationDirectory(string option)
         {
-            var root=Path.GetFullPath(Path.Combine(Path.Combine(UserData.Path,"studio"),option=="voice"?"voicelist":"pose"));
+            if(option=="pose")return PoseCurrentDirectory();
+            var root=Path.GetFullPath(Path.Combine(Path.Combine(UserData.Path,"studio"),"voicelist"));
             for(var d=new DirectoryInfo(root);d!=null;d=d.Parent)
                 Require(d.Exists && (d.Attributes&FileAttributes.ReparsePoint)==0,"unsupported_folder","Ordinary native registration directory required");
             return root.TrimEnd(Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar);
         }
-        private static FileInfo RegistrationFile(string root,object path)
+        private static FileInfo RegistrationFile(string root,object path,bool pose=false)
         {
             var f=new FileInfo(Path.GetFullPath((string)path));
-            Require(f.Exists && f.DirectoryName.TrimEnd(Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar).Equals(root,StringComparison.OrdinalIgnoreCase) && f.Extension.Equals(".dat",StringComparison.OrdinalIgnoreCase) && (f.Attributes&FileAttributes.ReparsePoint)==0,"unsupported_file","Native registration row must resolve to an ordinary file in its native directory");
+            Require(f.Exists && f.DirectoryName.TrimEnd(Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar).Equals(root,StringComparison.OrdinalIgnoreCase) && (f.Extension.Equals(".dat",StringComparison.OrdinalIgnoreCase) || (pose && f.Extension.Equals(".png",StringComparison.OrdinalIgnoreCase))) && (f.Attributes&FileAttributes.ReparsePoint)==0,"unsupported_file","Native registration row must resolve to an ordinary file in its native directory");
             return f;
         }
         private static string RegistrationKey(FileInfo f,StudioNode n)
@@ -40,7 +41,9 @@ namespace KKStudioSocket.UI
             if(node==null)return false;
             var b=Field(node,"m_Button") as Button;
             return RuntimeDelegates(b).Count(d=>{
-                if(d.Target==null || d.Method.Name!="<>m__0")return false;
+                if(d.Target==null)return false;
+                if(option=="pose" && PoseToolsFileBinding(d,r,row))return true;
+                if(d.Method.Name!="<>m__0")return false;
                 var name=d.Target.GetType().FullName;
                 if(option=="voice")return name=="Studio.VoiceRegistrationList+<InitList>c__AnonStorey0" && object.ReferenceEquals(Field(d.Target,"$this"),r) && (int)Field(d.Target,"no")==row;
                 return name=="Studio.PauseRegistrationList+<InitList>c__AnonStorey1" && object.ReferenceEquals(Field(Field(d.Target,"<>f__ref$0"),"$this"),r) && (int)Field(d.Target,"no")==row;
@@ -61,7 +64,7 @@ namespace KKStudioSocket.UI
             Require(paths!=null && nodes!=null && paths.Count==nodes.Count && cmd.offset>=0 && cmd.limit>0 && cmd.limit<=100,"invalid_value","Use registration catalog pagination up to 100 rows");
             var rows=Enumerable.Range(0,paths.Count).Where(i=>nodes[i] is StudioNode && (string.IsNullOrEmpty(cmd.search)||RegistrationLabel((StudioNode)nodes[i]).IndexOf(cmd.search,StringComparison.OrdinalIgnoreCase)>=0)).ToArray();
             return new{option=cmd.option,total=paths.Count,matched=rows.Length,selected=(int)Field(r,"select"),items=rows.Skip(cmd.offset).Take(cmd.limit).Select(i=>{
-                var n=(StudioNode)nodes[i];var b=(Button)Field(n,"m_Button");var f=RegistrationFile(root,paths[i]);
+                var n=(StudioNode)nodes[i];var b=(Button)Field(n,"m_Button");var f=RegistrationFile(root,paths[i],cmd.option=="pose");
                 return new{row=i,name=RegistrationLabel(n),itemKey=RegistrationKey(f,n),selected=(bool)Field(n,"m_Select"),bound=RegistrationRowBinding(n,r,i,cmd.option),enabled=Enabled(b)};
             }).ToArray()};
         }
@@ -69,11 +72,11 @@ namespace KKStudioSocket.UI
         {
             var r=RegistrationOwner(ctrl,cmd.option,true);var paths=(IList)Field(r,"listPath");var nodes=(IDictionary)Field(r,"dicNode");
             Require(cmd.row.HasValue && cmd.row.Value>=0 && cmd.row.Value<paths.Count && cmd.number==(int)Field(r,"select") && nodes[cmd.row.Value] is StudioNode,"selection_mismatch","Use exact current registration row");
-            int i=cmd.row.Value;var n=(StudioNode)nodes[i];var b=(Button)Field(n,"m_Button");var f=RegistrationFile(RegistrationDirectory(cmd.option),paths[i]);
+            int i=cmd.row.Value;var n=(StudioNode)nodes[i];var b=(Button)Field(n,"m_Button");var f=RegistrationFile(RegistrationDirectory(cmd.option),paths[i],cmd.option=="pose");
             Require(cmd.itemKey==RegistrationKey(f,n) && cmd.name==RegistrationLabel(n) && RegistrationRowBinding(n,r,i,cmd.option),"selection_mismatch","Use exact live registration item key, label and binding");
             Require(Enabled(b),"control_disabled","Native registration row unavailable");
             if((int)Field(r,"select")!=i)b.onClick.Invoke();
-            Require((int)Field(r,"select")==i && (bool)Field(n,"m_Select") && nodes.Values.Cast<StudioNode>().Count(x=>(bool)Field(x,"m_Select"))==1 && cmd.itemKey==RegistrationKey(RegistrationFile(RegistrationDirectory(cmd.option),paths[i]),n),"unexpected_readback","Native registration selection mismatch");
+            Require((int)Field(r,"select")==i && (bool)Field(n,"m_Select") && nodes.Values.Cast<StudioNode>().Count(x=>(bool)Field(x,"m_Select"))==1 && cmd.itemKey==RegistrationKey(RegistrationFile(RegistrationDirectory(cmd.option),paths[i],cmd.option=="pose"),n),"unexpected_readback","Native registration selection mismatch");
             return RegistrationState(ctrl,cmd.option);
         }
         private const string RegistrationHarmonyId="KKStudioSocket.RegistrationTimestamp";

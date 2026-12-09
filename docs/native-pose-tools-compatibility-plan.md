@@ -22,3 +22,7 @@ Read-only filesystem counts: 0 direct DAT, 0 direct PNG, 7 direct subdirectories
 5. PoseTools ExtendedSave callbacks add facial expression, joint correction and skirt FK metadata and load hooks may alter native readback. Source inspection confirms this; verify actual loaded patch list and expected safe fixture effects before enabling generalized load. Keep user files, existing dependency builds and historical evidence intact.
 
 Native-first objective remains in force: this compatibility work is necessary for the existing native registration panel when its actual UI is patched. No plugin upgrade performed. Prior Voice full runtime coverage is independent of PoseTools folder work.
+
+## Rev49 focused verified
+
+- Implemented exact known Harmony InitList patch ABI and active folder root, current directory containment/reparse guard, live child/parent closures and pagination, exact installed file-row closure. Focus1 2+56 PASS on both stock fixtures; owned subdirectory navigation, metadata-only DAT select/hash, native cancel/confirm deletion, parent restore, stale guards. No user folder entered; 972 pose hashes unchanged, absent voice dir restored, all prior registration groups retained. Four existing native pose rows and two new folder rows PASS. PNG and original unpatched native variants not runtime tested. Pose Save/Load pending; header-only fixture must never be loaded.

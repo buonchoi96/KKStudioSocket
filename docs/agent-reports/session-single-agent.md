@@ -43,3 +43,5 @@
 
 ## Revision 10 / Rev48 voice rows
 - Entry 5173b2d clean. Focus1 2+46 PASS including six new assertions (three controls x two stock fixtures), exact selection/delete/delete-all and stale/index guards, 972 pose hashes and absent voice dir, 82/17/130 hashes, 24 states rehashed, zero diagnostics, runtime closed. 956/1314, native 334/414. KK staged/installed SHA256 AEC39FBCBE3A5A32D0385AC7B0855E591865FF809FDEE339AC6B5892332C69D4. Rev47 full 73/964 retained. PoseTools compatibility next.
+
+- Rev49 PoseTools compatibility focus1: 2+56 PASS, both stock fixtures, 10 additional groups. Exact folder child/parent, native DAT metadata row selection and cancel/confirm deletion; no pose load/save. Whole 972 pose manifest, absent voice dir, 82/17/130 hashes, 24 restored states verified; zero diagnostics and runtime closed. Coverage 962/1316, native 340/416. Two new folder controls mapped. Rev47 full baseline retained. F free ~1.10 GB. KK staged/installed hash 9878ED90C765D8BBA4A2D8612F4E27EAAC4B21DE9ECA7041C26FAAAC275CFB7C.

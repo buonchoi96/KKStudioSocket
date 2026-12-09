@@ -380,3 +380,5 @@ Authoritative revision 27 final continuous regression: rev27-final-full, 54 scri
 - Rev47 registration test expands empty/nonempty list save, load/append/replace and native delete cancel/confirm on owned metadata-only fixtures, no audio playback. Failed diagnostic cleanup now uses nested finally for exact fixture bytes. Do not credit partial failed focus runs as PASS.
 
 - Registration focused test includes native VoicePlayNode select, selected row delete, earlier-row guard and DeleteAll under exact whole-list confirmation, with metadata-only fixture restoration.
+
+- Registration E2E also creates a unique owned pose subdirectory and header-only DAT metadata fixture for PoseTools navigation, selection and native delete cancel/confirm. Never load the header-only fixture or enter existing user folders. Restore root, remove only exact fixture bytes and empty owned directory, verify full original pose manifest.

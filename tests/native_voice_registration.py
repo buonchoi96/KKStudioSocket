@@ -408,6 +408,14 @@ async def main():
                                 assert manifest(voice_dir)==files_before,"Voice fixture cleanup mismatch"
                         await close("voice")
                         if not original_expanded:await change("expansion",False)
+                        # Exclusive test-owned directory; header-only fixture for UI selection/deletion,
+                        # never passed to native pose Load. No existing pose folders are entered.
+                        pose_dir=directories[1]/("KKStudioSocket_PoseFixture_"+fixture_id[-12:]+"_"+sex)
+                        pose_dir.mkdir(exist_ok=False)
+                        pose_name="SocketPose_"+fixture_id[-12:]+"_"+sex
+                        pose_file=pose_dir/"owned_metadata.dat"
+                        pose_bytes=serialized_string("\u3010pose\u3011")+struct.pack("<ii",101,0 if sex=="male" else 1)+serialized_string(pose_name)
+                        with pose_file.open("xb") as out:out.write(pose_bytes)
                         q=await open_root("pose")
                         print(json.dumps(dict(test="native_pose_root",status="OBSERVED",sex=sex,data=q)),flush=True)
                         assert q["poseBound"] and q["poseEnabled"],q
@@ -417,6 +425,73 @@ async def main():
                         q=await reg("registrationCatalog",option="pose",search="KKSS_NoSuchPose_"+fixture_id,limit=1)
                         assert q["total"]==(await registration("pose"))["rowCount"] and not q["items"] and q["matched"]==0,q
                         passed("native_pose_catalog_readonly",sex=sex,rows=q["total"])
+                        async def folders():return await reg("poseFolders",limit=100)
+                        async def navigate(state,entry,**kw):
+                            args=dict(row=entry["row"],number=entry["buttonId"],name=entry["name"],filter=state["folderKey"],itemKey=entry["itemKey"],value=True,limit=100);args.update(kw)
+                            return await reg("navigatePoseFolder",**args)
+                        try:
+                            root_state=await folders()
+                            assert root_state["available"] and root_state["atRoot"] and root_state["folderCount"]>=1,"PoseTools root unavailable"
+                            item=next(x for x in root_state["items"] if x["name"]=="["+pose_dir.name+"]")
+                            assert item["enabled"] and not item["parent"]
+                            await navigate(root_state,item,itemKey="stale",expect="selection_mismatch")
+                            assert (await folders())["folderKey"]==root_state["folderKey"]
+                            q=await navigate(root_state,item)
+                            assert not q["atRoot"] and q["fileCount"]==1 and q["folderCount"]==1 and q["selected"]==-1,"Owned pose folder readback differs"
+                            assert q["items"][0]["parent"] and q["items"][0]["name"]==".."
+                            passed("native_pose_folder_child",sex=sex)
+                            cat=await reg("registrationCatalog",option="pose",search=pose_name,limit=5)
+                            assert cat["total"]==1 and cat["matched"]==1,cat
+                            item=cat["items"][0]
+                            assert item["bound"] and item["enabled"] and item["name"]==pose_name,item
+                            args=dict(option="pose",row=item["row"],name=pose_name,itemKey=item["itemKey"],number=cat["selected"])
+                            await reg("selectRegistration",**dict(args,itemKey="stale"),expect="selection_mismatch")
+                            q=await reg("selectRegistration",**args)
+                            assert q["selected"]==item["row"] and button(q,"load")["enabled"] and button(q,"delete")["enabled"],q
+                            t=await reg("registrationSelected",option="pose")
+                            assert t["sha256"]==digest(pose_file) and t["name"]==pose_name,t
+                            passed("native_pose_file_select",sex=sex)
+                            async def pose_modal(visible):
+                                for _ in range(80):
+                                    d=await reg("registrationDeleteState",option="pose")
+                                    if visible and d["visible"] and d["exact"] and d["yesEnabled"] and d["noEnabled"]:return d
+                                    if not visible and not d["visible"] and not d["pending"]:return d
+                                    await asyncio.sleep(.1)
+                                raise AssertionError("Owned pose modal did not settle")
+                            async def begin_pose_delete():
+                                t=await reg("registrationSelected",option="pose");q=await registration("pose")
+                                await reg("beginRegistrationDelete",option="pose",row=t["row"],name=t["name"],itemKey=t["itemKey"],filter=t["sha256"],number=button(q,"delete")["row"],value=True)
+                                d=await pose_modal(True);assert d["selectionMatches"] and d["sha256"]==t["sha256"]
+                                return t,d
+                            t,d=await begin_pose_delete()
+                            await reg("resolveRegistrationDelete",option="pose",itemKey=d["token"],value=False)
+                            await pose_modal(False)
+                            assert pose_file.read_bytes()==pose_bytes
+                            passed("native_pose_delete_cancel",sex=sex)
+                            t,d=await begin_pose_delete()
+                            await reg("resolveRegistrationDelete",option="pose",itemKey=d["token"],row=t["row"],name="stale",filter=t["sha256"],value=True,expect="selection_mismatch")
+                            q=await reg("resolveRegistrationDelete",option="pose",itemKey=d["token"],row=t["row"],name=t["itemKey"],filter=t["sha256"],value=True)
+                            assert q["confirmed"]
+                            await pose_modal(False)
+                            assert not pose_file.exists() and (await folders())["fileCount"]==0
+                            passed("native_pose_delete_confirm",sex=sex)
+                        finally:
+                            try:
+                                d=await reg("registrationDeleteState",option="pose")
+                                if d["exact"] and d["noEnabled"]:
+                                    await reg("resolveRegistrationDelete",option="pose",itemKey=d["token"],value=False)
+                                    for _ in range(80):
+                                        if not (await reg("registrationDeleteState",option="pose"))["visible"]:break
+                                        await asyncio.sleep(.1)
+                                q=await folders()
+                                if not q["atRoot"]:
+                                    assert q["folderCount"]==1 and q["items"][0]["parent"],"Unexpected pose folder; preserve state"
+                                    q=await navigate(q,q["items"][0]);assert q["atRoot"],"Root restore failed"
+                            finally:
+                                if pose_file.exists() and pose_file.read_bytes()==pose_bytes:pose_file.unlink()
+                                if pose_dir.exists() and not any(pose_dir.iterdir()):pose_dir.rmdir()
+                        assert not pose_dir.exists()
+                        passed("native_pose_folder_parent",sex=sex)
                         await check_name("pose");await close("pose")
                         assert (await work("readNode", objectId=cube))["worldPosition"] == sentinel["worldPosition"]
                         await work("select", objectIds=[actor, cube])
