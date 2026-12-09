@@ -159,6 +159,36 @@ namespace KKStudioSocket.UI
                 throw new UiCommandException("unexpected_readback","Native preview mismatch");
             return CharacterState(c);
         }
+        // Reinitialize the exact live native browser, including installed Harmony patches.
+        // This is catalog refresh, not card loading, file deletion or character replacement.
+        private static object RefreshCharacter(UiCommand cmd)
+        {
+            var c=CharacterList(cmd);var sort=CharacterSort(c);
+            if(cmd.value!=true||cmd.number!=sort.select)
+                throw new UiCommandException("selection_mismatch","Confirm refresh with exact current card selection");
+            Demand(!(bool)Field(c,"isDelay"));
+            if(sort.select>=0)
+            {
+                var selected=ExactCard(c,cmd);
+                if(selected.index!=sort.select||sort.selectPath!=selected.file||!CardSelected(selected))
+                    throw new UiCommandException("selection_mismatch","Use exact selected card identity");
+            }
+            else if(cmd.row.HasValue||cmd.itemKey!=null||cmd.name!=null)
+                throw new UiCommandException("selection_mismatch","No card is currently selected");
+            var prior=Studio().dicObjectCtrl.ToArray();
+            var tree=CardTreeSelection();var guide=CardGuideSelection();
+            var oldButtons=CharacterRows(c).Where(r=>r.button!=null).Select(r=>r.button.GetInstanceID()).ToArray();
+            c.InitCharaList(true);
+            var rows=CharacterRows(c);
+            var image=(RawImage)Field(c,"imageChara");
+            if(!c.isInit||sort.select!=-1||sort.sortKind!=0||
+                rows.Any(r=>r.button==null||r.node==null||oldButtons.Contains(r.button.GetInstanceID())||CardSelected(r))||
+                image.color.a>0||((Button)Field(c,"buttonLoad")).interactable||((Button)Field(c,"buttonChange")).interactable||
+                prior.Length!=Studio().dicObjectCtrl.Count||prior.Any(x=>!Studio().dicObjectCtrl.ContainsKey(x.Key)||!object.ReferenceEquals(Studio().dicObjectCtrl[x.Key],x.Value))||
+                !tree.SequenceEqual(CardTreeSelection())||!guide.SequenceEqual(CardGuideSelection()))
+                throw new UiCommandException("unexpected_readback","Native browser refresh did not rebuild rows or preserve scene selection");
+            return CharacterState(c);
+        }
         private static object SortCharacter(UiCommand cmd)
         {
             var c=CharacterList(cmd);var sort=CharacterSort(c);var b=SortButtons(c);

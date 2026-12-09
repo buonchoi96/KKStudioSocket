@@ -112,6 +112,25 @@ async def main():
                         orders.append([x["file"] for x in after["items"]])
                     assert orders[0] == list(reversed(orders[1])), orders
                     passed("native_character_sort", sex=sex, row=sortrow)
+                # Force native refresh after selecting a card; old row tokens must expire.
+                before = await catalog()
+                old = before["items"][0]
+                args = dict(option=sex, row=old["row"], name=old["file"], itemKey=old["itemKey"])
+                s = await add("selectCharacter", **args, number=before["state"]["selected"])
+                s = await ready()
+                await add("refreshCharacter", **args, number=s["selected"], value=False, expect="selection_mismatch")
+                await add("refreshCharacter", **dict(args, itemKey="stale"), number=s["selected"], value=True, expect="selection_mismatch")
+                s = await add("refreshCharacter", **args, number=s["selected"], value=True)
+                assert s["selected"] == -1 and s["sortKind"] == 0 and not s["thumbnailVisible"], s
+                assert not s["loadEnabled"] and not s["changeEnabled"], s
+                after = await catalog()
+                assert sorted(r["file"] for r in after["items"]) == sorted(r["file"] for r in before["items"])
+                assert all(r["bound"] and r["enabled"] and not r["selected"] for r in after["items"]), after
+                assert set(r["itemKey"] for r in before["items"]).isdisjoint(r["itemKey"] for r in after["items"])
+                await add("selectCharacter", **args, number=-1, expect="selection_mismatch")
+                s = await add("refreshCharacter", option=sex, number=-1, value=True)
+                assert s["selected"] == -1 and not s["loadEnabled"] and not s["changeEnabled"]
+                passed("native_character_refresh", sex=sex)
                 # Verify actual stock model load/change with an unrelated cube sentinel.
                 cube = None
                 actor = None
@@ -170,6 +189,17 @@ async def main():
                     second = await choose(1)
                     s = await ready()
                     assert s["changeEnabled"], s
+                    # Deselect through TreeNodeCtrl.DeselectNode, not a replacement selection.
+                    cleared = await workspace("clearSelection", objectIds=[actor])
+                    assert not cleared["objectIds"] and not cleared["guideIds"], cleared
+                    await open_panel()
+                    s = await ready()
+                    assert s["selected"] == second["row"] and s["loadEnabled"] and not s["changeEnabled"], s
+                    await add("changeCharacter", **second, objectId=actor, objectIds=[cube, actor], expect="selection_mismatch")
+                    await workspace("select", objectIds=[actor])
+                    await open_panel()
+                    assert (await ready())["changeEnabled"]
+                    passed("native_character_deselect_listener", sex=sex)
                     # Exercise the native tree selection listener without reselecting a card.
                     await workspace("select", objectIds=[cube])
                     await open_panel()
@@ -193,6 +223,19 @@ async def main():
                     assert changed["characterName"] != loaded["characterName"]
                     assert (await workspace("readNode", objectId=cube))["worldPosition"] == sentinel["worldPosition"]
                     passed("native_character_change", sex=sex, rendererCount=changed["rendererCount"], bodyRendererCount=changed["bodyRendererCount"])
+                    # Delete selected disposable actor through native tree deletion.
+                    await workspace("select", objectIds=[actor])
+                    await open_panel()
+                    s = await ready()
+                    assert s["changeEnabled"] and s["selected"] == second["row"], s
+                    await raw(type="delete", id=actor)
+                    await open_panel()
+                    s = await ready()
+                    assert await roots() == [cube] and s["selected"] == second["row"], s
+                    assert s["loadEnabled"] and not s["changeEnabled"], s
+                    assert (await workspace("readNode", objectId=cube))["worldPosition"] == sentinel["worldPosition"]
+                    await add("characterObjectState", objectId=actor, expect="unsupported_object")
+                    passed("native_character_delete_listener", sex=sex)
                 finally:
                     for oid in reversed(await roots()):
                         # All scene objects are created within this empty runner-owned fixture.
