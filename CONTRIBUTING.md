@@ -331,3 +331,7 @@ Authoritative rev25-final-full: 51 scripts / 575 PASS groups, zero matched diagn
 ### Revision 26 regression
 
 52 unique scripts / 584 verified groups across prefix and clean suffix on exact same deployed binary, not an uninterrupted full run. Whole-mod grouping uses bounded exact membership and optimistic token guards; native directional row navigation and thumbnail observation verified. FocusQuickAccess now includes grouping script. FocusPostMaterial is a standalone suffix diagnostic; TestTimeoutSeconds is bounded 90..300, default 90, config at least 150. Never count a timed-out script even if it emits assertions. Damping test uses slower coefficients to capture an actual intermediate native transform while retaining endpoint tolerance. 125 scene hashes and 21 exact file states restored; final suffix 26 private snapshots.
+
+### Revision 27 focused regression
+
+rev27-typed-focus 5 scripts / 50 groups clean. Configuration Manager shortcut, flags and bounded filename-tag typed native Set/Get use independent config readback. FocusConfig runs smoke/config/scalar/shortcut/flags-string. Added Screenshot Manager config backup (22 exact states). Full continuous 54-script run pending. Do not equate focused runtime verification with full regression or claim arbitrary string/custom drawer support.

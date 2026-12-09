@@ -6,6 +6,7 @@ using System.Reflection;
 using BepInEx;
 using BepInEx.Bootstrap;
 using BepInEx.Configuration;
+using UnityEngine;
 using KKStudioSocket.Models.Requests;
 
 namespace KKStudioSocket.UI
@@ -27,7 +28,7 @@ namespace KKStudioSocket.UI
     {
         private const string Guid = "com.bepis.bepinex.configurationmanager";
         private const BindingFlags Flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
-        private static readonly string[] Actions = { "state", "open", "close", "search", "filter", "debug", "groups", "collapse", "collapseAll", "settings", "getBoolean", "setBoolean", "resetBoolean", "getScalar", "setScalar", "resetScalar" };
+        private static readonly string[] Actions = { "state", "open", "close", "search", "filter", "debug", "groups", "collapse", "collapseAll", "settings", "getBoolean", "setBoolean", "resetBoolean", "getScalar", "setScalar", "resetScalar", "getShortcut", "setShortcut", "clearShortcut", "resetShortcut", "getFlags", "setFlags", "resetFlags", "getString", "setString", "resetString" };
         public string Id { get { return "configurationManager"; } }
 
         private static BaseUnityPlugin Manager()
@@ -87,9 +88,12 @@ namespace KKStudioSocket.UI
                     return DescribeGroup(group, false);
                 case "settings":
                     var entries = VisibleEntries(m, cmd.guid);
-                    return Page(entries.Count, cmd.offset, entries.Skip(cmd.offset).Take(cmd.limit).Select(DescribeSetting).ToArray());
+                    return Page(entries.Count, cmd.offset, entries.Skip(cmd.offset).Take(cmd.limit).Select(s=>DescribeSetting(s,cmd.guid)).ToArray());
                 case "getBoolean": case "setBoolean": case "resetBoolean": return BooleanSetting(m, cmd);
                 case "getScalar": case "setScalar": case "resetScalar": return ScalarSetting(m, cmd);
+                case "getShortcut": case "setShortcut": case "clearShortcut": case "resetShortcut": return ShortcutSetting(m,cmd);
+                case "getFlags": case "setFlags": case "resetFlags": return FlagSetting(m,cmd);
+                case "getString": case "setString": case "resetString": return StringSetting(m,cmd);
                 default: throw new UiCommandException("unknown_action", "Unsupported action");
             }
         }
@@ -187,10 +191,10 @@ namespace KKStudioSocket.UI
             return (Type)Read(s, "SettingType") == typeof(bool) && !object.Equals(Read(s, "ReadOnly"), true)
                 && Read(s, "CustomDrawer") == null && Read(s, "CustomHotkeyDrawer") == null;
         }
-        private static object DescribeSetting(object s)
+        private static object DescribeSetting(object s,string guid)
         {
             return new { category = (string)Read(s, "Category"), name = (string)Read(s, "DispName"),
-                kind = ((Type)Read(s, "SettingType")).Name, booleanWritable = BooleanWritable(s), scalarWritable = ScalarKind((Type)Read(s, "SettingType")) != null && Ordinary(s) };
+                kind = ((Type)Read(s, "SettingType")).Name, booleanWritable = BooleanWritable(s), scalarWritable = ScalarKind((Type)Read(s, "SettingType")) != null && Ordinary(s), shortcutWritable=ShortcutWritable(s), flagsWritable=FlagsWritable(s), stringWritable=StringWritable(s,guid) };
         }
         private static string ScalarKind(Type t)
         {
@@ -210,6 +214,161 @@ namespace KKStudioSocket.UI
                 && (string)Read(candidate, "DispName") == cmd.name).ToList();
             if (matches.Count != 1) throw new UiCommandException("setting_not_unique", "Expected one visible setting");
             return matches[0];
+        }
+        private static bool ShortcutWritable(object s)
+        {
+            return (Type)Read(s,"SettingType")==typeof(KeyboardShortcut)&&Ordinary(s)&&
+                Read(s,"AcceptableValues")==null;
+        }
+        private static KeyboardShortcut ParseShortcut(string text)
+        {
+            // Use the native constructor only after strict validation. Native Deserialize
+            // logs errors and substitutes Empty for malformed input, unsuitable for mutation.
+            if(string.IsNullOrEmpty(text)||text.Length>128)
+                throw new UiCommandException("invalid_value","Expected named main key and optional modifiers");
+            var names=text.Split('+').Select(v=>v.Trim()).ToArray();
+            if(names.Length<1||names.Length>5||names.Any(v=>!Enum.GetNames(typeof(KeyCode)).Contains(v)))
+                throw new UiCommandException("invalid_value","Expected exact named KeyCode values");
+            var keys=names.Select(v=>(KeyCode)Enum.Parse(typeof(KeyCode),v,false)).ToArray();
+            if(keys.Any(k=>k==KeyCode.None||k==KeyCode.Mouse0)||keys.Distinct().Count()!=keys.Length||
+                keys.Skip(1).Any(k=>!new[]{KeyCode.LeftShift,KeyCode.RightShift,KeyCode.LeftControl,KeyCode.RightControl,KeyCode.LeftAlt,KeyCode.RightAlt}.Contains(k)))
+                throw new UiCommandException("invalid_value","Use distinct keys and Shift/Control/Alt modifiers; clear separately");
+            // Bound the input to ordinary keyboard keys, excluding mouse/joystick codes.
+            if((int)keys[0]>= (int)KeyCode.Mouse0)
+                throw new UiCommandException("invalid_value","Expected an ordinary keyboard main key");
+            return new KeyboardShortcut(keys[0],keys.Skip(1).ToArray());
+        }
+        private static FieldInfo ShortcutCaptureField(object m)
+        {
+            var drawer=m.GetType().Assembly.GetType("ConfigurationManager.SettingFieldDrawer");
+            var field=drawer==null?null:drawer.GetField("_currentKeyboardShortcutToSet",BindingFlags.Static|BindingFlags.NonPublic);
+            if(field==null||field.FieldType.FullName!="ConfigurationManager.SettingEntryBase")
+                throw new UiCommandException("unsupported_layout","Native keyboard capture field unavailable");
+            return field;
+        }
+        private static object ShortcutValue(KeyboardShortcut value)
+        {
+            return new { mainKey=value.MainKey.ToString(), modifiers=value.Modifiers.Select(k=>k.ToString()).ToArray(),
+                serialized=value.Serialize(), display=value.ToString() };
+        }
+        private static object ShortcutSetting(object m,UiCommand cmd)
+        {
+            var s=FindSetting(m,cmd);
+            if((Type)Read(s,"SettingType")!=typeof(KeyboardShortcut))
+                throw new UiCommandException("unsupported_setting_type","Expected native KeyboardShortcut");
+            if(!ShortcutWritable(s))throw new UiCommandException("control_disabled","Read-only, list or custom-drawn shortcut");
+            var capture=ShortcutCaptureField(m);
+            var def=Read(s,"DefaultValue");
+            if(cmd.action!="getShortcut")
+            {
+                if(capture.GetValue(null)!=null)
+                    throw new UiCommandException("control_disabled","Cancel native keyboard capture first");
+                KeyboardShortcut wanted;
+                if(cmd.action=="clearShortcut")wanted=KeyboardShortcut.Empty;
+                else if(cmd.action=="resetShortcut")
+                {
+                    if((bool)Read(s,"HideDefaultButton")||!(def is KeyboardShortcut))
+                        throw new UiCommandException("control_disabled","No native shortcut reset available");
+                    wanted=(KeyboardShortcut)def;
+                }
+                else wanted=ParseShortcut(cmd.option);
+                Invoke(s,"Set",new[]{typeof(object)},new object[]{wanted});
+                if(!wanted.Equals(Invoke(s,"Get",Type.EmptyTypes,new object[0])))
+                    throw new UiCommandException("unexpected_readback","Native shortcut setter did not retain requested keys");
+            }
+            var actual=Invoke(s,"Get",Type.EmptyTypes,new object[0]);
+            if(!(actual is KeyboardShortcut))throw new UiCommandException("unexpected_readback","Native shortcut type mismatch");
+            return new {guid=cmd.guid,category=cmd.category,name=cmd.name,value=ShortcutValue((KeyboardShortcut)actual),
+                defaultValue=def is KeyboardShortcut?ShortcutValue((KeyboardShortcut)def):null,
+                capturing=ReferenceEquals(capture.GetValue(null),s),captureActive=capture.GetValue(null)!=null};
+        }
+        private static bool FlagsWritable(object s)
+        {
+            var t=(Type)Read(s,"SettingType");
+            return t.IsEnum&&t.IsDefined(typeof(FlagsAttribute),false)&&
+                Enum.GetUnderlyingType(t)==typeof(int)&&Ordinary(s)&&Read(s,"AcceptableValues")==null&&
+                Enum.GetValues(t).Cast<object>().All(v=>Convert.ToInt32(v)>=0);
+        }
+        private static object FlagSetting(object m,UiCommand cmd)
+        {
+            var s=FindSetting(m,cmd);
+            var t=(Type)Read(s,"SettingType");
+            if(!t.IsEnum||!t.IsDefined(typeof(FlagsAttribute),false))
+                throw new UiCommandException("unsupported_setting_type","Expected a flags enum");
+            if(!FlagsWritable(s))throw new UiCommandException("control_disabled","Unsupported flags width, range or custom drawer");
+            var names=Enum.GetNames(t);
+            int mask=Enum.GetValues(t).Cast<object>().Aggregate(0,(a,b)=>a|Convert.ToInt32(b));
+            var def=Read(s,"DefaultValue");
+            if(cmd.action!="getFlags")
+            {
+                object wanted;
+                if(cmd.action=="resetFlags")
+                {
+                    if((bool)Read(s,"HideDefaultButton")||def==null||def.GetType()!=t)
+                        throw new UiCommandException("control_disabled","No native flags reset available");
+                    wanted=def;
+                }
+                else
+                {
+                    if(cmd.option==null||cmd.option.Length>256||cmd.number.HasValue)
+                        throw new UiCommandException("invalid_value","Expected comma-separated exact flag names");
+                    var parts=cmd.option.Split(',').Select(v=>v.Trim()).ToArray();
+                    if(parts.Length<1||parts.Length>32||parts.Distinct(StringComparer.Ordinal).Count()!=parts.Length||parts.Any(v=>!names.Contains(v)))
+                        throw new UiCommandException("invalid_value","Expected distinct named flags");
+                    var bits=parts.Select(v=>Convert.ToInt32(Enum.Parse(t,v,false))).ToArray();
+                    if(bits.Length>1&&bits.Any(v=>v==0))
+                        throw new UiCommandException("invalid_value","Zero flag must be used alone");
+                    wanted=Enum.ToObject(t,bits.Aggregate(0,(a,b)=>a|b));
+                }
+                if((Convert.ToInt32(wanted)&~mask)!=0)
+                    throw new UiCommandException("invalid_value","Undefined native flag bits");
+                Invoke(s,"Set",new[]{typeof(object)},new[]{wanted});
+                if(!object.Equals(wanted,Invoke(s,"Get",Type.EmptyTypes,new object[0])))
+                    throw new UiCommandException("unexpected_readback","Native flags setter mismatch");
+            }
+            var actual=Invoke(s,"Get",Type.EmptyTypes,new object[0]);
+            if(actual==null||actual.GetType()!=t||(Convert.ToInt32(actual)&~mask)!=0)
+                throw new UiCommandException("unexpected_readback","Unexpected native flags value");
+            return new {guid=cmd.guid,category=cmd.category,name=cmd.name,value=actual.ToString(),
+                mask=Convert.ToInt32(actual),defaultValue=def==null?null:def.ToString(),
+                options=names.Select(n=>new {name=n,mask=Convert.ToInt32(Enum.Parse(t,n,false))}).ToArray()};
+        }
+        private static bool StringWritable(object s,string guid)
+        {
+            // Do not expose arbitrary string settings, paths, credentials or custom drawers.
+            // The only currently established ordinary text fixture is a filename tag.
+            return guid=="com.bepis.bepinex.screenshotmanager"&&
+                (string)Read(s,"Category")=="General"&&(string)Read(s,"DispName")=="Filename prefix"&&
+                (Type)Read(s,"SettingType")==typeof(string)&&Ordinary(s)&&Read(s,"AcceptableValues")==null;
+        }
+        private static bool ValidPrefix(string v)
+        {
+            return v!=null&&v.Length<=64&&v.All(c=>(c>='a'&&c<='z')||(c>='A'&&c<='Z')||
+                (c>='0'&&c<='9')||c=='_'||c=='-');
+        }
+        private static object StringSetting(object m,UiCommand cmd)
+        {
+            var s=FindSetting(m,cmd);
+            if((Type)Read(s,"SettingType")!=typeof(string))
+                throw new UiCommandException("unsupported_setting_type","Expected a string");
+            if(!StringWritable(s,cmd.guid))
+                throw new UiCommandException("control_disabled","String setting is outside the verified ordinary text scope");
+            var actual=Invoke(s,"Get",Type.EmptyTypes,new object[0]) as string;
+            var def=Read(s,"DefaultValue") as string;
+            if(!ValidPrefix(actual)||!ValidPrefix(def))
+                throw new UiCommandException("control_disabled","Existing text cannot be safely round-tripped");
+            if(cmd.action!="getString")
+            {
+                if(cmd.action=="resetString"&&(bool)Read(s,"HideDefaultButton"))
+                    throw new UiCommandException("control_disabled","No native string reset available");
+                var wanted=cmd.action=="resetString"?def:cmd.option;
+                if(!ValidPrefix(wanted))throw new UiCommandException("invalid_value","Use at most 64 ASCII letters, digits, underscores or hyphens");
+                Invoke(s,"Set",new[]{typeof(object)},new object[]{wanted});
+                actual=Invoke(s,"Get",Type.EmptyTypes,new object[0]) as string;
+                if(!string.Equals(actual,wanted,StringComparison.Ordinal))
+                    throw new UiCommandException("unexpected_readback","Native string setter mismatch");
+            }
+            return new {guid=cmd.guid,category=cmd.category,name=cmd.name,value=actual,defaultValue=def};
         }
         private static object ScalarSetting(object m, UiCommand cmd)
         {
