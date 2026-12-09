@@ -22,3 +22,9 @@ The shared runner now acquires an atomic FIFO ticket in `docs/agent-reports/runt
 
 - Material Editor character scope implementation and focused test ready; isolated KK/KKS Release builds PASS, Python and PowerShell syntax PASS. Files: `src/KKStudioSocket.Core/UI/MaterialEditorUiAdapter.cs`, `tests/material_editor_character_scope.py`, `scripts/Invoke-UiRegression.ps1` (additive `-FocusMaterialCharacter`), `docs/agent-a-material-character-scope-plan.md`. No runtime PASS or coverage change.
 - Agent C recorded approved reconciliation of its failed ticket; owner now null in observed queue. A source changes are complete and safe to include in subsequent shared builds. Native Status and Browser follow-up take runtime priority. Agent A will only invoke the focused material runner through FIFO after native handoff; no direct deploy/start.
+
+## Agent A handoff / stop
+
+- Character-scope source and focused regression preparation committed and pushed as `24288f3`; isolated KK and KKS compilation succeeded. No character Material Editor runtime PASS claimed.
+- Latest observed AGENTS.md has been changed to single-agent workflow by another session. Agent C is the active FIFO owner (`agent-c-character-status-retry1`, PID 27432); Agent A will not enqueue or start any runner, change runtime, or overwrite the current AGENTS.md. Resume only after an explicit single-agent ownership handoff and verified runner termination/cleanup. Current source is available to the remaining agent from origin/main.
+- F: free approximately 2.09 GB; preserve dependency caches, all evidence and other sessions' artifacts. Agent A's isolated build is regenerable and retained for the handoff.
