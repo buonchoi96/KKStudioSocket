@@ -1,3 +1,20 @@
+# KKStudioSocket goal checkpoint - revision 39 (focused verified)
+
+Overall INCOMPLETE. Entry Rev38 a95b7a9, 68/68 full scripts, 833 groups. P0 Native Character Browser: nativeAdd characterCatalog/characterState/selectCharacter/previewCharacter/sortCharacter implemented using exact native CharaList/CharaFileSort controller, callback, live row, selection, file metadata token and native sort bindings. Actual thumbnail and sort order verified for both sexes. Native Load/Change button bindings observed; actual character creation/replacement not implemented. No user card selected, previewed or loaded, no character model rendered in this test. Test-only native serialized metadata fixtures with synthetic PNGs, exact ownership/hash cleanup, no third-party changes.
+
+Focused rev39-character-selection-focus: 2/2 scripts, 14 PASS groups (smoke 2 + browser 12). Earlier failed focus diagnosed optional ListNode.imageSelect; corrected native indicator readback to actual button green plus optional imageSelect. All 82 user card hashes, 17 media hashes, 130 scene hashes unchanged; 24 exact preference/cache states restored; zero matched BepInEx/Unity diagnostics; Studio closed and port free at focused cleanup. Installed/staged DLL SHA256 BCE684AFEF6ED1A1AB2F9AAEAAFF82A26B5A62A4F91A6E1D62294C5CD1C82E9C; isolated JSON SHA256 82EA58EB6FC1B542E7956AA89782864AC8A30846619698F6943B383247AF3FD1. No KKS runtime claim.
+
+Full regression rev39-final-full was launched with runner PID 28644; browser test PASS 12/12, keys match focused 12/12. At last verified observation 31 scripts / 433 groups PASS, runner still active. Do not claim full regression or final cleanup yet. Reconcile actual runner log/status and all user data restoration before launching another instance or changing deployed DLL; if complete, record final evidence and commit. Preserve full Rev38 baseline and new browser test.
+
+Coverage 904 PASS (+10), 131 UNIMPLEMENTED, 42 IMPLEMENTED_UNVERIFIED, 209 UNMAPPED; 1286 total. Native 283 PASS / 73 UNIMPLEMENTED / 31 IMPLEMENTED_UNVERIFIED. Denominator not exhaustive. See docs/rev39-source-evidence.md, docs/native-character-browser-plan.md, MODELS.md and CONTRIBUTING.md. Operator priorities in docs/OPERATOR-PRIORITIES.md remain authoritative.
+
+Next: reconcile rev39-final-full, then finish P0 Native Character Browser actual Load/Change with exact selected card and single compatible OCIChar target, using safe ordinary stock fixture only (never user cards automatically). Verify actual model/name/selection and unaffected objects. Audit character browser folder/search/refresh and scene-selection listener gaps. Then Native Character Status, Material Editor, Renderer Editor and remaining ordered priorities. Preserve isolated JSON, dedicated exit fixture and exact user files/config restoration.
+
+---
+
+## Historical checkpoint (Rev38)
+
+
 # KKStudioSocket goal checkpoint - revision 38
 
 Overall INCOMPLETE. Entry Rev37 3093fb3. NativeAdd Background/Frame adapter verifies exact active controller and CreateNode closure, row identity/token, pagination, native PNG load/clear, model and actual texture dimensions and renderer/camera state. Background clear hides renderer and retains texture; Frame clear releases texture and disables RawImage/camera. Disposable synthetic 13x17 and 19x23 PNG fixtures only, exact ownership/hash cleanup. Actual WorkspaceCtrl Folder/Camera/Route runtime delegates verified, exact new native OCI types; no separate direct AddLight binding identified. No user card/scene/media content loaded for these new tests, no third-party upgrade.

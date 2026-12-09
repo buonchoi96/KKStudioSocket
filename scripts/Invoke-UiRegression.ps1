@@ -23,6 +23,7 @@ param(
     [switch]$FocusNativeRouteEdit,
     [switch]$FocusNativeAdd,
     [switch]$FocusNativeMedia,
+    [switch]$FocusNativeCharacter,
     [switch]$FocusNativeExit,
     [ValidateRange(90,300)][int]$TestTimeoutSeconds=90,
     [ValidateRange(30,360)][int]$StartupTimeoutSeconds=180
@@ -189,6 +190,17 @@ function Media-Manifest {
     })
 }
 $mediaBefore=Media-Manifest
+$cardFixtureId='KKStudioSocket_Fixture_'+[Guid]::NewGuid().ToString('N')
+$cardEnabled=$FocusNativeCharacter -or @($PSBoundParameters.Keys|Where-Object {$_ -like 'Focus*'}).Count -eq 0
+function Card-Manifest {
+    @(foreach($sex in @('male','female')){
+        Get-ChildItem -LiteralPath (Join-Path $game ('UserData\chara\'+$sex)) -Recurse -File -Filter '*.png' | Sort-Object FullName | ForEach-Object {
+            "$($_.FullName)|$($_.Length)|$((Get-FileHash -LiteralPath $_.FullName).Hash)"
+        }
+    })
+}
+$cardBefore=if($cardEnabled){Card-Manifest}else{@()}
+$previousCardId=$env:KKSTUDIOSOCKET_CARD_FIXTURE_ID
 $p=$null
 try{
     if($FocusNativeMedia -or @($PSBoundParameters.Keys|Where-Object {$_ -like 'Focus*'}).Count -eq 0){
@@ -208,6 +220,7 @@ try{
         $record.Hash=(Get-FileHash -LiteralPath $path).Hash
     }
     }
+    if($cardEnabled){$env:KKSTUDIOSOCKET_CARD_FIXTURE_ID=$cardFixtureId}
     $env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$navFixtureDir
     $nativeFixtureDir=Join-Path (Join-Path $game 'UserData\studio\scene') ('KKStudioSocket_Fixture_'+[Guid]::NewGuid().ToString('N'))
     if(Test-Path -LiteralPath $nativeFixtureDir){throw 'Native fixture directory exists'}
@@ -223,7 +236,7 @@ try{
         if(Get-NetTCPConnection -LocalPort 8765 -State Listen -ErrorAction SilentlyContinue){throw 'Listener remains after native exit'}
         '{"test":"native_exit_confirm_process_exit","status":"PASS","exitCode":0,"portListening":false}' | Set-Content (Join-Path $evidence "$EvidencePrefix-native-exit-terminal.jsonl") -Encoding UTF8
         Write-Host 'native-exit-terminal PASS assertions=1'
-    }elseif($FocusNativeMedia){Run-Test 'native-add-media' @('tests\native_add_media.py',$mediaFixtureName);Run-Test 'native-add-catalog' @('tests\native_add_catalog.py')}elseif($FocusNativeAdd){Run-Test 'native-add-catalog' @('tests\native_add_catalog.py')}elseif($FocusNativeRouteEdit){Run-Test 'native-route-edit' @('tests\native_route_edit.py');Run-Test 'native-route-playback' @('tests\native_route_playback.py')}elseif($FocusNativeOptionNested){Run-Test 'native-option-nested' @('tests\native_option_nested.py')}elseif($FocusNativeOptionLight){Run-Test 'native-option-light' @('tests\native_option_light.py');Run-Test 'native-config-colors' @('tests\native_config_colors.py')}elseif($FocusNativeSound){Run-Test 'native-sound' @('tests\native_sound_ui.py');Run-Test 'native-config-audio' @('tests\native_config_audio.py')}elseif($FocusNativeSystem){Run-Test 'native-system' @('tests\native_system_ui.py');Run-Test 'native-system-advanced' @('tests\native_system_advanced.py')}elseif($FocusNativeIntegration){
+    }elseif($FocusNativeCharacter){Run-Test 'native-character-browser' @('tests\native_character_browser.py',$cardFixtureId,$fixtureDir,$game)}elseif($FocusNativeMedia){Run-Test 'native-add-media' @('tests\native_add_media.py',$mediaFixtureName);Run-Test 'native-add-catalog' @('tests\native_add_catalog.py')}elseif($FocusNativeAdd){Run-Test 'native-add-catalog' @('tests\native_add_catalog.py')}elseif($FocusNativeRouteEdit){Run-Test 'native-route-edit' @('tests\native_route_edit.py');Run-Test 'native-route-playback' @('tests\native_route_playback.py')}elseif($FocusNativeOptionNested){Run-Test 'native-option-nested' @('tests\native_option_nested.py')}elseif($FocusNativeOptionLight){Run-Test 'native-option-light' @('tests\native_option_light.py');Run-Test 'native-config-colors' @('tests\native_config_colors.py')}elseif($FocusNativeSound){Run-Test 'native-sound' @('tests\native_sound_ui.py');Run-Test 'native-config-audio' @('tests\native_config_audio.py')}elseif($FocusNativeSystem){Run-Test 'native-system' @('tests\native_system_ui.py');Run-Test 'native-system-advanced' @('tests\native_system_advanced.py')}elseif($FocusNativeIntegration){
         Run-Test 'gebo-config' @('tests\gebo_scene_config.py')
         Run-Test 'browser-folders-nested' @('tests\browser_folders_nested.py',$navFixtureDir)
         Run-Test 'native-scene-init' @('tests\native_scene_init.py')
@@ -258,6 +271,7 @@ try{
     Run-Test 'native-option-nested' @('tests\native_option_nested.py')
     Run-Test 'native-route-edit' @('tests\native_route_edit.py')
     Run-Test 'native-route-playback' @('tests\native_route_playback.py')
+    Run-Test 'native-character-browser' @('tests\native_character_browser.py',$cardFixtureId,$fixtureDir,$game)
     Run-Test 'native-add-catalog' @('tests\native_add_catalog.py')
     Run-Test 'native-add-media' @('tests\native_add_media.py',$mediaFixtureName)
     Run-Test 'native-hierarchy' @('tests\native_workspace_hierarchy.py')
@@ -383,6 +397,23 @@ try{
         if($record.Hash -and (Get-FileHash -LiteralPath $record.Path).Hash -ne $record.Hash){throw 'Owned media fixture changed; preserving for inspection'}
         Remove-Item -LiteralPath $record.Path
     }
+    if($cardEnabled){
+        foreach($sex in @('male','female')){
+            foreach($slot in 0,1){
+                $name=$cardFixtureId+'_'+$sex+'_'+$slot+'.png'
+                $src=Join-Path $fixtureDir $name
+                $dest=Join-Path (Join-Path $game ('UserData\chara\'+$sex)) $name
+                if(Test-Path -LiteralPath $dest){
+                    if(!(Test-Path -LiteralPath $src) -or (Get-FileHash -LiteralPath $src).Hash -ne (Get-FileHash -LiteralPath $dest).Hash){throw 'Owned character fixture changed; preserving'}
+                    Remove-Item -LiteralPath $dest
+                }
+            }
+        }
+        $cardAfter=Card-Manifest
+        if(($cardBefore -join '|') -cne ($cardAfter -join '|')){throw 'User character card manifest changed unexpectedly'}
+        Write-Host "Unchanged user card hashes: $($cardAfter.Count)"
+    }
+    $env:KKSTUDIOSOCKET_CARD_FIXTURE_ID=$previousCardId
     $mediaAfter=Media-Manifest
     if(($mediaBefore -join '|') -cne ($mediaAfter -join '|')){throw 'User background/frame file manifest changed unexpectedly'}
     Write-Host "Unchanged user media hashes: $($mediaAfter.Count)"

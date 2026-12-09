@@ -41,6 +41,8 @@
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeAddUiAdapter.Catalog.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeAddUiAdapter.Direct.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeAddUiAdapter.Media.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\NativeAddUiAdapter.Character.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\NativeAddUiAdapter.CharacterFixture.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeRouteUiAdapter.Edit.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeRouteUiAdapter.Point.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeRouteUiAdapter.Playback.cs" />
