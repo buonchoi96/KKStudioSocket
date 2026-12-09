@@ -15,14 +15,14 @@ using KKAPI.Studio.SaveLoad;
 namespace KKStudioSocket.UI
 {
     // Exact native character status controller, with no arbitrary reflection commands.
-    internal sealed class NativeCharacterStatusUiAdapter : IUiAdapter
+    internal sealed partial class NativeCharacterStatusUiAdapter : IUiAdapter
     {
         public string Id { get { return "nativeCharacterStatus"; } }
         public object Describe()
         {
 #if KK
             return new { id = Id, available = global::Studio.Studio.Instance != null,
-                actions = new[] { "roots", "openStatus", "state", "setSection", "setChoice" } };
+                actions = new[] { "roots", "openStatus", "state", "setSection", "setChoice", "registrationRoots", "openRegistrationRoot", "openPoseRegistration", "voiceState", "changeVoice", "registrationState", "setRegistrationName", "closeRegistration" } };
 #else
             return new { id = Id, available = false, code = "unsupported_game" };
 #endif
@@ -39,6 +39,14 @@ namespace KKStudioSocket.UI
                 case "state": return Status(ctrl);
                 case "setSection": GuardMutation(); return SetSection(ctrl, cmd);
                 case "setChoice": GuardMutation(); return SetChoice(ctrl, cmd);
+                case "registrationRoots": return RegistrationRoots(ctrl);
+                case "openRegistrationRoot": GuardMutation(); return OpenRegistrationRoot(ctrl, cmd);
+                case "openPoseRegistration": GuardMutation(); return OpenPoseRegistration(ctrl, cmd);
+                case "voiceState": return VoiceState(ctrl);
+                case "changeVoice": GuardMutation(); return ChangeVoice(ctrl, cmd);
+                case "registrationState": return RegistrationState(ctrl, cmd.option);
+                case "setRegistrationName": GuardMutation(); return SetRegistrationName(ctrl, cmd);
+                case "closeRegistration": GuardMutation(); return CloseRegistration(ctrl, cmd);
                 default: throw new UiCommandException("unknown_action", "Use ui discover");
             }
 #else

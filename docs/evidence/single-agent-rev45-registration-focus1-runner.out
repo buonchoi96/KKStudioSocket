@@ -1,0 +1,57 @@
+Studio FIFO acquired: single-agent-rev45-registration-focus1 (PID 23880)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+{"test": "native_character_status_load_ready", "status": "OBSERVED", "sex": "male", "selected": 1, "delayed": false, "loadEnabled": true}
+{"test": "native_registration_roots", "status": "OBSERVED", "sex": "male", "data": {"selected": -1, "kinematic": -1, "voiceRow": 3, "poseRootRow": 1, "poseRow": 7, "voiceActive": false, "voiceRegistrationActive": false, "poseActive": false, "rootButtons": [{"row": 1, "bound": true, "enabled": true}, {"row": 3, "bound": true, "enabled": true}], "poseBound": true, "poseEnabled": false}}
+{"test": "native_voice_root", "status": "PASS", "sex": "male"}
+{"test": "native_voice_expansion", "status": "PASS", "sex": "male"}
+{"test": "native_voice_repeat", "status": "PASS", "sex": "male"}
+{"test": "native_voice_registration_open", "status": "PASS", "sex": "male"}
+{"test": "native_registration_name", "status": "PASS", "sex": "male", "kind": "voice"}
+{"test": "native_registration_close", "status": "PASS", "sex": "male", "kind": "voice"}
+{"test": "native_pose_root", "status": "OBSERVED", "sex": "male", "data": {"selected": 1, "kinematic": -1, "voiceRow": 3, "poseRootRow": 1, "poseRow": 7, "voiceActive": false, "voiceRegistrationActive": false, "poseActive": false, "rootButtons": [{"row": 1, "bound": true, "enabled": true}, {"row": 3, "bound": true, "enabled": true}], "poseBound": true, "poseEnabled": true}}
+{"test": "native_pose_open", "status": "PASS", "sex": "male"}
+{"test": "native_registration_name", "status": "PASS", "sex": "male", "kind": "pose"}
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\native_voice_registration.py", line 258, in <module>
+    asyncio.run(main())
+    ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_voice_registration.py", line 230, in main
+    await check_name("pose");await close("pose")
+                             ^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_voice_registration.py", line 188, in close
+    q=await reg("closeRegistration",option=option,row=b["row"],value=True)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_voice_registration.py", line 150, in reg
+    return await status(action, objectId=actor, **p)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_voice_registration.py", line 44, in status
+    return await ui("nativeCharacterStatus", action, **p)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_voice_registration.py", line 35, in ui
+    return await raw(type="ui", adapter=adapter, action=action, **p)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_voice_registration.py", line 31, in raw
+    assert r["type"] == "success", r
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'type': 'error', 'command': 'ui', 'adapter': 'nativeCharacterStatus', 'action': 'closeRegistration', 'code': 'control_disabled', 'message': 'Native registration Close unavailable'}
+Unchanged user card hashes: 82
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+Restored 24 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261210-025052049
+WARNING: Studio FIFO owner retained for single-agent-rev45-registration-focus1; do not clear automatically. Inspect 
+runner evidence and process identity.

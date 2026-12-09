@@ -1,0 +1,17 @@
+﻿{
+    "session":  "single-agent-rev45-registration-focus1",
+    "runnerPid":  23880,
+    "startTicks":  "639324426142397735",
+    "ticket":  "1df6b1f171a54aa0b5bac5c45e242bdd",
+    "matchingLiveProcesses":  0,
+    "listenerCount":  0,
+    "exactRestorationRows":  24,
+    "cardHashes":  82,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "runtimeMatchedErrors":  0,
+    "unityMatchedExceptions":  0,
+    "outcome":  "reconciled-terminal-failure",
+    "authorization":  "Single-agent operator objective, own completed runner",
+    "utc":  "2026-12-09T19:54:39.1833555Z"
+}

@@ -1,0 +1,7 @@
+native-voice-registration failed (1)
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:188 char:9
++         throw $message
++         ~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (native-voice-registration failed (1):String) [], RuntimeException
+    + FullyQualifiedErrorId : native-voice-registration failed (1)
+ 
