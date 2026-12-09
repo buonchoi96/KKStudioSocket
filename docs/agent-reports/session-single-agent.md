@@ -12,3 +12,6 @@
 ## Revision 4 reconciliation
 
 - Previous turn timed out before reporting. Reconciled terminal full run: 71/71 scripts, 905 PASS groups, all 69 Rev40 scripts retained, all stderr empty; independently rehashed 24/24 restored states and matched installed/staged DLL and isolated JSON hashes. Zero matched diagnostics; closed runtime, released gate. Rev41 checkpoint now authoritative. No duplicate runtime execution.
+
+- Rev41 checkpoint committed/pushed at e6d32f8; interrupted staging reconciled, raw failed-run logs preserved including original whitespace.
+- Rev42: compared Rev37/41 unique light labels and volatile IDs; expanded existing catalog test to resolve exact live ID/label, reject stale label and verify real OCILight/Light, root and cleanup. Focus single-agent-rev42-light-focus1 2+33 groups PASS, all 15 lights including 12 previously unverified. 17 media/130 scenes unchanged, 24/24 states rehashed, closed game/port, no diagnostics. Card files not exercised/hashed by this focus. Matrix 932/1312 PASS, native 310/412. Exact label keys replace 12 historical mod IDs; identity mapping CSV preserves provenance. Full baseline remains Rev41 71/905. Next native Workspace toolbar; no plugin upgrades yet.

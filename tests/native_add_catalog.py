@@ -111,13 +111,34 @@ async def main():
             await panel("light")
             lights=await add("lights",limit=200)
             print(json.dumps(dict(test="native_add_lights_inventory",status="OBSERVED",state=lights)),flush=True)
-            for r in lights["items"]:
-                if r["id"] not in (0,1,2) or not r["enabled"]:continue
-                q=await add("addLight",row=r["id"],name=r["name"],value=True,objectIds=ids)
+            # Resolve the known ordinary light fixtures from the exact live unique
+            # label, then pass both native ID and label to the guarded Add operation.
+            # Installed mod catalog IDs have changed between runtime checkpoints.
+            expected_lights=("Entire Map","Point Light","Spotlight",
+                "D-MODMAP","P-MODMAP","S-MODMAP",
+                "[MK90]Point 1 V CHA","[MK90]Point 1 V MAP","[MK90]Point MAP",
+                "[MK90]Point 2 V MAP","[MK90]Point 2 V CHA","[MK90]Spot V CHA",
+                "[MK90]Spot V MAP","[MK90]Spot MAP","[MK90]Direction MAP")
+            for label in expected_lights:
+                await panel("light")
+                live=await add("lights",limit=200)
+                matches=[r for r in live["items"] if r["name"]==label]
+                if not matches and label not in expected_lights[:3]:
+                    print(json.dumps(dict(test="native_add_light_fixture_absent",status="OBSERVED",name=label)),flush=True)
+                    continue
+                assert len(matches)==1 and matches[0]["enabled"],matches
+                r=matches[0]
+                assert not ids and await raw(type="tree")==[]
+                await add("addLight",row=r["id"],name=label+" stale",value=True,objectIds=[],expect="selection_mismatch")
+                assert await raw(type="tree")==[]
+                q=await add("addLight",row=r["id"],name=label,value=True,objectIds=[])
                 ids.append(q["objectId"])
                 assert q["type"]=="OCILight" and q["catalogId"]==r["id"] and q["lightCount"]>0,q
-                passed("native_add_light_create",row=r["id"])
+                node=await workspace("readNode",objectId=q["objectId"])
+                assert node.get("parentId") is None,node
                 await delete(ids[0])
+                assert await raw(type="tree")==[]
+                passed("native_add_light_create",row=r["id"],name=label,lightCount=q["lightCount"])
             await panel("map")
             maps=await add("maps",limit=200)
             maprows=maps["items"]
