@@ -378,3 +378,5 @@ Authoritative revision 27 final continuous regression: rev27-final-full, 54 scri
 - Registration E2E now tests actual native SaveList and Select on exclusively owned empty voice-list .dat files. Verify exact BinaryWriter bytes, preexisting manifest, stale key/count guards, paging and native selected state. Cleanup only newly generated exact fixture bytes; preserve ambiguous files. Pose empty catalog is read-only evidence, not a positive selection PASS.
 
 - Rev47 registration test expands empty/nonempty list save, load/append/replace and native delete cancel/confirm on owned metadata-only fixtures, no audio playback. Failed diagnostic cleanup now uses nested finally for exact fixture bytes. Do not credit partial failed focus runs as PASS.
+
+- Registration focused test includes native VoicePlayNode select, selected row delete, earlier-row guard and DeleteAll under exact whole-list confirmation, with metadata-only fixture restoration.

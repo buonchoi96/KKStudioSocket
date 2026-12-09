@@ -320,6 +320,44 @@ async def main():
                             assert len(added)==1 and all(after_save[k]==v for k,v in before_save.items())
                             assert saved_nonempty["voiceCount"]==2 and (voice_dir/next(iter(added))).read_bytes()==data
                             passed("native_voice_registration_save_nonempty",sex=sex,bytes=saved_nonempty["bytes"])
+                            # Native VoicePlayNode mutations on metadata-only stock rows.
+                            # Close registration to expose the row buttons, keeping owned files untouched.
+                            await change("registration",False)
+                            async def live_rows():return await reg("voiceRows",limit=10)
+                            async def row_action(option,state,i,**kw):
+                                if option=="deleteAll":
+                                    args=dict(option=option,row=state["count"],number=state["deleteAllRow"],itemKey=state["listKey"],value=True,limit=10)
+                                else:
+                                    item=state["items"][i]
+                                    args=dict(option=option,row=i,number=item["selectRow" if option=="select" else "deleteRow"],itemKey=state["listKey"],value=True,limit=10)
+                                args.update(kw);return await reg("changeVoiceRow",**args)
+                            state=await live_rows()
+                            assert state["count"]==2 and state["selectionConsistent"] and state["selected"]==-1 and state["playbackIndex"]==-1 and not state["playing"],state
+                            assert all(x["selectBound"] and x["deleteBound"] and x["selectEnabled"] and x["deleteEnabled"] for x in state["items"]),state
+                            assert [x["ids"] for x in state["items"]]==[first,second],state
+                            page=await reg("voiceRows",offset=1,limit=1)
+                            assert page["listKey"]==state["listKey"] and page["items"]==state["items"][1:],page
+                            await row_action("select",state,1,itemKey="stale",expect="selection_mismatch")
+                            q=await row_action("select",state,1)
+                            assert q["selected"]==1 and q["items"][1]["selected"] and not q["items"][0]["selected"],q
+                            assert (await row_action("select",q,1))["listKey"]==q["listKey"]
+                            passed("native_voice_row_select",sex=sex)
+                            await row_action("delete",q,0,expect="unsupported_state")
+                            await row_action("deleteAll",q,0,expect="unsupported_state")
+                            assert (await live_rows())["listKey"]==q["listKey"]
+                            q=await row_action("delete",q,1)
+                            assert q["count"]==1 and q["selected"]==-1 and q["items"][0]["nodeId"]==state["items"][0]["nodeId"] and q["items"][0]["ids"]==first,q
+                            assert (await reg("voiceMetadata",limit=2))["rows"]==[first]
+                            passed("native_voice_row_delete",sex=sex)
+                            assert q["deleteAllBound"] and q["deleteAllEnabled"],q
+                            q=await row_action("deleteAll",q,0)
+                            assert q["count"]==0 and q["selected"]==-1 and not q["items"] and q["selectionConsistent"] and not q["playing"],q
+                            assert (await reg("voiceMetadata",limit=2))["rows"]==[]
+                            passed("native_voice_row_delete_all",sex=sex)
+                            await change("registration",True)
+                            t=await choose_registration(nonempty_label)
+                            q=await reg("loadVoiceRegistration",**await operation_args(t,"load"))
+                            assert q["count"]==2 and (await reg("voiceMetadata",limit=2))["rows"]==[first,second],q
                             t=await choose_registration(label)
                             q=await reg("loadVoiceRegistration",**await operation_args(t,"load"))
                             assert q["previousCount"]==2 and q["count"]==0 and (await voice())["rowCount"]==0 and not (await reg("voiceMetadata",limit=2))["rows"],q
