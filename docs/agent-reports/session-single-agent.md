@@ -35,3 +35,6 @@
 
 ## Revision 8 / Rev47
 - Two failed focus attempts; male nonempty load/import/save/replace readbacks observed; modal wrong global CheckScene type diagnosed via compiled IL. Focus2 two known diagnostic errors, four fixture leftovers proven and removed; both terminal gates reconciled. 24 exact restorations, 82/17/130 hashes verified, pose count 972, focus2 pose hash recheck not completed. Corrected qualification and cleanup, KK build PASS; no new coverage credit. 947/1314, native 325/414. Focus3 pending; no active runtime. F ~0.86 GB.
+
+## Revision 9 / Rev47 focus3
+- Entry 7e22312 clean and pushed; previous report timeout only. Focus3 2+40 PASS, both stock fixtures, all Rev46 tests retained; native Voice load/replace/import/nonempty Save and exact native modal cancel/confirm verified. 972 pose hashes and absent voice dir unchanged; 82/17/130 user hashes unchanged, 24 exact states rehashed, zero stderr/diagnostics, runtime closed/gate released. 953/1314 PASS, native 331/414. PoseTools native list replacement identified; Pose mutation still pending. Rev44 full baseline retained pending expanded run. F free ~1.1 GB, no evidence/dependency archives deleted.
