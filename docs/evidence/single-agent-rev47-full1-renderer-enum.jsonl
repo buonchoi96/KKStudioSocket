@@ -1,0 +1,8 @@
+{"test": "enum_candidate", "shader": "Shader Forge/main_StandardMDK_studio", "status": "NOT_AVAILABLE", "propertyCount": 15}
+{"test": "enum_candidate", "shader": "IBL_Shader", "status": "NOT_AVAILABLE", "propertyCount": 22}
+{"test": "enum_candidate", "shader": "KKUSSitem", "status": "NOT_AVAILABLE", "propertyCount": 38}
+{"test": "enum_candidate", "shader": "xukmi/MainItemPlus", "status": "NOT_AVAILABLE", "propertyCount": 29}
+{"test": "enum_candidate", "shader": "Shader Forge/main_item_studio", "status": "NOT_AVAILABLE", "propertyCount": 41}
+{"test": "enum_candidate", "shader": "Shader Forge/main_item_emission", "status": "NOT_AVAILABLE", "propertyCount": 26}
+{"test": "renderer_enum_fixture", "status": "NOT_AVAILABLE", "candidates": ["Shader Forge/main_StandardMDK_studio", "IBL_Shader", "KKUSSitem", "xukmi/MainItemPlus", "Shader Forge/main_item_studio", "Shader Forge/main_item_emission"]}
+{"test": "renderer_enum_fixture_cleanup", "status": "PASS"}
