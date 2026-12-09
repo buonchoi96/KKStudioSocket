@@ -1,0 +1,10 @@
+{"test": "native_copy_material_edits", "status": "PASS", "clipboard": {"empty": false, "floats": 1, "colors": 1, "keywords": 0, "textures": 0, "shaders": 0, "projectors": 0}}
+{"test": "native_paste_material_edits_live_and_saved", "status": "PASS", "source": 0, "target": 56}
+{"test": "native_paste_edits_reset", "status": "PASS"}
+{"test": "native_duplicate_material_with_overrides", "status": "PASS", "copy": "m_koi_stu_kihon01_02.MECopy1"}
+{"test": "native_remove_material_copy", "status": "PASS"}
+{"test": "native_rename_panel_controls", "status": "PASS", "renderer": "acs_O_cube"}
+{"test": "native_material_rename_live_and_saved", "status": "PASS", "name": "KKSocketFixtureMaterial"}
+{"test": "native_material_rename_restore", "status": "PASS", "name": "m_koi_stu_kihon01_02"}
+{"test": "native_rename_panel_close", "status": "PASS"}
+{"test": "material_clipboard_fixture_cleanup", "status": "PASS"}

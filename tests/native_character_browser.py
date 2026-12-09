@@ -1,4 +1,4 @@
-"""Verify native character browser with generated metadata-only card fixtures."""
+"""Verify native character browser with generated stock card fixtures."""
 import asyncio
 import hashlib
 import json
@@ -45,7 +45,7 @@ async def main():
             for sex in ("male", "female"):
                 for slot in (0, 1):
                     expected = f"{fixture_id}_{sex}_{slot}.png"
-                    q = await add("generateCardFixture", option=sex, row=slot, value=True, objectIds=[])
+                    q = await add("generateCardFixture", option=sex, row=slot, filter="stock", value=True, objectIds=[])
                     assert q["name"] == expected and q["sex"] == (sex == "female"), q
                     src = stage / expected
                     dest = game / "UserData" / "chara" / sex / expected
@@ -112,6 +112,91 @@ async def main():
                         orders.append([x["file"] for x in after["items"]])
                     assert orders[0] == list(reversed(orders[1])), orders
                     passed("native_character_sort", sex=sex, row=sortrow)
+                # Verify actual stock model load/change with an unrelated cube sentinel.
+                cube = None
+                actor = None
+                async def open_panel():
+                    await workspace("setTab", option="add")
+                    p = await add("panels")
+                    row = next(x for x in p["panels"] if x["id"] == "character:" + str(int(sex == "female")))
+                    if p["selected"] != row["row"]:
+                        await add("setPanel", row=p["selected"], number=row["row"])
+                    await ready()
+
+                async def choose(slot):
+                    a = await catalog()
+                    r = next(x for x in a["items"] if x["file"].endswith(f"_{slot}.png"))
+                    args = dict(option=sex, row=r["row"], name=r["file"], itemKey=r["itemKey"])
+                    s = await ready()
+                    await add("selectCharacter", **args, number=s["selected"])
+                    await ready()
+                    return dict(args, number=r["row"], value=True)
+
+                async def roots():
+                    return sorted(x["objectInfo"]["id"] for x in await raw(type="tree"))
+
+                async def model(oid, filename, tag):
+                    for _ in range(40):
+                        q = await add("characterObjectState", objectId=oid)
+                        if q["rootPresent"] and q["bodyPresent"] and q["rendererCount"] > 0 and q["bodyRendererCount"] > 0:
+                            assert q["objectId"] == oid and q["sex"] == int(sex == "female"), q
+                            assert q["file"] == filename and tag in q["characterName"] and tag in q["treeName"], q
+                            return q
+                        await asyncio.sleep(.25)
+                    raise AssertionError("Native character renderer not ready")
+
+                try:
+                    assert await roots() == []
+                    cube = (await raw(type="add", command="item", group=0, category=0, itemId=1))["objectId"]
+                    await raw(type="update", command="transform", id=cube, pos=[3, 7, -2])
+                    await asyncio.sleep(.2)
+                    selected = (await workspace("selection"))["objectIds"]
+                    if selected:
+                        await workspace("clearSelection", objectIds=selected)
+                    await open_panel()
+                    first = await choose(0)
+                    sentinel = await workspace("readNode", objectId=cube)
+                    await add("loadCharacter", **dict(first, value=False), objectIds=[cube], expect="selection_mismatch")
+                    await add("loadCharacter", **dict(first, itemKey="stale"), objectIds=[cube], expect="selection_mismatch")
+                    await add("loadCharacter", **first, objectIds=[], expect="selection_mismatch")
+                    assert await roots() == [cube]
+                    q = await add("loadCharacter", **first, objectIds=[cube])
+                    actor = q["objectId"]
+                    assert actor != cube and await roots() == sorted([cube, actor])
+                    loaded = await model(actor, first["name"], "Alpha")
+                    passed("native_character_load", sex=sex, rendererCount=loaded["rendererCount"], bodyRendererCount=loaded["bodyRendererCount"])
+                    await workspace("select", objectIds=[actor])
+                    await open_panel()
+                    second = await choose(1)
+                    s = await ready()
+                    assert s["changeEnabled"], s
+                    # Exercise the native tree selection listener without reselecting a card.
+                    await workspace("select", objectIds=[cube])
+                    await open_panel()
+                    s = await ready()
+                    assert s["selected"] == second["row"] and not s["changeEnabled"] and s["loadEnabled"], s
+                    await add("changeCharacter", **second, objectId=actor, objectIds=[cube, actor], expect="selection_mismatch")
+                    await workspace("select", objectIds=[actor, cube])
+                    await open_panel()
+                    await add("changeCharacter", **second, objectId=actor, objectIds=[cube, actor], expect="selection_mismatch")
+                    await workspace("select", objectIds=[actor])
+                    await open_panel()
+                    s = await ready()
+                    assert s["selected"] == second["row"] and s["changeEnabled"] and s["loadEnabled"], s
+                    passed("native_character_tree_listener", sex=sex)
+                    await add("changeCharacter", **dict(second, value=False), objectId=actor, objectIds=[cube, actor], expect="selection_mismatch")
+                    await add("changeCharacter", **second, objectId=cube, objectIds=[cube, actor], expect="unsupported_object")
+                    assert (await add("characterObjectState", objectId=actor))["file"] == first["name"]
+                    q = await add("changeCharacter", **second, objectId=actor, objectIds=[cube, actor])
+                    assert q["objectId"] == actor and await roots() == sorted([cube, actor]), q
+                    changed = await model(actor, second["name"], "Zulu")
+                    assert changed["characterName"] != loaded["characterName"]
+                    assert (await workspace("readNode", objectId=cube))["worldPosition"] == sentinel["worldPosition"]
+                    passed("native_character_change", sex=sex, rendererCount=changed["rendererCount"], bodyRendererCount=changed["bodyRendererCount"])
+                finally:
+                    for oid in reversed(await roots()):
+                        # All scene objects are created within this empty runner-owned fixture.
+                        await raw(type="delete", id=oid)
                 assert await raw(type="tree") == []
         finally:
             await workspace("setTab", option="add")

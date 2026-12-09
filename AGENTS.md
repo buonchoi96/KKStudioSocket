@@ -114,6 +114,9 @@ powershell.exe -ExecutionPolicy Bypass -File "build.ps1" build Release
 ```
 
 ### Agent E2E
+- Cross-session runner queue: serialize all E2E runners across agent sessions targeting the shared Studio runtime. Maintain a single shared FIFO queue and exclusive runner lock under `docs/agent-reports/`; atomically enqueue/acquire ownership before launching, deploying, restarting, or otherwise mutating the test runtime.
+- If another session owns an active runner, enqueue the new runner and continue independent non-runtime work or wait. Only the queue head may start after the previous runner and its child processes are terminal, its results and cleanup are recorded, and its runtime lock is released. Never run competing runners, interrupt another session, or assume a timeout or stale heartbeat means completion. Verify owner/session and process identity before recovering a stale lock; fail closed on uncertainty.
+- At the start of every agent turn, run `git status --short`, read the shared reports and runner queue, and reconcile concurrent work before making changes. Record owned tasks, changed files, runner identity/status, evidence paths, blockers and handoffs in session-specific reports under `docs/agent-reports/`; coordinate shared writes and preserve other sessions' work.
 - Build and deploy the latest DLL to the target game (KK or KKS) before runtime testing.
 - Launch the target Studio executable and wait until loading completes and the WebSocket server responds to a ping.
 - Prefer Python-based WebSocket tests using `notebooks/` as references. Use `@Windows-MCP` for UI-dependent operations, visual verification, and fallback.

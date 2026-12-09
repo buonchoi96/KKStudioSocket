@@ -1,0 +1,7 @@
+{"test": "mask_native_configuration", "status": "PASS", "state": {"total": 0, "addToSelected": false, "colliderColor": [0.1, 0.6, 0.3, 1.0], "hideLines": false, "lineRenderer": true, "cameraPosition": [0.0, 2.09000015, 4.20999956], "cameraControlPosition": [0.0, 2.09000015, 4.20999956]}}
+{"test": "mask_native_root_creation", "status": "PASS", "mask": {"objectId": 0, "name": "Mask (hides parent)", "selected": true, "layer": 11, "collider": true, "colliderEnabled": true, "active": true, "size": [1.0, 1.0, 1.0], "center": [0.0, 0.0, 0.0], "worldPosition": [0.0, 0.0, 0.0], "worldScale": [1.0, 1.0, 1.0], "scaleEnabled": true}}
+{"test": "mask_native_transform", "status": "PASS", "mask": {"objectId": 0, "name": "Mask (hides parent)", "selected": true, "layer": 11, "collider": true, "colliderEnabled": true, "active": true, "size": [1.0, 1.0, 1.0], "center": [0.0, 0.0, 0.0], "worldPosition": [20.0, 30.0, 40.0], "worldScale": [2.0, 3.0, 4.0], "scaleEnabled": true}}
+{"test": "mask_native_delete_hook", "status": "PASS"}
+{"test": "mask_native_child_creation", "status": "PASS", "mask": {"objectId": 32, "name": "Mask (hides parent)", "parentId": 0, "parentVisible": true, "selected": true, "layer": 11, "collider": true, "colliderEnabled": true, "active": true, "size": [1.0, 1.0, 1.0], "center": [0.0, 0.0, 0.0], "worldPosition": [0.0, 0.0, 0.0], "worldScale": [1.0, 1.0, 1.0], "scaleEnabled": true}}
+{"test": "mask_native_parent_resolution", "status": "PASS"}
+{"test": "mask_fixture_cleanup", "status": "PASS"}

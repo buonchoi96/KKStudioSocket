@@ -1,3 +1,18 @@
+# KKStudioSocket goal checkpoint - revision 40
+
+Overall INCOMPLETE. Entry Rev39 183c62d (69/69 scripts, 845 groups). NativeAdd actual native Load/Change Character for male/female verified with exact live card row and token, explicit confirmation and complete scene IDs. Load currently requires empty tree/guide selection; Change requires exact single compatible target in both selection systems (StudioOptimizations compatibility). Independent characterObjectState verifies actual card/name, OCIChar identity, root/body presence and renderer counts. Native tree selection listener verified for both sexes; mismatched/multiple selections rejected. Stock presets are exact built-in asset bundles, with synthetic thumbnails and fixture names; no personal card preview/load/change. No third-party upgrade or KKS runtime claim.
+
+Focused rev40-character-actions-focus: 2/2 scripts, 18 groups PASS (browser 16). Authoritative rev40-final-full: 69/69 uninterrupted scripts, 851 PASS groups; all 69 Rev39 scripts retained, browser expanded to 18 groups. Male 37 total/9 body renderers, female 49 total/10 body; identity retained on Change, unrelated cube transform unchanged. All final test stderr empty, zero matched BepInEx/Unity diagnostics, 82 preexisting card, 17 media, 130 scene hashes unchanged, 24 exact preference/cache states restored, Studio closed and port free. Backup bin/ui-regression-pretest-20261209-235937728. Installed/staged KK DLL SHA256 023AA98EE331B3F5CDE819A6DED5006C4CB1F5121E82164B8EE02894FC073592; isolated JSON SHA256 82EA58EB6FC1B542E7956AA89782864AC8A30846619698F6943B383247AF3FD1.
+
+Coverage 910 PASS (+6), 149 UNIMPLEMENTED, 42 IMPLEMENTED_UNVERIFIED, 209 UNMAPPED; 1310 total. Native 289 PASS / 91 UNIMPLEMENTED / 31 IMPLEMENTED_UNVERIFIED. Added 17 source-only Status/root callback rows; denominator not exhaustive. Reproducible scripts/Inspect-NativeCharacter.ps1 -> docs/native-character-callbacks.csv (54 named callbacks; SHA256 9AEBA51F727BA23667881AC5517CD75BBE88153AC78C57E56E54A1FF4E3DBAD7). Source evidence docs/rev40-source-evidence.md and docs/native-character-status-plan.md. GitHub IllusionFixes pinned 8a1709c source confirms tree selection patch.
+
+Next P0: reconcile remaining native Character Browser refresh/reinitialization, OnDeselect/OnDelete independent readback and nonempty/multiple/guide-only selection variants with exact safe guards, no automatic user card loads. Plugin search/folder controls remain backlog. Then implement Native Character Status from native-character-status-plan.md, exact MPCharCtrl root visibility and selection identity, ordinary coordinate/shoe/accessory and section controls with stock fixtures. Continue Material Editor, Renderer Editor and remaining operator order in docs/OPERATOR-PRIORITIES.md. Preserve 69-script/851-group baseline, isolated JSON, dedicated exit fixture, exact user file/config restoration.
+
+---
+
+## Historical checkpoint (Rev39)
+
+
 # KKStudioSocket goal checkpoint - revision 39 (full verified)
 
 Overall INCOMPLETE. Entry Rev38 a95b7a9, 68/68 full scripts, 833 groups. P0 Native Character Browser: nativeAdd characterCatalog/characterState/selectCharacter/previewCharacter/sortCharacter implemented using exact native CharaList/CharaFileSort controller, callback, live row, selection, file metadata token and native sort bindings. Actual thumbnail and sort order verified for both sexes. Native Load/Change button bindings observed; actual character creation/replacement not implemented. No user card selected, previewed or loaded, no character model rendered in this test. Test-only native serialized metadata fixtures with synthetic PNGs, exact ownership/hash cleanup, no third-party changes.

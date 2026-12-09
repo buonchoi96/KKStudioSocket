@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Text.RegularExpressions;
 using System.Security.Cryptography;
@@ -31,6 +31,14 @@ namespace KKStudioSocket.UI
             var name=id+"_"+cmd.option+"_"+cmd.row+".png";
             var path=Path.Combine(d,name);
             var f=new global::ChaFileControl();
+            if(cmd.filter!=null&&cmd.filter!="stock")throw new UiCommandException("invalid_value","Unknown character fixture mode");
+            if(cmd.filter=="stock")
+            {
+                string bundle=sex==0?"custom/presets_m_00.unity3d":"custom/presets_f_00.unity3d";
+                string asset=sex==0?"ill_Default_Male":"ill_Default_Female";
+                if(!f.LoadFromAssetBundle(bundle,asset,false,true)||f.parameter.sex!=sex)
+                    throw new UiCommandException("fixture_failed","Native stock character preset unavailable");
+            }
             f.parameter.sex=sex;f.parameter.lastname="KKSS Fixture";f.parameter.firstname=cmd.row==0?"Alpha":"Zulu";
             int width=sex==0?15:21,height=cmd.row==0?19:25;
             var tex=new Texture2D(width,height,TextureFormat.RGBA32,false);
