@@ -218,7 +218,7 @@ namespace KKStudioSocket.UI
         public object Describe()
         {
 #if KK
-            return new{id=Id,available=Studio()!=null,actions=new[]{"panels","setPanel","groups","selectGroup","categories","selectCategory","items","addItem","lights","addLight","maps","mapState","setMap","directButtons","addDirect","mediaCatalog","mediaState","setMedia","characterCatalog","characterState","selectCharacter","previewCharacter","sortCharacter","refreshCharacter","loadCharacter","changeCharacter","characterObjectState"}};
+            return new{id=Id,available=Studio()!=null,actions=new[]{"panels","setPanel","groups","selectGroup","categories","selectCategory","items","addItem","lights","addLight","maps","mapState","setMap","directButtons","addDirect","mediaCatalog","mediaState","setMedia","characterCatalog","characterState","selectCharacter","previewCharacter","sortCharacter","refreshCharacter","loadCharacter","changeCharacter","changeCharacters","characterObjectState"}};
 #else
             return new{id=Id,available=false,code="unsupported_game"};
 #endif
@@ -251,6 +251,7 @@ namespace KKStudioSocket.UI
                 case "refreshCharacter":return RefreshCharacter(cmd);
                 case "loadCharacter":return InvokeCharacter(cmd,false);
                 case "changeCharacter":return InvokeCharacter(cmd,true);
+                case "changeCharacters":return InvokeCharacter(cmd,true,true);
                 case "generateCardFixture":return GenerateCardFixture(cmd);
             }
             throw new UiCommandException("unknown_action","Unknown native Add action");

@@ -26,6 +26,8 @@ namespace KKStudioSocket.Models.Requests
         public int[] trackIds;
         public int? objectId;
         public int[] objectIds;
+        public int[] selectionIds;
+        public int[] targetIds;
         public int? parentId;
         public string itemKey;
         public int? row;

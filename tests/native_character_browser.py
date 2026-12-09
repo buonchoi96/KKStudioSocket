@@ -236,6 +236,63 @@ async def main():
                     assert (await workspace("readNode", objectId=cube))["worldPosition"] == sentinel["worldPosition"]
                     await add("characterObjectState", objectId=actor, expect="unsupported_object")
                     passed("native_character_delete_listener", sex=sex)
+                    # Explicit selection confirmation extends Load without changing legacy behavior.
+                    await workspace("select", objectIds=[cube])
+                    await open_panel()
+                    first = await choose(0)
+                    await add("loadCharacter", **first, objectIds=[cube], expect="selection_mismatch")
+                    await add("loadCharacter", **first, objectIds=[cube], selectionIds=[], expect="selection_mismatch")
+                    await add("loadCharacter", **first, objectIds=[cube], selectionIds=[cube, cube], expect="invalid_value")
+                    assert await roots() == [cube]
+                    actor = (await add("loadCharacter", **first, objectIds=[cube], selectionIds=[cube]))["objectId"]
+                    await model(actor, first["name"], "Alpha")
+                    assert (await workspace("readNode", objectId=actor)).get("parentId") is None
+                    assert (await workspace("readNode", objectId=cube))["worldPosition"] == sentinel["worldPosition"]
+                    passed("native_character_load_selected", sex=sex)
+
+                    # Create a second ordinary stock actor, then confirm both full selection and
+                    # exact target subset before allowing the native batch Change callback.
+                    await workspace("select", objectIds=[cube])
+                    await open_panel()
+                    first = await choose(0)
+                    actor2 = (await add("loadCharacter", **first, objectIds=[cube, actor], selectionIds=[cube]))["objectId"]
+                    await model(actor2, first["name"], "Alpha")
+                    await workspace("select", objectIds=[actor])
+                    await open_panel()
+                    second = await choose(1)
+                    selection = await workspace("select", objectIds=[actor, actor2])
+                    await open_panel()
+                    assert sorted(selection["objectIds"]) == sorted(selection["guideIds"]) == sorted([actor, actor2]), selection
+                    scene = sorted([cube, actor, actor2])
+                    targets = [actor, actor2]
+                    await add("changeCharacters", **second, objectIds=scene, selectionIds=targets, targetIds=[actor], expect="invalid_value")
+                    await add("changeCharacters", **second, objectIds=scene, selectionIds=targets, targetIds=[actor, cube], expect="selection_mismatch")
+                    await add("changeCharacters", **second, objectIds=scene, selectionIds=[actor, cube], targetIds=targets, expect="selection_mismatch")
+                    assert (await add("characterObjectState", objectId=actor))["file"] == first["name"]
+                    assert (await add("characterObjectState", objectId=actor2))["file"] == first["name"]
+                    q = await add("changeCharacters", **second, objectIds=scene, selectionIds=targets, targetIds=targets)
+                    assert q["objectIds"] == sorted(targets) and await roots() == scene, q
+                    assert sorted(c["objectId"] for c in q["characters"]) == sorted(targets), q
+                    for oid in targets:
+                        await model(oid, second["name"], "Zulu")
+                    assert (await workspace("readNode", objectId=cube))["worldPosition"] == sentinel["worldPosition"]
+                    passed("native_character_batch_change", sex=sex, targets=2)
+
+                    # Mixed selection: item is explicitly included in selection, not targetIds.
+                    await workspace("select", objectIds=[actor])
+                    await open_panel()
+                    first = await choose(0)
+                    mixed = [actor, actor2, cube]
+                    selection = await workspace("select", objectIds=mixed)
+                    await open_panel()
+                    assert sorted(selection["objectIds"]) == sorted(selection["guideIds"]) == sorted(mixed), selection
+                    await add("changeCharacters", **first, objectIds=scene, selectionIds=mixed, targetIds=mixed, expect="selection_mismatch")
+                    q = await add("changeCharacters", **first, objectIds=scene, selectionIds=mixed, targetIds=targets)
+                    assert q["objectIds"] == sorted(targets) and await roots() == scene, q
+                    for oid in targets:
+                        await model(oid, first["name"], "Alpha")
+                    assert (await workspace("readNode", objectId=cube))["worldPosition"] == sentinel["worldPosition"]
+                    passed("native_character_batch_mixed_selection", sex=sex, targets=2)
                 finally:
                     for oid in reversed(await roots()):
                         # All scene objects are created within this empty runner-owned fixture.

@@ -1,0 +1,28 @@
+﻿{
+    "baseline":  "c766ff740445eed17d4ec81333ce6d78ee409a49",
+    "kind":  "isolated-static-build",
+    "configuration":  "Release",
+    "KK":  "PASS",
+    "KKS":  "PASS",
+    "jsonStaging":  "PASS (build script verifies assembly reference)",
+    "runtime":  "NOT_RUN",
+    "reason":  "Durable failed runtime owner retained; operator approval required",
+    "sourceHashes":  [
+                         {
+                             "path":  "src/KKStudioSocket.Core/Models/Requests.cs",
+                             "sha256":  "EADFFCE5586B03116A31C386D6DA040C16FF0CCEE3E028B27C6AB1DE2A530645"
+                         },
+                         {
+                             "path":  "src/KKStudioSocket.Core/UI/NativeAddUiAdapter.CharacterActions.cs",
+                             "sha256":  "4A94A85DEAC0996CDF43B22B35E2096381FE150349B7CA507F3B185C6892C8E1"
+                         },
+                         {
+                             "path":  "src/KKStudioSocket.Core/UI/NativeAddUiAdapter.cs",
+                             "sha256":  "626AC80DA0732C0A4C588AA8E777E89BF0871AB2FBFA2F02463EDD68BCB03720"
+                         },
+                         {
+                             "path":  "tests/native_character_browser.py",
+                             "sha256":  "08D596DB7CBEDD5F15C7EE14DBABDACFAB45607E6421C3B07B9BDEA225706D6E"
+                         }
+                     ]
+}
