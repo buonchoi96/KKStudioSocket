@@ -1,0 +1,63 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+scene-settings-category PASS assertions=17
+gebo-config PASS assertions=17
+browser-folders-nested PASS assertions=6
+native-workspace PASS assertions=9
+native-hierarchy PASS assertions=4
+native-lighting PASS assertions=25
+custom-masking PASS assertions=7
+light-manager PASS assertions=4
+item-layer-multi PASS assertions=6
+config PASS assertions=16
+scalar PASS assertions=13
+timeline PASS assertions=24
+transform PASS assertions=22
+editor PASS assertions=11
+timeline-filter PASS assertions=11
+curve-points PASS assertions=7
+timeline-multi-speed PASS assertions=10
+timeline-groups-cross PASS assertions=11
+timeline-clipboard PASS assertions=9
+timeline-nested PASS assertions=10
+timeline-trim PASS assertions=13
+quickaccess PASS assertions=17
+quickaccess-scroll PASS assertions=6
+material PASS assertions=39
+material-clipboard PASS assertions=10
+material-persistence PASS assertions=9
+material-persistence-extended PASS assertions=15
+material-identity PASS assertions=4
+nodes PASS assertions=28
+nodes-draft PASS assertions=6
+nodes-advanced PASS assertions=7
+nodes-channel PASS assertions=11
+nodes-persistence PASS assertions=4
+nodes-lookat PASS assertions=6
+nodes-lifecycle PASS assertions=24
+item-layer PASS assertions=5
+scene-settings-layer PASS assertions=10
+renderer-editor PASS assertions=9
+renderer-material PASS assertions=21
+renderer-enum PASS assertions=1
+studio-addon-lite PASS assertions=11
+studio-addon-history PASS assertions=7
+studio-addon-multi PASS assertions=23
+camera-frame-mask PASS assertions=3
+discovery PASS assertions=5
+roundtrip PASS assertions=2
+native-light-persistence PASS assertions=3
+mask-persistence PASS assertions=4
+timeline-persistence PASS assertions=6
+gebo-camera-navigation PASS assertions=22
+Unchanged user scene hashes: 125
+Restored 21 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261209-100251396
+Studio running: False
+Port listening: False
+Matched errors: 0
+Unity matched exceptions: 0

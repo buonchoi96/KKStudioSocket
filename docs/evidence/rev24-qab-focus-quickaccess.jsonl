@@ -1,0 +1,19 @@
+{"test": "quick_access_discovery", "status": "PASS"}
+{"test": "quick_access_open", "status": "PASS"}
+{"searchTotal": 4, "sample": [{"itemKey": "00000000-00000001-00000008", "name": "Cube (Character)", "group": "Models", "category": "Character", "groupNo": 0, "categoryNo": 1, "slot": 8, "stock": true, "sfx": false, "favorite": false, "hidden": false}, {"itemKey": "00000000-00000001-00000432", "name": "Hollow Cube (Character)", "group": "Models", "category": "Character", "groupNo": 0, "categoryNo": 1, "slot": 432, "stock": true, "sfx": false, "favorite": false, "hidden": false}, {"itemKey": "00000000-00000000-00000001", "name": "Cube (General)", "group": "Models", "category": "General", "groupNo": 0, "categoryNo": 0, "slot": 1, "stock": true, "sfx": false, "favorite": false, "hidden": false}]}
+{"test": "native_search_cube", "status": "PASS", "item": {"itemKey": "00000000-00000000-00000001", "name": "Cube (General)", "group": "Models", "category": "General", "groupNo": 0, "categoryNo": 0, "slot": 1, "stock": true, "sfx": false, "favorite": false, "hidden": false}, "total": 4}
+{"test": "native_negative_search_and_stale_result", "status": "PASS"}
+{"test": "quick_access_pagination_validation", "status": "PASS"}
+{"test": "native_search_focus_and_row_selection", "status": "PASS", "selected": "00000000-00000001-00000008"}
+{"test": "native_print_item_info", "status": "PASS", "description": "Models/General/Cube (General)\r\nGroup = 0  Category = 0  Slot = 1\r\nBundle = \"studio/00.unity3d\"  Asset = \"p_koi_stu_cube01_02\"\r\nThis is a base game item or a hardmod"}
+{"test": "native_context_menu", "status": "PASS"}
+{"test": "native_category_search", "status": "PASS"}
+{"test": "native_favorite_filter_and_restore", "status": "PASS"}
+{"test": "native_hidden_filter_and_restore", "status": "PASS"}
+{"spawnReadback": {"name": "Cube (General)", "objectInfo": {"id": 0, "type": "OCIItem", "transform": {"pos": [0.0, 0.0, 0.0], "rot": [0.0, 0.0, 0.0], "scale": [1.0, 1.0, 1.0]}, "itemDetail": {"group": 0, "category": 0, "itemId": 1}}, "children": []}}
+{"test": "native_spawn_cube", "status": "PASS", "objectId": 0, "name": "Cube (General)"}
+{"test": "spawned_object_cleanup", "status": "PASS"}
+{"test": "native_child_and_sibling_spawn", "status": "PASS", "parentId": 0, "children": [2, 4]}
+{"test": "native_parent_fixture_cleanup", "status": "PASS"}
+{"test": "native_delayed_parentage_owner_cleanup", "status": "PASS", "cycles": 4}
+{"test": "quick_access_window_scene_restored", "status": "PASS"}

@@ -124,63 +124,73 @@ async def main():
                 await req("remove",**key(c))
                 await observe(ch,channel,original)
                 passed("constraint_reset_original_update",channel=channel)
-            # Native position smoothing uses the re-enable/disconnect driver timers.
-            await update(p,pos=[5,0,0],rot=[0,0,0],scale=[1,1,1])
-            await update(ch,pos=[-5,0,0],rot=[0,0,0],scale=[1,1,1])
-            await asyncio.sleep(.2)
-            base=dict(parentId=p,objectId=ch,name="SmoothPosition")
-            await req("prepareRootDraft",**base,option="position")
-            await req("setDraftSmoothing",**base,category="position",vector=[-1,1],expect="invalid_value")
-            await req("setDraftSmoothing",**base,category="position",vector=[4,1],expect="invalid_value")
-            await req("setDraftSmoothing",**base,category="rotation",vector=[1,1],expect="unsupported_constraint")
-            d=await req("setDraftSmoothing",**base,category="position",vector=[1.2,1.2])
-            assert math.isclose(d["connectionTime"],1.2,abs_tol=.001) and math.isclose(d["disconnectionTime"],1.2,abs_tol=.001),d
-            await req("setDraftResetOriginal",**base,category="position",value=False,expect="unsupported_constraint")
-            c=await req("addDraft",**base)
-            await observe(ch,"position",[5,0,0])
-            async def transition(c,start,end,enabling):
-                c=await req("setEnabled",**key(c),value=enabling)
-                prop="connectionRemaining" if enabling else "disconnectionRemaining"
-                first=await req("advancedState",**key(c),category="position")
-                assert first[prop]>0,first
-                deadline=time.monotonic()+5
-                intermediate=None
-                while time.monotonic()<deadline:
-                    x=(await req("readRoot",objectId=c["objectId"]))["position"][0]
-                    if min(start,end)+.1<x<max(start,end)-.1:
-                        intermediate=x
-                        break
-                    await asyncio.sleep(.03)
-                assert intermediate is not None,(start,end,first)
-                await observe(c["objectId"],"position",[end,0,0])
-                deadline=time.monotonic()+4
-                while (await req("advancedState",**key(c),category="position"))[prop]>.001:
-                    assert time.monotonic()<deadline,prop
-                    await asyncio.sleep(.05)
-                return c,intermediate
-            c,mid=await transition(c,5,-5,False)
-            passed("constraint_smooth_native_disconnect",intermediate=mid)
-            c,mid=await transition(c,-5,5,True)
-            passed("constraint_smooth_native_connect",intermediate=mid)
-            c,_=await transition(c,5,-5,False)
-            c=await reload(c);p,ch=c["parentId"],c["objectId"]
-            a=await req("advancedState",**key(c),category="position")
-            assert not c["enabled"] and math.isclose(a["connectionTime"],1.2,abs_tol=.001) and math.isclose(a["disconnectionTime"],1.2,abs_tol=.001),a
-            await observe(ch,"position",[-5,0,0])
-            c,mid=await transition(c,-5,5,True)
-            c,_=await transition(c,5,-5,False)
-            passed("constraint_smooth_native_persistence",intermediate=mid)
-            await req("select",**key(c))
-            base=dict(parentId=p,objectId=ch,name=c["name"])
-            await req("setDraftSmoothing",**base,category="position",vector=[0,0])
-            c=await req("updateSelectedDraft",**key(c))
-            a=await req("advancedState",**key(c),category="position")
-            assert a["connectionTime"]==a["disconnectionTime"]==0,a
-            c=await req("setEnabled",**key(c),value=True)
-            await observe(ch,"position",[5,0,0])
-            await req("remove",**key(c))
-            await observe(ch,"position",[-5,0,0])
-            passed("constraint_smooth_native_reset")
+            # Native smoothing uses re-enable/disconnect driver timers for all three channels.
+            for channel,original,driven,axis in (
+                ("position",[-5,0,0],[5,0,0],0),
+                ("rotation",[0,15,0],[0,75,0],1),
+                ("scale",[1,1,1],[3,3,3],0),
+            ):
+                prop={"position":"pos","rotation":"rot","scale":"scale"}[channel]
+                await update(p,pos=[0,0,0],rot=[0,0,0],scale=[1,1,1])
+                await update(ch,pos=[0,0,0],rot=[0,0,0],scale=[1,1,1])
+                await update(p,**{prop:driven})
+                await update(ch,**{prop:original})
+                await asyncio.sleep(.2)
+                base=dict(parentId=p,objectId=ch,name="Smooth_"+channel)
+                await req("prepareRootDraft",**base,option=channel)
+                await req("setDraftSmoothing",**base,category=channel,vector=[-1,1],expect="invalid_value")
+                await req("setDraftSmoothing",**base,category=channel,vector=[4,1],expect="invalid_value")
+                inactive=next(x for x in ("position","rotation","scale") if x!=channel)
+                await req("setDraftSmoothing",**base,category=inactive,vector=[1,1],expect="control_disabled")
+                d=await req("setDraftSmoothing",**base,category=channel,vector=[1.2,1.2])
+                assert math.isclose(d["connectionTime"],1.2,abs_tol=.001) and math.isclose(d["disconnectionTime"],1.2,abs_tol=.001),d
+                await req("setDraftResetOriginal",**base,category=channel,value=False,expect="unsupported_constraint")
+                c=await req("addDraft",**base)
+                await observe(ch,channel,driven)
+                async def transition(c,start,end,enabling):
+                    c=await req("setEnabled",**key(c),value=enabling)
+                    timer="connectionRemaining" if enabling else "disconnectionRemaining"
+                    first=await req("advancedState",**key(c),category=channel)
+                    assert first[timer]>0,first
+                    deadline=time.monotonic()+5
+                    intermediate=None
+                    margin=.1 if channel!="scale" else .04
+                    while time.monotonic()<deadline:
+                        x=(await req("readRoot",objectId=c["objectId"]))[channel][axis]
+                        if min(start[axis],end[axis])+margin<x<max(start[axis],end[axis])-margin:
+                            intermediate=x
+                            break
+                        await asyncio.sleep(.03)
+                    assert intermediate is not None,(channel,start,end,first)
+                    await observe(c["objectId"],channel,end)
+                    deadline=time.monotonic()+4
+                    while (await req("advancedState",**key(c),category=channel))[timer]>.001:
+                        assert time.monotonic()<deadline,timer
+                        await asyncio.sleep(.05)
+                    return c,intermediate
+                c,mid=await transition(c,driven,original,False)
+                passed("constraint_smooth_native_disconnect",channel=channel,intermediate=mid)
+                c,mid=await transition(c,original,driven,True)
+                passed("constraint_smooth_native_connect",channel=channel,intermediate=mid)
+                c,_=await transition(c,driven,original,False)
+                c=await reload(c);p,ch=c["parentId"],c["objectId"]
+                a=await req("advancedState",**key(c),category=channel)
+                assert not c["enabled"] and math.isclose(a["connectionTime"],1.2,abs_tol=.001) and math.isclose(a["disconnectionTime"],1.2,abs_tol=.001),a
+                await observe(ch,channel,original)
+                c,mid=await transition(c,original,driven,True)
+                c,_=await transition(c,driven,original,False)
+                passed("constraint_smooth_native_persistence",channel=channel,intermediate=mid)
+                await req("select",**key(c))
+                base=dict(parentId=p,objectId=ch,name=c["name"])
+                await req("setDraftSmoothing",**base,category=channel,vector=[0,0])
+                c=await req("updateSelectedDraft",**key(c))
+                a=await req("advancedState",**key(c),category=channel)
+                assert a["connectionTime"]==a["disconnectionTime"]==0,a
+                c=await req("setEnabled",**key(c),value=True)
+                await observe(ch,channel,driven)
+                await req("remove",**key(c))
+                await observe(ch,channel,original)
+                passed("constraint_smooth_native_reset",channel=channel)
         finally:
             await req("open");await req("search",search="")
             for c in reversed((await req("constraints"))["items"]):await req("remove",**key(c))

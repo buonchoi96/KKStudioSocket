@@ -578,6 +578,8 @@ Exactly one live selected keyframe with its editor open is required. Mutations r
 
 ### QuickAccessBox adapter (version 3.4.1)
 
+printItemInfo requires an itemKey from the current results and an open native context menu for that exact item. It invokes the unique visible native Print item info Button callback, observes the exact synchronous native BepInEx Message event, and returns itemKey, description (native text, at most 4096 characters) and logged=true. It does not spawn an item, generate a substitute log, or collect unrelated messages. Closed, stale and mismatched selections are rejected.
+
 adapter="quickAccessBox" targets the exact live KK_QuickAccessBox instance, with version/type/readiness guards. The existing native window, input and virtual list are used; no duplicated search index or simulated input.
 
 | Action | Extra fields | Semantics |
@@ -752,11 +754,11 @@ selectKeyframesAcrossTracks takes trackIds (1..32 exact supported current IDs) a
 
 groups paginates native root group descriptors (itemKey, name, expanded, direct trackIds, nestedGroups). groupTracks takes unique name and 2..16 supported ungrouped root trackIds. renameGroup takes exact group itemKey/name plus search. setGroupExpanded and setGroupEnabled take boolean value. selectGroupTracks selects all direct native tracks. ungroupTrack takes exact group identity and trackId; native ParentTo(root) auto-prunes empty group. Mutations restricted to flat supported groups; nested/group-order/color/alias workflows pending.
 
-### NodesConstraints reset-original and position smoothing
+### NodesConstraints reset-original and per-channel smoothing
 
 advancedState reports actual per-channel resetOriginal, connectionTime, disconnectionTime, connectionRemaining and disconnectionRemaining in seconds. setDraftResetOriginal requires exact current parentId, objectId, name, category (position/rotation/scale) and boolean value. A non-default reset flag is scoped to one active channel, default advanced settings and no LookAt. With resetOriginal=false, native disable/remove retains the driven child transform; true restores the native original. Select and disable an exact native constraint before editing its draft and applying updateSelectedDraft.
 
-setDraftSmoothing uses category=position and vector=[connectionSeconds,disconnectionSeconds], each finite 0..3. It requires a single position channel with resetOriginal=true and default advanced settings. The native Add new semantics copy durations after creating the constraint; subsequent native enable/disable starts interpolation. A newly added enabled constraint may therefore snap initially. Read actual native remaining times and guide position to monitor transitions. Wait until disconnect interpolation finishes before applying a disabled selected update. Set both durations to zero to restore immediate transitions. No-reset plus smoothing, rotation/scale smoothing, mixed channels and advanced combinations remain guarded.
+setDraftSmoothing uses category=position/rotation/scale and vector=[connectionSeconds,disconnectionSeconds], each finite 0..3. It requires one active channel with resetOriginal=true and default advanced settings. The native Add new semantics copy durations after creating the constraint; subsequent native enable/disable starts interpolation. A newly added enabled constraint may therefore snap initially. Read actual native remaining times and guide transform to monitor transitions. Wait until disconnect interpolation finishes before applying a disabled selected update. Set both durations to zero to restore immediate transitions. No-reset plus smoothing, mixed channels and advanced combinations remain guarded.
 
 ### NodesConstraints rotation-only LookAt
 

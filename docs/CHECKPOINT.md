@@ -1,3 +1,19 @@
+# KKStudioSocket goal checkpoint - revision 24
+
+Overall INCOMPLETE. Phase 1 remains 149/202 exact release assembly hashes, 8 sampled variants, 40 unresolved reconciliations, 3 runtime-partial compatibility patches, 1 static-only patch and 1 local project. No third-party DLL upgrades. Phases 2-4 incomplete.
+
+Verified rev24-final-full on exact final binary: 51 scripts / 572 PASS groups, all stderr empty, zero matched BepInEx/Unity diagnostics. NodesConstraints 1.7 native single-channel smoothing now covers position/rotation/scale with actual native timer, intermediate transform, connect/disconnect endpoint, save/load and zero-duration reset. 24 lifecycle groups including prior reset flags and LookAt guard. QuickAccessBox 3.4.1 printItemInfo invokes exact visible context Button and verifies native BepInEx Message from exact logger; stock cube metadata, stale item, closed context and alternate selection mismatch verified. Coverage 651 PASS (+9), 61 UNIMPLEMENTED, 11 IMPLEMENTED_UNVERIFIED, 209 UNMAPPED summaries. NodesConstraints 81 PASS, QuickAccessBox 29 PASS. Not a complete denominator.
+
+125 user scene hashes unchanged, 21 specified states restored, 26 private native snapshots; backup bin/ui-regression-pretest-20261209-100251396. Studio closed, port free. Final KK DLL 3A7D2DCE123D887BD44D71F92AF0AE031570AF8B48F3B3EBDC0AA04B157720A5; isolated JSON 82EA58EB6FC1B542E7956AA89782864AC8A30846619698F6943B383247AF3FD1. Four prior scoped compatibility hooks exercised. Autosave and KKAPI guards installed-only, exceptional branches not exercised. Initial startup timed out at 180 seconds before chainloader complete; exact state restored, bounded configurable startup timeout (default 180, 30..360, retry 300) verified. rev24-full-retry 51/571 and rev24-qab-focus 3/25 clean; authoritative final combined run supersedes these subsets.
+
+Next: inspect QuickAccessBox native toolbar toggle (pinned InterfaceManager source _toolbarIcon SimpleToolbarToggle, Toggled OnNext controls Visible) and installed ABI, implement exact native toggle/readback. Consider safe native window geometry or other ordinary controls, NodesConstraints mixed or nested driver graph after establishing valid independent fixtures, BrowserFolders other contexts, RendererEditor texture, Configuration Manager typed controls. Continue phase 1 release reconciliation without downgrade or repeated failed lookups. Do not repeat failed projector spawn/forced selector without new evidence. Preserve 51 scripts, 26 slot cap, 125 scene hashes, 21 file states, four exercised plus two installed-only guards and isolated JSON pipeline. Read AGENTS.md, reuse Studio across compatible isolated tests. PASS only after native runtime verification.
+
+Evidence: docs/rev24-source-evidence.md, docs/evidence/rev24-final-full-*, docs/evidence/rev24-full-retry-*, docs/evidence/rev24-qab-focus-*, docs/evidence/rev24-full-*, docs/coverage-matrix.csv, MODELS.md.
+
+Operator workflow: stage tracked and non-ignored untracked project changes, review for secrets/private artifacts, commit and push fork origin/main each turn; never force push. Verify remote HEAD and clean tree before report.
+
+## Historical checkpoints
+
 # KKStudioSocket goal checkpoint - revision 23
 
 Overall INCOMPLETE. Phase 1 remains 149/202 exact release assembly hashes, 8 sampled variants, 40 unresolved reconciliations, 3 runtime-partial compatibility patches, 1 static-only patch and 1 local project. No third-party DLL upgrades. Phases 2-4 incomplete.

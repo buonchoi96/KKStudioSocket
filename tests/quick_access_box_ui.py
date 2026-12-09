@@ -68,9 +68,23 @@ async def main():
             assert selected.get("selectedItemKey"),selected
             assert not selected["searchFocused"],selected
             passed("native_search_focus_and_row_selection",selected=selected["selectedItemKey"])
+            await req("printItemInfo",itemKey=key,expect="window_closed")
             state=await req("openContext",itemKey=key)
             assert state["contextOpen"] and state["contextItemKey"]==key,state
+            await req("printItemInfo",itemKey="stale",expect="item_not_visible")
+            alternate=next((i for i in page["items"] if i["itemKey"]!=key),None)
+            assert alternate is not None
+            await req("printItemInfo",itemKey=alternate["itemKey"],expect="selection_mismatch")
+            info=await req("printItemInfo",itemKey=key)
+            assert info["logged"] is True and info["itemKey"]==key,info
+            description=info["description"]
+            assert "Group = "+str(item["groupNo"]) in description and "Category = "+str(item["categoryNo"]) in description,info
+            assert "Slot = "+str(item["slot"]) in description and "Bundle = " in description and "Asset = " in description,info
+            assert "This is a base game item or a hardmod" in description and "Cube" in description,info
+            assert (await req("state"))["contextItemKey"]==key
+            passed("native_print_item_info",description=description)
             assert not (await req("closeContext"))["contextOpen"]
+            await req("printItemInfo",itemKey=key,expect="window_closed")
             passed("native_context_menu")
             category=await req("searchCategory",itemKey=key)
             assert category["search"]=="Models/General",category

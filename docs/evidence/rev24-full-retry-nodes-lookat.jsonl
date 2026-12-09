@@ -1,0 +1,6 @@
+{"test": "constraint_lookat_draft_native_validation", "status": "PASS"}
+{"test": "constraint_lookat_native_driver", "status": "PASS", "right": [0.0, 90.0, 0.0], "left": [0.0, 270.0, 0.0]}
+{"test": "constraint_lookat_native_offset_update", "status": "PASS", "rotation": [0.0, 110.0, 0.0]}
+{"test": "constraint_lookat_native_persistence", "status": "PASS"}
+{"test": "constraint_lookat_native_disable_remove", "status": "PASS"}
+{"test": "constraint_lookat_fixture_cleanup", "status": "PASS"}

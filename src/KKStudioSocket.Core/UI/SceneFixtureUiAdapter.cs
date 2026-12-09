@@ -129,7 +129,7 @@ namespace KKStudioSocket.UI
             if(shape==null)throw new UiCommandException("fixture_mismatch","Unsupported disposable fixture shape");
             if (cmd.action == "save")
             {
-                if (_hashes.Count >= 24) throw new UiCommandException("fixture_limit", "At most twenty-four scene snapshots per process");
+                if (_hashes.Count >= 26) throw new UiCommandException("fixture_limit", "At most twenty-six scene snapshots per process");
                 var slot = Guid.NewGuid().ToString("N");
                 var path = Path.Combine(_directory, slot + ".png");
                 if (File.Exists(path)) throw new UiCommandException("fixture_exists", "Refusing to overwrite a file");

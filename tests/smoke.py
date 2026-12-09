@@ -1,6 +1,7 @@
 """Runtime smoke tests for a live KKStudioSocket instance."""
 import asyncio
 import json
+import os
 import time
 import websockets
 
@@ -8,7 +9,7 @@ URL = "ws://127.0.0.1:8765/ws"
 
 
 async def main():
-    deadline = time.monotonic() + 180
+    deadline = time.monotonic() + max(30, min(360, int(os.environ.get("KKSTUDIOSOCKET_SMOKE_TIMEOUT", "180"))))
     while True:
         try:
             async with websockets.connect(URL, open_timeout=3) as ws:

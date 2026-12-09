@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 using BepInEx;
 using BepInEx.Bootstrap;
+using BepInEx.Logging;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -17,7 +18,7 @@ namespace KKStudioSocket.UI
         private const string Guid = "KK_QuickAccessBox";
         private const BindingFlags Flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
         private static readonly string[] Actions = { "state", "open", "close", "search", "filter", "results",
-            "focusSearch", "scrollState", "scroll", "selectVisible", "selectFirstVisible", "openContext", "closeContext", "setFavorite", "setHidden", "searchCategory", "searchMod", "spawn", "spawnChild", "spawnSibling" };
+            "focusSearch", "scrollState", "scroll", "selectVisible", "selectFirstVisible", "openContext", "closeContext", "printItemInfo", "setFavorite", "setHidden", "searchCategory", "searchMod", "spawn", "spawnChild", "spawnSibling" };
         public string Id { get { return "quickAccessBox"; } }
 
         private static BaseUnityPlugin Manager()
@@ -110,6 +111,7 @@ namespace KKStudioSocket.UI
                 case "closeContext":
                     Call(Field(ui, "_contextMenu"), "SetMenuVisibility", new[] { typeof(bool) }, new object[] { false });
                     return State(m, ui);
+                case "printItemInfo": return PrintItemInfo(m,ui,cmd);
                 case "setFavorite": case "setHidden":
                     return Grouping(m, ui, cmd);
                 case "searchCategory": case "searchMod":
@@ -205,6 +207,45 @@ namespace KKStudioSocket.UI
                 total = Results(ui).Count, searchFocused = open && (bool)Call(ui, "IsSearchBoxSelected"),
                 selectedItemKey = selected, contextOpen, contextItemKey = current == null ? null : Key(current) };
         }
+        private static object PrintItemInfo(object m,object ui,UiCommand cmd)
+        {
+            var item=FindResult(ui,cmd);
+            var context=Field(ui,"_contextMenu");
+            var root=Field(context,"_menuRoot") as RectTransform;
+            var canvas=root==null?null:root.GetComponent<CanvasGroup>();
+            if(canvas==null)throw new UiCommandException("unsupported_layout","Missing native context menu canvas");
+            if(!canvas.blocksRaycasts||!root.gameObject.activeInHierarchy)
+                throw new UiCommandException("window_closed","Open the native item context menu first");
+            if(!ReferenceEquals(item,Field(context,"_currentItem")))
+                throw new UiCommandException("selection_mismatch","Expected exact current native context item");
+            var buttons=root.GetComponentsInChildren<Button>(false).Where(b=>
+            {
+                var label=b.GetComponentInChildren<Text>();
+                return label!=null&&label.text=="Print item info"&&b.interactable&&b.gameObject.activeInHierarchy;
+            }).Take(2).ToArray();
+            if(buttons.Length!=1)throw new UiCommandException("unsupported_layout","Expected one visible native Print item info button");
+            var description=Call(item,"ToDescriptionString") as string;
+            if(string.IsNullOrEmpty(description)||description.Length>4096)
+                throw new UiCommandException("unsupported_layout","Native item description outside supported bounds");
+            var loggerField=m.GetType().GetField("Logger",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Static|BindingFlags.DeclaredOnly);
+            var logger=loggerField==null?null:loggerField.GetValue(null) as ManualLogSource;
+            if(logger==null)throw new UiCommandException("unsupported_layout","Native QuickAccessBox logger unavailable");
+            bool observed=false;
+            EventHandler<LogEventArgs> listener=(sender,args)=>
+            {
+                if(ReferenceEquals(args.Source,logger)&&args.Level==LogLevel.Message&&
+                    string.Equals(args.Data as string,description,StringComparison.Ordinal))
+                    observed=true;
+            };
+            // The temporary listener observes only the exact synchronous native button event.
+            // Never collect other log messages or emit a replacement log entry.
+            logger.LogEvent+=listener;
+            try{buttons[0].onClick.Invoke();}
+            finally{logger.LogEvent-=listener;}
+            if(!observed)throw new UiCommandException("unexpected_readback","Native item info message was not emitted");
+            return new { itemKey=Key(item),description,logged=true };
+        }
+
         private static object Grouping(object m, object ui, UiCommand cmd)
         {
             if (!cmd.value.HasValue) throw new UiCommandException("invalid_value", "Expected boolean value");

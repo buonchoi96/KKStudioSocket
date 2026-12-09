@@ -366,19 +366,19 @@ namespace KKStudioSocket.UI
         }
         private static object SetDraftSmoothing(object m,UiCommand cmd)
         {
-            if(cmd.category!="position")throw new UiCommandException("unsupported_constraint","Only position smoothing is supported");
+            ChannelCap(cmd.category);
             if(cmd.vector==null||cmd.vector.Length!=2||cmd.vector.Any(v=>float.IsNaN(v)||float.IsInfinity(v)||v<0||v>3))
                 throw new UiCommandException("invalid_value","Expected connection and disconnection seconds in 0..3");
             var d=ExactLifecycleDraft(m,cmd);
             ValidateLifecycleMode(d,cmd.category);
-            if(!(bool)Field(d,"resetOriginalPosition"))throw new UiCommandException("unsupported_constraint","Smoothing requires reset-original");
+            if(!(bool)Field(d,"resetOriginal"+ChannelCap(cmd.category)))throw new UiCommandException("unsupported_constraint","Smoothing requires reset-original");
             // SmoothNodeConData is a value type: write the modified boxed struct back.
-            var data=Field(d,"smoothPos");
+            var field=SmoothField(cmd.category);var data=Field(d,field);
             Write(data,"connectionTime",cmd.vector[0]);
             Write(data,"disConnectionTime",cmd.vector[1]);
             Write(data,"connectionCurrentTime",0f);
             Write(data,"disConnectionCurrentTime",0f);
-            Write(d,"smoothPos",data);
+            Write(d,field,data);
             RefreshDraft(m);
             return AdvancedState(m,d,cmd.category);
         }
@@ -395,7 +395,7 @@ namespace KKStudioSocket.UI
                 if(!reset||HasSmoothing(c,channel))ValidateLifecycleMode(c,channel);
                 if(HasSmoothing(c,channel))
                 {
-                    if(channel!="position"||!reset)throw new UiCommandException("unsupported_constraint","Only reset-original position smoothing supported");
+                    if(!reset)throw new UiCommandException("unsupported_constraint","Only reset-original smoothing supported");
                     var smooth=Field(c,SmoothField(channel));
                     foreach(var v in new[]{(float)Field(smooth,"connectionTime"),(float)Field(smooth,"disConnectionTime")})
                         if(float.IsNaN(v)||float.IsInfinity(v)||v<0||v>3)
@@ -481,7 +481,7 @@ namespace KKStudioSocket.UI
                 if (!ReferenceEquals(c, Field(m, "_selectedConstraint")) || (bool)Field(c, "enabled"))
                     throw new UiCommandException("control_disabled", "Select and disable the exact constraint before updating");
                 BasicDraft(c);
-                if((float)Field(Field(c,"smoothPos"),"disConnectionCurrentTime")>0f)
+                if(Channels.Any(x=>(float)Field(Field(c,SmoothField(x)),"disConnectionCurrentTime")>0f))
                     throw new UiCommandException("control_disabled","Wait for native disconnection to finish before updating");
                 foreach (string channel in Channels)
                     if ((bool)Field(c, channel) != (bool)Field(d, channel))
@@ -522,12 +522,13 @@ namespace KKStudioSocket.UI
                     Field(d, "resetOriginalPosition"), Field(d, "resetOriginalRotation"), Field(d, "resetOriginalScale") });
                 if (c == null || !List(m).Contains(c)) throw new UiCommandException("unexpected_readback", "Native draft creation failed");
                 // Native Add new copies smoothing durations after AddConstraint.
-                if(HasSmoothing(d,"position"))
+                foreach(var channel in Channels.Where(x=>HasSmoothing(d,x)))
                 {
-                    var source=Field(d,"smoothPos");var destination=Field(c,"smoothPos");
+                    var field=SmoothField(channel);
+                    var source=Field(d,field);var destination=Field(c,field);
                     Write(destination,"connectionTime",Field(source,"connectionTime"));
                     Write(destination,"disConnectionTime",Field(source,"disConnectionTime"));
-                    Write(c,"smoothPos",destination);
+                    Write(c,field,destination);
                 }
             }
             return DescribeConstraint(m, c);

@@ -319,3 +319,7 @@ Authoritative rev22-normal-full: 50 scripts / 547 PASS groups. Native rotation-o
 ### Revision 23 regression
 
 rev23-full: 51 scripts / 562 PASS groups, zero matched diagnostics; final narrow lifecycle/LookAt combination guard separately verified with rev23-final-focus (4 scripts / 35 PASS groups). Native reset-original flags and position smoothing verified with actual guide/tree readback, native save/load and timed intermediate movement. Full suite on exact final guard binary pending. Private native snapshot cap 24. Confirmed exited zero-handle Windows process entries no longer falsely block build/deploy or cleanup; live or uncertain processes and listening port remain hard blocks. 125 scene hashes and 21 file states preserved in each verified run. Do not claim startup guard branch exercise.
+
+### Revision 24 regression
+
+Authoritative rev24-final-full: 51 scripts / 572 PASS groups, zero matched diagnostics. Rotation/scale smoothing extends native position lifecycle; verifies actual timer and intermediate guide movement, native save/load, and zero-duration reset. 26 generated private snapshot cap. QuickAccessBox printItemInfo invokes actual context Button and observes exact native Message event. FocusQuickAccess diagnostic runs smoke and existing QuickAccessBox/scroll scripts. StartupTimeoutSeconds is bounded 30..360 (default 180); retry 300 seconds for slow startup only. 125 scene hashes and 21 file states preserved. Do not claim exceptional startup guard branches exercised.
