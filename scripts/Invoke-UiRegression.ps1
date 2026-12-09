@@ -17,7 +17,17 @@ if($VerifyNavigationRestart -and -not $FocusGeBo){throw 'Restart diagnostic requ
 Set-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
 $root=(Get-Location).Path
 $game=(Resolve-Path -LiteralPath $GamePath).Path
-if(Get-Process CharaStudio,Koikatu,'Koikatsu Party' -ErrorAction SilentlyContinue){throw 'Close game processes before the disposable regression'}
+# Windows may retain a terminated process entry while another handle is held.
+# Ignore only a kernel-confirmed exited entry with no open handles; uncertainty
+# or a live process remains a hard block for deployment/restoration.
+function Get-LiveGameProcesses {
+    foreach($candidate in @(Get-Process CharaStudio,Koikatu,'Koikatsu Party' -ErrorAction SilentlyContinue)){
+        $dead=$false
+        try{$dead=$candidate.HasExited -and $candidate.HandleCount -eq 0}catch{}
+        if($dead){$candidate.Dispose()}else{$candidate}
+    }
+}
+if(Get-LiveGameProcesses){throw 'Close game processes before the disposable regression'}
 if(Get-NetTCPConnection -LocalPort 8765 -State Listen -ErrorAction SilentlyContinue){throw 'WebSocket port already in use'}
 if(-not (Test-Path -LiteralPath (Join-Path $game 'CharaStudio.exe'))){throw 'CharaStudio.exe not found'}
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File build.ps1 deploy Release kk -GamePath $game
@@ -85,14 +95,17 @@ function Close-OwnedStudio([Diagnostics.Process]$studioProcess) {
         if(-not $studioProcess.HasExited){
             if(-not $studioProcess.CloseMainWindow() -or -not $studioProcess.WaitForExit(5000)){
                 if(-not $studioProcess.HasExited){Stop-Process -InputObject $studioProcess -Force}
-                if(-not $studioProcess.WaitForExit(10000)){throw 'Owned Studio process failed to exit'}
+                if(-not $studioProcess.WaitForExit(20000)){
+                    $studioProcess.Refresh()
+                    if(-not $studioProcess.HasExited){throw 'Owned Studio process failed to exit'}
+                }
             }
         }
         $studioProcess.Dispose()
     }
     $watch=[Diagnostics.Stopwatch]::StartNew()
     while($true){
-        $games=@(Get-Process CharaStudio,Koikatu,'Koikatsu Party' -ErrorAction SilentlyContinue)
+        $games=@(Get-LiveGameProcesses)
         if($games.Count -eq 0){return}
         if(@($games|Where-Object {$_.Id -ne $ownedId}).Count -or $watch.ElapsedMilliseconds -ge 5000){
             throw 'A game process is still open; do not restore concurrently'
@@ -154,7 +167,7 @@ try{
     Run-Test 'smoke' @('tests\smoke.py') $p
     if((-not $FocusGeBo -or $FocusSceneSettings) -and -not $FocusAddonLite -and -not $FocusTimeline -and -not $FocusRenderer -and -not $FocusLifetime -and -not $FocusProjectorCatalog -and -not $FocusNodes){Run-Test 'scene-settings-category' @('tests\scene_settings_category.py')}
     if($FocusAddonLite){Run-Test 'studio-addon-multi' @('tests\studio_addon_lite_multi.py')}
-    if($FocusNodes){Run-Test 'nodes-lookat' @('tests\nodes_constraints_lookat.py');Run-Test 'nodes-channel' @('tests\nodes_constraints_channel_advanced.py')}
+    if($FocusNodes){Run-Test 'nodes-lookat' @('tests\nodes_constraints_lookat.py');Run-Test 'nodes-lifecycle' @('tests\nodes_constraints_lifecycle.py');Run-Test 'nodes-channel' @('tests\nodes_constraints_channel_advanced.py')}
     if($FocusProjectorCatalog){Run-Test 'projector-catalog' @('tests\renderer_projector_catalog.py')}
     if($FocusLifetime){Run-Test 'quickaccess' @('tests\quick_access_box_ui.py');Run-Test 'renderer-editor' @('tests\renderer_editor_ui.py');Run-Test 'renderer-material' @('tests\renderer_editor_material.py');Run-Test 'renderer-enum' @('tests\renderer_editor_enum.py')}
     if($FocusRenderer){Run-Test 'renderer-editor' @('tests\renderer_editor_ui.py');Run-Test 'renderer-material' @('tests\renderer_editor_material.py');Run-Test 'renderer-enum' @('tests\renderer_editor_enum.py')}
@@ -194,6 +207,7 @@ try{
     Run-Test 'nodes-channel' @('tests\nodes_constraints_channel_advanced.py')
     Run-Test 'nodes-persistence' @('tests\nodes_constraints_persistence.py')
     Run-Test 'nodes-lookat' @('tests\nodes_constraints_lookat.py')
+    Run-Test 'nodes-lifecycle' @('tests\nodes_constraints_lifecycle.py')
     Run-Test 'item-layer' @('tests\item_layer_edit_ui.py')
     Run-Test 'scene-settings-layer' @('tests\scene_settings_layer_persistence.py')
     Run-Test 'renderer-editor' @('tests\renderer_editor_ui.py')
@@ -241,7 +255,8 @@ try{
         Get-Content -LiteralPath $log|Where-Object {$_ -match 'Loading \[|Chainloader startup complete|KKStudioSocket|\[Error|\[Fatal|MissingMethodException|TypeLoadException|Could not load'}|
             Set-Content (Join-Path $evidence "$EvidencePrefix-runtime.log") -Encoding UTF8
     }
-    if(Get-Process CharaStudio,Koikatu,'Koikatsu Party' -ErrorAction SilentlyContinue){throw "A game process is still open; preserve backup at $backup, do not restore concurrently"}
+    if(Get-LiveGameProcesses){throw "A game process is still open; preserve backup at $backup, do not restore concurrently"}
+    if(Get-NetTCPConnection -LocalPort 8765 -State Listen -ErrorAction SilentlyContinue){throw "Port still listening; preserve backup at $backup"}
     $unityLog=Join-Path $game 'CharaStudio_Data\output_log.txt'
     if(Test-Path -LiteralPath $unityLog){
         Get-Content -LiteralPath $unityLog | Where-Object {$_ -match '(^|\s)(NullReferenceException|MissingReferenceException|IndexOutOfRangeException|ArgumentException|InvalidOperationException|TypeLoadException|MissingMethodException)(:|\s|$)'} | Set-Content (Join-Path $evidence "$EvidencePrefix-unity-exceptions.log") -Encoding UTF8
@@ -274,7 +289,7 @@ try{
     Write-Host "Unchanged user scene hashes: $($sceneAfter.Count)"
     Write-Host "Restored $($restored.Count) exact preference/cache file states; backup: $backup"
 }
-$studioRunning=[bool](Get-Process CharaStudio -ErrorAction SilentlyContinue)
+$studioRunning=[bool](Get-LiveGameProcesses)
 $portListening=[bool](Get-NetTCPConnection -LocalPort 8765 -State Listen -ErrorAction SilentlyContinue)
 $matchedErrors=@(Get-Content (Join-Path $evidence "$EvidencePrefix-runtime.log")|Where-Object {$_ -match '\[Error|\[Fatal|MissingMethodException|TypeLoadException|Could not load'}).Count
 $unityErrors=@(Get-Content (Join-Path $evidence "$EvidencePrefix-unity-exceptions.log") -ErrorAction SilentlyContinue).Count

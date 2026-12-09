@@ -1,0 +1,10 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+nodes-lookat PASS assertions=6
+nodes-lifecycle PASS assertions=15
+nodes-channel PASS assertions=11

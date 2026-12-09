@@ -315,3 +315,7 @@ Authoritative rev21-full: 49 scripts / 541 PASS groups, zero matched diagnostics
 ### Revision 22 regression
 
 Authoritative rev22-normal-full: 50 scripts / 547 PASS groups. Native rotation-only NodesConstraints LookAt driver, disabled selected edit, offset, disabled native persistence and restore/remove verified. 22 generated private snapshot cap; 125 pre-existing scene hashes and 21 file states preserved. Owned process shutdown now disposes its handle and permits at most five seconds of enumeration reaping; any unrelated game process blocks restoration. Autosave 3.0 and KKAPI 1.48.1 startup readiness guards are installed but their exceptional branches were not observed. Forced startup selector diagnostic timed out before KKStudioSocket loaded; do not claim clean forced startup.
+
+### Revision 23 regression
+
+rev23-full: 51 scripts / 562 PASS groups, zero matched diagnostics; final narrow lifecycle/LookAt combination guard separately verified with rev23-final-focus (4 scripts / 35 PASS groups). Native reset-original flags and position smoothing verified with actual guide/tree readback, native save/load and timed intermediate movement. Full suite on exact final guard binary pending. Private native snapshot cap 24. Confirmed exited zero-handle Windows process entries no longer falsely block build/deploy or cleanup; live or uncertain processes and listening port remain hard blocks. 125 scene hashes and 21 file states preserved in each verified run. Do not claim startup guard branch exercise.

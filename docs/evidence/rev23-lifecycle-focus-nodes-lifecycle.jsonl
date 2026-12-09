@@ -1,0 +1,15 @@
+{"test": "constraint_no_reset_disable", "status": "PASS", "channel": "position"}
+{"test": "constraint_no_reset_native_persistence", "status": "PASS"}
+{"test": "constraint_no_reset_remove", "status": "PASS", "channel": "position"}
+{"test": "constraint_reset_original_update", "status": "PASS", "channel": "position"}
+{"test": "constraint_no_reset_disable", "status": "PASS", "channel": "rotation"}
+{"test": "constraint_no_reset_remove", "status": "PASS", "channel": "rotation"}
+{"test": "constraint_reset_original_update", "status": "PASS", "channel": "rotation"}
+{"test": "constraint_no_reset_disable", "status": "PASS", "channel": "scale"}
+{"test": "constraint_no_reset_remove", "status": "PASS", "channel": "scale"}
+{"test": "constraint_reset_original_update", "status": "PASS", "channel": "scale"}
+{"test": "constraint_smooth_native_disconnect", "status": "PASS", "intermediate": 4.451796}
+{"test": "constraint_smooth_native_connect", "status": "PASS", "intermediate": -4.45007563}
+{"test": "constraint_smooth_native_persistence", "status": "PASS", "intermediate": -4.42518473}
+{"test": "constraint_smooth_native_reset", "status": "PASS"}
+{"test": "constraint_lifecycle_fixture_cleanup", "status": "PASS"}

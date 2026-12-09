@@ -1,4 +1,4 @@
-﻿param(
+param(
     [ValidateSet('build','rebuild','all','clean','restore','deploy','help')][string]$Target = 'build',
     [ValidateSet('Release','Debug')][string]$Configuration = 'Release',
     [ValidateSet('both','kk','kks')][string]$GameType = 'both',
@@ -44,8 +44,11 @@ function Get-GameInstallPath([string]$game) {
     throw "Game install path not found for $game. Specify -GamePath."
 }
 function Invoke-Deploy {
-    if (Get-Process -Name CharaStudio,CharaStudioSunshine -ErrorAction SilentlyContinue) {
-        throw 'Close Studio before deployment.'
+    foreach ($studioProcess in @(Get-Process -Name CharaStudio,CharaStudioSunshine -ErrorAction SilentlyContinue)) {
+        $exited = $false
+        try { $exited = $studioProcess.HasExited -and $studioProcess.HandleCount -eq 0 } catch {}
+        $studioProcess.Dispose()
+        if (-not $exited) { throw 'Close Studio before deployment.' }
     }
     foreach ($game in $games) {
         $gameRoot = Get-GameInstallPath $game

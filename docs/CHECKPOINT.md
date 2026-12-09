@@ -1,3 +1,21 @@
+# KKStudioSocket goal checkpoint - revision 23
+
+Overall INCOMPLETE. Phase 1 remains 149/202 exact release assembly hashes, 8 sampled variants, 40 unresolved reconciliations, 3 runtime-partial compatibility patches, 1 static-only patch and 1 local project. No third-party DLL upgrades. Phases 2-4 incomplete.
+
+Verified NodesConstraints 1.7 single-channel lifecycle: resetOriginal=false retains actual driven transform after disable/remove for position, rotation and scale; disabled selected edit to true restores native original on disable/remove. Position no-reset native persistence. Native position smoothing connect/disconnect durations 0..3 seconds, actual intermediate movement and native timers, native scene reload and zero-duration reset. Reject mixed lifecycle/LookAt before mutation; advanced combinations remain guarded. Two added private fixture slots (cap 24). Coverage 642 PASS (+14), 62 UNIMPLEMENTED, 11 IMPLEMENTED_UNVERIFIED, 209 UNMAPPED summaries; NodesConstraints 73 PASS. Not a complete denominator.
+
+Verified rev23-full (before final combination guard): 51 scripts / 562 PASS groups, all stderr empty, zero matched BepInEx/Unity diagnostics, four prior scoped compatibility guards exercised. 125 user scene hashes unchanged, 21 specified states restored, 24 snapshots, backup bin/ui-regression-pretest-20261209-093447978. KK DLL E4DB45061A028F7B8168F6B7BA8EF77EC8627ACA9D8B91E188F29E8C0E4DE0EE. Final patch rejects enabling LookAt on a draft with non-default lifecycle without mutation. Verified rev23-final-focus on final binary: 4 scripts / 35 PASS groups (16 lifecycle including combination guard), all stderr empty, zero matched diagnostics, 125 unchanged scene hashes, 21 states restored, 3 private snapshots, backup bin/ui-regression-pretest-20261209-094338772. Final KK DLL 86206D68F51F166D7EBFCEA4493C1A53ED625DF6E12F7929B3F7443110C70989; isolated JSON 82EA58EB6FC1B542E7956AA89782864AC8A30846619698F6943B383247AF3FD1. Final full suite on exact final binary pending (affected tests verified). Studio closed, port free.
+
+Focused initial shutdown timed out; owned PID 24452 later kernel-confirmed HasExited=True/HandleCount=0 despite stale Windows enumeration. Manual recovery restored exact 21 states and unchanged 125 scenes; no foreign process terminated. Build/deploy and runner now distinguish confirmed exited zero-handle entries from live/uncertain processes, bounded force wait and port check before restoration; both subsequent runs restored automatically. Autosave and KKAPI startup guards installed-only, no exceptional branch evidence. Do not repeat failed forced selector/projector spawn without new evidence.
+
+Next: run full regression on exact final guard binary while batching next verified extension if compatible, then extend native rotation/scale smoothing via existing independent root fixtures. Explore other ordinary native UI (QuickAccessBox item info, Configuration Manager typed/geometry, BrowserFolders contexts, RendererEditor texture) and release reconciliation without downgrades/repeated failed lookups. Preserve 51-script suite, 24 slot cap, 125 scene hashes, 21 file states, four exercised plus two installed-only guards and isolated JSON pipeline. Read AGENTS.md; reuse Studio across compatible isolated tests. PASS only after native runtime verification.
+
+Evidence: docs/rev23-source-evidence.md, docs/evidence/rev23-full-*, docs/evidence/rev23-final-focus-*, docs/evidence/rev23-lifecycle-focus-*, docs/coverage-matrix.csv, MODELS.md.
+
+Operator workflow: stage tracked and non-ignored untracked project changes, review for secrets/private artifacts, commit and push fork origin/main each turn; never force push. Verify remote HEAD and clean tree before report.
+
+## Historical checkpoints
+
 # KKStudioSocket goal checkpoint - revision 22
 
 Overall INCOMPLETE. Phase 1 remains 149/202 exact release assembly hashes, 8 sampled variants, 40 unresolved reconciliations, 3 runtime-partial compatibility patches, 1 static-only patch and 1 local project. No third-party DLL upgrade. Phases 2-4 remain incomplete.

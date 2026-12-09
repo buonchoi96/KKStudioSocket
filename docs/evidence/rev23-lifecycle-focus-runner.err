@@ -1,0 +1,7 @@
+Owned Studio process failed to exit
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:88 char:60
++ ... cess.WaitForExit(10000)){throw 'Owned Studio process failed to exit'}
++                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Owned Studio process failed to exit:String) [], RuntimeException
+    + FullyQualifiedErrorId : Owned Studio process failed to exit
+ 

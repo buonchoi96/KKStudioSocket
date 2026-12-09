@@ -16,7 +16,7 @@ namespace KKStudioSocket.UI
         private const string Guid = "com.joan6694.illusionplugins.nodesconstraints";
         private const BindingFlags I = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
         private const BindingFlags S = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static;
-        private static readonly string[] Actions = { "state", "open", "close", "search", "constraints", "addRootConstraint", "select", "setEnabled", "remove", "readRoot", "draftState", "prepareRootDraft", "setDraftOffset", "setDraftAlias", "addDraft", "updateSelectedDraft", "moveSelected", "advancedState", "setPositionAdvanced", "setChannelAdvanced", "setDraftLookAt" };
+        private static readonly string[] Actions = { "state", "open", "close", "search", "constraints", "addRootConstraint", "select", "setEnabled", "remove", "readRoot", "draftState", "prepareRootDraft", "setDraftOffset", "setDraftAlias", "addDraft", "updateSelectedDraft", "moveSelected", "advancedState", "setPositionAdvanced", "setChannelAdvanced", "setDraftLookAt", "setDraftResetOriginal", "setDraftSmoothing" };
         private static readonly Type[] AddTypes = { typeof(bool), typeof(Transform), typeof(Transform), typeof(bool), typeof(Vector3), typeof(bool), typeof(Quaternion), typeof(bool), typeof(Vector3), typeof(string) };
         public string Id { get { return "nodesConstraints"; } }
 
@@ -78,6 +78,8 @@ namespace KKStudioSocket.UI
                 case "setPositionAdvanced": return SetChannelAdvanced(m, cmd, "position");
                 case "setChannelAdvanced": return SetChannelAdvanced(m, cmd, cmd.category);
                 case "setDraftLookAt": return SetDraftLookAt(m, cmd);
+                case "setDraftResetOriginal": return SetDraftResetOriginal(m,cmd);
+                case "setDraftSmoothing": return SetDraftSmoothing(m,cmd);
                 case "draftState": return DescribeConstraint(m, Field(m, "_displayedConstraint"));
                 case "prepareRootDraft": return PrepareDraft(m, cmd);
                 case "setDraftOffset": return EditDraft(m, cmd, false);
@@ -240,9 +242,10 @@ namespace KKStudioSocket.UI
         private static object AdvancedState(object m, object c,string channel)
         {
             var cap=ChannelCap(channel);var locks=Field(c,channel+"Locks");
+            var smooth=Field(c,SmoothField(channel));
             return new { row = List(m).IndexOf(c), parentId = RootId(End(c, "parentTransform")), objectId = RootId(End(c, "childTransform")),
                 name = (string)Field(c, "alias"), channel, mirror = (bool)Field(c, "mirror"+cap), factor = (float)Field(c, channel+"ChangeFactor"),
-                damping = (float)Field(c, channel+"Damp"), axes = new[] { (bool)Field(locks, "x"), (bool)Field(locks, "y"), (bool)Field(locks, "z") } };
+                resetOriginal=(bool)Field(c,"resetOriginal"+cap), connectionTime=(float)Field(smooth,"connectionTime"), disconnectionTime=(float)Field(smooth,"disConnectionTime"), connectionRemaining=(float)Field(smooth,"connectionCurrentTime"), disconnectionRemaining=(float)Field(smooth,"disConnectionCurrentTime"), damping = (float)Field(c, channel+"Damp"), axes = new[] { (bool)Field(locks, "x"), (bool)Field(locks, "y"), (bool)Field(locks, "z") } };
         }
         private static void ValidateChannelAdvanced(object c,string channel)
         {
@@ -260,7 +263,8 @@ namespace KKStudioSocket.UI
                 End(d,"childTransform")!=Root(cmd.objectId).guideObject.transformTarget||(string)Field(d,"alias")!=cmd.name)
                 throw new UiCommandException("draft_mismatch","Expected exact current draft endpoints and alias");
             BasicDraft(d);
-            if((bool)Field(d,"lookAt"))throw new UiCommandException("unsupported_constraint","Advanced LookAt combinations require separate verification");
+            if((bool)Field(d,"lookAt")||Channels.Any(x=>!((bool)Field(d,"resetOriginal"+ChannelCap(x)))||HasSmoothing(d,x)))
+                throw new UiCommandException("unsupported_constraint","Advanced lifecycle combinations require separate verification");
             if(!(bool)Field(d,channel))throw new UiCommandException("control_disabled","Draft channel disabled");
             switch(cmd.option)
             {
@@ -308,10 +312,75 @@ namespace KKStudioSocket.UI
                 throw new UiCommandException("draft_mismatch","Expected exact current draft endpoints and alias");
             BasicDraft(d);
             if(!(bool)Field(d,"rotation"))throw new UiCommandException("control_disabled","Rotation channel disabled");
-            if(cmd.value.Value){ValidateLookAtMode(d);ValidateLookAtGeometry(d);}
+            if(cmd.value.Value)
+            {
+                if(Channels.Any(x=>!(bool)Field(d,"resetOriginal"+ChannelCap(x))||HasSmoothing(d,x)))
+                    throw new UiCommandException("unsupported_constraint","LookAt requires default lifecycle settings");
+                ValidateLookAtMode(d);
+                ValidateLookAtGeometry(d);
+            }
             Write(d,"lookAt",cmd.value.Value);
             RefreshDraft(m);
             return DescribeConstraint(m,d);
+        }
+        private static string SmoothField(string channel)
+        {
+            ChannelCap(channel);
+            return "smooth"+(channel=="position"?"Pos":channel=="rotation"?"Rot":"Scale");
+        }
+        private static bool HasSmoothing(object c,string channel)
+        {
+            var data=Field(c,SmoothField(channel));
+            return (float)Field(data,"connectionTime")!=0f||(float)Field(data,"disConnectionTime")!=0f;
+        }
+        private static object ExactLifecycleDraft(object m,UiCommand cmd)
+        {
+            ChannelCap(cmd.category);
+            var d=Field(m,"_displayedConstraint");
+            if(End(d,"parentTransform")!=Root(cmd.parentId).guideObject.transformTarget||
+                End(d,"childTransform")!=Root(cmd.objectId).guideObject.transformTarget||(string)Field(d,"alias")!=cmd.name)
+                throw new UiCommandException("draft_mismatch","Expected exact current draft endpoints and alias");
+            BasicDraft(d);
+            if(!(bool)Field(d,cmd.category))throw new UiCommandException("control_disabled","Draft channel disabled");
+            return d;
+        }
+        private static void ValidateLifecycleMode(object c,string channel)
+        {
+            var locks=Field(c,channel+"Locks");
+            if((bool)Field(c,"lookAt")||Channels.Count(x=>(bool)Field(c,x))!=1||
+                !(bool)Field(c,channel)||(bool)Field(c,"mirror"+ChannelCap(channel))||
+                (float)Field(c,channel+"ChangeFactor")!=1f||(float)Field(c,channel+"Damp")!=0f||
+                !(bool)Field(locks,"x")||!(bool)Field(locks,"y")||!(bool)Field(locks,"z"))
+                throw new UiCommandException("unsupported_constraint","Lifecycle controls require a single channel with default advanced settings");
+        }
+        private static object SetDraftResetOriginal(object m,UiCommand cmd)
+        {
+            if(!cmd.value.HasValue)throw new UiCommandException("invalid_value","Expected boolean");
+            var d=ExactLifecycleDraft(m,cmd);
+            ValidateLifecycleMode(d,cmd.category);
+            if(!cmd.value.Value&&HasSmoothing(d,cmd.category))
+                throw new UiCommandException("unsupported_constraint","Non-reset smoothing requires separate verification");
+            Write(d,"resetOriginal"+ChannelCap(cmd.category),cmd.value.Value);
+            RefreshDraft(m);
+            return AdvancedState(m,d,cmd.category);
+        }
+        private static object SetDraftSmoothing(object m,UiCommand cmd)
+        {
+            if(cmd.category!="position")throw new UiCommandException("unsupported_constraint","Only position smoothing is supported");
+            if(cmd.vector==null||cmd.vector.Length!=2||cmd.vector.Any(v=>float.IsNaN(v)||float.IsInfinity(v)||v<0||v>3))
+                throw new UiCommandException("invalid_value","Expected connection and disconnection seconds in 0..3");
+            var d=ExactLifecycleDraft(m,cmd);
+            ValidateLifecycleMode(d,cmd.category);
+            if(!(bool)Field(d,"resetOriginalPosition"))throw new UiCommandException("unsupported_constraint","Smoothing requires reset-original");
+            // SmoothNodeConData is a value type: write the modified boxed struct back.
+            var data=Field(d,"smoothPos");
+            Write(data,"connectionTime",cmd.vector[0]);
+            Write(data,"disConnectionTime",cmd.vector[1]);
+            Write(data,"connectionCurrentTime",0f);
+            Write(data,"disConnectionCurrentTime",0f);
+            Write(d,"smoothPos",data);
+            RefreshDraft(m);
+            return AdvancedState(m,d,cmd.category);
         }
         private static void BasicDraft(object c)
         {
@@ -322,12 +391,16 @@ namespace KKStudioSocket.UI
             foreach(string channel in Channels)
             {
                 ValidateChannelAdvanced(c,channel);
-                string cap=ChannelCap(channel);
-                if(!(bool)Field(c,"resetOriginal"+cap))
-                    throw new UiCommandException("unsupported_constraint","Reset-original flags require separate fixture");
-                var smooth=Field(c,"smooth"+(channel=="position"?"Pos":channel=="rotation"?"Rot":"Scale"));
-                if((float)Field(smooth,"connectionTime")!=0f||(float)Field(smooth,"disConnectionTime")!=0f)
-                    throw new UiCommandException("unsupported_constraint","Smoothing requires advanced fixture");
+                bool reset=(bool)Field(c,"resetOriginal"+ChannelCap(channel));
+                if(!reset||HasSmoothing(c,channel))ValidateLifecycleMode(c,channel);
+                if(HasSmoothing(c,channel))
+                {
+                    if(channel!="position"||!reset)throw new UiCommandException("unsupported_constraint","Only reset-original position smoothing supported");
+                    var smooth=Field(c,SmoothField(channel));
+                    foreach(var v in new[]{(float)Field(smooth,"connectionTime"),(float)Field(smooth,"disConnectionTime")})
+                        if(float.IsNaN(v)||float.IsInfinity(v)||v<0||v>3)
+                            throw new UiCommandException("invalid_value","Smoothing duration outside 0..3 seconds");
+                }
             }
         }
 
@@ -408,6 +481,8 @@ namespace KKStudioSocket.UI
                 if (!ReferenceEquals(c, Field(m, "_selectedConstraint")) || (bool)Field(c, "enabled"))
                     throw new UiCommandException("control_disabled", "Select and disable the exact constraint before updating");
                 BasicDraft(c);
+                if((float)Field(Field(c,"smoothPos"),"disConnectionCurrentTime")>0f)
+                    throw new UiCommandException("control_disabled","Wait for native disconnection to finish before updating");
                 foreach (string channel in Channels)
                     if ((bool)Field(c, channel) != (bool)Field(d, channel))
                         throw new UiCommandException("unsupported_constraint", "Changing active channels requires a separate fixture");
@@ -446,6 +521,14 @@ namespace KKStudioSocket.UI
                     Field(d, "positionLocks"), Field(d, "rotationLocks"), Field(d, "scaleLocks"),
                     Field(d, "resetOriginalPosition"), Field(d, "resetOriginalRotation"), Field(d, "resetOriginalScale") });
                 if (c == null || !List(m).Contains(c)) throw new UiCommandException("unexpected_readback", "Native draft creation failed");
+                // Native Add new copies smoothing durations after AddConstraint.
+                if(HasSmoothing(d,"position"))
+                {
+                    var source=Field(d,"smoothPos");var destination=Field(c,"smoothPos");
+                    Write(destination,"connectionTime",Field(source,"connectionTime"));
+                    Write(destination,"disConnectionTime",Field(source,"disConnectionTime"));
+                    Write(c,"smoothPos",destination);
+                }
             }
             return DescribeConstraint(m, c);
         }
