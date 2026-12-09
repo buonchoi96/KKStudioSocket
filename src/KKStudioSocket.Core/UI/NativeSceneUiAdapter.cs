@@ -8,6 +8,7 @@ using System.Security.Cryptography;
 using System.Text;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Events;
 using UnityEngine.UI;
 using KKAPI.Studio.SaveLoad;
 using KKStudioSocket.Models.Requests;
@@ -88,11 +89,51 @@ namespace KKStudioSocket.UI
             using(var stream=File.OpenRead(path))using(var sha=SHA256.Create())
                 return BitConverter.ToString(sha.ComputeHash(stream)).Replace("-","");
         }
-        private static object SaveNew(UiCommand cmd)
+        private Sprite _saveNoticeSprite;
+        private bool _saveNoticePending,_saveNoticeSeen;
+        private float _saveNoticeDeadline;
+        private object SaveNotificationState()
+        {
+            bool visible=Loaded("StudioNotification");
+            var notifications=visible?Resources.FindObjectsOfTypeAll<global::Studio.NotificationScene>()
+                .Where(n=>n!=null&&n.gameObject.activeInHierarchy&&n.gameObject.scene.IsValid()).ToArray():
+                new global::Studio.NotificationScene[0];
+            var image=notifications.Length==1?Field(notifications[0],"imageMessage") as Image:null;
+            bool exact=_saveNoticePending&&_saveNoticeSprite!=null&&image!=null&&image.sprite==_saveNoticeSprite;
+            if(exact)_saveNoticeSeen=true;
+            if(_saveNoticePending&&!visible&&(_saveNoticeSeen||Time.realtimeSinceStartup>_saveNoticeDeadline))
+            {
+                _saveNoticePending=false;_saveNoticeSprite=null;
+            }
+            return new{visible,exact,pending=_saveNoticePending,observed=_saveNoticeSeen,
+                waitSeconds=global::Studio.NotificationScene.waitTime};
+        }
+        private string RequestSaveNotification(Sprite sprite)
+        {
+            _saveNoticeSprite=sprite;_saveNoticePending=true;_saveNoticeSeen=false;
+            _saveNoticeDeadline=Time.realtimeSinceStartup+15f;
+            try
+            {
+                global::Studio.NotificationScene.spriteMessage=sprite;
+                global::Studio.NotificationScene.waitTime=1f;
+                Manager.Scene.Instance.LoadReserve(new Manager.Scene.Data{levelName="StudioNotification",isAdd=true},false);
+                return null;
+            }
+            catch(Exception e)
+            {
+                _saveNoticePending=false;_saveNoticeSprite=null;
+                return e.GetBaseException().GetType().Name;
+            }
+        }
+
+        private object SaveNew(UiCommand cmd)
         {
             if(cmd.value!=true)throw new UiCommandException("confirmation_required","Pass value:true to write a new scene file");
             if(Busy()||Loaded("StudioSceneLoad"))throw new UiCommandException("control_disabled","Close native modal and browser first");
-            SystemMenu();
+            var menu=SystemMenu();
+            if(!string.IsNullOrEmpty(cmd.option)&&cmd.option!="notify")throw new UiCommandException("invalid_value","Expected notify or no option");
+            var notice=cmd.option=="notify"?Field(menu,"spriteSave") as Sprite:null;
+            if(cmd.option=="notify"&&(notice==null||Manager.Scene.Instance==null))throw new UiCommandException("unsupported_layout","Native save notification unavailable");
             var studio=Instance();var ids=studio.dicObjectCtrl.Keys.OrderBy(x=>x).ToArray();
             if(cmd.objectIds==null||!cmd.objectIds.OrderBy(x=>x).SequenceEqual(ids))
                 throw new UiCommandException("selection_mismatch","Pass complete current scene objectIds");
@@ -128,7 +169,8 @@ namespace KKStudioSocket.UI
                 var finalInfo=new FileInfo(final);
                 if(!finalInfo.Exists||finalInfo.Length!=bytes||FileHash(final)!=sha)
                     throw new UiCommandException("unexpected_readback","Published scene did not match staged serialization");
-                return new{name,folderKey=FolderKey(target),itemKey=SceneKey(final),sha256=sha,bytes,objectCount=ids.Length};
+                var noticeError=notice==null?null:RequestSaveNotification(notice);
+                return new{name,folderKey=FolderKey(target),itemKey=SceneKey(final),sha256=sha,bytes,objectCount=ids.Length,notificationRequested=notice!=null&&noticeError==null,notificationError=noticeError};
             }
             catch
             {
@@ -178,6 +220,112 @@ namespace KKStudioSocket.UI
                 deleteEnabled=open&&((Button)Field(b,"buttonDelete")).IsInteractable(),
                 cancelEnabled=open&&((Button)Field(b,"buttonCancel")).IsInteractable()};
         }
+        private SceneLoadScene _deleteBrowser;
+        private int _deleteRow=-1,_deleteDialogId;
+        private string _deleteToken,_deletePath,_deleteKey,_deleteHash;
+        private float _deleteDeadline;
+        private void ClearDelete()
+        {
+            _deleteBrowser=null;_deleteRow=-1;_deleteDialogId=0;
+            _deleteToken=null;_deletePath=null;_deleteKey=null;_deleteHash=null;_deleteDeadline=0;
+        }
+        private static global::Studio.CheckScene DeleteDialog(SceneLoadScene browser)
+        {
+            if(browser==null||!Loaded("StudioCheck"))return null;
+            var ds=Resources.FindObjectsOfTypeAll<global::Studio.CheckScene>()
+                .Where(d=>d!=null&&d.gameObject.activeInHierarchy&&d.gameObject.scene.IsValid()).ToArray();
+            if(ds.Length!=1)return null;
+            var yf=typeof(global::Studio.CheckScene).GetField("unityActionYes",S);
+            var nf=typeof(global::Studio.CheckScene).GetField("unityActionNo",S);
+            if(yf==null||nf==null)throw new UiCommandException("unsupported_layout","Native confirmation callbacks missing");
+            var y=yf.GetValue(null) as UnityAction;var n=nf.GetValue(null) as UnityAction;
+            if(y==null||n==null||y.GetInvocationList().Length!=1||n.GetInvocationList().Length!=1||
+                !object.ReferenceEquals(y.Target,browser)||!object.ReferenceEquals(n.Target,browser)||
+                y.Method.Name!="OnSelectDeleteYes"||n.Method.Name!="OnSelectDeleteNo"||
+                y.Method.DeclaringType!=typeof(SceneLoadScene)||n.Method.DeclaringType!=typeof(SceneLoadScene))return null;
+            return ds[0];
+        }
+        private static Button DeleteButton(global::Studio.CheckScene dialog,bool yes)
+        {
+            var node=Field(dialog,yes?"buttonYes":"buttonNo") as VoiceNode;
+            var button=node==null?null:Field(node,"m_Button") as Button;
+            if(button==null)throw new UiCommandException("unsupported_layout","Native confirmation button missing");
+            return button;
+        }
+        private bool ExactDeleteSelection(SceneLoadScene b,int row,string key,string path)
+        {
+            if(b==null||!PreviewOpen(b)||_selectedBrowserId!=b.GetInstanceID()||
+                _selectedRow!=row||_selectedKey!=key||(int)Field(b,"select")!=row)return false;
+            var paths=Paths(b);int slot=row-12*Page();
+            return row>=0&&row<paths.Length&&slot>=0&&slot<12&&
+                Normalize(paths[row]).Equals(Normalize(path),StringComparison.OrdinalIgnoreCase)&&
+                SceneKey(paths[row])==key&&
+                ((RawImage)Field(b,"imageThumbnail")).texture!=null&&
+                ((RawImage)Field(b,"imageThumbnail")).texture==Nodes(b)[slot].texture;
+        }
+        private object DeleteState()
+        {
+            bool visible=Loaded("StudioCheck");
+            if(!visible&&_deleteToken!=null&&(_deleteDialogId!=0||Time.realtimeSinceStartup>_deleteDeadline))ClearDelete();
+            var dialog=DeleteDialog(_deleteBrowser);
+            if(dialog!=null&&_deleteDialogId==0)_deleteDialogId=dialog.GetInstanceID();
+            bool exact=dialog!=null&&dialog.GetInstanceID()==_deleteDialogId;
+            bool matches=exact&&ExactDeleteSelection(_deleteBrowser,_deleteRow,_deleteKey,_deletePath);
+            return new{visible,exact,pending=_deleteToken!=null,token=exact?_deleteToken:null,
+                row=_deleteRow,itemKey=exact?_deleteKey:null,name=exact?Path.GetFileName(_deletePath):null,
+                selectionMatches=matches,yesEnabled=exact&&DeleteButton(dialog,true).IsInteractable(),
+                noEnabled=exact&&DeleteButton(dialog,false).IsInteractable(),timeScale=Time.timeScale};
+        }
+        private object OpenDelete(SceneLoadScene b,UiCommand cmd)
+        {
+            DeleteState();
+            if(_deleteToken!=null||Busy())throw new UiCommandException("control_disabled","Native modal already active or pending");
+            int row=cmd.row??-1;
+            var paths=Paths(b);
+            if(row<0||row>=paths.Length||string.IsNullOrEmpty(cmd.itemKey)||
+                !ExactDeleteSelection(b,row,cmd.itemKey,paths[row]))
+                throw new UiCommandException("selection_mismatch","Select exact native thumbnail through this adapter first");
+            var path=Normalize(paths[row]);var hash=FileHash(path);
+            if(hash!=_selectedHash)throw new UiCommandException("target_changed","Scene content changed since selection");
+            var group=(CanvasGroup)Field(b,"canvasGroupWork");var button=(Button)Field(b,"buttonDelete");
+            if(!group.interactable||button==null||!button.gameObject.activeInHierarchy||!button.IsInteractable())
+                throw new UiCommandException("control_disabled","Native delete unavailable");
+            _deleteBrowser=b;_deleteRow=row;_deleteKey=cmd.itemKey;_deletePath=path;_deleteHash=hash;
+            _deleteToken=Guid.NewGuid().ToString("N");_deleteDeadline=Time.realtimeSinceStartup+15f;
+            try{Call(b,"OnClickDelete");}
+            catch{ClearDelete();throw;}
+            return new{pending=true,row,itemKey=cmd.itemKey,name=Path.GetFileName(path)};
+        }
+        private object ResolveDelete(UiCommand cmd)
+        {
+            if(_deleteToken==null||cmd.itemKey!=_deleteToken||!cmd.value.HasValue)
+                throw new UiCommandException("confirmation_required","Use current deleteState token and an explicit boolean");
+            var dialog=DeleteDialog(_deleteBrowser);
+            if(dialog==null||_deleteDialogId==0||dialog.GetInstanceID()!=_deleteDialogId)
+                throw new UiCommandException("selection_mismatch","Expected exact native delete confirmation");
+            if(cmd.value.Value)
+            {
+                if(cmd.row!=_deleteRow||cmd.name!=_deleteKey||
+                    !ExactDeleteSelection(_deleteBrowser,_deleteRow,_deleteKey,_deletePath))
+                    throw new UiCommandException("selection_mismatch","Use unchanged selected row and item key as name");
+                if(FileHash(_deletePath)!=_deleteHash)
+                    throw new UiCommandException("target_changed","Scene content changed since confirmation opened");
+            }
+            var button=DeleteButton(dialog,cmd.value.Value);
+            if(!button.gameObject.activeInHierarchy||!button.IsInteractable())
+                throw new UiCommandException("control_disabled","Native confirmation button disabled");
+            var path=_deletePath;var key=_deleteKey;
+            bool confirmed=cmd.value.Value;
+            button.onClick.Invoke();
+            ClearDelete();
+            if(confirmed)
+            {
+                ClearPreviewIdentity();
+                if(File.Exists(path))throw new UiCommandException("unexpected_readback","Native delete left selected file present");
+            }
+            return new{pending=true,confirmed,itemKey=key};
+        }
+
         private int _selectedBrowserId;
         private int _selectedRow=-1;
         private string _selectedKey,_selectedHash;
@@ -304,8 +452,10 @@ namespace KKStudioSocket.UI
 
         private object State()
         {
+            if(_deleteToken!=null)DeleteState();
+            if(_saveNoticePending)SaveNotificationState();
             var b=Browser();
-            return new{browserVisible=b!=null,loaderSceneLoaded=Loaded("StudioSceneLoad"),busy=Busy()||_operationPending,
+            return new{browserVisible=b!=null,loaderSceneLoaded=Loaded("StudioSceneLoad"),busy=Busy()||_operationPending||_deleteToken!=null||_saveNoticePending,
                 page=Page(),pages=b==null?0:(int)Field(b,"pageNum"),total=b==null?0:Paths(b).Length,
                 previewVisible=b!=null&&PreviewOpen(b)};
         }
@@ -322,7 +472,7 @@ namespace KKStudioSocket.UI
         public object Describe()
         {
 #if KK
-            return new{id=Id,available=global::Studio.Studio.Instance!=null,actions=new[]{"state","folders","saveNew","openBrowser","closeBrowser","setPage","pageItems","preview","selectThumbnail","cancelThumbnail","executePreview","operation"}};
+            return new{id=Id,available=global::Studio.Studio.Instance!=null,actions=new[]{"state","folders","saveNew","saveNotificationState","openBrowser","closeBrowser","setPage","pageItems","preview","selectThumbnail","cancelThumbnail","executePreview","operation","openDelete","deleteState","resolveDelete"}};
 #else
             return new{id=Id,available=false,code="unsupported_game"};
 #endif
@@ -333,6 +483,11 @@ namespace KKStudioSocket.UI
             Instance();
             if(cmd.action=="state")return State();
             if(cmd.action=="operation")return Operation();
+            if(cmd.action=="saveNotificationState")return SaveNotificationState();
+            if(_saveNoticePending){SaveNotificationState();if(_saveNoticePending)throw new UiCommandException("control_disabled","Native save notification pending");}
+            if(cmd.action=="deleteState")return DeleteState();
+            if(cmd.action=="resolveDelete")return ResolveDelete(cmd);
+            if(_deleteToken!=null){DeleteState();if(_deleteToken!=null)throw new UiCommandException("control_disabled","Native delete confirmation pending");}
             if(_operationPending)throw new UiCommandException("control_disabled","Native scene operation pending");
             if(cmd.action=="folders")
             {
@@ -356,6 +511,7 @@ namespace KKStudioSocket.UI
             if(cmd.action=="preview")return Preview(b);
             if(cmd.action=="pageItems")return PageItems(b);
             if(cmd.action=="executePreview")return BeginOperation(b,cmd);
+            if(cmd.action=="openDelete")return OpenDelete(b,cmd);
             if(cmd.action=="cancelThumbnail")
             {
                 var paths=Paths(b);var row=(int)Field(b,"select");var slot=row-12*Page();

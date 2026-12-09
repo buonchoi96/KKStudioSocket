@@ -185,9 +185,9 @@ try{
         Run-Test 'gebo-config' @('tests\gebo_scene_config.py')
         Run-Test 'browser-folders-nested' @('tests\browser_folders_nested.py',$navFixtureDir)
         Run-Test 'native-scene-init' @('tests\native_scene_init.py')
-        Run-Test 'native-scene-browser' @('tests\native_scene_browser.py',$nativeFixtureDir)
+        Run-Test 'native-scene-delete' @('tests\native_scene_delete.py',$nativeFixtureDir);Run-Test 'native-scene-browser' @('tests\native_scene_browser.py',$nativeFixtureDir)
         Run-Test 'gebo-camera-navigation' @('tests\gebo_camera_navigation.py')
-    }elseif($FocusNative){Run-Test 'native-scene-init' @('tests\native_scene_init.py');Run-Test 'native-scene-browser' @('tests\native_scene_browser.py',$nativeFixtureDir)}else{
+    }elseif($FocusNative){Run-Test 'native-scene-init' @('tests\native_scene_init.py');Run-Test 'native-scene-delete' @('tests\native_scene_delete.py',$nativeFixtureDir);Run-Test 'native-scene-browser' @('tests\native_scene_browser.py',$nativeFixtureDir)}else{
     if((-not $FocusGeBo -or $FocusSceneSettings) -and -not $FocusAddonLite -and -not $FocusTimeline -and -not $FocusRenderer -and -not $FocusLifetime -and -not $FocusProjectorCatalog -and -not $FocusNodes -and -not $FocusQuickAccess -and -not $FocusPostMaterial -and -not $FocusConfig){Run-Test 'scene-settings-category' @('tests\scene_settings_category.py')}
     if($FocusAddonLite){Run-Test 'studio-addon-multi' @('tests\studio_addon_lite_multi.py')}
     if($FocusNodes){Run-Test 'nodes-lookat' @('tests\nodes_constraints_lookat.py');Run-Test 'nodes-lifecycle' @('tests\nodes_constraints_lifecycle.py');Run-Test 'nodes-channel' @('tests\nodes_constraints_channel_advanced.py')}
@@ -206,7 +206,7 @@ try{
     if(-not $FocusPostMaterial){
     Run-Test 'native-workspace' @('tests\native_workspace_ui.py')
     Run-Test 'native-scene-init' @('tests\native_scene_init.py')
-    Run-Test 'native-scene-browser' @('tests\native_scene_browser.py',$nativeFixtureDir)
+    Run-Test 'native-scene-delete' @('tests\native_scene_delete.py',$nativeFixtureDir);Run-Test 'native-scene-browser' @('tests\native_scene_browser.py',$nativeFixtureDir)
     Run-Test 'native-hierarchy' @('tests\native_workspace_hierarchy.py')
     Run-Test 'native-lighting' @('tests\native_lighting_ui.py')
     Run-Test 'custom-masking' @('tests\studio_custom_masking_ui.py')

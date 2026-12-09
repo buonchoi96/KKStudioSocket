@@ -1,3 +1,20 @@
+# KKStudioSocket goal checkpoint - revision 30
+
+Overall INCOMPLETE. Entry checkpoint Rev29 eb8c28f. Verified uninterrupted Rev29 baseline rev30-baseline-full: 56/56 scripts, 617 groups PASS. Rev30 adds nativeScene openDelete/deleteState/resolveDelete, optional saveNew option="notify" and saveNotificationState. Exact Studio.CheckScene callback/instance, selected row/path/key/hash and per-modal token; explicit cancel or guarded irreversible native delete. GeBo navigation now blocks during StudioCheck. Native notification requested only after verified non-overwriting file publication, observed native sprite and one-second completion. Original timestamp naming/palette behavior and broader compatibility remain gaps. Tests used only disposable runner-owned files.
+
+Authoritative rev30-final-full: 57/57 uninterrupted scripts, 621 PASS groups, zero matched BepInEx/Unity diagnostics, all test stderr empty, 130 preexisting scene hashes unchanged, 22 exact preference/cache states restored, Studio closed and listener free. Installed/staged KK DLL SHA256 E9A3BECF41055E746381136808BA6CA8A1DAB071DB98CA7748F73133F990F9DA; isolated JSON SHA256 82EA58EB6FC1B542E7956AA89782864AC8A30846619698F6943B383247AF3FD1. Backup bin/ui-regression-pretest-20261209-192658384. Focused integration separately passed 7 scripts/65 groups. No third-party upgrades.
+
+Coverage: 692 PASS (+4), 113 UNIMPLEMENTED (+54), 11 IMPLEMENTED_UNVERIFIED, 209 UNMAPPED; 1025 total. Native 71 PASS / 55 UNIMPLEMENTED in the currently enumerated functional matrix, not a complete native denominator. Added 54 source-mapped System effect callback rows, no static-only PASS. Source assembly SHA256 902B9A237337B17A64514BDB0D857B460ECE4FB6A57C658375DD32C5FA504C45. Reproduce with scripts/Inspect-NativeSystemEffects.ps1. See docs/native-system-effects-plan.md and docs/native-system-effect-callbacks.csv; AOE enable field mismatch and SelfShadow quality state need independent runtime verification.
+
+Next: native-first. Implement exact Studio.ExitScene modal observation/cancel and terminal confirmation only in a dedicated runner-owned process; preserve object IDs and verify external process/port exit. Implement System effects discovery and control incrementally (Bloom first; actual panel/slider/toggle/reset callbacks and independent model/render state; restore exact fixture state). Map remaining UI families from native-ui-gap-audit.csv, not just aggregate rows. Do not repeat Rev29/Rev30 verified operations. Keep full 57-script/621-group baseline and isolated Newtonsoft pipeline. No KKS runtime claim. Preserve original user scenes and config/cache state.
+
+Evidence: docs/rev30-source-evidence.md, docs/evidence/rev30-baseline-full-*, rev30-native-delete-integration-*, rev30-final-full-*, docs/coverage-matrix.csv, MODELS.md, CONTRIBUTING.md.
+
+---
+
+## Historical checkpoint (Rev29)
+
+
 # KKStudioSocket goal checkpoint - revision 29
 
 Overall INCOMPLETE. Entry checkpoint Rev28 0e24bf8; retain prior release reconciliation and all verified work. No third-party upgrades in this revision.
