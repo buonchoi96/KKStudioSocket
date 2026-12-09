@@ -1,0 +1,7 @@
+{"test": "native_config_color_initial", "status": "OBSERVED", "control": "background", "state": {"id": "background", "model": [0.0, 0.0, 0.0, 1.0], "swatch": [0.0, 0.0, 0.0, 1.0], "render": [[0.0, 0.0, 0.0, 1.0]], "rendererCount": 1, "renderVerified": true, "enabled": true, "alphaEditable": false}}
+{"test": "native_config_color_change", "status": "PASS", "control": "background", "rendererCount": 1}
+{"test": "native_config_color_palette", "status": "PASS", "control": "background"}
+{"test": "native_config_color_initial", "status": "OBSERVED", "control": "mob", "state": {"id": "mob", "model": [0.0, 0.0, 1.0, 0.5], "swatch": [0.0, 0.0, 1.0, 0.5], "render": [], "rendererCount": 0, "renderVerified": false, "enabled": true, "alphaEditable": true}}
+{"test": "native_config_color_no_renderer_guard", "status": "PASS", "control": "mob"}
+{"test": "native_config_color_palette", "status": "PASS", "control": "mob"}
+{"test": "native_config_color_restoration", "status": "PASS"}

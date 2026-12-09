@@ -1,0 +1,7 @@
+{"test": "native_world_rotate_undo_redo", "status": "PASS", "axis": 0, "euler": [23.1150951, 26.3498535, 39.12214]}
+{"test": "native_world_rotate_undo_redo", "status": "PASS", "axis": 1, "euler": [15.0000038, 34.0000038, 34.9999962]}
+{"test": "native_world_rotate_undo_redo", "status": "PASS", "axis": 2, "euler": [11.056284, 26.8766384, 43.305954]}
+{"test": "native_gesture_undo_redo", "status": "PASS", "action": "move"}
+{"test": "native_gesture_undo_redo", "status": "PASS", "action": "scale"}
+{"test": "native_history_stale_transform_guard", "status": "PASS"}
+{"test": "native_history_fixture_cleanup", "status": "PASS"}

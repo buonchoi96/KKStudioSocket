@@ -1,3 +1,18 @@
+# KKStudioSocket goal checkpoint - revision 38
+
+Overall INCOMPLETE. Entry Rev37 3093fb3. NativeAdd Background/Frame adapter verifies exact active controller and CreateNode closure, row identity/token, pagination, native PNG load/clear, model and actual texture dimensions and renderer/camera state. Background clear hides renderer and retains texture; Frame clear releases texture and disables RawImage/camera. Disposable synthetic 13x17 and 19x23 PNG fixtures only, exact ownership/hash cleanup. Actual WorkspaceCtrl Folder/Camera/Route runtime delegates verified, exact new native OCI types; no separate direct AddLight binding identified. No user card/scene/media content loaded for these new tests, no third-party upgrade.
+
+Focused rev38-media-corrected-focus: 3 scripts / 30 PASS groups. Authoritative rev38-final-full: 68/68 scripts, 833 PASS assertion groups, all 67 Rev37 baseline scripts retained; added media 7 groups and direct Workspace buttons 3 groups. Zero matched BepInEx/Unity diagnostics, all final test stderr empty, 17 preexisting media PNG hashes and 130 scene hashes unchanged, 24 exact preference/cache states restored, Studio closed and port free. Backup bin/ui-regression-pretest-20261209-230524195. Installed/staged KK DLL SHA256 CEE4EC7CA689C70F36B390AB8385DB6BA852ACAAECDBB034E490C1FE1FD20226; isolated JSON SHA256 82EA58EB6FC1B542E7956AA89782864AC8A30846619698F6943B383247AF3FD1. No KKS runtime claim.
+
+Coverage 894 PASS (+9), 128 UNIMPLEMENTED, 42 IMPLEMENTED_UNVERIFIED, 209 UNMAPPED; 1273 total. Native 273 PASS / 70 UNIMPLEMENTED / 31 IMPLEMENTED_UNVERIFIED. Six other Workspace toolbar callbacks source-mapped, not PASS. See docs/rev38-source-evidence.md and native-workspace-toolbar-plan.md.
+
+Operator interruption during Rev38 explicitly changes priorities for subsequent rounds. Follow docs/OPERATOR-PRIORITIES.md in exact sequence: Native Character Browser, Native Character Status, Material Editor, Renderer Editor, Native Kinematics, KKPE (Pose Editor), Dynamic Bone Editor, ABMX, Native Clothing Browser, Native Animations, Mod Bone Implantor, Runtime Unity Editor. P0/P1/P2 four-per-tier grouping is a working assumption, since the operator did not specify boundaries. This supersedes earlier native-first scheduling for these priorities; other gaps remain backlog. Next: P0 Native Character Browser, read docs/native-character-browser-plan.md, inspect exact card row/sort/load/change binding and installed browser patches, use authorized ordinary stock or synthetic fixtures only; do not auto-load user cards. Audit existing PASS before modifying each subsystem; continue in exact order. Preserve 68-script/833-group baseline, dedicated exit test, isolated JSON and exact user file/config restoration.
+
+---
+
+## Historical checkpoint (Rev37)
+
+
 # KKStudioSocket goal checkpoint - revision 37
 
 Overall INCOMPLETE. Entry Rev36 f6fd755. NativeAdd adapter verifies seven actual Add panel persistent integer bindings and close, group/category native row callback identities and selection, item catalog discovery/pagination, stock Cube creation, stock light IDs 0/1/2, stock map ID 19 load/clear. KKUS 1.15.0.1 replaces ItemList.InitList: support exact patched closure, captured controller and current group/category cache membership without mutating plugin or disabling optimization. Native ItemList unpatched path implemented but unverified on installed configuration. Actual Cube had one renderer; map ID 19 had 76 renderers, no mob renderer. Native item/map callbacks can switch/hide Add tab; fixtures explicitly reopen. Direct Add button scan returned zero matching rows, implementation unverified; 12 other discovered light rows, other item/map assets unverified. No user scene/card/image loaded, no third-party upgrade.

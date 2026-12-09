@@ -22,6 +22,7 @@ param(
     [switch]$FocusNativeOptionNested,
     [switch]$FocusNativeRouteEdit,
     [switch]$FocusNativeAdd,
+    [switch]$FocusNativeMedia,
     [switch]$FocusNativeExit,
     [ValidateRange(90,300)][int]$TestTimeoutSeconds=90,
     [ValidateRange(30,360)][int]$StartupTimeoutSeconds=180
@@ -178,8 +179,35 @@ if(Test-Path -LiteralPath $navFixtureDir){throw 'Navigation fixture directory ex
 New-Item -ItemType Directory -Path $navFixtureDir|Out-Null
 $previousNavFixtureDir=$env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR
 $nativeFixtureDir=$null
+$mediaFixtureName='KKStudioSocket_Fixture_'+[Guid]::NewGuid().ToString('N')+'.png'
+$mediaFixtures=@()
+function Media-Manifest {
+    @(foreach($dir in @('bg','frame')){
+        Get-ChildItem -LiteralPath (Join-Path $game ('UserData\'+$dir)) -File -Filter '*.png' | Sort-Object FullName | ForEach-Object {
+            "$($_.FullName)|$($_.Length)|$((Get-FileHash -LiteralPath $_.FullName).Hash)"
+        }
+    })
+}
+$mediaBefore=Media-Manifest
 $p=$null
 try{
+    if($FocusNativeMedia -or @($PSBoundParameters.Keys|Where-Object {$_ -like 'Focus*'}).Count -eq 0){
+    Add-Type -AssemblyName System.Drawing
+    foreach($entry in @(@{Dir='bg';Width=13;Height=17},@{Dir='frame';Width=19;Height=23})){
+        $path=Join-Path (Join-Path $game ('UserData\'+$entry.Dir)) $mediaFixtureName
+        $stream=[IO.File]::Open($path,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write)
+        $record=[pscustomobject]@{Path=$path;Hash=$null}
+        $mediaFixtures+= $record
+        try{
+            $bitmap=New-Object System.Drawing.Bitmap($entry.Width,$entry.Height)
+            try{
+                for($x=0;$x -lt $entry.Width;$x++){for($y=0;$y -lt $entry.Height;$y++){$bitmap.SetPixel($x,$y,[Drawing.Color]::FromArgb(255,($x*11)%255,($y*13)%255,117))}}
+                $bitmap.Save($stream,[Drawing.Imaging.ImageFormat]::Png)
+            }finally{$bitmap.Dispose()}
+        }finally{$stream.Dispose()}
+        $record.Hash=(Get-FileHash -LiteralPath $path).Hash
+    }
+    }
     $env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$navFixtureDir
     $nativeFixtureDir=Join-Path (Join-Path $game 'UserData\studio\scene') ('KKStudioSocket_Fixture_'+[Guid]::NewGuid().ToString('N'))
     if(Test-Path -LiteralPath $nativeFixtureDir){throw 'Native fixture directory exists'}
@@ -195,7 +223,7 @@ try{
         if(Get-NetTCPConnection -LocalPort 8765 -State Listen -ErrorAction SilentlyContinue){throw 'Listener remains after native exit'}
         '{"test":"native_exit_confirm_process_exit","status":"PASS","exitCode":0,"portListening":false}' | Set-Content (Join-Path $evidence "$EvidencePrefix-native-exit-terminal.jsonl") -Encoding UTF8
         Write-Host 'native-exit-terminal PASS assertions=1'
-    }elseif($FocusNativeAdd){Run-Test 'native-add-catalog' @('tests\native_add_catalog.py')}elseif($FocusNativeRouteEdit){Run-Test 'native-route-edit' @('tests\native_route_edit.py');Run-Test 'native-route-playback' @('tests\native_route_playback.py')}elseif($FocusNativeOptionNested){Run-Test 'native-option-nested' @('tests\native_option_nested.py')}elseif($FocusNativeOptionLight){Run-Test 'native-option-light' @('tests\native_option_light.py');Run-Test 'native-config-colors' @('tests\native_config_colors.py')}elseif($FocusNativeSound){Run-Test 'native-sound' @('tests\native_sound_ui.py');Run-Test 'native-config-audio' @('tests\native_config_audio.py')}elseif($FocusNativeSystem){Run-Test 'native-system' @('tests\native_system_ui.py');Run-Test 'native-system-advanced' @('tests\native_system_advanced.py')}elseif($FocusNativeIntegration){
+    }elseif($FocusNativeMedia){Run-Test 'native-add-media' @('tests\native_add_media.py',$mediaFixtureName);Run-Test 'native-add-catalog' @('tests\native_add_catalog.py')}elseif($FocusNativeAdd){Run-Test 'native-add-catalog' @('tests\native_add_catalog.py')}elseif($FocusNativeRouteEdit){Run-Test 'native-route-edit' @('tests\native_route_edit.py');Run-Test 'native-route-playback' @('tests\native_route_playback.py')}elseif($FocusNativeOptionNested){Run-Test 'native-option-nested' @('tests\native_option_nested.py')}elseif($FocusNativeOptionLight){Run-Test 'native-option-light' @('tests\native_option_light.py');Run-Test 'native-config-colors' @('tests\native_config_colors.py')}elseif($FocusNativeSound){Run-Test 'native-sound' @('tests\native_sound_ui.py');Run-Test 'native-config-audio' @('tests\native_config_audio.py')}elseif($FocusNativeSystem){Run-Test 'native-system' @('tests\native_system_ui.py');Run-Test 'native-system-advanced' @('tests\native_system_advanced.py')}elseif($FocusNativeIntegration){
         Run-Test 'gebo-config' @('tests\gebo_scene_config.py')
         Run-Test 'browser-folders-nested' @('tests\browser_folders_nested.py',$navFixtureDir)
         Run-Test 'native-scene-init' @('tests\native_scene_init.py')
@@ -231,6 +259,7 @@ try{
     Run-Test 'native-route-edit' @('tests\native_route_edit.py')
     Run-Test 'native-route-playback' @('tests\native_route_playback.py')
     Run-Test 'native-add-catalog' @('tests\native_add_catalog.py')
+    Run-Test 'native-add-media' @('tests\native_add_media.py',$mediaFixtureName)
     Run-Test 'native-hierarchy' @('tests\native_workspace_hierarchy.py')
     Run-Test 'native-lighting' @('tests\native_lighting_ui.py')
     Run-Test 'custom-masking' @('tests\studio_custom_masking_ui.py')
@@ -349,6 +378,14 @@ try{
         foreach($f in $files){Remove-Item -LiteralPath $f.FullName -Force}
         Remove-Item -LiteralPath $navFixtureDir
     }
+    foreach($record in $mediaFixtures){
+        if(!(Test-Path -LiteralPath $record.Path)){throw 'Owned media fixture disappeared unexpectedly'}
+        if($record.Hash -and (Get-FileHash -LiteralPath $record.Path).Hash -ne $record.Hash){throw 'Owned media fixture changed; preserving for inspection'}
+        Remove-Item -LiteralPath $record.Path
+    }
+    $mediaAfter=Media-Manifest
+    if(($mediaBefore -join '|') -cne ($mediaAfter -join '|')){throw 'User background/frame file manifest changed unexpectedly'}
+    Write-Host "Unchanged user media hashes: $($mediaAfter.Count)"
     $sceneAfter=User-SceneManifest
     $sceneAfter|Set-Content (Join-Path $backup 'user-scenes-after.txt') -Encoding UTF8
     if(($sceneBefore -join '|') -cne ($sceneAfter -join '|')){throw 'User scene file manifest changed unexpectedly; inspect manifests'}

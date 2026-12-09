@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Collections.Generic;
 using UnityEngine;
@@ -15,21 +15,32 @@ namespace KKStudioSocket.UI
             public Button button;
             public string method;
         }
+        private static bool ExactWorkspaceBinding(Button b,global::Studio.WorkspaceCtrl c,string name)
+        {
+            if(b==null)return false;
+            var list=(System.Collections.IList)Field(Field(b.onClick,"m_Calls"),"m_RuntimeCalls");
+            int count=0;
+            foreach(var inv in list)
+            {
+                if(inv==null||inv.GetType().FullName!="UnityEngine.Events.InvokableCall")continue;
+                var cb=Field(inv,"Delegate") as Delegate;
+                if(cb==null)continue;
+                count+=cb.GetInvocationList().Count(d=>object.ReferenceEquals(d.Target,c)&&d.Method.Name==name&&
+                    d.Method.DeclaringType==typeof(global::Studio.WorkspaceCtrl)&&d.Method.GetParameters().Length==0);
+            }
+            return count==1;
+        }
         private static Direct[] DirectRows()
         {
-            var c=Active<global::Studio.AddButtonCtrl>();
-            var allowed=new[]{"AddRoute","AddFolder","AddCamera","AddLight"};
+            var c=Active<global::Studio.WorkspaceCtrl>();
+            if(!object.ReferenceEquals(Field(c,"treeNodeCtrl"),Studio().treeNodeCtrl))
+                throw new UiCommandException("unsupported_layout","Native workspace tree controller mismatch");
             var rows=new List<Direct>();
-            foreach(var b in c.GetComponentsInChildren<Button>(true))
+            foreach(var kind in new[]{"Folder","Camera","Route"})
             {
-                var e=b.onClick;
-                var a=Enumerable.Range(0,e.GetPersistentEventCount()).Where(i=>e.GetPersistentTarget(i)==Studio()&&allowed.Contains(e.GetPersistentMethodName(i))).ToArray();
-                if(a.Length==1)
-                {
-                    var call=((System.Collections.IList)Field(Field(e,"m_PersistentCalls"),"m_Calls"))[a[0]];
-                    if(Field(call,"m_Mode").ToString()!="Void")continue;
-                    rows.Add(new Direct{button=b,method=e.GetPersistentMethodName(a[0])});
-                }
+                var b=(Button)Field(c,"button"+kind);
+                if(ExactWorkspaceBinding(b,c,"OnClick"+kind))
+                    rows.Add(new Direct{button=b,method="Add"+kind});
             }
             return rows.ToArray();
         }

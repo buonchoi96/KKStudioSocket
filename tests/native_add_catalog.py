@@ -145,10 +145,12 @@ async def main():
                 passed("native_add_map_none_guard")
             await workspace("setTab",option="add")
             rows=await add("directButtons")
+            assert {r["method"] for r in rows}=={"AddFolder","AddCamera","AddRoute"} and all(r["enabled"] for r in rows),rows
             print(json.dumps(dict(test="native_add_direct_inventory",status="OBSERVED",items=rows)),flush=True)
             for r in rows:
                 if not r["enabled"]:continue
                 await add("addDirect",row=r["row"],name=r["name"],option=r["method"],value=True,objectIds=[999],expect="selection_mismatch")
+                await add("addDirect",row=r["row"],name=r["name"]+" stale",option=r["method"],value=True,objectIds=ids,expect="selection_mismatch")
                 q=await add("addDirect",row=r["row"],name=r["name"],option=r["method"],value=True,objectIds=ids)
                 ids.append(q["objectId"])
                 passed("native_add_direct",method=r["method"],type=q["type"])

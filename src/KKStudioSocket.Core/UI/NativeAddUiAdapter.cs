@@ -218,7 +218,7 @@ namespace KKStudioSocket.UI
         public object Describe()
         {
 #if KK
-            return new{id=Id,available=Studio()!=null,actions=new[]{"panels","setPanel","groups","selectGroup","categories","selectCategory","items","addItem","lights","addLight","maps","mapState","setMap","directButtons","addDirect"}};
+            return new{id=Id,available=Studio()!=null,actions=new[]{"panels","setPanel","groups","selectGroup","categories","selectCategory","items","addItem","lights","addLight","maps","mapState","setMap","directButtons","addDirect","mediaCatalog","mediaState","setMedia"}};
 #else
             return new{id=Id,available=false,code="unsupported_game"};
 #endif
@@ -231,6 +231,8 @@ namespace KKStudioSocket.UI
             if(cmd.action=="groups"||cmd.action=="categories"||cmd.action=="items"||cmd.action=="lights"||cmd.action=="maps")return Catalog(cmd);
             if(cmd.action=="mapState")return MapState();
             if(cmd.action=="directButtons")return DirectButtons();
+            if(cmd.action=="mediaCatalog")return MediaCatalog(cmd);
+            if(cmd.action=="mediaState")return MediaState(MediaList(cmd.option),cmd.option);
             Demand(!Busy());
             switch(cmd.action)
             {
@@ -239,6 +241,7 @@ namespace KKStudioSocket.UI
                 case "addItem":case "addLight":return AddCatalog(cmd);
                 case "setMap":return SetMap(cmd);
                 case "addDirect":return AddDirect(cmd);
+                case "setMedia":return SetMedia(cmd);
             }
             throw new UiCommandException("unknown_action","Unknown native Add action");
 #else

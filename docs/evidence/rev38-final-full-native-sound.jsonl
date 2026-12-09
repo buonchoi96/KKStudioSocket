@@ -1,0 +1,16 @@
+{"test": "native_sound_panel_inventory", "status": "OBSERVED", "panels": {"selected": -1, "panels": [{"row": 0, "id": "bgm", "name": "Button BGM", "active": false, "visible": false, "enabled": true}, {"row": 1, "id": "env", "name": "Button ENV", "active": false, "visible": false, "enabled": false}, {"row": 2, "id": "outside", "name": "Button Outside", "active": false, "visible": false, "enabled": true}]}}
+{"test": "native_sound_panel_transition", "status": "PASS", "panel": "bgm"}
+{"test": "native_sound_panel_disabled_guard", "status": "PASS", "panel": "env"}
+{"test": "native_sound_panel_transition", "status": "PASS", "panel": "outside"}
+{"test": "native_sound_initial", "status": "OBSERVED", "channel": "bgm", "state": {"id": "bgm", "visible": true, "expanded": true, "row": 0, "selectedIds": [0], "total": 30, "repeat": true, "modelPlaying": false, "paused": false, "sourcePlaying": false, "hasClip": false, "clipLength": 0.0, "time": 0.0, "indicator": false, "repeatSpriteMatches": true, "expansionSpriteMatches": true, "controls": {"expand": true, "repeat": false, "play": true, "stop": true, "pause": false}}}
+{"test": "native_sound_expansion", "status": "PASS", "channel": "bgm"}
+{"test": "native_sound_repeat_disabled_guard", "status": "PASS", "channel": "bgm"}
+{"test": "native_sound_catalog_selection", "status": "PASS", "channel": "bgm", "rows": 30, "selected": 1}
+{"test": "native_sound_play", "status": "PASS", "channel": "bgm", "clip": "bgm_01", "seconds": 94.28573}
+{"test": "native_sound_pause_disabled_guard", "status": "PASS", "channel": "bgm"}
+{"test": "native_sound_stop", "status": "PASS", "channel": "bgm"}
+{"test": "native_sound_initial", "status": "OBSERVED", "channel": "outside", "state": {"id": "outside", "visible": true, "expanded": true, "row": -1, "selectedIds": [], "total": 0, "repeat": true, "modelPlaying": false, "paused": false, "sourcePlaying": false, "hasClip": false, "clipLength": 0.0, "time": 0.0, "indicator": false, "repeatSpriteMatches": true, "expansionSpriteMatches": true, "controls": {"expand": true, "repeat": false, "play": true, "stop": true, "pause": false}}}
+{"test": "native_sound_expansion", "status": "PASS", "channel": "outside"}
+{"test": "native_sound_repeat_disabled_guard", "status": "PASS", "channel": "outside"}
+{"test": "native_sound_external_guard", "status": "PASS"}
+{"test": "native_sound_restoration", "status": "PASS"}
