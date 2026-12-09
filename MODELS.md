@@ -946,3 +946,5 @@ Rev53: openAnimationPanel(objectId,row=2,number=current root), animationSpeedSta
 Rev54: poseFolders includes saveFormat. savePoseRegistration accepts option=png or dat matching current PoseTools configuration; DAT uses native reserved timestamp writer, complete serialized model/KKEx validation and exclusive publish. PNG Load enabled by default only within verified same-runtime/character saved file and paused speed scope; DAT Load still explicit trial (both stock fixtures verified). Normal PNG route on final binary and DAT without trial flag not yet verified. No arbitrary pose load.
 
 Rev55 normal DAT and PNG Load share exact saved-file/runtime/character and paused-animator guard; poseLoadAbi exposes datEnabled and pngEnabled. Normal DAT route verified on both stock fixtures without trial flag. Normal PNG full regression pending.
+
+Rev55 full verification: normal PNG and DAT same-session/character paused Load routes verified on both stock fixtures (PNG full, DAT focused); exact post-frame model/time guard. Full 73 scripts/1006 groups, Rev47 baseline retained.

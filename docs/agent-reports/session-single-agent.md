@@ -60,3 +60,5 @@
 
 ## Revision 13 / Rev55
 - Entry edc9fbf clean/pushed. Normal DAT load 2+82 PASS both stock fixtures without trial flag, 25 exact states rehashed including original PNG config, full 972 pose manifest and 82/17/130 hashes unchanged, zero diagnostics. Coverage unchanged 978/1330, native 356/430. KK SHA256 2BCD6D61BCC16F21D3F0648F2F8A39BEB6F0BE7868503AD91B259CAD6BF369D5. Next full regression in original PNG config. F ~1.85 GB.
+
+- Rev55 full1 73/73 scripts, 1006 groups (+42 registration vs Rev47; 72 unchanged counts), 15 light variants retained; normal PNG both fixtures no trial flag, 972 pose hashes/absent voice dir and 82/17/130 user hashes unchanged, 24 states rehashed, zero stderr/diagnostics, runtime closed/gate free. 978/1330, native 356/430. KK staged/installed ED2B0A4D4A9124E3BD972E3BB4FE6273C5578A02E2E8550D0BFCB3119E0551C5. F ~1.82 GB. Read-only native FK/Route source audit at docs/native-fk-renderer-plan.md; next actual renderer readback.
