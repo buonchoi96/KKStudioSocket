@@ -374,3 +374,5 @@ Authoritative revision 27 final continuous regression: rev27-final-full, 54 scri
 - Workspace toolbar test now verifies Close/Reopen, native visibility flag, Canvas.enabled, sprite index, stale flag/name rejection, idempotence and original visibility restoration.
 
 - Native voice/pose registration focused test: scripts/Invoke-UiRegression.ps1 -GamePath <game> -FocusNativeRegistration -EvidencePrefix <unique>. Uses stock fixtures, exact native binding and selection guards, voice repeat/expansion, registration name and open/close; validates pre/post voice/pose file manifests in a finally block, removes only newly created empty directory. No disk save/load/delete or user file selection. Added to full runner after focus2 verification.
+
+- Registration E2E now tests actual native SaveList and Select on exclusively owned empty voice-list .dat files. Verify exact BinaryWriter bytes, preexisting manifest, stale key/count guards, paging and native selected state. Cleanup only newly generated exact fixture bytes; preserve ambiguous files. Pose empty catalog is read-only evidence, not a positive selection PASS.

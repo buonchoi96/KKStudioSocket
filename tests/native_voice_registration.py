@@ -228,7 +228,51 @@ async def main():
                             print(json.dumps(dict(test="native_voice_repeat_disabled",status="OBSERVED",sex=sex)),flush=True)
                         q=await change("registration",True);assert q["registrationActive"],q
                         passed("native_voice_registration_open",sex=sex)
-                        await check_name("voice");await close("voice")
+                        await check_name("voice")
+                        # Native SaveList writes a timestamped .dat via its original callback.
+                        # Test only an empty stock voice list, never play or load user audio.
+                        voice_dir=directories[0]
+                        files_before=manifest(voice_dir)
+                        label="SocketVoice_"+fixture_id[-12:]+"_"+sex
+                        def serialized_string(value):
+                            b=value.encode("utf-8");assert len(b)<128
+                            return bytes([len(b)])+b
+                        expected_data=serialized_string("【voice】")+serialized_string(label)+bytes(4)
+                        try:
+                            q=await registration("voice")
+                            q=await reg("setRegistrationName",option="voice",row=q["nameRow"],search=q["name"],name=label)
+                            b=button(q,"save");assert b["bound"] and b["enabled"],q
+                            args=dict(option="voice",row=b["row"],name=label,number=q["rowCount"],value=True)
+                            await reg("saveVoiceRegistration",**dict(args,number=999999),expect="selection_mismatch")
+                            assert manifest(voice_dir)==files_before
+                            saved=await reg("saveVoiceRegistration",**args)
+                            assert saved["name"]==label and saved["voiceCount"]==0 and saved["bytes"]==len(expected_data),saved
+                            after=manifest(voice_dir);added=set(after)-set(files_before)
+                            assert len(added)==1 and all(after[k]==v for k,v in files_before.items())
+                            path=voice_dir/next(iter(added));assert path.read_bytes()==expected_data
+                            passed("native_voice_registration_save",sex=sex,bytes=saved["bytes"])
+                            cat=await reg("registrationCatalog",option="voice",search=label,limit=1)
+                            assert cat["matched"]==1 and len(cat["items"])==1,cat
+                            item=cat["items"][0]
+                            assert item["name"]==label and item["itemKey"]==saved["itemKey"] and item["bound"] and item["enabled"],item
+                            page=await reg("registrationCatalog",option="voice",search=label,offset=1,limit=1)
+                            assert page["matched"]==1 and not page["items"],page
+                            select_args=dict(option="voice",row=item["row"],name=label,itemKey=item["itemKey"],number=cat["selected"])
+                            await reg("selectRegistration",**dict(select_args,itemKey="stale"),expect="selection_mismatch")
+                            q=await reg("selectRegistration",**select_args)
+                            assert q["selected"]==item["row"] and all(button(q,k)["enabled"] for k in ("load","import","delete")),q
+                            q=await reg("registrationCatalog",option="voice",search=label,limit=1)
+                            assert q["items"][0]["selected"] and q["items"][0]["itemKey"]==item["itemKey"],q
+                            passed("native_voice_registration_select",sex=sex)
+                        finally:
+                            # Remove only the exact newly generated empty-list fixture bytes.
+                            # Do not touch any preexisting or uncertain file.
+                            for relative in set(manifest(voice_dir))-set(files_before):
+                                candidate=voice_dir/relative
+                                if candidate.is_file() and candidate.read_bytes()==expected_data:
+                                    candidate.unlink()
+                            assert manifest(voice_dir)==files_before,"Voice fixture cleanup mismatch"
+                        await close("voice")
                         if not original_expanded:await change("expansion",False)
                         q=await open_root("pose")
                         print(json.dumps(dict(test="native_pose_root",status="OBSERVED",sex=sex,data=q)),flush=True)
@@ -236,6 +280,9 @@ async def main():
                         q=await reg("openPoseRegistration",row=q["poseRow"],number=q["kinematic"])
                         assert q["active"] and q["objectId"]==actor,q
                         passed("native_pose_open",sex=sex)
+                        q=await reg("registrationCatalog",option="pose",search="KKSS_NoSuchPose_"+fixture_id,limit=1)
+                        assert q["total"]==(await registration("pose"))["rowCount"] and not q["items"] and q["matched"]==0,q
+                        passed("native_pose_catalog_readonly",sex=sex,rows=q["total"])
                         await check_name("pose");await close("pose")
                         assert (await work("readNode", objectId=cube))["worldPosition"] == sentinel["worldPosition"]
                         await work("select", objectIds=[actor, cube])

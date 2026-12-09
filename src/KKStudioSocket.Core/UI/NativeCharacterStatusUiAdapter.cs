@@ -22,7 +22,7 @@ namespace KKStudioSocket.UI
         {
 #if KK
             return new { id = Id, available = global::Studio.Studio.Instance != null,
-                actions = new[] { "roots", "openStatus", "state", "setSection", "setChoice", "registrationRoots", "openRegistrationRoot", "openPoseRegistration", "voiceState", "changeVoice", "registrationState", "setRegistrationName", "closeRegistration" } };
+                actions = new[] { "roots", "openStatus", "state", "setSection", "setChoice", "registrationRoots", "openRegistrationRoot", "openPoseRegistration", "voiceState", "changeVoice", "registrationState", "setRegistrationName", "closeRegistration", "registrationCatalog", "selectRegistration", "saveVoiceRegistration" } };
 #else
             return new { id = Id, available = false, code = "unsupported_game" };
 #endif
@@ -47,6 +47,9 @@ namespace KKStudioSocket.UI
                 case "registrationState": return RegistrationState(ctrl, cmd.option);
                 case "setRegistrationName": GuardMutation(); return SetRegistrationName(ctrl, cmd);
                 case "closeRegistration": GuardMutation(); return CloseRegistration(ctrl, cmd);
+                case "registrationCatalog": return RegistrationCatalog(ctrl, cmd);
+                case "selectRegistration": GuardMutation(); return SelectRegistration(ctrl, cmd);
+                case "saveVoiceRegistration": GuardMutation(); return SaveVoiceRegistration(ctrl, cmd);
                 default: throw new UiCommandException("unknown_action", "Use ui discover");
             }
 #else

@@ -32,6 +32,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeWorkspaceUiAdapter.Toolbar.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeCharacterStatusUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeCharacterStatusUiAdapter.Registration.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\NativeCharacterStatusUiAdapter.RegistrationFiles.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeSceneUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeSystemUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeSoundUiAdapter.cs" />
