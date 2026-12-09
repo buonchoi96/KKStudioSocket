@@ -1,0 +1,23 @@
+{"test": "studio_addon_native_ratio_config", "status": "PASS", "name": "MOVE_RATIO", "value": 2.5}
+{"test": "studio_addon_native_ratio_config", "status": "PASS", "name": "ROTATE_RATIO", "value": 90.0}
+{"test": "studio_addon_native_ratio_config", "status": "PASS", "name": "SCALE_RATIO", "value": 0.5}
+{"test": "studio_addon_native_shortcut_config", "status": "PASS", "name": "KEY_OBJ_MOVE_XZ", "mode": "move", "actual": "F10 + LeftShift + LeftControl"}
+{"test": "studio_addon_native_shortcut_config", "status": "PASS", "name": "KEY_OBJ_MOVE_Y", "mode": "move", "actual": "F10 + LeftShift + LeftControl"}
+{"test": "studio_addon_native_shortcut_config", "status": "PASS", "name": "KEY_OBJ_ROT_X", "mode": "rotate", "actual": "F10 + LeftShift + LeftControl"}
+{"test": "studio_addon_native_shortcut_config", "status": "PASS", "name": "KEY_OBJ_ROT_Y", "mode": "rotate", "actual": "F10 + LeftShift + LeftControl"}
+{"test": "studio_addon_native_shortcut_config", "status": "PASS", "name": "KEY_OBJ_ROT_Z", "mode": "rotate", "actual": "F10 + LeftShift + LeftControl"}
+{"test": "studio_addon_native_shortcut_config", "status": "PASS", "name": "KEY_OBJ_ROT_X_2", "mode": "rotate", "actual": "F10 + LeftShift + LeftControl"}
+{"test": "studio_addon_native_shortcut_config", "status": "PASS", "name": "KEY_OBJ_ROT_Y_2", "mode": "rotate", "actual": "F10 + LeftShift + LeftControl"}
+{"test": "studio_addon_native_shortcut_config", "status": "PASS", "name": "KEY_OBJ_ROT_Z_2", "mode": "rotate", "actual": "F10 + LeftShift + LeftControl"}
+{"test": "studio_addon_native_shortcut_config", "status": "PASS", "name": "KEY_OBJ_SCALE_ALL", "mode": "scale", "actual": "F10 + LeftShift + LeftControl"}
+{"test": "studio_addon_native_shortcut_config", "status": "PASS", "name": "KEY_OBJ_SCALE_X", "mode": "scale", "actual": "F10 + LeftShift + LeftControl"}
+{"test": "studio_addon_native_shortcut_config", "status": "PASS", "name": "KEY_OBJ_SCALE_Y", "mode": "scale", "actual": "F10 + LeftShift + LeftControl"}
+{"test": "studio_addon_native_shortcut_config", "status": "PASS", "name": "KEY_OBJ_SCALE_Z", "mode": "scale", "actual": "F10 + LeftShift + LeftControl"}
+{"test": "studio_addon_shortcut_mode_scope", "status": "PASS"}
+{"test": "studio_addon_multi_selection_guards", "status": "PASS"}
+{"test": "studio_addon_native_multi_move_undo_redo", "status": "PASS", "delta": 0.8}
+{"test": "studio_addon_native_multi_local_rotation_undo_redo", "status": "PASS"}
+{"test": "studio_addon_native_multi_scale_undo_redo", "status": "PASS"}
+{"test": "studio_addon_native_multi_world_pivot_compound_undo_redo", "status": "PASS", "pivot": [1.0, 2.8, 3.0], "second": [3.67301941, 2.8, 1.63802838], "degrees": 27.0}
+{"test": "studio_addon_multi_stale_history_guard", "status": "PASS"}
+{"test": "studio_addon_multi_config_cleanup", "status": "PASS"}

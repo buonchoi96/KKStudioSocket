@@ -335,3 +335,5 @@ Authoritative rev25-final-full: 51 scripts / 575 PASS groups, zero matched diagn
 ### Revision 27 focused regression
 
 rev27-typed-focus 5 scripts / 50 groups clean. Configuration Manager shortcut, flags and bounded filename-tag typed native Set/Get use independent config readback. FocusConfig runs smoke/config/scalar/shortcut/flags-string. Added Screenshot Manager config backup (22 exact states). Full continuous 54-script run pending. Do not equate focused runtime verification with full regression or claim arbitrary string/custom drawer support.
+
+Authoritative revision 27 final continuous regression: rev27-final-full, 54 scripts / 603 PASS groups, zero matched diagnostics, 125 unchanged user scene hashes, 22 exact file states and 26 private snapshots. The rebuild produced a different MVID/hash from focused testing; full regression independently verifies the installed final DLL, and Cecil comparison confirms matching 2593 method instruction bodies. Do not claim reproducible binary bytes. Four earlier compatibility hooks exercised, two readiness guards installed-only.
