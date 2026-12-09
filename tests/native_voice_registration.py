@@ -633,6 +633,66 @@ async def main():
                         assert not pose_dir.exists()
                         passed("native_pose_folder_parent",sex=sex)
                         await check_name("pose");await close("pose")
+                        # Native FK preference callback -> actual guide renderer on the same disposable stock actor.
+                        async def opt(action,**kw):return await ui("nativeOption",action,**kw)
+                        await work("setTab",option="system")
+                        system=await ui("nativeSystem","panels")
+                        old_system=system["selected"]
+                        option_row=next(x["row"] for x in system["panels"] if x["name"]=="Option")
+                        if old_system!=option_row:await ui("nativeSystem","setPanel",row=old_system,number=option_row)
+                        sections=await opt("sections");section=next(x for x in sections if x["id"]=="charaFKColor")
+                        palette=None;original_colors=[]
+                        try:
+                            if not section["expanded"]:await opt("setSection",name="charaFKColor",value=True)
+                            original_colors=await opt("fkColors")
+                            async def guides(**kw):return await opt("fkCharacterGuides",objectId=actor,**kw)
+                            initial=await guides(limit=1)
+                            assert initial["mapped"]>0 and initial["total"]>=initial["mapped"] and len(initial["groups"])==7,initial
+                            await opt("fkCharacterGuides",objectId=cube,expect="invalid_value")
+                            await guides(option="invalid",expect="invalid_value")
+                            await guides(limit=201,expect="invalid_pagination")
+                            first=await opt("fkItemCatalog",limit=1);page=await opt("fkItemCatalog",limit=2);second=await opt("fkItemCatalog",offset=1,limit=1)
+                            assert first["total"]==page["total"]==second["total"] and page["items"]==first["items"]+second["items"]
+                            assert all(x["bones"]>0 for x in page["items"])
+                            await opt("fkItemCatalog",offset=-1,expect="invalid_pagination")
+                            if first["total"]>0:passed("native_fk_item_catalog_pagination",sex=sex,total=first["total"])
+                            else:print(json.dumps(dict(test="native_fk_item_catalog_empty",status="OBSERVED",sex=sex)),flush=True)
+                            for original_color in original_colors[:7]:
+                                name=original_color["id"]
+                                group=next(x for x in initial["groups"] if x["id"]==name)
+                                if not group["total"] or not original_color["enabled"]:
+                                    print(json.dumps(dict(test="native_fk_character_group_unavailable",status="OBSERVED",sex=sex,group=name,total=group["total"],enabled=original_color["enabled"])),flush=True)
+                                    continue
+                                rgb=original_color["model"][:3]
+                                target=[.19,.47,.83] if any(abs(x-y)>.1 for x,y in zip(rgb,[.19,.47,.83])) else [.74,.25,.38]
+                                palette=await opt("openFKColor",name=name)
+                                assert palette["owned"] and palette["visible"] and palette["id"]==name,palette
+                                try:
+                                    for value in (target,rgb):
+                                        await opt("setFKColor",name=name,itemKey=palette["token"],vector=value)
+                                        state=await guides(option=name,limit=1)
+                                        current=next(x for x in state["groups"] if x["id"]==name)
+                                        assert current["total"]==group["total"] and state["matched"]==group["total"],state
+                                        assert current["matches"]==current["total"],dict(group=name,summary=current,sample=state["items"])
+                                        sample=state["items"][0]
+                                        assert sample["matches"] and all(abs(a-b)<.001 for a,b in zip(sample["normal"],[x*.75 for x in value]+[.25])) and all(abs(a-b)<.001 for a,b in zip(sample["render"],[x*.75 for x in value]+[.25])),sample
+                                        assert all(x["model"]==next(c for c in original_colors if c["id"]==x["id"])["model"] for x in state["groups"] if x["id"]!=name),state["groups"]
+                                finally:
+                                    await opt("setFKColor",name=name,itemKey=palette["token"],vector=rgb)
+                                    await opt("closeFKColor",itemKey=palette["token"]);palette=None
+                                passed("native_fk_character_renderer",sex=sex,group=name,bones=group["total"])
+                            assert await opt("fkColors")==original_colors
+                        finally:
+                            if palette is not None and palette["owned"]:
+                                c=next(x for x in original_colors if x["id"]==palette["id"])
+                                await opt("setFKColor",name=c["id"],itemKey=palette["token"],vector=c["model"][:3])
+                                await opt("closeFKColor",itemKey=palette["token"])
+                            current=next(x for x in await opt("sections") if x["id"]=="charaFKColor")
+                            if current["expanded"]!=section["expanded"]:await opt("setSection",name="charaFKColor",value=section["expanded"])
+                            system=await ui("nativeSystem","panels")
+                            if system["selected"]!=old_system:await ui("nativeSystem","setPanel",row=system["selected"],number=old_system)
+                            await work("setTab",option="manipulate")
+                            await work("select",objectIds=[actor])
                         assert (await work("readNode", objectId=cube))["worldPosition"] == sentinel["worldPosition"]
                         await work("select", objectIds=[actor, cube])
                         await status("registrationRoots", objectId=actor, expect="selection_mismatch")

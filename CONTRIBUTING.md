@@ -392,3 +392,5 @@ Authoritative revision 27 final continuous regression: rev27-final-full, 54 scri
 - For DAT mode focused E2E use -FocusNativeRegistration -VerifyNativePoseDat, runner inherits KKSTUDIOSOCKET_VERIFY_POSE_LOAD=1 and KKSTUDIOSOCKET_EXPECT_POSE_FORMAT=dat. Runner backs up original PoseTools config, temporarily sets PNG=false before launch and restores exact bytes on terminal shutdown (25 manifest states instead of 24). Never modify config during normal API requests.
 
 - Rev55 DAT focus requires no trial environment flag: use -FocusNativeRegistration -VerifyNativePoseDat with KKSTUDIOSOCKET_EXPECT_POSE_FORMAT=dat, unset KKSTUDIOSOCKET_VERIFY_POSE_LOAD. Assert actual normal route and exact config restoration.
+
+- Native registration regression also verifies FK downstream renderer colors on disposable stock characters, exact normal/highlight/material/emission values and preference restoration, catalog pagination. Shared invalid pagination returns invalid_pagination. No arbitrary FK item load.

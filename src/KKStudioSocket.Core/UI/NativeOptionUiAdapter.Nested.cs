@@ -135,28 +135,59 @@ namespace KKStudioSocket.UI
             var b=ColorButton(c,i);
             return new{id=FKColors[i],index=i,model=Rgba(ColorModel(i)),swatch=Rgba(b.image.color),enabled=Enabled(b),alphaEditable=false};
         }
+        private static void FKPage(UiCommand cmd)
+        {
+            if(cmd.offset<0||cmd.limit<1||cmd.limit>200)throw new UiCommandException("invalid_value","Use FK pagination up to 200 rows");
+        }
+        private static bool SameRgba(Color a,Color b){return SameRgb(a,b)&&Near(a.a,b.a);}
+        private static readonly int[] FKPartMasks={128,256,512,1,32,64,1024};
+        private sealed class FKGuideRow
+        {
+            public int boneId,group;
+            public float[] normal,highlight,render,emission;
+            public bool normalMatches,highlightMatches,renderMatches,emissionMatches,matches;
+        }
+        private static FKGuideRow ReadFKGuide(object bone,int group)
+        {
+            var guide=Field(bone,"<guideObject>k__BackingField") as global::Studio.GuideObject;
+            var select=guide==null?null:guide.guideSelect;
+            var row=new FKGuideRow{boneId=(int)Field(bone,"<boneID>k__BackingField"),group=group};
+            if(select==null)return row;
+            var model=ColorModel(group);var expected=new Color(model.r*.75f,model.g*.75f,model.b*.75f,.25f);
+            var expectedHighlight=new Color(model.r,model.g,model.b,1f);
+            var normal=(Color)Field(select,"colorNormal");var highlight=(Color)Field(select,"colorHighlighted");
+            var renderer=Field(select,"renderer") as Renderer;var material=renderer==null?null:renderer.sharedMaterial;
+            row.normal=Rgba(normal);row.highlight=Rgba(highlight);row.normalMatches=SameRgba(normal,expected);row.highlightMatches=SameRgba(highlight,expectedHighlight);
+            if(material!=null){row.render=Rgba(material.color);row.renderMatches=SameRgba(material.color,expected);row.emissionMatches=!material.HasProperty("_EmissionColor");if(!row.emissionMatches){var emission=material.GetColor("_EmissionColor");row.emission=Rgba(emission);row.emissionMatches=SameRgba(emission,expected);}}
+            row.matches=row.normalMatches&&row.highlightMatches&&row.renderMatches&&row.emissionMatches;return row;
+        }
+        private static object FKCharacterGuides(UiCommand cmd)
+        {
+            FKPage(cmd);global::Studio.ObjectCtrlInfo o;
+            if(!cmd.objectId.HasValue||!global::Studio.Studio.Instance.dicObjectCtrl.TryGetValue(cmd.objectId.Value,out o)||!(o is global::Studio.OCIChar))throw new UiCommandException("invalid_value","Use exact live character object ID");
+            int filter=string.IsNullOrEmpty(cmd.option)?-1:Array.IndexOf(FKColors,cmd.option);if(!string.IsNullOrEmpty(cmd.option)&&(filter<0||filter>6))throw new UiCommandException("invalid_value","Use a native character FK group");
+            var parts=typeof(global::Studio.FKCtrl).GetField("parts",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Static);
+            var native=parts==null?null:parts.GetValue(null) as Array;if(native==null||!native.Cast<object>().Select(Convert.ToInt32).SequenceEqual(FKPartMasks))throw new UiCommandException("unsupported_layout","Native FK group masks differ");
+            var bones=Field(o,"listBones") as System.Collections.IList;if(bones==null)throw new UiCommandException("unsupported_layout","Native FK bones missing");
+            var rows=bones.Cast<object>().Select(b=>{var p=b.GetType().GetProperty("boneGroup",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance);if(p==null)throw new UiCommandException("unsupported_layout","Native FK group getter missing");int mask=Convert.ToInt32(p.GetValue(b,null));int group=Array.FindIndex(FKPartMasks,x=>(x&mask)!=0);return new{bone=b,group};}).ToArray();
+            var guides=rows.Where(x=>x.group>=0).Select(x=>ReadFKGuide(x.bone,x.group)).ToArray();var page=guides.Where(x=>filter<0||x.group==filter).ToArray();
+            var groups=Enumerable.Range(0,7).Select(i=>{var g=guides.Where(x=>x.group==i).ToArray();return new{id=FKColors[i],total=g.Length,normalMatches=g.Count(x=>x.normalMatches),highlightMatches=g.Count(x=>x.highlightMatches),renderMatches=g.Count(x=>x.renderMatches),emissionMatches=g.Count(x=>x.emissionMatches),matches=g.Count(x=>x.matches),model=Rgba(ColorModel(i))};}).ToArray();
+            return new{objectId=cmd.objectId.Value,total=bones.Count,mapped=guides.Length,unmapped=bones.Count-guides.Length,matched=page.Length,groups,items=page.Skip(cmd.offset).Take(cmd.limit).ToArray()};
+        }
         private static object FKItemCatalog(UiCommand cmd)
         {
-            var entries=global::Studio.Info.Instance.dicItemLoadInfo.OrderBy(g=>g.Key).SelectMany(g=>g.Value.OrderBy(c=>c.Key).SelectMany(c=>c.Value.OrderBy(i=>i.Key)
+            FKPage(cmd);var entries=global::Studio.Info.Instance.dicItemLoadInfo.OrderBy(g=>g.Key).SelectMany(g=>g.Value.OrderBy(c=>c.Key).SelectMany(c=>c.Value.OrderBy(i=>i.Key)
                 .Where(i=>i.Value.bones!=null&&i.Value.bones.Count>0).Select(i=>new{group=g.Key,category=c.Key,itemId=i.Key,name=i.Value.name,bones=i.Value.bones.Count})));
             if(!string.IsNullOrEmpty(cmd.search))entries=entries.Where(x=>x.name.IndexOf(cmd.search,StringComparison.OrdinalIgnoreCase)>=0);
             var rows=entries.ToArray();return new{total=rows.Length,items=rows.Skip(cmd.offset).Take(cmd.limit).ToArray()};
         }
         private static object FKItemGuides(UiCommand cmd)
         {
-            global::Studio.ObjectCtrlInfo o;
+            FKPage(cmd);global::Studio.ObjectCtrlInfo o;
             if(!cmd.objectId.HasValue||!global::Studio.Studio.Instance.dicObjectCtrl.TryGetValue(cmd.objectId.Value,out o)||!(o is global::Studio.OCIItem))
                 throw new UiCommandException("invalid_value","Use exact live item object ID");
             var bones=(System.Collections.IList)Field(o,"listBones");
-            var colors=(bones==null?new object[0]:bones.Cast<object>().ToArray()).Select(b=>{
-                var guide=(global::Studio.GuideObject)Field(b,"<guideObject>k__BackingField");
-                var select=guide.guideSelect;
-                var normal=(Color)Field(select,"colorNormal");
-                var r=(Renderer)Field(select,"renderer");
-                var mat=r==null?null:r.sharedMaterial;
-                var actual=mat==null?normal:mat.color;
-                return new{boneId=(int)Field(b,"<boneID>k__BackingField"),normal=Rgba(normal),render=mat==null?null:Rgba(actual),matches=SameRgb(normal,ColorModel(7))&&mat!=null&&SameRgb(actual,ColorModel(7))};
-            }).ToArray();
+            var colors=(bones==null?new object[0]:bones.Cast<object>().ToArray()).Select(b=>ReadFKGuide(b,7)).ToArray();
             return new{objectId=cmd.objectId.Value,total=colors.Length,renderVerified=colors.Length>0&&colors.All(x=>x.matches),items=colors.Skip(cmd.offset).Take(cmd.limit).ToArray()};
         }
         private string _fkToken;

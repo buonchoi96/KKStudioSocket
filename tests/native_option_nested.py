@@ -122,7 +122,7 @@ async def main():
                     for v in ([.27,.52,.79],next(c for c in colors if c["id"]=="item")["model"][:3]):
                         await opt("setFKColor",name="item",itemKey=p["token"],vector=v)
                         g=await opt("fkItemGuides",objectId=item)
-                        assert g["renderVerified"] and g["total"]==g0["total"] and all(same(b["render"][:3],v) for b in g["items"]),g
+                        assert g["renderVerified"] and g["total"]==g0["total"] and all(same(b["render"],[x*.75 for x in v]+[.25]) for b in g["items"]),g
                     await opt("closeFKColor",itemKey=p["token"])
                     passed("native_fk_item_render",bones=g0["total"],name=x["name"])
                 await raw(type="delete",id=item);item=None

@@ -172,7 +172,7 @@ namespace KKStudioSocket.UI
         public object Describe()
         {
 #if KK
-            return new{id=Id,available=global::Studio.Studio.Instance!=null,actions=new[]{"scalars","choices","guideScale","setSlider","setInput","setChoice","sections","setSection","routeWidth","setRouteSlider","setRouteInput","nestedChoices","setNestedChoice","fkLine","setFKLine","fkColors","fkItemCatalog","fkItemGuides","fkPalette","openFKColor","setFKColor","closeFKColor"}};
+            return new{id=Id,available=global::Studio.Studio.Instance!=null,actions=new[]{"scalars","choices","guideScale","setSlider","setInput","setChoice","sections","setSection","routeWidth","setRouteSlider","setRouteInput","nestedChoices","setNestedChoice","fkLine","setFKLine","fkColors","fkItemCatalog","fkItemGuides","fkCharacterGuides","fkPalette","openFKColor","setFKColor","closeFKColor"}};
 #else
             return new{id=Id,available=false,code="unsupported_game"};
 #endif
@@ -192,6 +192,7 @@ namespace KKStudioSocket.UI
             if(cmd.action=="fkPalette")return FKPalette(c);
             if(cmd.action=="fkItemCatalog")return FKItemCatalog(cmd);
             if(cmd.action=="fkItemGuides")return FKItemGuides(cmd);
+            if(cmd.action=="fkCharacterGuides")return FKCharacterGuides(cmd);
             Demand(!ModalBusy());
             if(cmd.action=="openFKColor")return OpenFK(c,cmd);
             if(cmd.action=="setFKColor"||cmd.action=="closeFKColor")return UpdateFK(c,cmd);
