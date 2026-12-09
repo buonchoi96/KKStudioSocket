@@ -20,7 +20,7 @@ namespace KKStudioSocket.UI
         private const BindingFlags S = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static;
         private static readonly string[] Actions = { "state", "open", "close", "search", "showLists", "scrollState", "scroll", "focusSearch",
             "renderers", "materials", "selectRenderer", "selectMaterial", "filterRenderers", "filterMaterials",
-            "rows", "readProperty", "setProperty", "resetProperty", "shaderOptions", "readShader", "setShader", "resetShader", "readTexture", "importTexturePng", "resetTexture", "copyEdits", "pasteEdits", "clipboardState", "duplicateMaterial", "removeMaterialCopy", "openRename", "renameState", "renameRenderers", "renameSelectRenderer", "renameText", "renameApply", "closeRename" };
+            "rows", "readProperty", "setProperty", "resetProperty", "shaderOptions", "readShader", "setShader", "resetShader", "readTexture", "importTexturePng", "resetTexture", "copyEdits", "pasteEdits", "clipboardState", "duplicateMaterial", "removeMaterialCopy", "openRename", "renameState", "renameRenderers", "renameSelectRenderer", "renameText", "renameApply", "closeRename", "openCharacter", "characterState", "characterScopes", "selectCharacterScope", "characterRows", "characterRenderers", "characterSearch" };
         public string Id { get { return "materialEditor"; } }
 
         private sealed class Row
@@ -61,9 +61,11 @@ namespace KKStudioSocket.UI
             var m = Manager();
             switch (cmd.action)
             {
+                case "openCharacter": case "characterState": case "characterScopes": case "selectCharacterScope": case "characterRows": case "characterRenderers": case "characterSearch": return CharacterAction(m, cmd);
                 case "state": return State(m);
                 case "open":
                     var item = FindItem(cmd);
+                    lastCharacterView = null;
                     var tree = Studio.Studio.Instance.m_TreeNodeCtrl;
                     if (item.treeNodeObject == null || item.treeNodeObject.imageSelect == null
                         || tree.selectNodes.Any(n => n == null || n.imageSelect == null))
@@ -74,7 +76,7 @@ namespace KKStudioSocket.UI
                     RequireCurrent(m, cmd);
                     if (!Visible(m)) throw new UiCommandException("unexpected_readback", "Native editor did not open");
                     return State(m);
-                case "close": SetVisible(m, false); return State(m);
+                case "close": lastCharacterView = null; SetVisible(m, false); return State(m);
             }
             if (!Visible(m)) throw new UiCommandException("window_closed", "Open Material Editor first");
             var current = RequireCurrent(m, cmd);
@@ -129,6 +131,219 @@ namespace KKStudioSocket.UI
                 default: throw new UiCommandException("unknown_action", "Unsupported Material Editor action");
             }
         }
+
+        // Character scopes use native ObjectData and never the item-only SceneController path.
+        private sealed class CharacterScope
+        {
+            public int Index, Slot;
+            public string Label, Kind, Key;
+            public GameObject Target; public Dropdown.OptionData Option;
+        }
+        private sealed class CharacterView
+        {
+            public Studio.OCIChar Actor;
+            public Dropdown Dropdown;
+            public CharacterScope Active;
+            public CharacterScope[] Scopes;
+            public object Data;
+            public string Generation;
+        }
+        private static CharacterView lastCharacterView;
+
+        private static Studio.OCIChar FindCharacter(UiCommand cmd)
+        {
+            if (!cmd.objectId.HasValue) throw new UiCommandException("invalid_object", "Specify live character objectId");
+            var oci = Studio.Studio.Instance.dicInfo.Values.FirstOrDefault(o => o.objectInfo.dicKey == cmd.objectId.Value);
+            if (oci == null) throw new UiCommandException("object_not_found", "Studio object not found");
+            var actor = oci as Studio.OCIChar;
+            if (actor == null || actor.charInfo == null || actor.treeNodeObject == null || actor.treeNodeObject.imageSelect == null)
+                throw new UiCommandException("unsupported_object", "Expected a ready native character");
+            return actor;
+        }
+
+        private static Dropdown CharacterDropdown(object m)
+        {
+            var dropdown = FindField(m.GetType(), "ItemTypeDropDown", S).GetValue(null) as Dropdown;
+            if (dropdown == null || dropdown.options == null)
+                throw new UiCommandException("unsupported_layout", "Native character scope dropdown unavailable");
+            return dropdown;
+        }
+
+        private static GameObject CharacterPart(object m, Studio.OCIChar actor, string kind, int slot)
+        {
+            if (kind == "Character") return slot == 0 ? actor.charInfo.gameObject : null;
+            if (slot < 0) return null;
+            Type type;
+            string method;
+            if (kind == "Accessory")
+            {
+                type = typeof(KKAPI.KoikatuAPI).Assembly.GetType("KKAPI.Maker.AccessoriesApi");
+                method = "GetAccessoryObject";
+                var list = type == null ? null : type.GetMethod("GetAccessoryObjects", S, null, new[] { typeof(ChaControl) }, null);
+                if (list == null) throw new UiCommandException("unsupported_layout", "Missing native accessory inventory");
+                var parts = list.Invoke(null, new object[] { actor.charInfo }) as GameObject[];
+                if (parts == null || slot >= parts.Length || parts[slot] == null) return null;
+            }
+            else if (kind == "Clothing" || kind == "Hair")
+            {
+                type = m.GetType().Assembly.GetType("KK_Plugins.CharacterExtensions");
+                method = kind == "Clothing" ? "GetClothes" : "GetHair";
+                var parts = kind == "Clothing" ? actor.charInfo.objClothes : actor.charInfo.objHair;
+                if (parts == null || slot >= parts.Length || parts[slot] == null) return null;
+            }
+            else return null;
+            var get = type == null ? null : type.GetMethod(method, S, null, new[] { typeof(ChaControl), typeof(int) }, null);
+            if (get == null) throw new UiCommandException("unsupported_layout", "Missing native character part resolver: " + method);
+            return get.Invoke(null, new object[] { actor.charInfo, slot }) as GameObject;
+        }
+
+        private static CharacterScope ResolveCharacterScope(object m, Studio.OCIChar actor, Dropdown dropdown, int index)
+        {
+            var option = dropdown.options[index];
+            if (option == null || string.IsNullOrEmpty(option.text))
+                throw new UiCommandException("unsupported_layout", "Native character scope label unavailable");
+            var label = option.text;
+            var parts = label.Split(' ');
+            string kind;
+            int slot;
+            if (label == "Body") { kind = "Character"; slot = 0; }
+            else
+            {
+                if (parts.Length < 2) throw new UiCommandException("unsupported_layout", "Unknown native character scope");
+                string parser;
+                switch (parts[0])
+                {
+                    case "Clothes": kind = "Clothing"; parser = "ClothesStringToIndex"; break;
+                    case "Hair": kind = "Hair"; parser = "HairStringToIndex"; break;
+                    case "Accessory": kind = "Accessory"; parser = "AccessoryStringToIndex"; break;
+                    default: throw new UiCommandException("unsupported_layout", "Unknown native character scope");
+                }
+                slot = (int)Call(m, parser, new[] { typeof(string) }, new object[] { parts[1] });
+            }
+            var go = CharacterPart(m, actor, kind, slot);
+            if (go == null || go.GetComponentInParent<ChaControl>() != actor.charInfo)
+                throw new UiCommandException("object_mismatch", "Native scope is not a live part of the exact selected character");
+            return new CharacterScope { Index = index, Slot = slot, Label = label, Kind = kind, Target = go, Option = option };
+        }
+
+        private static CharacterView RequireCharacterView(object m, UiCommand cmd)
+        {
+            if (!Visible(m)) throw new UiCommandException("window_closed", "Open Material Editor for the character first");
+            var actor = FindCharacter(cmd);
+            var selected = Studio.Studio.Instance.m_TreeNodeCtrl.selectNodes;
+            if (selected.Length != 1 || selected[0] != actor.treeNodeObject)
+                throw new UiCommandException("selection_mismatch", "Expected the exact single native character selection");
+            var dropdown = CharacterDropdown(m);
+            if (!dropdown.gameObject.activeInHierarchy || dropdown.options.Count == 0 || dropdown.value < 0 || dropdown.value >= dropdown.options.Count)
+                throw new UiCommandException("control_disabled", "Native character scope dropdown is not active");
+            var data = Field(m, "CurrentData");
+            var dataType = m.GetType().Assembly.GetType("KK_Plugins.MaterialEditor.ObjectData");
+            if (data == null || data.GetType() != dataType)
+                throw new UiCommandException("object_mismatch", "Native current data is not character-scoped ObjectData");
+            var scopes = Enumerable.Range(0, dropdown.options.Count)
+                .Select(i => ResolveCharacterScope(m, actor, dropdown, i)).ToArray();
+            if (scopes.Select(s => s.Label).Distinct().Count() != scopes.Length ||
+                scopes.Select(s => s.Kind + ":" + s.Slot).Distinct().Count() != scopes.Length)
+                throw new UiCommandException("unsupported_layout", "Native character scope identities are ambiguous");
+            var active = scopes[dropdown.value];
+            if ((int)Field(data, "Slot") != active.Slot || Field(data, "ObjectType").ToString() != active.Kind ||
+                (GameObject)Field(m, "CurrentGameObject") != active.Target)
+                throw new UiCommandException("object_mismatch", "Native ObjectData and GameObject do not match the selected scope");
+            // Keep one validated view. Native ObjectData, option and target reference changes invalidate tokens.
+            var previous = lastCharacterView;
+            var same = previous != null && ReferenceEquals(previous.Actor, actor) && previous.Dropdown == dropdown &&
+                ReferenceEquals(previous.Data, data) && previous.Active.Index == active.Index && previous.Scopes.Length == scopes.Length;
+            if (same)
+                for (int i = 0; i < scopes.Length; ++i)
+                    if (!ReferenceEquals(previous.Scopes[i].Option, scopes[i].Option) || previous.Scopes[i].Target != scopes[i].Target ||
+                        previous.Scopes[i].Label != scopes[i].Label || previous.Scopes[i].Kind != scopes[i].Kind || previous.Scopes[i].Slot != scopes[i].Slot)
+                    { same = false; break; }
+            string generation = same ? previous.Generation : System.Guid.NewGuid().ToString("N");
+            foreach (var scope in scopes) scope.Key = generation + ":" + scope.Index;
+            return lastCharacterView = new CharacterView { Actor = actor, Dropdown = dropdown, Data = data,
+                Active = active, Scopes = scopes, Generation = generation };
+        }
+
+        private static object DescribeCharacterScope(CharacterScope s)
+        {
+            return new { row = s.Index, name = s.Label, kind = s.Kind, slot = s.Slot,
+                itemKey = s.Key, targetInstanceId = s.Target.GetInstanceID() };
+        }
+
+        private static object CharacterState(object m, CharacterView view)
+        {
+            return new { open = Visible(m), objectId = view.Actor.objectInfo.dicKey,
+                scope = DescribeCharacterScope(view.Active), selected = view.Dropdown.value,
+                totalScopes = view.Scopes.Length, scopeInteractable = view.Dropdown.interactable,
+                search = (string)StaticField(m, "CurrentFilter"), rows = NativeRows(m).Count };
+        }
+
+        private static object CharacterAction(object m, UiCommand cmd)
+        {
+            if (cmd.action == "openCharacter")
+            {
+                var actor = FindCharacter(cmd);
+                lastCharacterView = null;
+                var tree = Studio.Studio.Instance.m_TreeNodeCtrl;
+                if (tree.selectNodes.Any(n => n == null || n.imageSelect == null))
+                    throw new UiCommandException("selection_not_ready", "Native tree selection contains unavailable nodes");
+                if (tree.selectNodes.Length != 1 || tree.selectNodes[0] != actor.treeNodeObject)
+                    tree.SelectSingle(actor.treeNodeObject, false);
+                Call(m, "UpdateUI");
+                return CharacterState(m, RequireCharacterView(m, cmd));
+            }
+            var view = RequireCharacterView(m, cmd);
+            switch (cmd.action)
+            {
+                case "characterState": return CharacterState(m, view);
+                case "characterScopes":
+                    return Page(view.Scopes.Length, cmd.offset, view.Scopes.Skip(cmd.offset).Take(cmd.limit)
+                        .Select(DescribeCharacterScope).ToArray());
+                case "selectCharacterScope":
+                    if (!cmd.row.HasValue || cmd.row.Value < 0 || cmd.row.Value >= view.Scopes.Length)
+                        throw new UiCommandException("row_not_found", "Use a scope row from characterScopes");
+                    var target = view.Scopes[cmd.row.Value];
+                    if (cmd.name != target.Label || cmd.itemKey != target.Key)
+                        throw new UiCommandException("selection_mismatch", "Character scope identity changed");
+                    if (!view.Dropdown.interactable)
+                        throw new UiCommandException("control_disabled", "Native scope dropdown is disabled");
+                    if (view.Dropdown.value != target.Index)
+                        view.Dropdown.value = target.Index;
+                    var after = RequireCharacterView(m, cmd);
+                    if (after.Active.Index != target.Index || after.Active.Target != target.Target ||
+                        after.Active.Kind != target.Kind || after.Active.Slot != target.Slot)
+                        throw new UiCommandException("unexpected_readback", "Native character scope did not retain the requested target");
+                    return CharacterState(m, after);
+                case "characterSearch":
+                    if (cmd.itemKey != view.Active.Key)
+                        throw new UiCommandException("selection_mismatch", "Use the exact active character scope itemKey");
+                    if (cmd.search == null || cmd.search.Length > 128)
+                        throw new UiCommandException("invalid_search", "search must contain at most 128 characters");
+                    Call(m, "RefreshUI", new[] { typeof(string) }, new object[] { cmd.search });
+                    var refreshed = RequireCharacterView(m, cmd);
+                    if (refreshed.Active.Target != view.Active.Target || refreshed.Active.Kind != view.Active.Kind || refreshed.Active.Slot != view.Active.Slot ||
+                        (string)StaticField(m, "CurrentFilter") != cmd.search)
+                        throw new UiCommandException("unexpected_readback", "Native search did not retain the exact character scope and filter");
+                    return CharacterState(m, refreshed);
+                case "characterRows":
+                case "characterRenderers":
+                    if (cmd.itemKey != view.Active.Key)
+                        throw new UiCommandException("selection_mismatch", "Use the exact active character scope itemKey");
+                    if (cmd.action == "characterRows")
+                    {
+                        var rows = Rows(m);
+                        return Page(rows.Count, cmd.offset, rows.Skip(cmd.offset).Take(cmd.limit).Select(DescribeRow).ToArray());
+                    }
+                    var renderers = Renderers(m, view.Active.Target);
+                    if (renderers.Any(r => r.GetComponentInParent<ChaControl>() != view.Actor.charInfo))
+                        throw new UiCommandException("object_mismatch", "Native renderer is not owned by the selected character");
+                    return Page(renderers.Length, cmd.offset, renderers.Skip(cmd.offset).Take(cmd.limit)
+                        .Select(r => (object)new { instanceId = r.GetInstanceID(), name = Formatted(m, r, typeof(Renderer)),
+                            enabled = r.enabled, active = r.gameObject.activeInHierarchy, materials = r.sharedMaterials.Length }).ToArray());
+                default: throw new UiCommandException("unknown_action", "Unsupported character Material Editor action");
+            }
+        }
+
 
         private static Studio.OCIItem FindItem(UiCommand cmd)
         {
