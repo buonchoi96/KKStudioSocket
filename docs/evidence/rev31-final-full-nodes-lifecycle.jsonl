@@ -1,0 +1,24 @@
+{"test": "constraint_no_reset_disable", "status": "PASS", "channel": "position"}
+{"test": "constraint_no_reset_native_persistence", "status": "PASS"}
+{"test": "constraint_no_reset_remove", "status": "PASS", "channel": "position"}
+{"test": "constraint_reset_original_update", "status": "PASS", "channel": "position"}
+{"test": "constraint_lifecycle_lookat_combination_guard", "status": "PASS"}
+{"test": "constraint_no_reset_disable", "status": "PASS", "channel": "rotation"}
+{"test": "constraint_no_reset_remove", "status": "PASS", "channel": "rotation"}
+{"test": "constraint_reset_original_update", "status": "PASS", "channel": "rotation"}
+{"test": "constraint_no_reset_disable", "status": "PASS", "channel": "scale"}
+{"test": "constraint_no_reset_remove", "status": "PASS", "channel": "scale"}
+{"test": "constraint_reset_original_update", "status": "PASS", "channel": "scale"}
+{"test": "constraint_smooth_native_disconnect", "status": "PASS", "channel": "position", "intermediate": 4.883032}
+{"test": "constraint_smooth_native_connect", "status": "PASS", "channel": "position", "intermediate": -4.88686037}
+{"test": "constraint_smooth_native_persistence", "status": "PASS", "channel": "position", "intermediate": -4.88758945}
+{"test": "constraint_smooth_native_reset", "status": "PASS", "channel": "position"}
+{"test": "constraint_smooth_native_disconnect", "status": "PASS", "channel": "rotation", "intermediate": 74.3156052}
+{"test": "constraint_smooth_native_connect", "status": "PASS", "channel": "rotation", "intermediate": 15.6640148}
+{"test": "constraint_smooth_native_persistence", "status": "PASS", "channel": "rotation", "intermediate": 15.6772346}
+{"test": "constraint_smooth_native_reset", "status": "PASS", "channel": "rotation"}
+{"test": "constraint_smooth_native_disconnect", "status": "PASS", "channel": "scale", "intermediate": 2.909168}
+{"test": "constraint_smooth_native_connect", "status": "PASS", "channel": "scale", "intermediate": 1.102461}
+{"test": "constraint_smooth_native_persistence", "status": "PASS", "channel": "scale", "intermediate": 1.10211432}
+{"test": "constraint_smooth_native_reset", "status": "PASS", "channel": "scale"}
+{"test": "constraint_lifecycle_fixture_cleanup", "status": "PASS"}

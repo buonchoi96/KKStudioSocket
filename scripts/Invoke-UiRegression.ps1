@@ -16,6 +16,8 @@ param(
     [switch]$FocusConfig,
     [switch]$FocusNative,
     [switch]$FocusNativeIntegration,
+    [switch]$FocusNativeSystem,
+    [switch]$FocusNativeExit,
     [ValidateRange(90,300)][int]$TestTimeoutSeconds=90,
     [ValidateRange(30,360)][int]$StartupTimeoutSeconds=180
 )
@@ -181,7 +183,14 @@ try{
     try{if($ShowStartupDialog){$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -ArgumentList '-show-screen-selector' -WorkingDirectory $game -PassThru}else{$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -WorkingDirectory $game -PassThru}}finally{$env:KKSTUDIOSOCKET_FIXTURE_DIR=$previousFixtureDir;$env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$previousNavFixtureDir}
     $p.Id|Set-Content bin\agent-studio.pid
     Run-Test 'smoke' @('tests\smoke.py') $p
-    if($FocusNativeIntegration){
+    if($FocusNativeExit){
+        Run-Test 'native-exit' @('tests\native_exit_ui.py')
+        if(-not $p.WaitForExit(30000)){throw 'Native Yes did not terminate the owned Studio process'}
+        if($p.ExitCode -ne 0){throw "Native exit returned $($p.ExitCode)"}
+        if(Get-NetTCPConnection -LocalPort 8765 -State Listen -ErrorAction SilentlyContinue){throw 'Listener remains after native exit'}
+        '{"test":"native_exit_confirm_process_exit","status":"PASS","exitCode":0,"portListening":false}' | Set-Content (Join-Path $evidence "$EvidencePrefix-native-exit-terminal.jsonl") -Encoding UTF8
+        Write-Host 'native-exit-terminal PASS assertions=1'
+    }elseif($FocusNativeSystem){Run-Test 'native-system' @('tests\native_system_ui.py')}elseif($FocusNativeIntegration){
         Run-Test 'gebo-config' @('tests\gebo_scene_config.py')
         Run-Test 'browser-folders-nested' @('tests\browser_folders_nested.py',$navFixtureDir)
         Run-Test 'native-scene-init' @('tests\native_scene_init.py')
@@ -207,6 +216,7 @@ try{
     Run-Test 'native-workspace' @('tests\native_workspace_ui.py')
     Run-Test 'native-scene-init' @('tests\native_scene_init.py')
     Run-Test 'native-scene-delete' @('tests\native_scene_delete.py',$nativeFixtureDir);Run-Test 'native-scene-browser' @('tests\native_scene_browser.py',$nativeFixtureDir)
+    Run-Test 'native-system' @('tests\native_system_ui.py')
     Run-Test 'native-hierarchy' @('tests\native_workspace_hierarchy.py')
     Run-Test 'native-lighting' @('tests\native_lighting_ui.py')
     Run-Test 'custom-masking' @('tests\studio_custom_masking_ui.py')

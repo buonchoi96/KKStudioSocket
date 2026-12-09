@@ -1,0 +1,25 @@
+{"test": "native_system_panel_discovery_and_selection", "status": "PASS", "panels": {"selected": 1, "effectsPanel": 1, "panels": [{"row": 0, "name": "Config", "selected": false, "visible": false, "interactable": false, "buttonEnabled": true, "group": "00_Config"}, {"row": 1, "name": "Effect", "selected": true, "visible": true, "interactable": true, "buttonEnabled": true, "group": "01_Screen Effect"}, {"row": 2, "name": "Option", "selected": false, "visible": false, "interactable": false, "buttonEnabled": true, "group": "02_Option"}, {"row": 3, "name": "Light", "selected": false, "visible": false, "interactable": false, "buttonEnabled": true, "group": "03_Light"}, {"row": 4, "name": "Filter", "selected": false, "visible": false, "interactable": false, "buttonEnabled": false, "group": "04_Filter"}, {"row": 5, "name": "Logo", "selected": false, "visible": false, "interactable": false, "buttonEnabled": true, "group": "05_Logo"}]}}
+{"test": "native_system_effect_expand", "status": "PASS", "effect": "bloom"}
+{"test": "native_system_effect_toggle", "status": "PASS", "effect": "bloom"}
+{"test": "native_system_effect_slider", "status": "PASS", "effect": "bloom", "control": "intensity"}
+{"test": "native_system_effect_input", "status": "PASS", "effect": "bloom", "control": "intensity"}
+{"test": "native_system_effect_reset", "status": "PASS", "effect": "bloom", "control": "intensity"}
+{"test": "native_system_effect_slider", "status": "PASS", "effect": "bloom", "control": "threshold"}
+{"test": "native_system_effect_input", "status": "PASS", "effect": "bloom", "control": "threshold"}
+{"test": "native_system_effect_reset", "status": "PASS", "effect": "bloom", "control": "threshold"}
+{"test": "native_system_effect_slider", "status": "PASS", "effect": "bloom", "control": "blur"}
+{"test": "native_system_effect_input", "status": "PASS", "effect": "bloom", "control": "blur"}
+{"test": "native_system_effect_reset", "status": "PASS", "effect": "bloom", "control": "blur"}
+{"test": "native_system_effect_expand", "status": "PASS", "effect": "dof"}
+{"test": "native_system_effect_toggle", "status": "PASS", "effect": "dof"}
+{"test": "native_system_effect_slider", "status": "PASS", "effect": "dof", "control": "focalSize"}
+{"test": "native_system_effect_input", "status": "PASS", "effect": "dof", "control": "focalSize"}
+{"test": "native_system_effect_reset", "status": "PASS", "effect": "dof", "control": "focalSize"}
+{"test": "native_system_effect_slider", "status": "PASS", "effect": "dof", "control": "aperture"}
+{"test": "native_system_effect_input", "status": "PASS", "effect": "dof", "control": "aperture"}
+{"test": "native_system_effect_reset", "status": "PASS", "effect": "dof", "control": "aperture"}
+{"test": "native_system_effect_expand", "status": "PASS", "effect": "fog"}
+{"test": "native_system_effect_toggle", "status": "PASS", "effect": "fog"}
+{"test": "native_system_effect_slider", "status": "PASS", "effect": "fog", "control": "height"}
+{"test": "native_system_effect_input", "status": "PASS", "effect": "fog", "control": "height"}
+{"test": "native_system_effect_reset", "status": "PASS", "effect": "fog", "control": "height"}

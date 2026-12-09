@@ -1,0 +1,67 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+{"test": "native_system_panel_discovery_and_selection", "status": "PASS", "panels": {"selected": 1, "effectsPanel": 1, "panels": [{"row": 0, "name": "Config", "selected": false, "visible": false, "interactable": false, "buttonEnabled": true, "group": "00_Config"}, {"row": 1, "name": "Effect", "selected": true, "visible": true, "interactable": true, "buttonEnabled": true, "group": "01_Screen Effect"}, {"row": 2, "name": "Option", "selected": false, "visible": false, "interactable": false, "buttonEnabled": true, "group": "02_Option"}, {"row": 3, "name": "Light", "selected": false, "visible": false, "interactable": false, "buttonEnabled": true, "group": "03_Light"}, {"row": 4, "name": "Filter", "selected": false, "visible": false, "interactable": false, "buttonEnabled": false, "group": "04_Filter"}, {"row": 5, "name": "Logo", "selected": false, "visible": false, "interactable": false, "buttonEnabled": true, "group": "05_Logo"}]}}
+{"test": "native_system_effect_expand", "status": "PASS", "effect": "bloom", "controls": [{"id": "intensity", "value": 0.4, "text": "0.4", "min": 0.0, "max": 5.0, "sliderMin": 0.0, "sliderMax": 5.0, "model": 0.4, "render": 0.4, "sliderEnabled": true, "inputEnabled": true, "resetEnabled": true, "wholeNumbers": false}, {"id": "threshold", "value": 0.6, "text": "0.6", "min": 0.5, "max": 1.0, "sliderMin": 0.5, "sliderMax": 1.0, "model": 0.6, "render": 0.6, "sliderEnabled": true, "inputEnabled": true, "resetEnabled": true, "wholeNumbers": false}, {"id": "blur", "value": 0.8, "text": "0.8", "min": 0.1, "max": 10.0, "sliderMin": 0.1, "sliderMax": 10.0, "model": 0.8, "render": 0.8, "sliderEnabled": true, "inputEnabled": true, "resetEnabled": true, "wholeNumbers": false}]}
+{"test": "native_system_effect_toggle", "status": "PASS", "effect": "bloom"}
+{"test": "native_system_effect_slider", "status": "PASS", "effect": "bloom", "control": "intensity"}
+{"test": "native_system_effect_input", "status": "PASS", "effect": "bloom", "control": "intensity"}
+{"test": "native_system_effect_reset", "status": "PASS", "effect": "bloom", "control": "intensity"}
+{"test": "native_system_effect_slider", "status": "PASS", "effect": "bloom", "control": "threshold"}
+{"test": "native_system_effect_input", "status": "PASS", "effect": "bloom", "control": "threshold"}
+{"test": "native_system_effect_reset", "status": "PASS", "effect": "bloom", "control": "threshold"}
+{"test": "native_system_effect_slider", "status": "PASS", "effect": "bloom", "control": "blur"}
+{"test": "native_system_effect_input", "status": "PASS", "effect": "bloom", "control": "blur"}
+{"test": "native_system_effect_reset", "status": "PASS", "effect": "bloom", "control": "blur"}
+{"test": "native_system_effect_expand", "status": "PASS", "effect": "dof", "controls": [{"id": "focalSize", "value": 0.95, "text": "0.95", "min": 0.0, "max": 2.0, "sliderMin": 0.0, "sliderMax": 2.0, "model": 0.95, "render": 0.95, "sliderEnabled": true, "inputEnabled": true, "resetEnabled": true, "wholeNumbers": false}, {"id": "aperture", "value": 0.6, "text": "0.6", "min": 0.0, "max": 1.0, "sliderMin": 0.0, "sliderMax": 1.0, "model": 0.6, "render": 0.6, "sliderEnabled": true, "inputEnabled": true, "resetEnabled": true, "wholeNumbers": false}]}
+{"test": "native_system_effect_toggle", "status": "PASS", "effect": "dof"}
+{"test": "native_system_effect_slider", "status": "PASS", "effect": "dof", "control": "focalSize"}
+{"test": "native_system_effect_input", "status": "PASS", "effect": "dof", "control": "focalSize"}
+{"test": "native_system_effect_reset", "status": "PASS", "effect": "dof", "control": "focalSize"}
+{"test": "native_system_effect_slider", "status": "PASS", "effect": "dof", "control": "aperture"}
+{"test": "native_system_effect_input", "status": "PASS", "effect": "dof", "control": "aperture"}
+{"test": "native_system_effect_reset", "status": "PASS", "effect": "dof", "control": "aperture"}
+{"test": "native_system_effect_expand", "status": "PASS", "effect": "fog", "controls": [{"id": "height", "value": 1.0, "text": "1", "min": 0.0, "max": 50.0, "sliderMin": 0.0, "sliderMax": 50.0, "model": 1.0, "render": 1.0, "sliderEnabled": true, "inputEnabled": true, "resetEnabled": true, "wholeNumbers": false}, {"id": "startDistance", "value": 0.0, "text": "0", "min": 0.0, "max": 50.0, "sliderMin": 0.0, "sliderMax": 500.0, "model": 0.0, "render": 0.0, "sliderEnabled": true, "inputEnabled": true, "resetEnabled": true, "wholeNumbers": false}]}
+{"test": "native_system_effect_toggle", "status": "PASS", "effect": "fog"}
+{"test": "native_system_effect_slider", "status": "PASS", "effect": "fog", "control": "height"}
+{"test": "native_system_effect_input", "status": "PASS", "effect": "fog", "control": "height"}
+{"test": "native_system_effect_reset", "status": "PASS", "effect": "fog", "control": "height"}
+{"test": "native_system_effect_slider", "status": "PASS", "effect": "fog", "control": "startDistance"}
+{"test": "native_system_effect_input", "status": "PASS", "effect": "fog", "control": "startDistance"}
+{"test": "native_system_effect_reset", "status": "PASS", "effect": "fog", "control": "startDistance"}
+{"test": "native_system_effect_expand", "status": "PASS", "effect": "vignette", "controls": []}
+{"test": "native_system_effect_toggle", "status": "PASS", "effect": "vignette"}
+{"test": "native_system_effect_expand", "status": "PASS", "effect": "ace", "controls": [{"id": "blend", "value": 0.0, "text": "0", "min": 0.0, "max": 1.0, "sliderMin": 0.0, "sliderMax": 1.0, "model": 0.0, "render": 0.0, "sliderEnabled": true, "inputEnabled": true, "resetEnabled": true, "wholeNumbers": false}]}
+{"test": "native_system_effect_slider", "status": "PASS", "effect": "ace", "control": "blend"}
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\native_system_ui.py", line 99, in <module>
+    if __name__=="__main__":asyncio.run(main())
+                            ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_system_ui.py", line 71, in main
+    s=await req("setInput",name=name,option=k,number=w)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_system_ui.py", line 21, in req
+    async def req(action,**p):return await ui("nativeSystem",action,**p)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_system_ui.py", line 20, in ui
+    async def ui(adapter,action,**p):return await raw(type="ui",adapter=adapter,action=action,**p)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_system_ui.py", line 18, in raw
+    assert r["type"]=="success",r
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'type': 'error', 'command': 'ui', 'adapter': 'nativeSystem', 'action': 'setInput', 'code': 'unexpected_readback', 'message': 'ace.blend: requested 0.67, model 0.31, render 0.31, slider 0.31, slider bounds [0,1]'}
+Unchanged user scene hashes: 130
+Restored 22 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261209-194339845

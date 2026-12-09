@@ -164,7 +164,7 @@ namespace KKStudioSocket.UI
         private object OpenInit(UiCommand cmd)
         {
             InitState();
-            if(SceneLoaded("StudioCheck")||SceneLoaded("StudioSceneLoad")||SceneLoaded("StudioNotification")||StudioSaveLoadApi.LoadInProgress||StudioSaveLoadApi.ImportInProgress||_initToken!=null)
+            if(SceneLoaded("StudioExit")||SceneLoaded("StudioCheck")||SceneLoaded("StudioSceneLoad")||SceneLoaded("StudioNotification")||StudioSaveLoadApi.LoadInProgress||StudioSaveLoadApi.ImportInProgress||_initToken!=null)
                 throw new UiCommandException("control_disabled","Native modal already active or pending");
             var menu=SystemMenu();
             _initIds=CurrentIds();_initObjects=_initIds.Select(id=>StudioInstance().dicObjectCtrl[id]).ToArray();_initToken=System.Guid.NewGuid().ToString("N");_initMenu=menu;_initDeadline=Time.realtimeSinceStartup+15f;

@@ -544,7 +544,7 @@ namespace KKStudioSocket.UI
         }
         private static bool Busy(BaseUnityPlugin p)
         {
-            return _previewPending||NativeLoadBusy(p)||SceneManager.GetSceneByName("StudioCheck").isLoaded;
+            return _previewPending||NativeLoadBusy(p)||SceneManager.GetSceneByName("StudioCheck").isLoaded||SceneManager.GetSceneByName("StudioExit").isLoaded;
         }
         private static object State(BaseUnityPlugin p)
         {

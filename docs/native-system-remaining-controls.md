@@ -1,0 +1,10 @@
+# Remaining native System controls — source follow-up
+
+Static ABI evidence only, not functional PASS. Installed Assembly-CSharp SHA256 902B9A237337B17A64514BDB0D857B460ECE4FB6A57C658375DD32C5FA504C45.
+
+- The six mapped System panels are Config, Effect, Option, Light, Filter (disabled in this installation), Logo. Verify other enabled panel transitions individually and restore original selection. Leaving Option calls Studio.SaveOption; retain configuration restoration.
+- ColorPalette.Setup sets the title, calls SampleColor.SetColor(initial), stores the actual Action<Color> in SampleColor.actUpdateColor, opens the palette, and configures alpha support on both pickers. AOE, Fog, SunShafts threshold/shaft colors and Etc ambient shadow open this shared palette with different callbacks. Validate exact callback target and method (and current palette instance) after invoking the native color button; do not use the title string as the sole identity. SampleColor.UpdateSliderColor / UpdateRectColor / UpdatePresetsColor propagate actual UI color and invoke the stored callback. Inspect native alpha/normalization behavior and verify the actual model/render/color swatch before marking PASS. Close via the actual native close control.
+- SunShaftsInfo.OnClickCaster uses GuideObjectManager.selectObject.dicKey or -1 and calls Studio.SetSunCaster. Guard exact selected guide/object identity and test an isolated stock scene, including clear and restoration.
+- Remaining dropdowns: ACE LUT and Etc Ramp. Read actual native options/index and verify the model and renderer/shader state after callback. Do not infer a stable mapping from translated display text.
+- AOE enable callback writes enableVignette while UpdateInfo reads enableAOE; SelfShadowInfo.Set manipulates quality-level parity. Verify runtime and persistence independently, including effects of installed Harmony patches, before selecting a targeted compatibility correction.
+- Expand remaining SunShafts, SelfShadow and Etc controllers, add their specific independent readback and restoration tests. Do not conflate the shared base expansion callback with coverage of every concrete instance.

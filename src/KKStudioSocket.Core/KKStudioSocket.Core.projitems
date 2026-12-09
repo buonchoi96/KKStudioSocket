@@ -30,6 +30,8 @@
     <Compile Include="$(MSBuildThisFileDirectory)UI\LightManagerUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeWorkspaceUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeSceneUiAdapter.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\NativeSystemUiAdapter.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\NativeExitUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\GeBoCameraNavigationUiAdapters.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\StudioAddonLiteUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\RendererEditorUiAdapter.cs" />

@@ -1,0 +1,32 @@
+{"test": "native_system_panel_discovery_and_selection", "status": "PASS", "panels": {"selected": 1, "effectsPanel": 1, "panels": [{"row": 0, "name": "Config", "selected": false, "visible": false, "interactable": false, "buttonEnabled": true, "group": "00_Config"}, {"row": 1, "name": "Effect", "selected": true, "visible": true, "interactable": true, "buttonEnabled": true, "group": "01_Screen Effect"}, {"row": 2, "name": "Option", "selected": false, "visible": false, "interactable": false, "buttonEnabled": true, "group": "02_Option"}, {"row": 3, "name": "Light", "selected": false, "visible": false, "interactable": false, "buttonEnabled": true, "group": "03_Light"}, {"row": 4, "name": "Filter", "selected": false, "visible": false, "interactable": false, "buttonEnabled": false, "group": "04_Filter"}, {"row": 5, "name": "Logo", "selected": false, "visible": false, "interactable": false, "buttonEnabled": true, "group": "05_Logo"}]}}
+{"test": "native_system_effect_expand", "status": "PASS", "effect": "bloom", "controls": [{"id": "intensity", "value": 0.4, "text": "0.4", "min": 0.0, "max": 5.0, "sliderMin": 0.0, "sliderMax": 5.0, "model": 0.4, "render": 0.4, "sliderEnabled": true, "inputEnabled": true, "resetEnabled": true, "wholeNumbers": false}, {"id": "threshold", "value": 0.6, "text": "0.6", "min": 0.5, "max": 1.0, "sliderMin": 0.5, "sliderMax": 1.0, "model": 0.6, "render": 0.6, "sliderEnabled": true, "inputEnabled": true, "resetEnabled": true, "wholeNumbers": false}, {"id": "blur", "value": 0.8, "text": "0.8", "min": 0.1, "max": 10.0, "sliderMin": 0.1, "sliderMax": 10.0, "model": 0.8, "render": 0.8, "sliderEnabled": true, "inputEnabled": true, "resetEnabled": true, "wholeNumbers": false}]}
+{"test": "native_system_effect_toggle", "status": "PASS", "effect": "bloom"}
+{"test": "native_system_effect_slider", "status": "PASS", "effect": "bloom", "control": "intensity"}
+{"test": "native_system_effect_input", "status": "PASS", "effect": "bloom", "control": "intensity"}
+{"test": "native_system_effect_reset", "status": "PASS", "effect": "bloom", "control": "intensity"}
+{"test": "native_system_effect_slider", "status": "PASS", "effect": "bloom", "control": "threshold"}
+{"test": "native_system_effect_input", "status": "PASS", "effect": "bloom", "control": "threshold"}
+{"test": "native_system_effect_reset", "status": "PASS", "effect": "bloom", "control": "threshold"}
+{"test": "native_system_effect_slider", "status": "PASS", "effect": "bloom", "control": "blur"}
+{"test": "native_system_effect_input", "status": "PASS", "effect": "bloom", "control": "blur"}
+{"test": "native_system_effect_reset", "status": "PASS", "effect": "bloom", "control": "blur"}
+{"test": "native_system_effect_expand", "status": "PASS", "effect": "dof", "controls": [{"id": "focalSize", "value": 0.95, "text": "0.95", "min": 0.0, "max": 2.0, "sliderMin": 0.0, "sliderMax": 2.0, "model": 0.95, "render": 0.95, "sliderEnabled": true, "inputEnabled": true, "resetEnabled": true, "wholeNumbers": false}, {"id": "aperture", "value": 0.6, "text": "0.6", "min": 0.0, "max": 1.0, "sliderMin": 0.0, "sliderMax": 1.0, "model": 0.6, "render": 0.6, "sliderEnabled": true, "inputEnabled": true, "resetEnabled": true, "wholeNumbers": false}]}
+{"test": "native_system_effect_toggle", "status": "PASS", "effect": "dof"}
+{"test": "native_system_effect_slider", "status": "PASS", "effect": "dof", "control": "focalSize"}
+{"test": "native_system_effect_input", "status": "PASS", "effect": "dof", "control": "focalSize"}
+{"test": "native_system_effect_reset", "status": "PASS", "effect": "dof", "control": "focalSize"}
+{"test": "native_system_effect_slider", "status": "PASS", "effect": "dof", "control": "aperture"}
+{"test": "native_system_effect_input", "status": "PASS", "effect": "dof", "control": "aperture"}
+{"test": "native_system_effect_reset", "status": "PASS", "effect": "dof", "control": "aperture"}
+{"test": "native_system_effect_expand", "status": "PASS", "effect": "fog", "controls": [{"id": "height", "value": 1.0, "text": "1", "min": 0.0, "max": 50.0, "sliderMin": 0.0, "sliderMax": 50.0, "model": 1.0, "render": 1.0, "sliderEnabled": true, "inputEnabled": true, "resetEnabled": true, "wholeNumbers": false}, {"id": "startDistance", "value": 0.0, "text": "0", "min": 0.0, "max": 50.0, "sliderMin": 0.0, "sliderMax": 500.0, "model": 0.0, "render": 0.0, "sliderEnabled": true, "inputEnabled": true, "resetEnabled": true, "wholeNumbers": false}]}
+{"test": "native_system_effect_toggle", "status": "PASS", "effect": "fog"}
+{"test": "native_system_effect_slider", "status": "PASS", "effect": "fog", "control": "height"}
+{"test": "native_system_effect_input", "status": "PASS", "effect": "fog", "control": "height"}
+{"test": "native_system_effect_reset", "status": "PASS", "effect": "fog", "control": "height"}
+{"test": "native_system_effect_slider", "status": "PASS", "effect": "fog", "control": "startDistance"}
+{"test": "native_system_effect_input", "status": "PASS", "effect": "fog", "control": "startDistance"}
+{"test": "native_system_effect_reset", "status": "PASS", "effect": "fog", "control": "startDistance"}
+{"test": "native_system_effect_expand", "status": "PASS", "effect": "vignette", "controls": []}
+{"test": "native_system_effect_toggle", "status": "PASS", "effect": "vignette"}
+{"test": "native_system_effect_expand", "status": "PASS", "effect": "ace", "controls": [{"id": "blend", "value": 0.0, "text": "0", "min": 0.0, "max": 1.0, "sliderMin": 0.0, "sliderMax": 1.0, "model": 0.0, "render": 0.0, "sliderEnabled": true, "inputEnabled": true, "resetEnabled": true, "wholeNumbers": false}]}
+{"test": "native_system_effect_slider", "status": "PASS", "effect": "ace", "control": "blend"}

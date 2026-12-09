@@ -42,7 +42,7 @@ namespace KKStudioSocket.UI
             return s;
         }
         private static bool Loaded(string name){return SceneManager.GetSceneByName(name).isLoaded;}
-        private static bool Busy(){return Loaded("StudioCheck")||Loaded("StudioNotification")||StudioSaveLoadApi.LoadInProgress||StudioSaveLoadApi.ImportInProgress;}
+        private static bool Busy(){return Loaded("StudioExit")||Loaded("StudioCheck")||Loaded("StudioNotification")||StudioSaveLoadApi.LoadInProgress||StudioSaveLoadApi.ImportInProgress;}
         private static SystemButtonCtrl SystemMenu()
         {
             var a=Resources.FindObjectsOfTypeAll<SystemButtonCtrl>().Where(x=>x!=null&&x.gameObject.activeInHierarchy).ToArray();

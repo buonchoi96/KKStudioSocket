@@ -1,0 +1,3 @@
+{"test": "native_exit_modal_and_guards", "status": "PASS"}
+{"test": "native_exit_cancel_and_timescale", "status": "PASS"}
+{"test": "native_exit_confirm_requested", "status": "REQUESTED"}

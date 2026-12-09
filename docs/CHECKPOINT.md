@@ -1,3 +1,20 @@
+# KKStudioSocket goal checkpoint - revision 31
+
+Overall INCOMPLETE. Entry Rev30 15e6834. NativeSystem adapter maps actual System panel hierarchy and six effect sections: Bloom, DOF, Fog, Vignette, ACE blend and AOE radius. Four toggle callbacks, nine scalar controls (slider/input/reset), six expansion instances and effect panel selection yield 38 new PASS rows. Verified UI/SceneInfo/render component readback and restoration. Two historical focused failures resolved: Fog start distance slider 0–500 vs text clamp 0–50 (effective intersection); ACE/AOE input uses onEndEdit rather than onValueChanged used by Bloom/DOF/Fog. Focused final 2 scripts/41 groups including smoke. AOE enable, SelfShadow, SunShafts, Etc, LUT/palette and other panel transitions remain gaps.
+
+NativeExit adapter verifies actual fully qualified Studio.ExitScene, native System End callback and Yes/No controls, explicit request/confirmation, per-modal token, exact current object IDs and controller identity, timeScale restoration on cancel. Dedicated runner -FocusNativeExit: smoke 2, native modal/cancel 2, externally verified native terminal exit 1 PASS groups. Exact owned process exit code 0 and listener closed before cleanup; no cleanup kill used for PASS. Three new functional rows. NativeScene, nativeSystem, native initialize and GeBo navigation block mutations during StudioExit; not a global transaction lock or proof of unchanged object properties.
+
+Authoritative rev31-final-full: 58/58 uninterrupted scripts, 660 assertion groups PASS, zero matched BepInEx/Unity diagnostics, 130 preexisting scene hashes unchanged, 22 exact preference/cache states restored, Studio closed and port free. Installed/staged KK DLL SHA256 01E6196EC220C738B8DF901E8A15369BDED59B0C8ECFC9AAEAE84E76893D5CE4; isolated JSON SHA256 82EA58EB6FC1B542E7956AA89782864AC8A30846619698F6943B383247AF3FD1. Backup bin/ui-regression-pretest-20261209-195343353. No KKS runtime claim or third-party plugin upgrades.
+
+Coverage: 733 PASS (+41), 84 UNIMPLEMENTED, 11 IMPLEMENTED_UNVERIFIED, 209 UNMAPPED; 1037 total. Native 112 PASS / 26 UNIMPLEMENTED within enumerated functional matrix, not exhaustive UI denominator. Shared EffectInfo expansion row split into 9 concrete controllers, 6 PASS and 3 UNIMPLEMENTED. 54-callback source inventory remains separate; no static-only PASS. Evidence docs/rev31-source-evidence.md, docs/evidence/rev31-*, docs/coverage-matrix.csv, MODELS.md, CONTRIBUTING.md.
+
+Next: continue native-first. Use docs/native-system-remaining-controls.md and native-system-effects-plan.md for exact palette callback owner (SampleColor.actUpdateColor), LUT/ramp dropdown, SunShafts caster, remaining toggles/sections and Etc controls. Verify other native System panel transitions. Investigate AOE enable field mismatch and SelfShadow quality-level parity independently before any compatibility correction. Then map remaining Sound, Camera/Map, catalogs/manipulate families in native-ui-gap-audit.csv and original Save parity. Preserve 58-script/660-group baseline and separate exit terminal test, isolated Newtonsoft pipeline and exact scene/config/cache restoration. Do not repeat verified Rev31 work.
+
+---
+
+## Historical checkpoint (Rev30)
+
+
 # KKStudioSocket goal checkpoint - revision 30
 
 Overall INCOMPLETE. Entry checkpoint Rev29 eb8c28f. Verified uninterrupted Rev29 baseline rev30-baseline-full: 56/56 scripts, 617 groups PASS. Rev30 adds nativeScene openDelete/deleteState/resolveDelete, optional saveNew option="notify" and saveNotificationState. Exact Studio.CheckScene callback/instance, selected row/path/key/hash and per-modal token; explicit cancel or guarded irreversible native delete. GeBo navigation now blocks during StudioCheck. Native notification requested only after verified non-overwriting file publication, observed native sprite and one-second completion. Original timestamp naming/palette behavior and broader compatibility remain gaps. Tests used only disposable runner-owned files.
