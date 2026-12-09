@@ -24,3 +24,5 @@
 ## Revision 6 / Rev44 workspace visibility
 
 - Entry be118e3 matches origin/main; prior report rejected locally for summary length, no pending runtime. Focus1 verified native Close/Reopen using exact Button List integer binding, flag/Canvas/sprite, idempotence/stale guards and cleanup; all five prior toolbar actions plus hierarchy passed. 13 groups / 3 scripts. 24/24 exact restorations rehashed, 17 media/130 scenes unchanged, zero matched diagnostics, closed game and released gate. No card operations/hashes. Coverage 938/1312, native 316/412. Next expanded full regression.
+
+- Rev44 full regression completed: 72/72 scripts, 924 groups, all 71 prior scripts retained and 15/15 exact live lights; all test/runner stderr empty. Independently rehashed 24/24 restorations and matched installed/staged KK and JSON hashes; 82 card/17 media/130 scene hashes unchanged, zero matched errors, Studio closed, gate released. Focus commit a5f2a7f. Added source-only Voice/Pause plan, exact registration storage semantics and fixture safeguards; no coverage credit. F free ~1.48 GB; restoration backups ~55 MiB retained. Current full baseline supersedes Rev41.
