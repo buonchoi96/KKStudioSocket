@@ -27,3 +27,5 @@ Rev62 motionState exact childRoot tween readback implemented. Focus1 last loop p
 Rev63 focus1 actual XY forward observed; test KeyError on omitted null axis, terminal reconciled, corrected optional lookup, new trial opt-in. Verify Y and ease before coverage promotion.
 
 Rev63 focus2 2+19+13 PASS, actual XY/Y forward and linear/ease-in displacement at matched progress. Default trial enabled. Remaining link interpolation must compare native segment merging and actual path curvature.
+
+Rev64 focus1 2+19+14 PASS: non-collinear curve fixture, link off two segments/three initial path points, link on one segment/five points; actual childRoot advanced into second curve at index 1 versus 0. All seven Route downstream rows verified. Next ordinary FK provenance and remaining Option consumers.

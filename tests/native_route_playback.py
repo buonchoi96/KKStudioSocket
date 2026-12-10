@@ -206,6 +206,38 @@ async def main():
             print(json.dumps(dict(test="native_route_ease_samples",status="OBSERVED",samples=samples)),flush=True)
             assert abs(samples[0]["time"]-samples[1]["time"])<.001 and samples[0]["fraction"]-samples[1]["fraction"]>.12,samples
             passed("native_route_motion_ease",samples=samples)
+            # Native linked curve merges adjacent spline segments, including each aid point.
+            curve_points=[[0,0,0],[2,1,0],[4,2,4]]
+            for pid,pos in zip(point_ids,curve_points):await raw(type="update",command="transform",id=pid,pos=pos)
+            await asyncio.sleep(.2)
+            await configure(3,False)
+            for pid in point_ids[:-1]:
+                s=await route("selectPoint",objectId=pid,parentId=a)
+                s=await route("setPointConnection",objectId=pid,parentId=a,row=s["connection"],number=1)
+                assert s["connection"]==1 and s["aidActive"],s
+            results=[]
+            for link in (False,True):
+                await select(a)
+                s=await route("selectPoint",objectId=point_ids[1],parentId=a)
+                s=await route("setPointLink",objectId=point_ids[1],parentId=a,value=link)
+                assert s["link"]==s["effectiveLink"]==link,s
+                await select(a)
+                m=await start();t=m["tweens"][0]
+                assert t["index"]==0 and t["segmentCount"]==(1 if link else 2) and t["pathCount"]==(5 if link else 3) and t["hasSpline"],m
+                assert distance(t["pathPoints"][0],curve_points[0])<.02 and distance(t["pathPoints"][-1],curve_points[2 if link else 1])<.02,t
+                if link:assert distance(t["pathPoints"][2],curve_points[1])<.02,t
+                before=m["position"];advanced=False
+                for _ in range(180):
+                    m=await motion()
+                    if m["playing"] and m["tweenCount"]==1:
+                        q=m["tweens"][0]
+                        if q["index"]==(0 if link else 1) and m["position"][2]>.35 and distance(m["position"],before)>1:
+                            advanced=True;break
+                    await asyncio.sleep(.035)
+                assert advanced,m
+                results.append(dict(link=link,segments=t["segmentCount"],pathCount=t["pathCount"],advancedIndex=m["tweens"][0]["index"],position=m["position"]))
+                await stop()
+            passed("native_route_motion_link",variants=results)
         finally:
             if ids:
                 await select(ids[0])

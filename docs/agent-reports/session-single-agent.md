@@ -88,3 +88,5 @@
 
 ## Revision 19 / Rev63
 - Reconciled timeout at 9e485a9, clean/pushed/gate free. Focus2 2+19+13 PASS, actual XY/Y forward and linear/ease-in displacement, +3 rows. 17/130 hashes unchanged, 24 states rehashed, zero stderr/diagnostics. Default 13 playback groups, syntax PASS. 1006/1340 native 384/440, staged/installed BF46E2D80C98D5A7DAEACDFB560EB97B0C41B72C5312A0DD8DB8350002CE7A38. Next link interpolation and safe FK item provenance.
+
+- Rev64 focus1 2+19+14 PASS, linked spline actual motion on/off verified, all seven Route downstream rows PASS. 17/130 hashes unchanged, 24 exact states rehashed, zero stderr/diagnostics, gate free. 1007/1340 native 385/440. KK staged/installed 19FBB24A2AE9C243D0A5D0A25F8DEA04408EE10CEAC912CC7E50E99B53EA6E30. Next ordinary FK item provenance and remaining Option downstream; full pending.

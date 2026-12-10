@@ -410,3 +410,5 @@ Authoritative revision 27 final continuous regression: rev27-final-full, 54 scri
 - Rev63 orientation/ease trial is opt-in KKSTUDIOSOCKET_VERIFY_ROUTE_ORIENT=1. JSON null axis omitted for XY; use optional lookup. Preserve default 10 route-playback baseline until trial passes.
 
 - Rev63 focus2 verified orientation/ease; trial flag removed, default route-playback baseline now 13 groups.
+
+- Rev64 default native-route-playback baseline 14 groups, including linked spline interpolation. Verify both segment count/path points and actual childRoot movement, not just link toggle.
