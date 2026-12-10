@@ -1,4 +1,4 @@
-﻿"""Verify native Route list and playback using disposable non-coincident paths."""
+"""Verify native Route list and playback using disposable non-coincident paths."""
 import asyncio,json,math
 import websockets
 
@@ -103,6 +103,80 @@ async def main():
             else:
                 await route("stopAll",objectIds=ids,value=True,expect="control_disabled")
                 passed("native_route_all_disabled_guard",action="stopAll")
+            # Verify actual childRoot movement and the live tween, not only preference fields.
+            await select(a)
+            model=await route("state",objectId=a);point_ids=[p["objectId"] for p in model["items"]]
+            positions=[[0,0,0],[2,1,2],[4,2,4]]
+            for pid,pos in zip(point_ids,positions):await raw(type="update",command="transform",id=pid,pos=pos)
+            await asyncio.sleep(.25)
+            model=await route("state",objectId=a)
+            assert all(distance(p["position"],pos)<.01 for p,pos in zip(model["items"],positions)),model
+            async def motion():return await route("motionState",objectId=a)
+            async def configure(speed,loop,orient=0,ease=0):
+                await select(a)
+                state=await route("editState",objectId=a)
+                assert not state["playing"]
+                await route("setLoop",objectId=a,value=loop)
+                await route("setOrient",objectId=a,row=state["orient"],number=orient)
+                for pid in (point_ids if loop else point_ids[:-1]):
+                    s=await route("selectPoint",objectId=pid,parentId=a)
+                    s=await route("setPointSpeedSlider",objectId=pid,parentId=a,number=speed)
+                    s=await route("setPointEase",objectId=pid,parentId=a,row=s["easeRow"],number=ease)
+                    s=await route("setPointConnection",objectId=pid,parentId=a,row=s["connection"],number=0)
+                await select(a)
+            async def start():
+                r=await row(a);assert r["playEnabled"] and not r["playing"],r
+                await route("setPlaying",objectId=a,row=r["row"],value=True)
+                for _ in range(30):
+                    m=await motion()
+                    if len(m["tweens"])==1 and m["tweens"][0]["running"]:return m
+                    await asyncio.sleep(.025)
+                raise AssertionError(("no active tween",m))
+            async def stop():
+                r=await row(a)
+                if r["playing"]:await route("setPlaying",objectId=a,row=r["row"],value=False)
+                for _ in range(20):
+                    m=await motion()
+                    if not m["playing"] and not m["tweenCount"]:return m
+                    await asyncio.sleep(.04)
+                raise AssertionError(("tween not removed",m))
+            await route("motionState",objectId=-1,expect="invalid_value")
+            durations=[]
+            for speed in (3,6):
+                await configure(speed,False)
+                m=await start();t=m["tweens"][0]
+                assert t["index"]==0 and t["segmentCount"]==2 and t["speed"]==speed and t["loopType"]==0 and t["ease"]==21 and t["time"]>0,t
+                durations.append(t["time"])
+                first=m["position"]
+                for _ in range(35):
+                    m=await motion()
+                    if m["playing"] and distance(m["position"],first)>.02:break
+                    await asyncio.sleep(.03)
+                assert m["playing"] and distance(m["position"],first)>.02,m
+                await stop()
+            assert abs(durations[0]/durations[1]-2)<.08,durations
+            passed("native_route_motion_speed",durations=durations)
+            await configure(6,False)
+            m=await start();initial=m["position"]
+            for _ in range(120):
+                m=await motion()
+                if not m["playing"] and not m["tweenCount"]:break
+                await asyncio.sleep(.04)
+            assert not m["playing"] and m["tweenCount"]==0 and distance(m["position"],positions[-1])<.03 and distance(initial,m["position"])>3,m
+            assert not (await row(a))["playing"] and not (await row(b))["playing"]
+            passed("native_route_motion_completion",position=m["position"])
+            await configure(6,True)
+            m=await start();last=m["tweens"][0]["index"];wrapped=False;seen=set();tid=m["tweens"][0]["instanceId"]
+            for _ in range(160):
+                m=await motion();assert m["playing"] and m["tweenCount"]==1,m
+                t=m["tweens"][0];assert t["instanceId"]==tid and t["loopType"]==1,t
+                seen.add(t["index"])
+                if t["index"]<last:wrapped=True;break
+                last=t["index"]
+                await asyncio.sleep(.04)
+            assert wrapped and len(seen)>=2,(seen,m)
+            passed("native_route_motion_loop",segments=sorted(seen))
+            await stop()
         finally:
             if ids:
                 await select(ids[0])

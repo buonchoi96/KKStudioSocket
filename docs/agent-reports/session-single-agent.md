@@ -81,3 +81,5 @@
 
 ## Revision 18 / Rev61
 - Entry fba9ac5 clean. Focus1 2+28 PASS, all prior 24 nested groups retained, +4; native Add cube origin vs camera target, actual auto-hide and tree/guide auto-select, restoration. Optional FK provenance; name search returned no qualified candidate, item renderer unverified. No card fixtures in this focus; 17 media/130 scene hashes unchanged, 24 states independently rehashed, zero stderr/diagnostics, runtime closed/gate free. Coverage 1000/1340 native 378/440. KK staged/installed 65B18E35EA153B4370D648454B22BBE56120000DC89AF37E97BC671E6633212F. Next actual route tween behavior and ordinary FK metadata.
+
+- Rev62 motionState exact childRoot tween. Focus1 loop timeout (last point default speed) reconciled; focus2 2+19+10 PASS, 3 new route downstream rows: speed actual duration 3/1.5s, natural completion [4,2,4], loop 0/1/2/0. 17/130 hashes unchanged, 24 states rehashed, no stderr/diagnostics, gate free. 1003/1340 native 381/440. KK staged/installed 487442ABF008C53732F630D38F0232E8BF84BE0AC41F2176826BF8115519BD4C. Next orient/ease/link and ordinary FK item provenance; full pending.

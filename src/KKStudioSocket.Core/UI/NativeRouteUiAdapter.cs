@@ -83,7 +83,7 @@ namespace KKStudioSocket.UI
         public object Describe()
         {
 #if KK
-            return new{id=Id,available=global::Studio.Studio.Instance!=null,actions=new[]{"state","create","addPoint","editState","setName","setLoop","setVisibleLine","setOrient","paletteState","openColor","setColor","closeColor","pointState","selectPoint","playbackList","selectRow","setPlaying","playAll","restartAll","stopAll","setPointSpeedSlider","setPointSpeedInput","setPointEase","setPointConnection","setPointLink"}};
+            return new{id=Id,available=global::Studio.Studio.Instance!=null,actions=new[]{"state","create","addPoint","editState","setName","setLoop","setVisibleLine","setOrient","paletteState","openColor","setColor","closeColor","pointState","selectPoint","playbackList","motionState","selectRow","setPlaying","playAll","restartAll","stopAll","setPointSpeedSlider","setPointSpeedInput","setPointEase","setPointConnection","setPointLink"}};
 #else
             return new{id=Id,available=false,code="unsupported_game"};
 #endif
@@ -96,6 +96,7 @@ namespace KKStudioSocket.UI
             if(cmd.action=="editState")return EditState(Route(cmd));
             if(cmd.action=="pointState")return PointState(Point(cmd));
             if(cmd.action=="playbackList")return PlaybackList(cmd);
+            if(cmd.action=="motionState")return MotionState(Route(cmd));
             if(cmd.action=="paletteState")return PaletteState(Route(cmd));
             Demand(!ModalBusy());
             if(cmd.action=="openColor")return OpenColor(Route(cmd));

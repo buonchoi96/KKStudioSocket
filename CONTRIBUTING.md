@@ -404,3 +404,5 @@ Authoritative revision 27 final continuous regression: rev27-final-full, 54 scri
 - Rev60 full: FK panel and axis/line assertions now default, no trial flag required. Baseline 73 scripts/1044 groups including 120 native registration groups. Preserve exact original render frames, positive/zero segment counts, axis restoration and KKUS prefix.
 
 - Rev61 native-option-nested baseline 28 groups (previous 24 + four stock cube insertion/autoHide/autoSelect/restoration). Keep exact camera target, native model/world position and tree/guide selection checks. Do not auto-load unreviewed FK catalog assets.
+
+- Rev62 native-route-playback default 10 groups (previous 7 + speed/completion/loop). Route loop speed must configure the last point as well. Compare actual tween time and position, not only settings.

@@ -1,0 +1,16 @@
+﻿{
+    "session":  "single-agent-rev62-route-motion-focus1",
+    "runnerPid":  432,
+    "startTicks":  "639324646681887097",
+    "ticket":  "cceec5c938514ca485c58fbf7556e733",
+    "matchingLiveProcesses":  0,
+    "listenerCount":  0,
+    "exactRestorationRows":  24,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "runtimeMatchedErrors":  0,
+    "unityMatchedExceptions":  0,
+    "outcome":  "reconciled-terminal-failure",
+    "authorization":  "Single-agent operator objective, own completed runner",
+    "utc":  "2026-12-10T02:00:48.5459902Z"
+}

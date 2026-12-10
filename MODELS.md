@@ -962,3 +962,5 @@ Rev60: nativeOption fkLineContext includes exact axis button row/bound/enabled/c
 Rev60 full verification: native axis and FK line checks are default regression (73 scripts/1044 groups). Same verified scope as focused trial; no plugin bypass.
 
 Rev61: nativeOption choices includes model value (native bool/int); nativeAdd creation includes modelPosition alongside actual world position. FK item catalog option=provenance adds manifest/bundlePath/fileName, default compact response unchanged. Native Add cube actual initialPosition/autoHide/autoSelect effects and restoration PASS; FK asset name search found no qualified candidate, item renderer pending.
+
+Rev62 nativeRoute motionState(objectId) reads exact childRoot position/rotation/forward, playing/ended/loop/orient, up to eight actual tween components with current segment/count, native speed/ease/loop, time/runningTime/percentage, orientToPath/axis and bounded path samples. Actual movement speed ratio, natural completion, loop wrap verified. No global tween enumeration or mutation; orient/ease/link downstream verification pending.

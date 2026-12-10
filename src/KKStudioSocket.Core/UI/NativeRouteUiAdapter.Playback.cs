@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
@@ -43,6 +43,31 @@ namespace KKStudioSocket.UI
                 position=new[]{p.x,p.y,p.z},rotation=new[]{q.x,q.y,q.z,q.w},
                 sprite=Array.IndexOf(sprites,play.image.sprite),indicator=Rgba(play.image.color),
                 playEnabled=Enabled(play),selectEnabled=Enabled(select),selected=Sole(r)};
+        }
+        private static float[] MotionVector(Vector3 v){return new[]{v.x,v.y,v.z};}
+        private static object MotionTween(global::Studio.StudioTween t)
+        {
+            var args=Field(t,"tweenArguments") as System.Collections.IDictionary;
+            var segments=Field(t,"_listArguments") as System.Collections.IList;
+            if(args==null||segments==null)throw new UiCommandException("unsupported_layout","Native tween arguments unavailable");
+            var path=args["path"];var positions=path as Vector3[];var transforms=path as Transform[];
+            var count=positions!=null?positions.Length:transforms!=null?transforms.Length:0;
+            var samples=positions!=null?positions.Take(16).Select(MotionVector).ToArray():transforms!=null?transforms.Take(16).Select(x=>x==null?null:MotionVector(x.position)).ToArray():new float[0][];
+            return new{instanceId=t.GetInstanceID(),running=(bool)Field(t,"isRunning"),paused=(bool)Field(t,"isPaused"),
+                index=(int)Field(t,"nowIndex"),segmentCount=segments.Count,time=(float)Field(t,"time"),runningTime=(float)Field(t,"runningTime"),percentage=(float)Field(t,"_percentage"),
+                ease=Convert.ToInt32(Field(t,"easeType")),loopType=Convert.ToInt32(Field(t,"loopType")),
+                speed=args["speed"] is float?(float?)args["speed"]:null,orientToPath=args["orienttopath"] is bool&&(bool)args["orienttopath"],axis=args["axis"] as string,
+                pathCount=count,pathPoints=samples,hasSpline=Field(t,"path")!=null};
+        }
+        private static object MotionState(global::Studio.OCIRoute r)
+        {
+            var root=Field(r,"childRoot") as Transform;if(root==null)throw new UiCommandException("unsupported_layout","Native route childRoot missing");
+            var tweens=root.GetComponents<global::Studio.StudioTween>().Where(x=>x!=null).ToArray();
+            if(tweens.Length>8)throw new UiCommandException("unsupported_state","Unexpected route tween count");
+            var p=root.position;var q=root.rotation;
+            return new{objectId=r.objectInfo.dicKey,playing=r.isPlay,ended=r.isEnd,loop=r.routeInfo.loop,orient=(int)r.routeInfo.orient,
+                position=MotionVector(p),rotation=new[]{q.x,q.y,q.z,q.w},forward=MotionVector(root.forward),
+                tweenCount=tweens.Length,tweens=tweens.Select(MotionTween).ToArray()};
         }
         private static object PlaybackList(UiCommand cmd)
         {
