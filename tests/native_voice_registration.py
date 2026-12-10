@@ -690,14 +690,27 @@ async def main():
                                         state=await line_opt("setFKLine",value=value);assert state["model"]==state["toggle"]==value,state
                                         await work("setTab",option="manipulate");await work("select",objectIds=[actor])
                                         context=await line_opt("fkLineContext");print(json.dumps(dict(test="native_fk_line_context",status="OBSERVED",sex=sex,context=context)),flush=True)
-                                        ticket=await line_opt("startFKLineObservation",objectId=actor,value=value)
-                                        await line_opt("fkLineObservation",objectId=actor,itemKey="stale",expect="selection_mismatch")
-                                        for _ in range(100):
-                                            state=await line_opt("fkLineObservation",objectId=actor,itemKey=ticket["token"])
-                                            if not state["pending"]:break
-                                            await asyncio.sleep(.06)
-                                        assert state["verified"] and state["clean"] and state["frames"]>=3,state
-                                        assert (state["segments"]>0 and state["draws"]>0) if value else (state["segments"]==state["draws"]==0),state
+                                        assert context["bound"] and context["enabled"] and context["consistent"],context
+                                        async def axis(state,value,**kw):
+                                            args=dict(row=state["row"],number=int(state["axis"]),value=value);args.update(kw)
+                                            return await line_opt("setAxis",**args)
+                                        await axis(context,not context["axis"],row=0,expect="selection_mismatch")
+                                        original_axis=context["axis"]
+                                        context=await axis(context,True)
+                                        assert context["axis"] and context["raycaster"] and context["consistent"],context
+                                        try:
+                                            ticket=await line_opt("startFKLineObservation",objectId=actor,value=value)
+                                            await line_opt("fkLineObservation",objectId=actor,itemKey="stale",expect="selection_mismatch")
+                                            for _ in range(100):
+                                                state=await line_opt("fkLineObservation",objectId=actor,itemKey=ticket["token"])
+                                                if not state["pending"]:break
+                                                await asyncio.sleep(.06)
+                                            assert state["verified"] and state["clean"] and state["frames"]>=3,state
+                                            assert (state["segments"]>0 and state["draws"]>0) if value else (state["segments"]==state["draws"]==0),state
+                                        finally:
+                                            context=await line_opt("fkLineContext")
+                                            restored_axis=await axis(context,original_axis)
+                                            assert restored_axis["axis"]==restored_axis["raycaster"]==original_axis and restored_axis["consistent"],restored_axis
                                         await work("setTab",option="system")
                                         current_system=await ui("nativeSystem","panels")
                                         if current_system["selected"]!=option_row:await ui("nativeSystem","setPanel",row=current_system["selected"],number=option_row)
@@ -705,7 +718,8 @@ async def main():
                                         if not current_section["expanded"]:await line_opt("setSection",name="charaFKColor",value=True)
                                         return state
                                     on=await observe_line(True);off=await observe_line(False)
-                                    passed("native_fk_line_segments",sex=sex,on=on["segments"],off=off["segments"],onFrames=on["frames"],offFrames=off["frames"])
+                                    passed("native_fk_line_segments",sex=sex,on=on["segments"],off=off["segments"],onFrames=on["originalFrames"],offFrames=off["originalFrames"])
+                                    passed("native_axis_restore",sex=sex)
                                 finally:
                                     await work("setTab",option="system")
                                     current_system=await ui("nativeSystem","panels")

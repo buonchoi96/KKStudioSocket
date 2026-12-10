@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
+using UnityEngine.UI;
 using KKStudioSocket.Models.Requests;
 
 namespace KKStudioSocket.UI
@@ -66,13 +67,43 @@ namespace KKStudioSocket.UI
             }
             finally{FinishLineObservation(s);}
         }
+        private static StudioScene AxisScene()
+        {
+            var studio=global::Studio.Studio.Instance;var scene=Field(Field(studio,"m_WorkspaceCtrl"),"studioScene") as StudioScene;
+            if(scene==null||!scene.gameObject.activeInHierarchy)throw new UiCommandException("window_closed","Native StudioScene unavailable");return scene;
+        }
+        private static bool AxisBinding(Button b,StudioScene scene)
+        {
+            if(b==null)return false;var e=b.onClick;
+            if(e.GetPersistentEventCount()!=1||e.GetPersistentTarget(0)!=scene||e.GetPersistentMethodName(0)!="OnClickAxis")return false;
+            var calls=(IList)Field(Field(e,"m_PersistentCalls"),"m_Calls");var mode=Field(calls[0],"m_Mode").ToString();
+            return (mode=="Void"||mode=="EventDefined")&&((IList)Field(Field(e,"m_Calls"),"m_RuntimeCalls")).Count==0;
+        }
+        private static Button AxisButton(StudioScene scene,Image image)
+        {
+            var buttons=Resources.FindObjectsOfTypeAll<Button>().Where(b=>b!=null&&b.gameObject.activeInHierarchy&&AxisBinding(b,scene)&&(b.transform==image.transform||image.transform.IsChildOf(b.transform))).ToArray();
+            return buttons.Length==1?buttons[0]:null;
+        }
         private static object FKLineContext()
         {
-            var studio=global::Studio.Studio.Instance;
-            var workspace=Field(studio,"m_WorkspaceCtrl");var scene=Field(workspace,"studioScene");var camera=Field(scene,"cameraInfo");
-            var raycaster=Field(camera,"physicsRaycaster") as Behaviour;
-            if(raycaster==null)throw new UiCommandException("unsupported_layout","Native axis raycaster missing");
-            return new{axis=studio.workInfo.visibleAxis,raycaster=raycaster.enabled,line=global::Studio.Studio.optionSystem.lineFK};
+            var studio=global::Studio.Studio.Instance;var scene=AxisScene();var camera=Field(scene,"cameraInfo");var raycaster=Field(camera,"physicsRaycaster") as Behaviour;var image=Field(camera,"imageAxis") as Image;
+            var sub=Field(camera,"cameraSub") as Camera;
+            if(raycaster==null||image==null||sub==null)throw new UiCommandException("unsupported_layout","Native axis controls missing");
+            var button=AxisButton(scene,image);bool axis=studio.workInfo.visibleAxis;var color=axis?Color.green:Color.white;bool consistent=axis==raycaster.enabled&&Near(image.color.r,color.r)&&Near(image.color.g,color.g)&&Near(image.color.b,color.b);
+            return new{axis,raycaster=raycaster.enabled,line=global::Studio.Studio.optionSystem.lineFK,row=button==null?0:button.GetInstanceID(),bound=button!=null,enabled=Enabled(button),consistent,mask=sub.cullingMask};
+        }
+        private static object SetAxis(UiCommand cmd)
+        {
+            if(!cmd.value.HasValue)throw new UiCommandException("invalid_value","Explicit axis state required");
+            if(lineObservation!=null&&lineObservation.pending)throw new UiCommandException("busy","Finish render observation first");
+            var studio=global::Studio.Studio.Instance;var scene=AxisScene();var camera=Field(scene,"cameraInfo");var image=Field(camera,"imageAxis") as Image;var raycaster=Field(camera,"physicsRaycaster") as Behaviour;var sub=Field(camera,"cameraSub") as Camera;
+            if(image==null||raycaster==null||sub==null)throw new UiCommandException("unsupported_layout","Native axis controls missing");
+            var b=AxisButton(scene,image);bool old=studio.workInfo.visibleAxis;var color=old?Color.green:Color.white;
+            if(b==null||cmd.row!=b.GetInstanceID()||cmd.number!=(old?1:0))throw new UiCommandException("selection_mismatch","Confirm exact native axis button and previous value");
+            Demand(Enabled(b)&&raycaster.enabled==old&&Near(image.color.r,color.r)&&Near(image.color.g,color.g)&&Near(image.color.b,color.b));
+            if(old!=cmd.value.Value)b.onClick.Invoke();bool value=cmd.value.Value;color=value?Color.green:Color.white;
+            if(studio.workInfo.visibleAxis!=value||raycaster.enabled!=value||!Near(image.color.r,color.r)||!Near(image.color.g,color.g)||!Near(image.color.b,color.b)||sub.cullingMask!=ExpectedMask())throw new UiCommandException("unexpected_readback","Native axis model, raycaster, image or mask differs");
+            return FKLineContext();
         }
         private static object StartLineObservation(UiCommand cmd)
         {

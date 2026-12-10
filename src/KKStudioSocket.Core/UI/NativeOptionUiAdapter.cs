@@ -172,7 +172,7 @@ namespace KKStudioSocket.UI
         public object Describe()
         {
 #if KK
-            return new{id=Id,available=global::Studio.Studio.Instance!=null,actions=new[]{"scalars","choices","guideScale","setSlider","setInput","setChoice","sections","setSection","routeWidth","setRouteSlider","setRouteInput","nestedChoices","setNestedChoice","fkLine","setFKLine","startFKLineObservation","fkLineObservation","fkLineContext","fkColors","fkItemCatalog","fkItemGuides","fkCharacterGuides","fkPalette","openFKColor","setFKColor","closeFKColor"}};
+            return new{id=Id,available=global::Studio.Studio.Instance!=null,actions=new[]{"scalars","choices","guideScale","setSlider","setInput","setChoice","sections","setSection","routeWidth","setRouteSlider","setRouteInput","nestedChoices","setNestedChoice","fkLine","setFKLine","startFKLineObservation","fkLineObservation","fkLineContext","setAxis","fkColors","fkItemCatalog","fkItemGuides","fkCharacterGuides","fkPalette","openFKColor","setFKColor","closeFKColor"}};
 #else
             return new{id=Id,available=false,code="unsupported_game"};
 #endif
@@ -181,6 +181,7 @@ namespace KKStudioSocket.UI
         {
 #if KK
             if(cmd.action=="fkLineContext")return FKLineContext();
+            if(cmd.action=="setAxis"){Demand(!ModalBusy()&&!Palette().visible);return SetAxis(cmd);}
             if(cmd.action=="fkLineObservation")return ReadLineObservation(cmd);
             if(cmd.action=="startFKLineObservation"){Demand(!ModalBusy());return StartLineObservation(cmd);}
             var c=Menu();
