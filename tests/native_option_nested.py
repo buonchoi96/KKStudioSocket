@@ -1,5 +1,5 @@
 """Verify native Option nested controls and route behavior on disposable fixtures."""
-import asyncio,json,math
+import asyncio,json,math,os
 import websockets
 
 def near(a,b):return math.isclose(a,b,abs_tol=.001,rel_tol=1e-5)
@@ -106,7 +106,7 @@ async def main():
             assert await opt("nestedChoices")==choices
             # Catalog metadata only: do not instantiate unreviewed FK assets.
             candidates={}
-            for term in ("door","fan","chair","lamp","gate","window","umbrella","\u6247\u98a8\u6a5f","\u30c9\u30a2","\u6905\u5b50","\u7167\u660e","\u5098"):
+            for term in ("door","fan","chair","lamp","gate","window","umbrella","tree","plant","flag","curtain","rope","clock","book","flower","vehicle","robot","windmill","\u6247\u98a8\u6a5f","\u30c9\u30a2","\u6905\u5b50","\u7167\u660e","\u5098","\u690d\u7269","\u65d7","\u30ab\u30fc\u30c6\u30f3","\u6642\u8a08","\u30ed\u30dc\u30c3\u30c8"):
                 cat=await opt("fkItemCatalog",search=term,limit=200,option="provenance")
                 compact=await opt("fkItemCatalog",search=term,limit=200)
                 assert cat["total"]==compact["total"]
@@ -166,6 +166,55 @@ async def main():
                 assert all(same(restored[k],original_view[k]) for k in ("pos","rot")) and near(restored["fov"],original_view["fov"]),restored
             passed("native_option_add_restoration")
             assert await raw(type="tree")==[]
+            # Native bounded drag trial, on the same ordinary stock cube.
+            if os.environ.get("KKSTUDIOSOCKET_VERIFY_GUIDE_DRAG")=="1":
+                await open_option()
+                speed0=next(x for x in await opt("scalars") if x["id"]=="speed")["model"]
+                axis0=await opt("fkLineContext");drag0=None
+                try:
+                    await option_choice("initialPosition",0)
+                    created=await cube();item=created["objectId"]
+                    await workspace("setTab",option="manipulate");await workspace("select",objectIds=[item])
+                    drag0=await opt("guideDragContext",objectId=item)
+                    print(json.dumps(dict(test="native_guide_drag_context",status="OBSERVED",state=drag0)),flush=True)
+                    assert drag0["idle"] and drag0["mode"] in (0,1,2),drag0
+                    print(json.dumps(dict(test="native_guide_drag_abi",status="OBSERVED",abi=await opt("guideDragAbi",objectId=item))),flush=True)
+                    await opt("setAxis",row=axis0["row"],number=int(axis0["axis"]),value=True)
+                    for kind,mode,key,worldkey in (("move",0,"positionDelta","world"),("scale",2,"scaleDelta","localScale")):
+                        deltas=[]
+                        for speed in (1,2):
+                            await open_option();assert near((await opt("setSlider",name="speed",number=speed))["model"],speed)
+                            await workspace("setTab",option="manipulate");await workspace("select",objectIds=[item])
+                            d=await opt("guideDragContext",objectId=item)
+                            d=await opt("setGuideMode",objectId=item,row=d["mode"],number=mode)
+                            print(json.dumps(dict(test="native_guide_drag_mode",status="OBSERVED",kind=kind,state=d)),flush=True)
+                            control=next(x for x in d["controls"] if x["kind"]==kind and x["axis"]==0 and x["enabled"] and x["bound"])
+                            args=dict(objectId=item,option=kind,row=control["row"],number=speed,value=True)
+                            await opt("dragGuideAxis",**dict(args,row=0,vector=[8,4]),expect="selection_mismatch")
+                            r=await opt("dragGuideAxis",**args,vector=[8,4]);delta=r[key]
+                            assert r["state"]["idle"] and math.sqrt(sum(x*x for x in delta))>.001,r
+                            await asyncio.sleep(.1)
+                            end=await opt("guideDragContext",objectId=item)
+                            assert same([x-y for x,y in zip(end[worldkey],d[worldkey])],delta),(d,end,delta)
+                            rev=await opt("dragGuideAxis",**args,vector=[-8,-4]);assert same(rev[key],[-x for x in delta]),rev
+                            await asyncio.sleep(.1)
+                            restored=await opt("guideDragContext",objectId=item)
+                            assert same(restored["position"],d["position"]) and same(restored["scale"],d["scale"]) and same(restored["rotation"],d["rotation"]),restored
+                            deltas.append(delta)
+                        assert same(deltas[1],[x*2 for x in deltas[0]]),deltas
+                        passed("native_option_guide_drag_speed",kind=kind,deltas=deltas)
+                finally:
+                    if item is not None:
+                        if drag0 is not None:
+                            await workspace("setTab",option="manipulate");await workspace("select",objectIds=[item])
+                            d=await opt("guideDragContext",objectId=item)
+                            if d["mode"]!=drag0["mode"]:await opt("setGuideMode",objectId=item,row=d["mode"],number=drag0["mode"])
+                        await raw(type="delete",id=item);item=None
+                    current=await opt("fkLineContext")
+                    if current["axis"]!=axis0["axis"]:await opt("setAxis",row=current["row"],number=int(current["axis"]),value=axis0["axis"])
+                    await open_option();await opt("setSlider",name="speed",number=speed0)
+                    await option_choice("initialPosition",prior_choices["initialPosition"]["row"])
+                passed("native_option_guide_drag_restore")
 
             await ensure_section("routeSystem")
             await choice("routeLimit",0)

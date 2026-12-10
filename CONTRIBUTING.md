@@ -412,3 +412,5 @@ Authoritative revision 27 final continuous regression: rev27-final-full, 54 scri
 - Rev63 focus2 verified orientation/ease; trial flag removed, default route-playback baseline now 13 groups.
 
 - Rev64 default native-route-playback baseline 14 groups, including linked spline interpolation. Verify both segment count/path points and actual childRoot movement, not just link toggle.
+
+- Rev65 guide drag trial opt-in KKSTUDIOSOCKET_VERIFY_GUIDE_DRAG=1. Capture guideDragAbi before approving exact installed patch set. Do not disable plugins or skip base lifecycle guard. Native snap key may be configurable via StudioKeybinds; do not claim snap from ordinary drag. Default Option nested 28 groups retained.

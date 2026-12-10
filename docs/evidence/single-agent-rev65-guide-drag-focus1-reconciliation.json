@@ -1,0 +1,16 @@
+﻿{
+    "session":  "single-agent-rev65-guide-drag-focus1",
+    "runnerPid":  15824,
+    "startTicks":  "639324679870181511",
+    "ticket":  "e62de975fa2744579de5ba35c4317563",
+    "matchingLiveProcesses":  0,
+    "listenerCount":  0,
+    "exactRestorationRows":  24,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "runtimeMatchedErrors":  0,
+    "unityMatchedExceptions":  0,
+    "outcome":  "reconciled-terminal-failure",
+    "authorization":  "Single-agent operator objective, own completed runner",
+    "utc":  "2026-12-10T02:56:04.9820640Z"
+}

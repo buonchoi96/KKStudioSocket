@@ -49,6 +49,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeOptionUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeOptionUiAdapter.Nested.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeOptionUiAdapter.FKLine.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\NativeOptionUiAdapter.GuideDrag.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeRouteUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeAddUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeAddUiAdapter.Catalog.cs" />
