@@ -1,0 +1,92 @@
+Studio FIFO acquired: single-agent-rev71-expanded-full1 (PID 9156)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+Owned silent WAV fixture SHA256: 262D1F34F300560A4C82BA8127DDEA9E1D72946F187FDBD3E8F70EE096077AEC
+smoke PASS assertions=2
+scene-settings-category PASS assertions=17
+gebo-config PASS assertions=17
+browser-folders-nested PASS assertions=6
+native-workspace PASS assertions=9
+native-scene-init PASS assertions=5
+native-scene-delete PASS assertions=4
+native-scene-browser PASS assertions=9
+native-scene-timestamped-save PASS assertions=4
+native-system PASS assertions=54
+native-system-advanced PASS assertions=15
+native-sound PASS assertions=16
+native-config-audio PASS assertions=13
+native-option-light PASS assertions=36
+native-config-colors PASS assertions=5
+native-option-nested PASS assertions=33
+native-route-edit PASS assertions=19
+native-route-playback PASS assertions=14
+native-character-browser PASS assertions=30
+native-character-status PASS assertions=17
+native-voice-registration PASS assertions=120
+native-add-catalog PASS assertions=33
+native-add-media PASS assertions=7
+native-hierarchy PASS assertions=4
+native-workspace-toolbar PASS assertions=7
+native-lighting PASS assertions=25
+custom-masking PASS assertions=7
+light-manager PASS assertions=4
+item-layer-multi PASS assertions=6
+config PASS assertions=16
+scalar PASS assertions=13
+shortcut PASS assertions=7
+flags-string PASS assertions=12
+timeline PASS assertions=24
+transform PASS assertions=22
+editor PASS assertions=11
+timeline-filter PASS assertions=11
+curve-points PASS assertions=7
+timeline-multi-speed PASS assertions=10
+timeline-groups-cross PASS assertions=11
+timeline-clipboard PASS assertions=9
+timeline-nested PASS assertions=10
+timeline-trim PASS assertions=13
+quickaccess PASS assertions=20
+quickaccess-scroll PASS assertions=8
+quickaccess-grouping PASS assertions=7
+material-character-scope PASS assertions=25
+material PASS assertions=39
+material-clipboard PASS assertions=10
+material-persistence PASS assertions=9
+material-persistence-extended PASS assertions=15
+material-identity PASS assertions=4
+nodes PASS assertions=28
+nodes-draft PASS assertions=6
+nodes-advanced PASS assertions=7
+nodes-channel PASS assertions=11
+nodes-persistence PASS assertions=4
+nodes-lookat PASS assertions=6
+nodes-lifecycle PASS assertions=24
+item-layer PASS assertions=5
+scene-settings-layer PASS assertions=10
+renderer-editor PASS assertions=9
+renderer-material PASS assertions=21
+renderer-enum PASS assertions=1
+studio-addon-lite PASS assertions=11
+studio-addon-history PASS assertions=7
+studio-addon-multi PASS assertions=23
+camera-frame-mask PASS assertions=3
+discovery PASS assertions=5
+roundtrip PASS assertions=2
+native-light-persistence PASS assertions=3
+mask-persistence PASS assertions=4
+timeline-persistence PASS assertions=6
+gebo-camera-navigation PASS assertions=22
+Unchanged user WAV hashes: 0
+Unchanged user card hashes: 82
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+Restored 24 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261210-150448496
+Studio running: False
+Port listening: False
+Matched errors: 0
+Unity matched exceptions: 0
+Studio FIFO released: single-agent-rev71-expanded-full1

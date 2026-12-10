@@ -39,12 +39,23 @@ namespace KKStudioSocket.UI
                 var cam=Camera.main;
                 return cam==null?new Color[0]:new[]{cam.backgroundColor};
             }
-            var key=Shader.PropertyToID("_Color");
+            var key=global::ChaShader._Color;
             return MobRenderers().Select(r=>{
                 var block=new MaterialPropertyBlock();
                 r.GetPropertyBlock(block);
                 var v=block.GetVector(key);return new Color(v.x,v.y,v.z,v.w);
             }).ToArray();
+        }
+        // Native Map.ReflectMobColor uses SetColor, whose GetVector readback may
+        // differ from the input color in the active Unity color space. Calibrate
+        // on an isolated block, never by copying a value from the live renderer.
+        private static Color ExpectedRenderColor(bool mob,Color input)
+        {
+            if(!mob)return input;
+            var block=new MaterialPropertyBlock();
+            block.SetColor(global::ChaShader._Color,input);
+            var v=block.GetVector(global::ChaShader._Color);
+            return new Color(v.x,v.y,v.z,v.w);
         }
         private static float[] Rgba(Color v){return new[]{v.r,v.g,v.b,v.a};}
         private static bool Near(float a,float b){return Math.Abs(a-b)<.001f;}
@@ -52,9 +63,9 @@ namespace KKStudioSocket.UI
         private static object ColorState(global::Studio.ConfigCtrl c,string id)
         {
             bool mob=IsMob(id);
-            var b=ButtonOf(c,mob);var model=ModelColor(mob);var colors=RenderColors(mob);
+            var b=ButtonOf(c,mob);var model=ModelColor(mob);var colors=RenderColors(mob);var expected=ExpectedRenderColor(mob,model);
             return new{id,model=Rgba(model),swatch=Rgba(b.image.color),render=colors.Take(10).Select(Rgba).ToArray(),rendererCount=colors.Length,
-                renderVerified=colors.Length>0&&colors.All(v=>Same(v,model,true)),enabled=Enabled(b),alphaEditable=mob};
+                renderExpected=Rgba(expected),renderVerified=colors.Length>0&&colors.All(v=>Same(v,expected,true)),enabled=Enabled(b),alphaEditable=mob};
         }
         private static bool Matches(global::Studio.ConfigCtrl c,string id,Action<Color> cb)
         {
@@ -105,10 +116,10 @@ namespace KKStudioSocket.UI
             var m=sample.GetType().GetMethod("UpdatePresetsColor",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance,null,new[]{typeof(Color)},null);
             if(m==null)throw new UiCommandException("unsupported_layout","Native color update missing");
             m.Invoke(sample,new object[]{v});
-            var colors=RenderColors(mob);
+            var colors=RenderColors(mob);var expected=ExpectedRenderColor(mob,v);
             if(!Owns(c,p)||!Same(ModelColor(mob),v,true)||!Same(ButtonOf(c,mob).image.color,v,true)||!Same(((Image)Field(sample,"image")).color,v,mob)||
-                colors.Length==0||colors.Any(r=>!Same(r,v,true)))
-                throw new UiCommandException("unexpected_readback","Native Config palette UI/model/render mismatch");
+                colors.Length==0||colors.Any(r=>!Same(r,expected,true)))
+                throw new UiCommandException("unexpected_readback","Native Config palette UI/model/render mismatch: requested="+v+" model="+ModelColor(mob)+" swatch="+ButtonOf(c,mob).image.color+" sample="+((Image)Field(sample,"image")).color+" expectedRender="+expected+" firstRender="+(colors.Length==0?"none":colors[0].ToString()));
             return ColorState(c,cmd.name);
         }
         private object ExecuteColor(global::Studio.ConfigCtrl c,UiCommand cmd)

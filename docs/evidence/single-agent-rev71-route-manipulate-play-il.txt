@@ -1,0 +1,137 @@
+﻿MVID 24b68f41-fe8c-4fca-8a8e-43730a27bc25
+TMPro.TMP_InputField Studio.MPRouteCtrl::inputName
+UnityEngine.UI.Button Studio.MPRouteCtrl::buttonAddPoint
+Studio.MPRouteCtrl/ToggleGroup Studio.MPRouteCtrl::toggleOrient
+UnityEngine.UI.Toggle Studio.MPRouteCtrl::toggleLoop
+UnityEngine.UI.Toggle Studio.MPRouteCtrl::toggleLine
+UnityEngine.UI.Button Studio.MPRouteCtrl::buttonColor
+Studio.RouteControl Studio.MPRouteCtrl::routeControl
+Studio.OCIRoute Studio.MPRouteCtrl::m_OCIRoute
+System.Boolean Studio.MPRouteCtrl::m_Active
+System.Boolean Studio.MPRouteCtrl::isUpdateInfo
+System.Boolean Studio.MPRouteCtrl::isColorFunc
+System.Func`2<Studio.ObjectCtrlInfo,System.Boolean> Studio.MPRouteCtrl::<>f__am$cache0
+System.Func`2<Studio.ObjectCtrlInfo,Studio.OCIRoute> Studio.MPRouteCtrl::<>f__am$cache1
+System.Func`2<Studio.ObjectCtrlInfo,System.Boolean> Studio.MPRouteCtrl::<>f__am$cache2
+System.Func`2<Studio.ObjectCtrlInfo,Studio.OCIRoute> Studio.MPRouteCtrl::<>f__am$cache3
+System.Func`2<Studio.ObjectCtrlInfo,System.Boolean> Studio.MPRouteCtrl::<>f__am$cache4
+System.Func`2<Studio.ObjectCtrlInfo,Studio.OCIRoute> Studio.MPRouteCtrl::<>f__am$cache5
+System.Func`2<Studio.ObjectCtrlInfo,System.Boolean> Studio.MPRouteCtrl::<>f__am$cache6
+System.Func`2<Studio.ObjectCtrlInfo,Studio.OCIRoute> Studio.MPRouteCtrl::<>f__am$cache7
+METHOD System.Void Studio.MPRouteCtrl::set_ociRoute(Studio.OCIRoute)
+IL_0000: ldarg.0
+IL_0001: ldarg.1
+IL_0002: stfld Studio.OCIRoute Studio.MPRouteCtrl::m_OCIRoute
+IL_0007: ldarg.0
+IL_0008: call System.Void Studio.MPRouteCtrl::UpdateInfo()
+IL_000d: ret
+METHOD System.Void Studio.MPRouteCtrl::UpdateInfo()
+IL_0000: ldarg.0
+IL_0001: ldfld Studio.OCIRoute Studio.MPRouteCtrl::m_OCIRoute
+IL_0006: brtrue IL_000c
+IL_000b: ret
+IL_000c: ldarg.0
+IL_000d: ldc.i4.1
+IL_000e: stfld System.Boolean Studio.MPRouteCtrl::isUpdateInfo
+IL_0013: ldarg.0
+IL_0014: ldfld TMPro.TMP_InputField Studio.MPRouteCtrl::inputName
+IL_0019: ldarg.0
+IL_001a: ldfld Studio.OCIRoute Studio.MPRouteCtrl::m_OCIRoute
+IL_001f: callvirt System.String Studio.OCIRoute::get_name()
+IL_0024: callvirt System.Void TMPro.TMP_InputField::set_text(System.String)
+IL_0029: ldarg.0
+IL_002a: ldfld UnityEngine.UI.Toggle Studio.MPRouteCtrl::toggleLoop
+IL_002f: ldarg.0
+IL_0030: ldfld Studio.OCIRoute Studio.MPRouteCtrl::m_OCIRoute
+IL_0035: callvirt Studio.OIRouteInfo Studio.OCIRoute::get_routeInfo()
+IL_003a: ldfld System.Boolean Studio.OIRouteInfo::loop
+IL_003f: callvirt System.Void UnityEngine.UI.Toggle::set_isOn(System.Boolean)
+IL_0044: ldarg.0
+IL_0045: ldfld UnityEngine.UI.Toggle Studio.MPRouteCtrl::toggleLine
+IL_004a: ldarg.0
+IL_004b: ldfld Studio.OCIRoute Studio.MPRouteCtrl::m_OCIRoute
+IL_0050: callvirt System.Boolean Studio.OCIRoute::get_visibleLine()
+IL_0055: callvirt System.Void UnityEngine.UI.Toggle::set_isOn(System.Boolean)
+IL_005a: ldarg.0
+IL_005b: ldfld Studio.MPRouteCtrl/ToggleGroup Studio.MPRouteCtrl::toggleOrient
+IL_0060: ldarg.0
+IL_0061: ldfld Studio.OCIRoute Studio.MPRouteCtrl::m_OCIRoute
+IL_0066: callvirt Studio.OIRouteInfo Studio.OCIRoute::get_routeInfo()
+IL_006b: ldfld Studio.OIRouteInfo/Orient Studio.OIRouteInfo::orient
+IL_0070: callvirt System.Void Studio.MPRouteCtrl/ToggleGroup::set_isOn(System.Int32)
+IL_0075: ldarg.0
+IL_0076: ldfld UnityEngine.UI.Button Studio.MPRouteCtrl::buttonColor
+IL_007b: callvirt UnityEngine.UI.Image UnityEngine.UI.Selectable::get_image()
+IL_0080: ldarg.0
+IL_0081: ldfld Studio.OCIRoute Studio.MPRouteCtrl::m_OCIRoute
+IL_0086: callvirt Studio.OIRouteInfo Studio.OCIRoute::get_routeInfo()
+IL_008b: ldfld UnityEngine.Color Studio.OIRouteInfo::color
+IL_0090: callvirt System.Void UnityEngine.UI.Graphic::set_color(UnityEngine.Color)
+IL_0095: ldarg.0
+IL_0096: ldc.i4.0
+IL_0097: stfld System.Boolean Studio.MPRouteCtrl::isUpdateInfo
+IL_009c: ldarg.0
+IL_009d: ldarg.0
+IL_009e: ldfld Studio.OCIRoute Studio.MPRouteCtrl::m_OCIRoute
+IL_00a3: call System.Void Studio.MPRouteCtrl::UpdateInteractable(Studio.OCIRoute)
+IL_00a8: ret
+METHOD System.Void Studio.MPRouteCtrl::OnValueChangedPlay(System.Boolean)
+IL_0000: ldarg.0
+IL_0001: ldfld Studio.OCIRoute Studio.MPRouteCtrl::m_OCIRoute
+IL_0006: brtrue IL_000c
+IL_000b: ret
+IL_000c: ldarg.1
+IL_000d: brfalse IL_0023
+IL_0012: ldarg.0
+IL_0013: ldfld Studio.OCIRoute Studio.MPRouteCtrl::m_OCIRoute
+IL_0018: callvirt System.Boolean Studio.OCIRoute::Play()
+IL_001d: pop
+IL_001e: br IL_002f
+IL_0023: ldarg.0
+IL_0024: ldfld Studio.OCIRoute Studio.MPRouteCtrl::m_OCIRoute
+IL_0029: ldc.i4.1
+IL_002a: callvirt System.Void Studio.OCIRoute::Stop(System.Boolean)
+IL_002f: ret
+METHOD System.Void Studio.MPRouteCtrl::Start()
+IL_0000: ldarg.0
+IL_0001: ldfld TMPro.TMP_InputField Studio.MPRouteCtrl::inputName
+IL_0006: callvirt TMPro.TMP_InputField/SubmitEvent TMPro.TMP_InputField::get_onEndEdit()
+IL_000b: ldarg.0
+IL_000c: ldftn System.Void Studio.MPRouteCtrl::OnEndEditName(System.String)
+IL_0012: newobj System.Void UnityEngine.Events.UnityAction`1<System.String>::.ctor(System.Object,System.IntPtr)
+IL_0017: callvirt System.Void UnityEngine.Events.UnityEvent`1<System.String>::AddListener(UnityEngine.Events.UnityAction`1<!0>)
+IL_001c: ldarg.0
+IL_001d: ldfld UnityEngine.UI.Button Studio.MPRouteCtrl::buttonAddPoint
+IL_0022: callvirt UnityEngine.UI.Button/ButtonClickedEvent UnityEngine.UI.Button::get_onClick()
+IL_0027: ldarg.0
+IL_0028: ldftn System.Void Studio.MPRouteCtrl::OnClickAddPoint()
+IL_002e: newobj System.Void UnityEngine.Events.UnityAction::.ctor(System.Object,System.IntPtr)
+IL_0033: callvirt System.Void UnityEngine.Events.UnityEvent::AddListener(UnityEngine.Events.UnityAction)
+IL_0038: ldarg.0
+IL_0039: ldfld UnityEngine.UI.Toggle Studio.MPRouteCtrl::toggleLoop
+IL_003e: ldfld UnityEngine.UI.Toggle/ToggleEvent UnityEngine.UI.Toggle::onValueChanged
+IL_0043: ldarg.0
+IL_0044: ldftn System.Void Studio.MPRouteCtrl::OnValueChangedLoop(System.Boolean)
+IL_004a: newobj System.Void UnityEngine.Events.UnityAction`1<System.Boolean>::.ctor(System.Object,System.IntPtr)
+IL_004f: callvirt System.Void UnityEngine.Events.UnityEvent`1<System.Boolean>::AddListener(UnityEngine.Events.UnityAction`1<!0>)
+IL_0054: ldarg.0
+IL_0055: ldfld UnityEngine.UI.Toggle Studio.MPRouteCtrl::toggleLine
+IL_005a: ldfld UnityEngine.UI.Toggle/ToggleEvent UnityEngine.UI.Toggle::onValueChanged
+IL_005f: ldarg.0
+IL_0060: ldftn System.Void Studio.MPRouteCtrl::OnValueChangedLine(System.Boolean)
+IL_0066: newobj System.Void UnityEngine.Events.UnityAction`1<System.Boolean>::.ctor(System.Object,System.IntPtr)
+IL_006b: callvirt System.Void UnityEngine.Events.UnityEvent`1<System.Boolean>::AddListener(UnityEngine.Events.UnityAction`1<!0>)
+IL_0070: ldarg.0
+IL_0071: ldfld Studio.MPRouteCtrl/ToggleGroup Studio.MPRouteCtrl::toggleOrient
+IL_0076: ldarg.0
+IL_0077: ldftn System.Void Studio.MPRouteCtrl::OnValueChangedOrient(System.Boolean,System.Int32)
+IL_007d: newobj System.Void System.Action`2<System.Boolean,System.Int32>::.ctor(System.Object,System.IntPtr)
+IL_0082: callvirt System.Void Studio.MPRouteCtrl/ToggleGroup::set_action(System.Action`2<System.Boolean,System.Int32>)
+IL_0087: ldarg.0
+IL_0088: ldfld UnityEngine.UI.Button Studio.MPRouteCtrl::buttonColor
+IL_008d: callvirt UnityEngine.UI.Button/ButtonClickedEvent UnityEngine.UI.Button::get_onClick()
+IL_0092: ldarg.0
+IL_0093: ldftn System.Void Studio.MPRouteCtrl::OnClickColor()
+IL_0099: newobj System.Void UnityEngine.Events.UnityAction::.ctor(System.Object,System.IntPtr)
+IL_009e: callvirt System.Void UnityEngine.Events.UnityEvent::AddListener(UnityEngine.Events.UnityAction)
+IL_00a3: ret

@@ -1,0 +1,14 @@
+MSBuild failed: src\KKStudioSocket.KK\KK.KKStudioSocket.csproj (1)
+At F:\Source Projects\KKStudioSocket\build.ps1:17 char:32
++ ... TEXITCODE -ne 0) { throw "MSBuild failed: $project ($LASTEXITCODE)" }
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (MSBuild failed:...cket.csproj (1):String) [], RuntimeException
+    + FullyQualifiedErrorId : MSBuild failed: src\KKStudioSocket.KK\KK.KKStudioSocket.csproj (1)
+ 
+Build/deploy failed
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:70 char:25
++ if($LASTEXITCODE -ne 0){throw 'Build/deploy failed'}
++                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Build/deploy failed:String) [], RuntimeException
+    + FullyQualifiedErrorId : Build/deploy failed
+ 

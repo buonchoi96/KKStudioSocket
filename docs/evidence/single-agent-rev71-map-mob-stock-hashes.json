@@ -1,0 +1,17 @@
+﻿[
+    {
+        "asset":  "map/scene/gymnasiumlive.unity3d",
+        "length":  72307099,
+        "sha256":  "2C2F77314918A25AAFFE6E42588B203C716B02C6F57F1710DE8E1A120FF1559F"
+    },
+    {
+        "asset":  "map/scene/livestage_s.unity3d",
+        "length":  35320663,
+        "sha256":  "5E6429D50045F97A10D54EEFC862964DDCD2BF51EA110A28DEAA483744F4807F"
+    },
+    {
+        "asset":  "map/scene/livestage_s.resource",
+        "length":  8938208,
+        "sha256":  "22FD4B877941AF17E07A4E64B9B23231DF070618F5EF3B936CBC9961A3525B25"
+    }
+]

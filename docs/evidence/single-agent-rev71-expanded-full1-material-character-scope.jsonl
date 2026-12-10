@@ -1,0 +1,26 @@
+{"test": "material_character_stock_fixtures", "status": "PASS", "count": 2}
+{"test": "material_character_scope_discovery", "status": "PASS", "sex": "male", "count": 8}
+{"test": "material_character_native_scope", "status": "PASS", "sex": "male", "kind": "Character", "slot": 0, "rows": 542, "renderers": 29}
+{"test": "material_character_native_scope", "status": "PASS", "sex": "male", "kind": "Clothing", "slot": 0, "rows": 55, "renderers": 2}
+{"test": "material_character_native_scope", "status": "PASS", "sex": "male", "kind": "Clothing", "slot": 1, "rows": 44, "renderers": 1}
+{"test": "material_character_native_scope", "status": "PASS", "sex": "male", "kind": "Clothing", "slot": 6, "rows": 44, "renderers": 1}
+{"test": "material_character_native_scope", "status": "PASS", "sex": "male", "kind": "Clothing", "slot": 7, "rows": 44, "renderers": 1}
+{"test": "material_character_native_scope", "status": "PASS", "sex": "male", "kind": "Clothing", "slot": 8, "rows": 44, "renderers": 1}
+{"test": "material_character_native_scope", "status": "PASS", "sex": "male", "kind": "Hair", "slot": 0, "rows": 31, "renderers": 1}
+{"test": "material_character_native_scope", "status": "PASS", "sex": "male", "kind": "Hair", "slot": 1, "rows": 31, "renderers": 1}
+{"test": "material_character_search_scope", "status": "PASS", "sex": "male"}
+{"test": "material_character_scope_discovery", "status": "PASS", "sex": "female", "count": 10}
+{"test": "material_character_native_scope", "status": "PASS", "sex": "female", "kind": "Character", "slot": 0, "rows": 547, "renderers": 30}
+{"test": "material_character_native_scope", "status": "PASS", "sex": "female", "kind": "Clothing", "slot": 0, "rows": 158, "renderers": 7}
+{"test": "material_character_native_scope", "status": "PASS", "sex": "female", "kind": "Clothing", "slot": 1, "rows": 49, "renderers": 2}
+{"test": "material_character_native_scope", "status": "PASS", "sex": "female", "kind": "Clothing", "slot": 2, "rows": 49, "renderers": 2}
+{"test": "material_character_native_scope", "status": "PASS", "sex": "female", "kind": "Clothing", "slot": 3, "rows": 54, "renderers": 3}
+{"test": "material_character_native_scope", "status": "PASS", "sex": "female", "kind": "Clothing", "slot": 6, "rows": 44, "renderers": 1}
+{"test": "material_character_native_scope", "status": "PASS", "sex": "female", "kind": "Clothing", "slot": 7, "rows": 44, "renderers": 1}
+{"test": "material_character_native_scope", "status": "PASS", "sex": "female", "kind": "Clothing", "slot": 8, "rows": 44, "renderers": 1}
+{"test": "material_character_native_scope", "status": "PASS", "sex": "female", "kind": "Hair", "slot": 0, "rows": 30, "renderers": 1}
+{"test": "material_character_native_scope", "status": "PASS", "sex": "female", "kind": "Hair", "slot": 1, "rows": 31, "renderers": 1}
+{"test": "material_character_search_scope", "status": "PASS", "sex": "female"}
+{"test": "material_character_selection_and_close_guards", "status": "PASS"}
+{"test": "material_character_observed_kinds", "status": "OBSERVED", "kinds": ["Character", "Clothing", "Hair"]}
+{"test": "material_character_cleanup", "status": "PASS"}

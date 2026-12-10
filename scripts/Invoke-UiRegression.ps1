@@ -16,6 +16,7 @@ param(
     [switch]$FocusConfig,
     [switch]$FocusNative,
     [switch]$FocusNativeTimestampSave,
+    [switch]$FocusNativeMapMob,
     [switch]$FocusNativeStartupLoad,
     [switch]$FocusNativeIntegration,
     [switch]$FocusNativeToolbar,
@@ -193,7 +194,8 @@ function Run-Test([string]$name,[string[]]$testArgs,[Diagnostics.Process]$studio
         $eligible=($FocusNativeCharacterStatus -and $name -ceq 'native-character-status') -or
             ($FocusNativeOptionNested -and $name -ceq 'native-option-nested' -and ($env:KKSTUDIOSOCKET_VERIFY_GUIDE_DRAG -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_FK_ITEM -ceq '1')) -or
             ($FocusNativeSound -and $name -ceq 'native-sound' -and $env:KKSTUDIOSOCKET_VERIFY_EXTERNAL_AUDIO -ceq '1') -or
-            ($FocusNativeTimestampSave -and $name -ceq 'native-scene-timestamped-save')
+            ($FocusNativeTimestampSave -and $name -ceq 'native-scene-timestamped-save') -or
+            ($FocusNativeMapMob -and $name -ceq 'native-map-mob-color')
         if($eligible -and
             $proc.HasExited -and $proc.ExitCode -eq 1 -and
             (Get-Content -LiteralPath $err -Raw) -match '(?m)^AssertionError:'){
@@ -354,6 +356,7 @@ try{
             $p.Id|Set-Content bin\agent-studio.pid
             Run-Test ('restart-smoke-'+$phase) @('tests\smoke.py') $p
         }
+    }elseif($FocusNativeMapMob){Run-Test 'native-map-mob-color' @('tests\native_map_mob_color.py',$game)
     }elseif($FocusNativeTimestampSave){Run-Test 'native-scene-timestamped-save' @('tests\native_scene_timestamped_save.py',$nativeFixtureDir)
     }elseif($FocusNative){Run-Test 'native-scene-init' @('tests\native_scene_init.py');Run-Test 'native-scene-delete' @('tests\native_scene_delete.py',$nativeFixtureDir);Run-Test 'native-scene-browser' @('tests\native_scene_browser.py',$nativeFixtureDir)}else{
     if((-not $FocusGeBo -or $FocusSceneSettings) -and -not $FocusAddonLite -and -not $FocusTimeline -and -not $FocusRenderer -and -not $FocusLifetime -and -not $FocusProjectorCatalog -and -not $FocusNodes -and -not $FocusQuickAccess -and -not $FocusPostMaterial -and -not $FocusConfig){Run-Test 'scene-settings-category' @('tests\scene_settings_category.py')}

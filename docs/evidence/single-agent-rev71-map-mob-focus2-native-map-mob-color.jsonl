@@ -1,0 +1,3 @@
+{"test": "native_map_provenance_discovery", "status": "PASS", "total": 43}
+{"test": "native_map_mob_provenance", "status": "OBSERVED", "candidates": [{"id": 38, "name": "Crowded Train", "selected": false, "enabled": true, "bundlePath": "map/scene/traincrowded.unity3d", "fileName": "TrainCrowded"}, {"id": 39, "name": "Train", "selected": false, "enabled": true, "bundlePath": "map/scene/train.unity3d", "fileName": "Train"}]}
+{"test": "native_stock_train_map_load", "status": "PASS", "row": 38, "bundle": "map/scene/traincrowded.unity3d", "renderers": 131, "mobRenderers": 70}

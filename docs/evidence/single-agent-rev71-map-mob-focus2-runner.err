@@ -1,0 +1,7 @@
+native-map-mob-color failed (1)
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:604 char:9
++         throw $script:knownTestFailure.message
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (native-map-mob-color failed (1):String) [], RuntimeException
+    + FullyQualifiedErrorId : native-map-mob-color failed (1)
+ 

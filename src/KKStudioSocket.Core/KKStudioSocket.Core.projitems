@@ -56,6 +56,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeRouteUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeAddUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeAddUiAdapter.Catalog.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\NativeAddUiAdapter.MapProvenance.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeAddUiAdapter.Direct.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeAddUiAdapter.Media.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeAddUiAdapter.Character.cs" />

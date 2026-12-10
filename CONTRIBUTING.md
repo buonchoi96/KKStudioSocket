@@ -424,3 +424,7 @@ Rev70: FocusNativeTimestampSave verifies two native timestamped saves, palette c
 Rev70 FocusNativeStartupLoad verifies native startup browser behavior across three launches from initial startupLoad=False, using native option/exit callbacks and exact preference restoration. Does not load a scene file. Keep this multi-restart test focused; no concurrent runtime.
 
 Set KKSTUDIOSOCKET_VERIFY_TIMESTAMP_SAVE=1 to include the verified timestamped Save test in expanded full regression. Startup restart smoke names now share the runner startup timeout/dialog-handling path; parser and name classification verified, subsequent integrated runtime test pending.
+
+Rev71: FocusNativeMapMob is a separate sequential focused test for the two exact installed train map identities with hash-verified bundle provenance and native mob material-property-block readback. It refuses fixture identity drift before loading. See docs/native-map-mob-qualification.md; no positive matrix credit until terminal evidence.
+
+FocusNativeMapMob Focus4 passed exact train maps and independent engine color calibration; generic map variants remain unverified. Rev71 expanded baseline 74/1069 predates this adapter change.

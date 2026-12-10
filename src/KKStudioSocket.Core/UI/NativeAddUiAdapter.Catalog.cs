@@ -31,6 +31,7 @@ namespace KKStudioSocket.UI
             if(cmd.action=="lights")
                 return Page(DynamicRows(Active<global::Studio.LightList>(),true),-1,cmd);
             var m=Active<global::Studio.MapList>();
+            if(cmd.option=="provenance")return MapProvenance(m,cmd);
             return Page(KeyedRows(m),Current(m),cmd);
         }
         private static object SelectCatalog(UiCommand cmd)

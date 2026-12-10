@@ -1,0 +1,14 @@
+﻿{
+    "session":  "single-agent-rev71-map-mob-focus3",
+    "ticket":  "41aeb6122c7442f0bfeda36885c0f7e7",
+    "pid":  24260,
+    "startTicks":  "639324881774046213",
+    "outcome":  "reconciled-pre-runtime-build-failure",
+    "compileError":  "CS7000",
+    "previousRestoredStates":  24,
+    "installedAndStagedSHA256":  "604A48E682C147F1C9C4119C669E10088307C15912AAB7BD140DCF9163AE2CC2",
+    "runtimeStarted":  false,
+    "matchingLiveProcesses":  0,
+    "listenerCount":  0,
+    "utc":  "2026-12-10T08:32:07.3454726Z"
+}

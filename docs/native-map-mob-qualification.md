@@ -1,0 +1,12 @@
+# Native train map and mob-color qualification (Rev71)
+
+Decision: ADAPT nativeAdd catalog and existing nativeConfig color adapter. No new map loader or material mutation API. The installed native IL is authoritative.
+
+- Studio.Map.Reserve has distinct branches: ID 23 handles pool_mob/MobAutoHideComponent and option visibility but does not populate mobRenderers; only IDs 38 and 39 find MapMobGroup, collect child renderers and call ReflectMobColor.
+- Studio.Map.LoadMap uses the native catalog bundlePath/fileName/manifest. Initial candidate concert assets were a hypothesis only (evidence/single-agent-rev71-map-mob-stock-hashes.json). Focus1 disproved the mapping before map load; the actual native catalog IDs are 38 Crowded Train / TrainCrowded / map/scene/traincrowded.unity3d and 39 Train / Train / map/scene/train.unity3d. Exact verified local hashes are in evidence/single-agent-rev71-map-mob-train-hashes.json. No asset bytes copied. A GitHub search located a decompiled Map.cs with the same 38/39 branch; no code imported. Source evidence is the installed native IL (single-agent-rev71-map-mob-il.txt).
+- MPRouteCtrl.OnValueChangedPlay has a Play/Stop body but no declared togglePlay or Start listener registration (single-agent-rev71-route-manipulate-play-il.txt). The existing Route List route is separately PASS; do not infer the unbound Manipulate callback is functional UI.
+- Prepared an opt-in bounded map provenance catalog helper and a test requiring exact live IDs, reviewed bundle hashes, ordinary paths and nonempty renderer lists before testing native RGBA changes, property-block readback, restoration, and map clear. No positive coverage until terminal runtime success. Keep unenumerated other map variants separate.
+
+Focus1: read-only provenance/pagination PASS group; fixture identity mismatch rejected before mutation, 24/24 exact restored preference/cache states, 17 media/130 scenes unchanged, zero matched diagnostics, automatic verified-terminal-failure FIFO release. No matrix credit. Focus2 uses exact observed train identity and local bundle hashes; runtime pending.
+
+Focus4 terminal: both actual native train variants and all 70/21 mob renderer property blocks PASS, with calibrated engine representation [0.0363064744,0.154872492,0.380056322,0.8] for requested model [0.21,0.43,0.65,0.8]. Exact RGBA model/UI and independent expected render value verified, clear/restoration and all terminal guards PASS. Evidence: single-agent-rev71-map-mob-focus4-*.

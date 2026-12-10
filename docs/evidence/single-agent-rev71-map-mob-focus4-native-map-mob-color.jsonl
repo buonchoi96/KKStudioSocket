@@ -1,0 +1,11 @@
+{"test": "native_map_provenance_discovery", "status": "PASS", "total": 43}
+{"test": "native_map_mob_provenance", "status": "OBSERVED", "candidates": [{"id": 38, "name": "Crowded Train", "selected": false, "enabled": true, "bundlePath": "map/scene/traincrowded.unity3d", "fileName": "TrainCrowded"}, {"id": 39, "name": "Train", "selected": false, "enabled": true, "bundlePath": "map/scene/train.unity3d", "fileName": "Train"}]}
+{"test": "native_stock_train_map_load", "status": "PASS", "row": 38, "bundle": "map/scene/traincrowded.unity3d", "renderers": 131, "mobRenderers": 70}
+{"test": "native_map_mob_color_calibration", "status": "OBSERVED", "row": 38, "requested": [0.21, 0.43, 0.65, 0.8], "model": [0.21, 0.43, 0.65, 0.8], "expected": [0.0363064744, 0.154872492, 0.380056322, 0.8], "actual": [[0.0363064744, 0.154872492, 0.380056322, 0.8]]}
+{"test": "native_map_mob_color_render", "status": "PASS", "row": 38, "rendererCount": 70}
+{"test": "native_stock_train_map_clear", "status": "PASS", "row": 38}
+{"test": "native_stock_train_map_load", "status": "PASS", "row": 39, "bundle": "map/scene/train.unity3d", "renderers": 82, "mobRenderers": 21}
+{"test": "native_map_mob_color_calibration", "status": "OBSERVED", "row": 39, "requested": [0.21, 0.43, 0.65, 0.8], "model": [0.21, 0.43, 0.65, 0.8], "expected": [0.0363064744, 0.154872492, 0.380056322, 0.8], "actual": [[0.0363064744, 0.154872492, 0.380056322, 0.8]]}
+{"test": "native_map_mob_color_render", "status": "PASS", "row": 39, "rendererCount": 21}
+{"test": "native_stock_train_map_clear", "status": "PASS", "row": 39}
+{"test": "native_map_mob_restoration", "status": "PASS"}

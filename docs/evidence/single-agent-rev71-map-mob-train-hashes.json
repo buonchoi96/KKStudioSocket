@@ -1,0 +1,12 @@
+﻿[
+    {
+        "asset":  "map/scene/train.unity3d",
+        "length":  24909526,
+        "sha256":  "7BCCF31443F83D03869EF467A34D384920555B5F303F0407F7D2E90B770E84FA"
+    },
+    {
+        "asset":  "map/scene/traincrowded.unity3d",
+        "length":  25781420,
+        "sha256":  "C20B85AF5DC2CF855D78E55AC18FFB2E507C0ED740EDB984620E98502C4BBF6D"
+    }
+]

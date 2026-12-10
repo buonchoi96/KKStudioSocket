@@ -1,0 +1,9 @@
+Studio FIFO acquired: single-agent-rev71-map-mob-focus3 (PID 24260)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+F:\Source Projects\KKStudioSocket\src\KKStudioSocket.Core\UI\NativeConfigUiAdapter.Colors.cs(119,15): error CS7000: Unexpected use of an aliased name [F:\Source Projects\KKStudioSocket\src\KKStudioSocket.KK\KK.KKStudioSocket.csproj]
+F:\Source Projects\KKStudioSocket\src\KKStudioSocket.Core\UI\NativeConfigUiAdapter.Colors.cs(119,37): error CS1525: Invalid expression term 'if' [F:\Source Projects\KKStudioSocket\src\KKStudioSocket.KK\KK.KKStudioSocket.csproj]
+F:\Source Projects\KKStudioSocket\src\KKStudioSocket.Core\UI\NativeConfigUiAdapter.Colors.cs(119,37): error CS1002: ; expected [F:\Source Projects\KKStudioSocket\src\KKStudioSocket.KK\KK.KKStudioSocket.csproj]
+F:\Source Projects\KKStudioSocket\src\KKStudioSocket.Core\UI\NativeConfigUiAdapter.Colors.cs(119,50): error CS1026: ) expected [F:\Source Projects\KKStudioSocket\src\KKStudioSocket.KK\KK.KKStudioSocket.csproj]
+WARNING: Studio FIFO owner retained for single-agent-rev71-map-mob-focus3; do not clear automatically. Inspect runner 
+evidence and process identity.

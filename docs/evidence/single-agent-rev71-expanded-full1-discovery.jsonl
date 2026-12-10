@@ -1,0 +1,6 @@
+{"test": "plugin_registry_pagination", "status": "PASS", "loaded": 161, "pageSize": 31}
+{"test": "plugin_exact_guid_and_dependencies", "status": "PASS", "guid": "com.deathweasel.bepinex.materialeditor.studio"}
+{"test": "plugin_filter_compact", "status": "PASS", "matches": 2}
+{"test": "plugin_validation", "status": "PASS", "cases": 4}
+{"test": "plugin_empty_page", "status": "PASS"}
+{"test": "dependency_audit", "unsatisfiedHardDependencies": []}

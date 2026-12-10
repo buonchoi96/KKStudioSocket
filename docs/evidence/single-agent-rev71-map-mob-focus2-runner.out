@@ -1,0 +1,45 @@
+Studio FIFO acquired: single-agent-rev71-map-mob-focus2 (PID 17448)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+{"test": "native_map_provenance_discovery", "status": "PASS", "total": 43}
+{"test": "native_map_mob_provenance", "status": "OBSERVED", "candidates": [{"id": 38, "name": "Crowded Train", "selected": false, "enabled": true, "bundlePath": "map/scene/traincrowded.unity3d", "fileName": "TrainCrowded"}, {"id": 39, "name": "Train", "selected": false, "enabled": true, "bundlePath": "map/scene/train.unity3d", "fileName": "Train"}]}
+{"test": "native_stock_train_map_load", "status": "PASS", "row": 38, "bundle": "map/scene/traincrowded.unity3d", "renderers": 131, "mobRenderers": 70}
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\native_map_mob_color.py", line 135, in <module>
+    if __name__=="__main__":asyncio.run(main())
+                            ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_map_mob_color.py", line 105, in main
+    q=await config("setColor",name="mob",itemKey=palette["token"],vector=target)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_map_mob_color.py", line 31, in config
+    async def config(action,**p):return await ui("nativeConfig",action,**p)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_map_mob_color.py", line 29, in ui
+    async def ui(adapter,action,**p):return await raw(type="ui",adapter=adapter,action=action,**p)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_map_mob_color.py", line 27, in raw
+    assert r["type"]=="success",r
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'type': 'error', 'command': 'ui', 'adapter': 'nativeConfig', 'action': 'setColor', 'code': 'unexpected_readback', 'message': 'Native Config palette UI/model/render mismatch'}
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+Restored 24 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261210-152647076
+Studio running: False
+Port listening: False
+Matched errors: 0
+Unity matched exceptions: 0
+Studio FIFO released after verified terminal test failure: single-agent-rev71-map-mob-focus2

@@ -1,0 +1,21 @@
+﻿{
+    "session":  "single-agent-rev71-map-mob-focus2",
+    "outcome":  "verified-terminal-test-failure",
+    "test":  {
+                 "test":  "native-map-mob-color",
+                 "pid":  14628,
+                 "startTicks":  "639324880647869763",
+                 "exitCode":  1,
+                 "message":  "native-map-mob-color failed (1)"
+             },
+    "ownedTestCount":  2,
+    "ownedStudioCount":  1,
+    "matchingLiveProcesses":  0,
+    "portListening":  false,
+    "restorationRows":  24,
+    "cardHashes":  null,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "matchedErrors":  0,
+    "unityErrors":  0
+}
