@@ -1,0 +1,2 @@
+{"test": "native_startup_load_browser_closed", "status": "PASS", "phase": "observe-off"}
+{"test": "native_startup_load_persisted_choice", "status": "PASS", "phase": "observe-off", "row": 1}

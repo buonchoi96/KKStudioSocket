@@ -1,0 +1,318 @@
+﻿MVID 24b68f41-fe8c-4fca-8a8e-43730a27bc25
+METHOD UnityEngine.Camera Studio.GuideMove::get_camera()
+IL_0000: ldarg.0
+IL_0001: ldfld UnityEngine.Camera Studio.GuideMove::m_Camera
+IL_0006: ldnull
+IL_0007: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_000c: brfalse IL_001c
+IL_0011: ldarg.0
+IL_0012: call UnityEngine.Camera UnityEngine.Camera::get_main()
+IL_0017: stfld UnityEngine.Camera Studio.GuideMove::m_Camera
+IL_001c: ldarg.0
+IL_001d: ldfld UnityEngine.Camera Studio.GuideMove::m_Camera
+IL_0022: ret
+METHOD System.Void Studio.GuideMove::OnInitializePotentialDrag(UnityEngine.EventSystems.PointerEventData)
+IL_0000: ldarg.0
+IL_0001: ldarg.1
+IL_0002: callvirt UnityEngine.Vector2 UnityEngine.EventSystems.PointerEventData::get_pressPosition()
+IL_0007: stfld UnityEngine.Vector2 Studio.GuideMove::oldPos
+IL_000c: call T Singleton`1<Studio.GuideObjectManager>::get_Instance()
+IL_0011: callvirt System.Collections.Generic.Dictionary`2<System.Int32,Studio.ChangeAmount> Studio.GuideObjectManager::get_selectObjectDictionary()
+IL_0016: stloc.0
+IL_0017: ldarg.0
+IL_0018: ldloc.0
+IL_0019: ldsfld System.Func`2<System.Collections.Generic.KeyValuePair`2<System.Int32,Studio.ChangeAmount>,System.Int32> Studio.GuideMove::<>f__am$cache0
+IL_001e: brtrue.s IL_0031
+IL_0020: ldnull
+IL_0021: ldftn System.Int32 Studio.GuideMove::<OnInitializePotentialDrag>m__0(System.Collections.Generic.KeyValuePair`2<System.Int32,Studio.ChangeAmount>)
+IL_0027: newobj System.Void System.Func`2<System.Collections.Generic.KeyValuePair`2<System.Int32,Studio.ChangeAmount>,System.Int32>::.ctor(System.Object,System.IntPtr)
+IL_002c: stsfld System.Func`2<System.Collections.Generic.KeyValuePair`2<System.Int32,Studio.ChangeAmount>,System.Int32> Studio.GuideMove::<>f__am$cache0
+IL_0031: ldsfld System.Func`2<System.Collections.Generic.KeyValuePair`2<System.Int32,Studio.ChangeAmount>,System.Int32> Studio.GuideMove::<>f__am$cache0
+IL_0036: ldsfld System.Func`2<System.Collections.Generic.KeyValuePair`2<System.Int32,Studio.ChangeAmount>,UnityEngine.Vector3> Studio.GuideMove::<>f__am$cache1
+IL_003b: brtrue.s IL_004e
+IL_003d: ldnull
+IL_003e: ldftn UnityEngine.Vector3 Studio.GuideMove::<OnInitializePotentialDrag>m__1(System.Collections.Generic.KeyValuePair`2<System.Int32,Studio.ChangeAmount>)
+IL_0044: newobj System.Void System.Func`2<System.Collections.Generic.KeyValuePair`2<System.Int32,Studio.ChangeAmount>,UnityEngine.Vector3>::.ctor(System.Object,System.IntPtr)
+IL_0049: stsfld System.Func`2<System.Collections.Generic.KeyValuePair`2<System.Int32,Studio.ChangeAmount>,UnityEngine.Vector3> Studio.GuideMove::<>f__am$cache1
+IL_004e: ldsfld System.Func`2<System.Collections.Generic.KeyValuePair`2<System.Int32,Studio.ChangeAmount>,UnityEngine.Vector3> Studio.GuideMove::<>f__am$cache1
+IL_0053: call System.Collections.Generic.Dictionary`2<!!1,!!2> System.Linq.Enumerable::ToDictionary<System.Collections.Generic.KeyValuePair`2<System.Int32,Studio.ChangeAmount>,System.Int32,UnityEngine.Vector3>(System.Collections.Generic.IEnumerable`1<!!0>,System.Func`2<!!0,!!1>,System.Func`2<!!0,!!2>)
+IL_0058: stfld System.Collections.Generic.Dictionary`2<System.Int32,UnityEngine.Vector3> Studio.GuideMove::dicOld
+IL_005d: ldarg.0
+IL_005e: ldc.i4.1
+IL_005f: stfld System.Boolean Studio.GuideMove::isSnap
+IL_0064: ret
+METHOD UnityEngine.Vector3 Studio.GuideMove::AxisMove(UnityEngine.Vector2,System.Boolean&)
+IL_0000: ldarg.0
+IL_0001: call UnityEngine.Camera Studio.GuideMove::get_camera()
+IL_0006: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+IL_000b: ldarga.s _delta
+IL_000d: ldfld System.Single UnityEngine.Vector2::x
+IL_0012: ldc.r4 0.005
+IL_0017: mul
+IL_0018: ldarga.s _delta
+IL_001a: ldfld System.Single UnityEngine.Vector2::y
+IL_001f: ldc.r4 0.005
+IL_0024: mul
+IL_0025: ldc.r4 0
+IL_002a: callvirt UnityEngine.Vector3 UnityEngine.Transform::TransformVector(System.Single,System.Single,System.Single)
+IL_002f: stloc.0
+IL_0030: ldc.i4.s 118
+IL_0032: call System.Boolean UnityEngine.Input::GetKey(UnityEngine.KeyCode)
+IL_0037: brfalse IL_00fb
+IL_003c: ldloca.s V_0
+IL_003e: ldarg.0
+IL_003f: ldfld Studio.GuideMove/MoveAxis Studio.GuideMove::axis
+IL_0044: call System.Single UnityEngine.Vector3::get_Item(System.Int32)
+IL_0049: ldc.r4 0
+IL_004e: beq IL_00fb
+IL_0053: ldloca.s V_0
+IL_0055: ldarg.0
+IL_0056: ldfld Studio.GuideMove/MoveAxis Studio.GuideMove::axis
+IL_005b: call System.Single UnityEngine.Vector3::get_Item(System.Int32)
+IL_0060: ldc.r4 0
+IL_0065: bge.un IL_0074
+IL_006a: ldc.r4 -1
+IL_006f: br IL_0079
+IL_0074: ldc.r4 1
+IL_0079: stloc.1
+IL_007a: call UnityEngine.Vector3 UnityEngine.Vector3::get_zero()
+IL_007f: stloc.0
+IL_0080: ldarg.0
+IL_0081: ldfld System.Boolean Studio.GuideMove::isSnap
+IL_0086: brfalse IL_00f6
+IL_008b: call Studio.OptionSystem Studio.Studio::get_optionSystem()
+IL_0090: ldfld System.Int32 Studio.OptionSystem::snap
+IL_0095: ldc.i4.0
+IL_0096: ldc.i4.2
+IL_0097: call System.Int32 UnityEngine.Mathf::Clamp(System.Int32,System.Int32,System.Int32)
+IL_009c: stloc.2
+IL_009d: ldc.i4.3
+IL_009e: newarr System.Single
+IL_00a3: dup
+IL_00a4: ldtoken <PrivateImplementationDetails>/$ArrayType=12 <PrivateImplementationDetails>::$field-0B3CB0214362BCC4613F30E0AE060176222B412C
+IL_00a9: call System.Void System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray(System.Array,System.RuntimeFieldHandle)
+IL_00ae: stloc.3
+IL_00af: ldloca.s V_0
+IL_00b1: ldarg.0
+IL_00b2: ldfld Studio.GuideMove/MoveAxis Studio.GuideMove::axis
+IL_00b7: ldloc.3
+IL_00b8: ldloc.2
+IL_00b9: ldelem.r4
+IL_00ba: ldloc.1
+IL_00bb: mul
+IL_00bc: call System.Void UnityEngine.Vector3::set_Item(System.Int32,System.Single)
+IL_00c1: ldarg.0
+IL_00c2: ldc.i4.0
+IL_00c3: stfld System.Boolean Studio.GuideMove::isSnap
+IL_00c8: ldc.r8 50
+IL_00d1: call System.TimeSpan System.TimeSpan::FromMilliseconds(System.Double)
+IL_00d6: call UniRx.IObservable`1<System.Int64> UniRx.Observable::Timer(System.TimeSpan)
+IL_00db: ldarg.0
+IL_00dc: ldftn System.Void Studio.GuideMove::<AxisMove>m__3(System.Int64)
+IL_00e2: newobj System.Void System.Action`1<System.Int64>::.ctor(System.Object,System.IntPtr)
+IL_00e7: call System.IDisposable UniRx.ObservableExtensions::Subscribe<System.Int64>(UniRx.IObservable`1<!!0>,System.Action`1<!!0>)
+IL_00ec: ldarg.0
+IL_00ed: call !!0 UniRx.DisposableExtensions::AddTo<System.IDisposable>(!!0,UnityEngine.Component)
+IL_00f2: pop
+IL_00f3: ldarg.2
+IL_00f4: ldc.i4.1
+IL_00f5: stind.i1
+IL_00f6: br IL_010c
+IL_00fb: ldloc.0
+IL_00fc: call Studio.OptionSystem Studio.Studio::get_optionSystem()
+IL_0101: ldfld System.Single Studio.OptionSystem::manipuleteSpeed
+IL_0106: call UnityEngine.Vector3 UnityEngine.Vector3::op_Multiply(UnityEngine.Vector3,System.Single)
+IL_010b: stloc.0
+IL_010c: ldarg.0
+IL_010d: ldfld Studio.GuideMove/MoveAxis Studio.GuideMove::axis
+IL_0112: stloc.s V_4
+IL_0114: ldloc.s V_4
+IL_0116: brfalse IL_0130
+IL_011b: ldloc.s V_4
+IL_011d: ldc.i4.1
+IL_011e: beq IL_017a
+IL_0123: ldloc.s V_4
+IL_0125: ldc.i4.2
+IL_0126: beq IL_01c4
+IL_012b: br IL_020e
+IL_0130: ldarg.0
+IL_0131: ldfld Studio.GuideMove/MoveCalc Studio.GuideMove::moveCalc
+IL_0136: ldc.i4.2
+IL_0137: bne.un IL_0163
+IL_013c: ldarg.0
+IL_013d: ldfld UnityEngine.Transform Studio.GuideMove::transformRoot
+IL_0142: call UnityEngine.Vector3 UnityEngine.Vector3::get_right()
+IL_0147: ldarg.0
+IL_0148: ldfld UnityEngine.Transform Studio.GuideMove::transformRoot
+IL_014d: ldloc.0
+IL_014e: callvirt UnityEngine.Vector3 UnityEngine.Transform::InverseTransformVector(UnityEngine.Vector3)
+IL_0153: call UnityEngine.Vector3 UnityEngine.Vector3::Scale(UnityEngine.Vector3,UnityEngine.Vector3)
+IL_0158: callvirt UnityEngine.Vector3 UnityEngine.Transform::TransformVector(UnityEngine.Vector3)
+IL_015d: stloc.0
+IL_015e: br IL_0175
+IL_0163: ldarg.0
+IL_0164: ldfld UnityEngine.Transform Studio.GuideMove::transformRoot
+IL_0169: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_right()
+IL_016e: ldloc.0
+IL_016f: call UnityEngine.Vector3 UnityEngine.Vector3::Scale(UnityEngine.Vector3,UnityEngine.Vector3)
+IL_0174: stloc.0
+IL_0175: br IL_020e
+IL_017a: ldarg.0
+IL_017b: ldfld Studio.GuideMove/MoveCalc Studio.GuideMove::moveCalc
+IL_0180: ldc.i4.2
+IL_0181: bne.un IL_01ad
+IL_0186: ldarg.0
+IL_0187: ldfld UnityEngine.Transform Studio.GuideMove::transformRoot
+IL_018c: call UnityEngine.Vector3 UnityEngine.Vector3::get_up()
+IL_0191: ldarg.0
+IL_0192: ldfld UnityEngine.Transform Studio.GuideMove::transformRoot
+IL_0197: ldloc.0
+IL_0198: callvirt UnityEngine.Vector3 UnityEngine.Transform::InverseTransformVector(UnityEngine.Vector3)
+IL_019d: call UnityEngine.Vector3 UnityEngine.Vector3::Scale(UnityEngine.Vector3,UnityEngine.Vector3)
+IL_01a2: callvirt UnityEngine.Vector3 UnityEngine.Transform::TransformVector(UnityEngine.Vector3)
+IL_01a7: stloc.0
+IL_01a8: br IL_01bf
+IL_01ad: ldarg.0
+IL_01ae: ldfld UnityEngine.Transform Studio.GuideMove::transformRoot
+IL_01b3: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_up()
+IL_01b8: ldloc.0
+IL_01b9: call UnityEngine.Vector3 UnityEngine.Vector3::Scale(UnityEngine.Vector3,UnityEngine.Vector3)
+IL_01be: stloc.0
+IL_01bf: br IL_020e
+IL_01c4: ldarg.0
+IL_01c5: ldfld Studio.GuideMove/MoveCalc Studio.GuideMove::moveCalc
+IL_01ca: ldc.i4.2
+IL_01cb: bne.un IL_01f7
+IL_01d0: ldarg.0
+IL_01d1: ldfld UnityEngine.Transform Studio.GuideMove::transformRoot
+IL_01d6: call UnityEngine.Vector3 UnityEngine.Vector3::get_forward()
+IL_01db: ldarg.0
+IL_01dc: ldfld UnityEngine.Transform Studio.GuideMove::transformRoot
+IL_01e1: ldloc.0
+IL_01e2: callvirt UnityEngine.Vector3 UnityEngine.Transform::InverseTransformVector(UnityEngine.Vector3)
+IL_01e7: call UnityEngine.Vector3 UnityEngine.Vector3::Scale(UnityEngine.Vector3,UnityEngine.Vector3)
+IL_01ec: callvirt UnityEngine.Vector3 UnityEngine.Transform::TransformVector(UnityEngine.Vector3)
+IL_01f1: stloc.0
+IL_01f2: br IL_0209
+IL_01f7: ldarg.0
+IL_01f8: ldfld UnityEngine.Transform Studio.GuideMove::transformRoot
+IL_01fd: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_forward()
+IL_0202: ldloc.0
+IL_0203: call UnityEngine.Vector3 UnityEngine.Vector3::Scale(UnityEngine.Vector3,UnityEngine.Vector3)
+IL_0208: stloc.0
+IL_0209: br IL_020e
+IL_020e: ldloc.0
+IL_020f: ret
+EXACT STEPS 0.01,0.1,1
+METHOD System.Void Studio.GuideMove::<AxisMove>m__3(System.Int64)
+IL_0000: ldarg.0
+IL_0001: ldc.i4.1
+IL_0002: stfld System.Boolean Studio.GuideMove::isSnap
+IL_0007: ret
+METHOD System.Void Studio.GuideObject::MoveLocal(UnityEngine.Vector3,System.Boolean,Studio.GuideMove/MoveAxis)
+IL_0000: ldarg.0
+IL_0001: call Studio.GuideMove/MoveCalc Studio.GuideObject::get_moveCalc()
+IL_0006: stloc.0
+IL_0007: ldloc.0
+IL_0008: brfalse IL_0020
+IL_000d: ldloc.0
+IL_000e: ldc.i4.1
+IL_000f: beq IL_0058
+IL_0014: ldloc.0
+IL_0015: ldc.i4.2
+IL_0016: beq IL_0058
+IL_001b: br IL_0104
+IL_0020: ldarg.0
+IL_0021: ldfld Studio.ChangeAmount Studio.GuideObject::m_ChangeAmount
+IL_0026: callvirt UnityEngine.Vector3 Studio.ChangeAmount::get_pos()
+IL_002b: stloc.1
+IL_002c: ldloc.1
+IL_002d: ldarg.1
+IL_002e: call UnityEngine.Vector3 UnityEngine.Vector3::op_Addition(UnityEngine.Vector3,UnityEngine.Vector3)
+IL_0033: stloc.1
+IL_0034: ldarg.0
+IL_0035: ldfld Studio.ChangeAmount Studio.GuideObject::m_ChangeAmount
+IL_003a: ldarg.2
+IL_003b: brfalse IL_004d
+IL_0040: ldarg.0
+IL_0041: ldloc.1
+IL_0042: ldarg.3
+IL_0043: call UnityEngine.Vector3 Studio.GuideObject::Parse(UnityEngine.Vector3,Studio.GuideMove/MoveAxis)
+IL_0048: br IL_004e
+IL_004d: ldloc.1
+IL_004e: callvirt System.Void Studio.ChangeAmount::set_pos(UnityEngine.Vector3)
+IL_0053: br IL_0104
+IL_0058: ldarg.0
+IL_0059: ldfld UnityEngine.Transform Studio.GuideObject::parent
+IL_005e: call System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+IL_0063: brfalse IL_00b6
+IL_0068: ldarg.0
+IL_0069: ldfld System.Boolean Studio.GuideObject::nonconnect
+IL_006e: brfalse IL_00b6
+IL_0073: ldarg.0
+IL_0074: ldfld Studio.ChangeAmount Studio.GuideObject::m_ChangeAmount
+IL_0079: callvirt UnityEngine.Vector3 Studio.ChangeAmount::get_pos()
+IL_007e: stloc.2
+IL_007f: ldloc.2
+IL_0080: ldarg.0
+IL_0081: ldfld UnityEngine.Transform Studio.GuideObject::parent
+IL_0086: ldarg.1
+IL_0087: callvirt UnityEngine.Vector3 UnityEngine.Transform::InverseTransformVector(UnityEngine.Vector3)
+IL_008c: call UnityEngine.Vector3 UnityEngine.Vector3::op_Addition(UnityEngine.Vector3,UnityEngine.Vector3)
+IL_0091: stloc.2
+IL_0092: ldarg.0
+IL_0093: ldfld Studio.ChangeAmount Studio.GuideObject::m_ChangeAmount
+IL_0098: ldarg.2
+IL_0099: brfalse IL_00ab
+IL_009e: ldarg.0
+IL_009f: ldloc.2
+IL_00a0: ldarg.3
+IL_00a1: call UnityEngine.Vector3 Studio.GuideObject::Parse(UnityEngine.Vector3,Studio.GuideMove/MoveAxis)
+IL_00a6: br IL_00ac
+IL_00ab: ldloc.2
+IL_00ac: callvirt System.Void Studio.ChangeAmount::set_pos(UnityEngine.Vector3)
+IL_00b1: br IL_00ff
+IL_00b6: ldarg.0
+IL_00b7: ldfld UnityEngine.Transform Studio.GuideObject::transformTarget
+IL_00bc: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()
+IL_00c1: stloc.3
+IL_00c2: ldloc.3
+IL_00c3: ldarg.1
+IL_00c4: call UnityEngine.Vector3 UnityEngine.Vector3::op_Addition(UnityEngine.Vector3,UnityEngine.Vector3)
+IL_00c9: stloc.3
+IL_00ca: ldarg.0
+IL_00cb: ldfld UnityEngine.Transform Studio.GuideObject::transformTarget
+IL_00d0: ldarg.2
+IL_00d1: brfalse IL_00e3
+IL_00d6: ldarg.0
+IL_00d7: ldloc.3
+IL_00d8: ldarg.3
+IL_00d9: call UnityEngine.Vector3 Studio.GuideObject::Parse(UnityEngine.Vector3,Studio.GuideMove/MoveAxis)
+IL_00de: br IL_00e4
+IL_00e3: ldloc.3
+IL_00e4: callvirt System.Void UnityEngine.Transform::set_position(UnityEngine.Vector3)
+IL_00e9: ldarg.0
+IL_00ea: ldfld Studio.ChangeAmount Studio.GuideObject::m_ChangeAmount
+IL_00ef: ldarg.0
+IL_00f0: ldfld UnityEngine.Transform Studio.GuideObject::transformTarget
+IL_00f5: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_localPosition()
+IL_00fa: callvirt System.Void Studio.ChangeAmount::set_pos(UnityEngine.Vector3)
+IL_00ff: br IL_0104
+IL_0104: ret
+METHOD System.Void Studio.GuideObject::MoveLocal(UnityEngine.Vector3)
+IL_0000: ldarg.0
+IL_0001: ldfld Studio.ChangeAmount Studio.GuideObject::m_ChangeAmount
+IL_0006: callvirt UnityEngine.Vector3 Studio.ChangeAmount::get_pos()
+IL_000b: stloc.0
+IL_000c: ldloc.0
+IL_000d: ldarg.0
+IL_000e: call UnityEngine.Transform UnityEngine.Component::get_transform()
+IL_0013: ldarg.1
+IL_0014: callvirt UnityEngine.Vector3 UnityEngine.Transform::InverseTransformVector(UnityEngine.Vector3)
+IL_0019: call UnityEngine.Vector3 UnityEngine.Vector3::op_Addition(UnityEngine.Vector3,UnityEngine.Vector3)
+IL_001e: stloc.0
+IL_001f: ldarg.0
+IL_0020: ldfld Studio.ChangeAmount Studio.GuideObject::m_ChangeAmount
+IL_0025: ldloc.0
+IL_0026: callvirt System.Void Studio.ChangeAmount::set_pos(UnityEngine.Vector3)
+IL_002b: ret

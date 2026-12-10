@@ -428,3 +428,5 @@ Set KKSTUDIOSOCKET_VERIFY_TIMESTAMP_SAVE=1 to include the verified timestamped S
 Rev71: FocusNativeMapMob is a separate sequential focused test for the two exact installed train map identities with hash-verified bundle provenance and native mob material-property-block readback. It refuses fixture identity drift before loading. See docs/native-map-mob-qualification.md; no positive matrix credit until terminal evidence.
 
 FocusNativeMapMob Focus4 passed exact train maps and independent engine color calibration; generic map variants remain unverified. Rev71 expanded baseline 74/1069 predates this adapter change.
+
+Rev72: KKSTUDIOSOCKET_VERIFY_GUIDE_SNAP=1 in FocusNativeOptionNested or full suite verifies all nine native axis/step combinations, inverse delta, readiness, camera restoration and exact patch cleanup. Use together with KKSTUDIOSOCKET_VERIFY_GUIDE_DRAG=1. Add KKSTUDIOSOCKET_VERIFY_MAP_MOB=1 to expanded full to verify the two stock train variants and mob color.

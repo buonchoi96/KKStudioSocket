@@ -1,0 +1,852 @@
+﻿TYPE LoadVoice
+UnityEngine.Transform LoadVoice::voiceTrans
+METHOD System.Collections.IEnumerator LoadVoice::Start()
+IL_0000: newobj System.Void LoadVoice/<Start>c__Iterator1::.ctor()
+IL_0005: stloc.0
+IL_0006: ldloc.0
+IL_0007: ldarg.0
+IL_0008: stfld LoadVoice LoadVoice/<Start>c__Iterator1::$this
+IL_000d: ldloc.0
+IL_000e: ret
+METHOD System.Boolean LoadVoice/<Start>c__Iterator1::MoveNext()
+IL_0000: ldarg.0
+IL_0001: ldfld System.Int32 LoadVoice/<Start>c__Iterator1::$PC
+IL_0006: stloc.0
+IL_0007: ldarg.0
+IL_0008: ldc.i4.m1
+IL_0009: stfld System.Int32 LoadVoice/<Start>c__Iterator1::$PC
+IL_000e: ldloc.0
+IL_000f: switch IL_0025,IL_008e,IL_00ae
+IL_0020: br IL_01ae
+IL_0025: ldarg.0
+IL_0026: newobj System.Void LoadVoice/<Start>c__Iterator1/<Start>c__AnonStorey2::.ctor()
+IL_002b: stfld LoadVoice/<Start>c__Iterator1/<Start>c__AnonStorey2 LoadVoice/<Start>c__Iterator1::$locvar0
+IL_0030: ldarg.0
+IL_0031: ldfld LoadVoice/<Start>c__Iterator1/<Start>c__AnonStorey2 LoadVoice/<Start>c__Iterator1::$locvar0
+IL_0036: ldarg.0
+IL_0037: stfld LoadVoice/<Start>c__Iterator1 LoadVoice/<Start>c__Iterator1/<Start>c__AnonStorey2::<>f__ref$1
+IL_003c: ldarg.0
+IL_003d: ldfld LoadVoice LoadVoice/<Start>c__Iterator1::$this
+IL_0042: ldc.i4.0
+IL_0043: call System.Void UnityEngine.Behaviour::set_enabled(System.Boolean)
+IL_0048: ldarg.0
+IL_0049: ldfld LoadVoice LoadVoice/<Start>c__Iterator1::$this
+IL_004e: call UnityEngine.AudioSource LoadAudioBase::get_audioSource()
+IL_0053: ldnull
+IL_0054: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_0059: brfalse IL_008e
+IL_005e: ldarg.0
+IL_005f: ldarg.0
+IL_0060: ldfld LoadVoice LoadVoice/<Start>c__Iterator1::$this
+IL_0065: ldarg.0
+IL_0066: ldfld LoadVoice LoadVoice/<Start>c__Iterator1::$this
+IL_006b: callvirt System.Collections.IEnumerator AssetLoader::_Init()
+IL_0070: call UnityEngine.Coroutine UnityEngine.MonoBehaviour::StartCoroutine(System.Collections.IEnumerator)
+IL_0075: stfld System.Object LoadVoice/<Start>c__Iterator1::$current
+IL_007a: ldarg.0
+IL_007b: ldfld System.Boolean LoadVoice/<Start>c__Iterator1::$disposing
+IL_0080: brtrue.s IL_0089
+IL_0082: ldarg.0
+IL_0083: ldc.i4.1
+IL_0084: stfld System.Int32 LoadVoice/<Start>c__Iterator1::$PC
+IL_0089: br IL_01b0
+IL_008e: br IL_00ae
+IL_0093: ldarg.0
+IL_0094: ldnull
+IL_0095: stfld System.Object LoadVoice/<Start>c__Iterator1::$current
+IL_009a: ldarg.0
+IL_009b: ldfld System.Boolean LoadVoice/<Start>c__Iterator1::$disposing
+IL_00a0: brtrue.s IL_00a9
+IL_00a2: ldarg.0
+IL_00a3: ldc.i4.2
+IL_00a4: stfld System.Int32 LoadVoice/<Start>c__Iterator1::$PC
+IL_00a9: br IL_01b0
+IL_00ae: ldarg.0
+IL_00af: ldfld LoadVoice LoadVoice/<Start>c__Iterator1::$this
+IL_00b4: call System.Boolean AssetLoader::get_isLoadEnd()
+IL_00b9: brfalse IL_0093
+IL_00be: ldarg.0
+IL_00bf: ldfld LoadVoice LoadVoice/<Start>c__Iterator1::$this
+IL_00c4: call UnityEngine.AudioClip LoadAudioBase::get_clip()
+IL_00c9: ldnull
+IL_00ca: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_00cf: brfalse IL_00d9
+IL_00d4: br IL_01ae
+IL_00d9: ldarg.0
+IL_00da: ldfld LoadVoice LoadVoice/<Start>c__Iterator1::$this
+IL_00df: ldarg.0
+IL_00e0: ldfld LoadVoice LoadVoice/<Start>c__Iterator1::$this
+IL_00e5: ldnull
+IL_00e6: call System.Collections.IEnumerator LoadAudioBase::Play(UnityEngine.GameObject)
+IL_00eb: call UnityEngine.Coroutine UnityEngine.MonoBehaviour::StartCoroutine(System.Collections.IEnumerator)
+IL_00f0: pop
+IL_00f1: ldarg.0
+IL_00f2: ldfld LoadVoice LoadVoice/<Start>c__Iterator1::$this
+IL_00f7: call UniRx.IObservable`1<UniRx.Unit> UniRx.Triggers.ObservableTriggerExtensions::UpdateAsObservable(UnityEngine.Component)
+IL_00fc: ldarg.0
+IL_00fd: ldfld LoadVoice LoadVoice/<Start>c__Iterator1::$this
+IL_0102: call UnityEngine.AudioSource LoadAudioBase::get_audioSource()
+IL_0107: call UniRx.IObservable`1<!!0> UniRx.Observable::TakeUntilDestroy<UniRx.Unit>(UniRx.IObservable`1<!!0>,UnityEngine.Component)
+IL_010c: ldarg.0
+IL_010d: ldfld LoadVoice/<Start>c__Iterator1/<Start>c__AnonStorey2 LoadVoice/<Start>c__Iterator1::$locvar0
+IL_0112: ldftn System.Void LoadVoice/<Start>c__Iterator1/<Start>c__AnonStorey2::<>m__0(UniRx.Unit)
+IL_0118: newobj System.Void System.Action`1<UniRx.Unit>::.ctor(System.Object,System.IntPtr)
+IL_011d: call System.IDisposable UniRx.ObservableExtensions::Subscribe<UniRx.Unit>(UniRx.IObservable`1<!!0>,System.Action`1<!!0>)
+IL_0122: pop
+IL_0123: ldarg.0
+IL_0124: ldfld LoadVoice LoadVoice/<Start>c__Iterator1::$this
+IL_0129: ldfld UnityEngine.Transform LoadVoice::voiceTrans
+IL_012e: ldnull
+IL_012f: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_0134: brfalse IL_013e
+IL_0139: br IL_01ae
+IL_013e: ldarg.0
+IL_013f: ldfld LoadVoice/<Start>c__Iterator1/<Start>c__AnonStorey2 LoadVoice/<Start>c__Iterator1::$locvar0
+IL_0144: ldarg.0
+IL_0145: ldfld LoadVoice LoadVoice/<Start>c__Iterator1::$this
+IL_014a: call UnityEngine.AudioSource LoadAudioBase::get_audioSource()
+IL_014f: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+IL_0154: stfld UnityEngine.Transform LoadVoice/<Start>c__Iterator1/<Start>c__AnonStorey2::audioTrans
+IL_0159: ldarg.0
+IL_015a: ldfld LoadVoice LoadVoice/<Start>c__Iterator1::$this
+IL_015f: call UniRx.IObservable`1<UniRx.Unit> UniRx.Triggers.ObservableTriggerExtensions::UpdateAsObservable(UnityEngine.Component)
+IL_0164: ldarg.0
+IL_0165: ldfld LoadVoice LoadVoice/<Start>c__Iterator1::$this
+IL_016a: ldfld UnityEngine.Transform LoadVoice::voiceTrans
+IL_016f: call UniRx.IObservable`1<!!0> UniRx.Observable::TakeUntilDestroy<UniRx.Unit>(UniRx.IObservable`1<!!0>,UnityEngine.Component)
+IL_0174: ldarg.0
+IL_0175: ldfld LoadVoice LoadVoice/<Start>c__Iterator1::$this
+IL_017a: call UnityEngine.AudioSource LoadAudioBase::get_audioSource()
+IL_017f: call UniRx.IObservable`1<!!0> UniRx.Observable::TakeUntilDestroy<UniRx.Unit>(UniRx.IObservable`1<!!0>,UnityEngine.Component)
+IL_0184: ldarg.0
+IL_0185: ldfld LoadVoice/<Start>c__Iterator1/<Start>c__AnonStorey2 LoadVoice/<Start>c__Iterator1::$locvar0
+IL_018a: ldftn System.Void LoadVoice/<Start>c__Iterator1/<Start>c__AnonStorey2::<>m__1(UniRx.Unit)
+IL_0190: newobj System.Void System.Action`1<UniRx.Unit>::.ctor(System.Object,System.IntPtr)
+IL_0195: call System.IDisposable UniRx.ObservableExtensions::Subscribe<UniRx.Unit>(UniRx.IObservable`1<!!0>,System.Action`1<!!0>)
+IL_019a: pop
+IL_019b: ldarg.0
+IL_019c: ldfld LoadVoice LoadVoice/<Start>c__Iterator1::$this
+IL_01a1: ldc.i4.1
+IL_01a2: call System.Void UnityEngine.Behaviour::set_enabled(System.Boolean)
+IL_01a7: ldarg.0
+IL_01a8: ldc.i4.m1
+IL_01a9: stfld System.Int32 LoadVoice/<Start>c__Iterator1::$PC
+IL_01ae: ldc.i4.0
+IL_01af: ret
+IL_01b0: ldc.i4.1
+IL_01b1: ret
+TYPE LoadAudioBase
+UnityEngine.AudioClip LoadAudioBase::<clip>k__BackingField
+UnityEngine.AudioSource LoadAudioBase::<audioSource>k__BackingField
+System.Boolean LoadAudioBase::isReleaseClip
+METHOD System.Void LoadAudioBase::Init(UnityEngine.AudioSource)
+IL_0000: ldarg.0
+IL_0001: ldarg.1
+IL_0002: call System.Void LoadAudioBase::set_audioSource(UnityEngine.AudioSource)
+IL_0007: ldarg.0
+IL_0008: call UnityEngine.Transform UnityEngine.Component::get_transform()
+IL_000d: ldarg.1
+IL_000e: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+IL_0013: ldc.i4.0
+IL_0014: callvirt System.Void UnityEngine.Transform::SetParent(UnityEngine.Transform,System.Boolean)
+IL_0019: ldarg.0
+IL_001a: call System.Void AssetLoader::Init()
+IL_001f: ret
+METHOD System.Collections.IEnumerator LoadAudioBase::Play(UnityEngine.GameObject)
+IL_0000: newobj System.Void LoadAudioBase/<Play>c__Iterator1::.ctor()
+IL_0005: stloc.0
+IL_0006: ldloc.0
+IL_0007: ldarg.1
+IL_0008: stfld UnityEngine.GameObject LoadAudioBase/<Play>c__Iterator1::fadeOut
+IL_000d: ldloc.0
+IL_000e: ldarg.0
+IL_000f: stfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_0014: ldloc.0
+IL_0015: ret
+METHOD System.Void LoadAudioBase::OnDestroy()
+IL_0000: ldarg.0
+IL_0001: call System.Void AssetLoader::OnDestroy()
+IL_0006: ldarg.0
+IL_0007: ldfld System.Boolean LoadAudioBase::isReleaseClip
+IL_000c: brfalse IL_002b
+IL_0011: call System.Boolean Singleton`1<Manager.Sound>::IsInstance()
+IL_0016: brfalse IL_002b
+IL_001b: call T Singleton`1<Manager.Sound>::get_Instance()
+IL_0020: ldarg.0
+IL_0021: call UnityEngine.AudioClip LoadAudioBase::get_clip()
+IL_0026: callvirt System.Void Manager.Sound::Remove(UnityEngine.AudioClip)
+IL_002b: ret
+METHOD System.Boolean LoadAudioBase/<Play>c__Iterator1::MoveNext()
+IL_0000: ldarg.0
+IL_0001: ldfld System.Int32 LoadAudioBase/<Play>c__Iterator1::$PC
+IL_0006: stloc.0
+IL_0007: ldarg.0
+IL_0008: ldc.i4.m1
+IL_0009: stfld System.Int32 LoadAudioBase/<Play>c__Iterator1::$PC
+IL_000e: ldloc.0
+IL_000f: switch IL_002d,IL_0072,IL_00b1,IL_00d1,IL_01eb
+IL_0028: br IL_0249
+IL_002d: ldarg.0
+IL_002e: ldfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_0033: call UnityEngine.AudioSource LoadAudioBase::get_audioSource()
+IL_0038: callvirt System.Boolean UnityEngine.AudioSource::get_playOnAwake()
+IL_003d: brfalse IL_0047
+IL_0042: br IL_0249
+IL_0047: ldarg.0
+IL_0048: ldarg.0
+IL_0049: ldftn System.Boolean LoadAudioBase/<Play>c__Iterator1::<>m__0()
+IL_004f: newobj System.Void System.Func`1<System.Boolean>::.ctor(System.Object,System.IntPtr)
+IL_0054: newobj System.Void UnityEngine.WaitUntil::.ctor(System.Func`1<System.Boolean>)
+IL_0059: stfld System.Object LoadAudioBase/<Play>c__Iterator1::$current
+IL_005e: ldarg.0
+IL_005f: ldfld System.Boolean LoadAudioBase/<Play>c__Iterator1::$disposing
+IL_0064: brtrue.s IL_006d
+IL_0066: ldarg.0
+IL_0067: ldc.i4.1
+IL_0068: stfld System.Int32 LoadAudioBase/<Play>c__Iterator1::$PC
+IL_006d: br IL_024b
+IL_0072: ldarg.0
+IL_0073: ldfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_0078: ldfld System.Single LoadAudioBase::delayTime
+IL_007d: ldc.r4 0
+IL_0082: ble.un IL_00b1
+IL_0087: ldarg.0
+IL_0088: ldarg.0
+IL_0089: ldfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_008e: ldfld System.Single LoadAudioBase::delayTime
+IL_0093: newobj System.Void UnityEngine.WaitForSecondsRealtime::.ctor(System.Single)
+IL_0098: stfld System.Object LoadAudioBase/<Play>c__Iterator1::$current
+IL_009d: ldarg.0
+IL_009e: ldfld System.Boolean LoadAudioBase/<Play>c__Iterator1::$disposing
+IL_00a3: brtrue.s IL_00ac
+IL_00a5: ldarg.0
+IL_00a6: ldc.i4.2
+IL_00a7: stfld System.Int32 LoadAudioBase/<Play>c__Iterator1::$PC
+IL_00ac: br IL_024b
+IL_00b1: br IL_00d1
+IL_00b6: ldarg.0
+IL_00b7: ldnull
+IL_00b8: stfld System.Object LoadAudioBase/<Play>c__Iterator1::$current
+IL_00bd: ldarg.0
+IL_00be: ldfld System.Boolean LoadAudioBase/<Play>c__Iterator1::$disposing
+IL_00c3: brtrue.s IL_00cc
+IL_00c5: ldarg.0
+IL_00c6: ldc.i4.3
+IL_00c7: stfld System.Int32 LoadAudioBase/<Play>c__Iterator1::$PC
+IL_00cc: br IL_024b
+IL_00d1: ldarg.0
+IL_00d2: ldfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_00d7: call UnityEngine.AudioSource LoadAudioBase::get_audioSource()
+IL_00dc: callvirt System.Boolean UnityEngine.Behaviour::get_isActiveAndEnabled()
+IL_00e1: brfalse IL_00b6
+IL_00e6: ldarg.0
+IL_00e7: ldfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_00ec: ldfld System.Single LoadAudioBase::fadeTime
+IL_00f1: ldc.r4 0
+IL_00f6: ble.un IL_0122
+IL_00fb: ldarg.0
+IL_00fc: ldfld UnityEngine.GameObject LoadAudioBase/<Play>c__Iterator1::fadeOut
+IL_0101: ldarg.0
+IL_0102: ldfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_0107: call UnityEngine.AudioSource LoadAudioBase::get_audioSource()
+IL_010c: ldarg.0
+IL_010d: ldfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_0112: ldfld System.Single LoadAudioBase::fadeTime
+IL_0117: call UnityEngine.GameObject Manager.Sound::PlayFade(UnityEngine.GameObject,UnityEngine.AudioSource,System.Single)
+IL_011c: pop
+IL_011d: br IL_0132
+IL_0122: ldarg.0
+IL_0123: ldfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_0128: call UnityEngine.AudioSource LoadAudioBase::get_audioSource()
+IL_012d: callvirt System.Void UnityEngine.AudioSource::Play()
+IL_0132: ldarg.0
+IL_0133: ldfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_0138: call UnityEngine.AudioSource LoadAudioBase::get_audioSource()
+IL_013d: callvirt System.Boolean UnityEngine.AudioSource::get_loop()
+IL_0142: brfalse IL_014c
+IL_0147: br IL_0249
+IL_014c: ldarg.0
+IL_014d: ldarg.0
+IL_014e: ldfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_0153: call UnityEngine.AudioSource LoadAudioBase::get_audioSource()
+IL_0158: callvirt System.Single UnityEngine.AudioSource::get_pitch()
+IL_015d: stfld System.Single LoadAudioBase/<Play>c__Iterator1::<pitch>__0
+IL_0162: ldarg.0
+IL_0163: ldfld System.Single LoadAudioBase/<Play>c__Iterator1::<pitch>__0
+IL_0168: ldc.r4 0
+IL_016d: bne.un IL_017d
+IL_0172: ldarg.0
+IL_0173: ldc.r4 1
+IL_0178: stfld System.Single LoadAudioBase/<Play>c__Iterator1::<pitch>__0
+IL_017d: ldarg.0
+IL_017e: ldarg.0
+IL_017f: ldfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_0184: call UnityEngine.AudioSource LoadAudioBase::get_audioSource()
+IL_0189: callvirt UnityEngine.AudioClip UnityEngine.AudioSource::get_clip()
+IL_018e: callvirt System.Single UnityEngine.AudioClip::get_length()
+IL_0193: ldarg.0
+IL_0194: ldfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_0199: call UnityEngine.AudioSource LoadAudioBase::get_audioSource()
+IL_019e: callvirt System.Single UnityEngine.AudioSource::get_time()
+IL_01a3: sub
+IL_01a4: ldc.r4 1
+IL_01a9: ldarg.0
+IL_01aa: ldfld System.Single LoadAudioBase/<Play>c__Iterator1::<pitch>__0
+IL_01af: div
+IL_01b0: mul
+IL_01b1: stfld System.Single LoadAudioBase/<Play>c__Iterator1::<endTime>__0
+IL_01b6: ldarg.0
+IL_01b7: ldfld System.Single LoadAudioBase/<Play>c__Iterator1::<endTime>__0
+IL_01bc: ldc.r4 0
+IL_01c1: ble.un IL_01eb
+IL_01c6: ldarg.0
+IL_01c7: ldarg.0
+IL_01c8: ldfld System.Single LoadAudioBase/<Play>c__Iterator1::<endTime>__0
+IL_01cd: newobj System.Void UnityEngine.WaitForSecondsRealtime::.ctor(System.Single)
+IL_01d2: stfld System.Object LoadAudioBase/<Play>c__Iterator1::$current
+IL_01d7: ldarg.0
+IL_01d8: ldfld System.Boolean LoadAudioBase/<Play>c__Iterator1::$disposing
+IL_01dd: brtrue.s IL_01e6
+IL_01df: ldarg.0
+IL_01e0: ldc.i4.4
+IL_01e1: stfld System.Int32 LoadAudioBase/<Play>c__Iterator1::$PC
+IL_01e6: br IL_024b
+IL_01eb: ldarg.0
+IL_01ec: ldarg.0
+IL_01ed: ldfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_01f2: call UnityEngine.AudioSource LoadAudioBase::get_audioSource()
+IL_01f7: callvirt !!0 UnityEngine.Component::GetComponent<Sound.FadePlayer>()
+IL_01fc: stfld Sound.FadePlayer LoadAudioBase/<Play>c__Iterator1::<fadePlay>__0
+IL_0201: ldarg.0
+IL_0202: ldfld Sound.FadePlayer LoadAudioBase/<Play>c__Iterator1::<fadePlay>__0
+IL_0207: ldnull
+IL_0208: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+IL_020d: brfalse IL_022d
+IL_0212: ldarg.0
+IL_0213: ldfld Sound.FadePlayer LoadAudioBase/<Play>c__Iterator1::<fadePlay>__0
+IL_0218: ldarg.0
+IL_0219: ldfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_021e: ldfld System.Single LoadAudioBase::fadeTime
+IL_0223: callvirt System.Void Sound.FadePlayer::Stop(System.Single)
+IL_0228: br IL_0242
+IL_022d: ldarg.0
+IL_022e: ldfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_0233: call UnityEngine.AudioSource LoadAudioBase::get_audioSource()
+IL_0238: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+IL_023d: call System.Void UnityEngine.Object::Destroy(UnityEngine.Object)
+IL_0242: ldarg.0
+IL_0243: ldc.i4.m1
+IL_0244: stfld System.Int32 LoadAudioBase/<Play>c__Iterator1::$PC
+IL_0249: ldc.i4.0
+IL_024a: ret
+IL_024b: ldc.i4.1
+IL_024c: ret
+TYPE Manager.Sound
+System.Collections.Generic.List`1<UnityEngine.AudioClip> Manager.Sound::useAudioClipList
+METHOD System.Void Manager.Sound::SetParent(Manager.Sound/Type,UnityEngine.Transform)
+IL_0000: ldarg.2
+IL_0001: ldarg.0
+IL_0002: ldfld UnityEngine.Transform[] Manager.Sound::typeObjects
+IL_0007: ldarg.1
+IL_0008: ldelem.ref
+IL_0009: ldc.i4.0
+IL_000a: callvirt System.Void UnityEngine.Transform::SetParent(UnityEngine.Transform,System.Boolean)
+IL_000f: ret
+METHOD UnityEngine.Transform Manager.Sound::SetParent(UnityEngine.Transform,LoadAudioBase,UnityEngine.GameObject)
+IL_0000: ldarg.3
+IL_0001: ldarg.1
+IL_0002: ldc.i4.0
+IL_0003: call !!0 UnityEngine.Object::Instantiate<UnityEngine.GameObject>(!!0,UnityEngine.Transform,System.Boolean)
+IL_0008: stloc.0
+IL_0009: ldloc.0
+IL_000a: ldc.i4.1
+IL_000b: callvirt System.Void UnityEngine.GameObject::SetActive(System.Boolean)
+IL_0010: ldarg.2
+IL_0011: ldloc.0
+IL_0012: callvirt !!0 UnityEngine.GameObject::GetComponent<UnityEngine.AudioSource>()
+IL_0017: callvirt System.Void LoadAudioBase::Init(UnityEngine.AudioSource)
+IL_001c: ldloc.0
+IL_001d: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+IL_0022: ret
+METHOD UnityEngine.Transform Manager.Sound::Play(Manager.Sound/Type,System.String,System.String,System.Single,System.Single,System.Boolean,System.Boolean,System.Int32,System.Boolean)
+IL_0000: ldarg.1
+IL_0001: stloc.0
+IL_0002: ldstr "Sound Loading"
+IL_0007: newobj System.Void UnityEngine.GameObject::.ctor(System.String)
+IL_000c: call !!0 UnityEngine.GameObject::AddComponent<LoadSound>()
+IL_0011: stloc.1
+IL_0012: ldloc.1
+IL_0013: ldarg.2
+IL_0014: stfld System.String AssetLoader::assetBundleName
+IL_0019: ldloc.1
+IL_001a: ldarg.3
+IL_001b: stfld System.String AssetLoader::assetName
+IL_0020: ldloc.1
+IL_0021: ldarg.1
+IL_0022: stfld Manager.Sound/Type LoadSound::type
+IL_0027: ldloc.1
+IL_0028: ldarg.s delayTime
+IL_002a: stfld System.Single LoadAudioBase::delayTime
+IL_002f: ldloc.1
+IL_0030: ldarg.s fadeTime
+IL_0032: stfld System.Single LoadAudioBase::fadeTime
+IL_0037: ldloc.1
+IL_0038: ldarg.s isAssetEqualPlay
+IL_003a: stfld System.Boolean LoadSound::isAssetEqualPlay
+IL_003f: ldloc.1
+IL_0040: ldarg.s isAsync
+IL_0042: stfld System.Boolean AssetLoader::isAsync
+IL_0047: ldloc.1
+IL_0048: ldarg.s settingNo
+IL_004a: stfld System.Int32 LoadAudioBase::settingNo
+IL_004f: ldloc.1
+IL_0050: ldarg.s isBundleUnload
+IL_0052: stfld System.Boolean AssetLoader::isBundleUnload
+IL_0057: ldarg.0
+IL_0058: ldarg.0
+IL_0059: ldfld UnityEngine.Transform[] Manager.Sound::typeObjects
+IL_005e: ldloc.0
+IL_005f: ldelem.ref
+IL_0060: ldloc.1
+IL_0061: ldarg.0
+IL_0062: ldfld UnityEngine.GameObject[] Manager.Sound::settingObjects
+IL_0067: ldloc.0
+IL_0068: ldelem.ref
+IL_0069: call UnityEngine.Transform Manager.Sound::SetParent(UnityEngine.Transform,LoadAudioBase,UnityEngine.GameObject)
+IL_006e: ret
+METHOD UnityEngine.AudioSource Manager.Sound::Play(Manager.Sound/Type,UnityEngine.AudioClip,System.Single)
+IL_0000: newobj System.Void Manager.Sound/<Play>c__AnonStorey4::.ctor()
+IL_0005: stloc.0
+IL_0006: ldloc.0
+IL_0007: ldarg.3
+IL_0008: stfld System.Single Manager.Sound/<Play>c__AnonStorey4::fadeTime
+IL_000d: ldarg.0
+IL_000e: ldarg.1
+IL_000f: ldc.i4.0
+IL_0010: call UnityEngine.AudioSource Manager.Sound::Create(Manager.Sound/Type,System.Boolean)
+IL_0015: stloc.1
+IL_0016: ldloc.1
+IL_0017: ldarg.2
+IL_0018: callvirt System.Void UnityEngine.AudioSource::set_clip(UnityEngine.AudioClip)
+IL_001d: ldloc.1
+IL_001e: call T NullCheck::GetOrAddComponent<Sound.FadePlayer>(UnityEngine.Component)
+IL_0023: ldloc.0
+IL_0024: ldftn System.Void Manager.Sound/<Play>c__AnonStorey4::<>m__0(Sound.FadePlayer)
+IL_002a: newobj System.Void System.Action`1<Sound.FadePlayer>::.ctor(System.Object,System.IntPtr)
+IL_002f: call System.Boolean NullCheck::SafeProc<Sound.FadePlayer>(T,System.Action`1<T>)
+IL_0034: pop
+IL_0035: ldloc.1
+IL_0036: ret
+METHOD System.Void Manager.Sound::Awake()
+IL_0000: ldarg.0
+IL_0001: call System.Boolean Singleton`1<Manager.Sound>::CheckInstance()
+IL_0006: brtrue IL_000c
+IL_000b: ret
+IL_000c: ldarg.0
+IL_000d: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+IL_0012: call System.Void UnityEngine.Object::DontDestroyOnLoad(UnityEngine.Object)
+IL_0017: ldstr "sound/data/mixer/00.unity3d"
+IL_001c: ldstr "master"
+IL_0021: newobj System.Void AssetBundleData::.ctor(System.String,System.String)
+IL_0026: callvirt T AssetBundleData::GetAsset<UnityEngine.Audio.AudioMixer>()
+IL_002b: call System.Void Manager.Sound::set_Mixer(UnityEngine.Audio.AudioMixer)
+IL_0030: ldarg.0
+IL_0031: ldstr "SettingObject"
+IL_0036: newobj System.Void UnityEngine.GameObject::.ctor(System.String)
+IL_003b: call UnityEngine.Transform UnityEngine.GameObject::get_transform()
+IL_0040: stfld UnityEngine.Transform Manager.Sound::rootSetting
+IL_0045: ldarg.0
+IL_0046: ldfld UnityEngine.Transform Manager.Sound::rootSetting
+IL_004b: ldarg.0
+IL_004c: call UnityEngine.Transform UnityEngine.Component::get_transform()
+IL_0051: ldc.i4.0
+IL_0052: callvirt System.Void UnityEngine.Transform::SetParent(UnityEngine.Transform,System.Boolean)
+IL_0057: ldarg.0
+IL_0058: ldstr "PlayObject"
+IL_005d: newobj System.Void UnityEngine.GameObject::.ctor(System.String)
+IL_0062: call UnityEngine.Transform UnityEngine.GameObject::get_transform()
+IL_0067: stfld UnityEngine.Transform Manager.Sound::rootPlay
+IL_006c: ldarg.0
+IL_006d: ldfld UnityEngine.Transform Manager.Sound::rootPlay
+IL_0072: ldarg.0
+IL_0073: call UnityEngine.Transform UnityEngine.Component::get_transform()
+IL_0078: ldc.i4.0
+IL_0079: callvirt System.Void UnityEngine.Transform::SetParent(UnityEngine.Transform,System.Boolean)
+IL_007e: ldarg.0
+IL_007f: call System.Void Manager.Sound::LoadSettingData()
+IL_0084: ldarg.0
+IL_0085: call System.Int32 Illusion.Utils/Enum`1<Manager.Sound/Type>::get_Length()
+IL_008a: newarr UnityEngine.GameObject
+IL_008f: stfld UnityEngine.GameObject[] Manager.Sound::settingObjects
+IL_0094: ldarg.0
+IL_0095: ldarg.0
+IL_0096: ldfld UnityEngine.GameObject[] Manager.Sound::settingObjects
+IL_009b: ldlen
+IL_009c: conv.i4
+IL_009d: newarr UnityEngine.Transform
+IL_00a2: stfld UnityEngine.Transform[] Manager.Sound::typeObjects
+IL_00a7: ldc.i4.0
+IL_00a8: stloc.0
+IL_00a9: br IL_00ea
+IL_00ae: ldloc.0
+IL_00af: stloc.1
+IL_00b0: ldarg.0
+IL_00b1: ldloc.1
+IL_00b2: ldc.i4.m1
+IL_00b3: call System.Void Manager.Sound::LoadSetting(Manager.Sound/Type,System.Int32)
+IL_00b8: ldloca.s V_1
+IL_00ba: constrained. Manager.Sound/Type
+IL_00c0: callvirt System.String System.Object::ToString()
+IL_00c5: newobj System.Void UnityEngine.GameObject::.ctor(System.String)
+IL_00ca: call UnityEngine.Transform UnityEngine.GameObject::get_transform()
+IL_00cf: stloc.2
+IL_00d0: ldloc.2
+IL_00d1: ldarg.0
+IL_00d2: ldfld UnityEngine.Transform Manager.Sound::rootPlay
+IL_00d7: ldc.i4.0
+IL_00d8: callvirt System.Void UnityEngine.Transform::SetParent(UnityEngine.Transform,System.Boolean)
+IL_00dd: ldarg.0
+IL_00de: ldfld UnityEngine.Transform[] Manager.Sound::typeObjects
+IL_00e3: ldloc.0
+IL_00e4: ldloc.2
+IL_00e5: stelem.ref
+IL_00e6: ldloc.0
+IL_00e7: ldc.i4.1
+IL_00e8: add
+IL_00e9: stloc.0
+IL_00ea: ldloc.0
+IL_00eb: ldarg.0
+IL_00ec: ldfld UnityEngine.GameObject[] Manager.Sound::settingObjects
+IL_00f1: ldlen
+IL_00f2: conv.i4
+IL_00f3: blt IL_00ae
+IL_00f8: ldarg.0
+IL_00f9: newobj System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.Dictionary`2<System.String,UnityEngine.AudioSource>>::.ctor()
+IL_00fe: stfld System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.Dictionary`2<System.String,UnityEngine.AudioSource>> Manager.Sound::dicASCache
+IL_0103: ldarg.0
+IL_0104: ldstr "AudioSourceCache"
+IL_0109: newobj System.Void UnityEngine.GameObject::.ctor(System.String)
+IL_010e: call UnityEngine.Transform UnityEngine.GameObject::get_transform()
+IL_0113: stfld UnityEngine.Transform Manager.Sound::ASCacheRoot
+IL_0118: ldarg.0
+IL_0119: ldfld UnityEngine.Transform Manager.Sound::ASCacheRoot
+IL_011e: ldarg.0
+IL_011f: ldfld UnityEngine.Transform Manager.Sound::rootPlay
+IL_0124: ldc.i4.0
+IL_0125: callvirt System.Void UnityEngine.Transform::SetParent(UnityEngine.Transform,System.Boolean)
+IL_012a: ldarg.0
+IL_012b: ldstr "Listener"
+IL_0130: ldc.i4.1
+IL_0131: newarr System.Type
+IL_0136: dup
+IL_0137: ldc.i4.0
+IL_0138: ldtoken UnityEngine.AudioListener
+IL_013d: call System.Type System.Type::GetTypeFromHandle(System.RuntimeTypeHandle)
+IL_0142: stelem.ref
+IL_0143: newobj System.Void UnityEngine.GameObject::.ctor(System.String,System.Type[])
+IL_0148: call UnityEngine.Transform UnityEngine.GameObject::get_transform()
+IL_014d: stfld UnityEngine.Transform Manager.Sound::listener
+IL_0152: ldarg.0
+IL_0153: ldfld UnityEngine.Transform Manager.Sound::listener
+IL_0158: ldarg.0
+IL_0159: call UnityEngine.Transform UnityEngine.Component::get_transform()
+IL_015e: ldc.i4.0
+IL_015f: callvirt System.Void UnityEngine.Transform::SetParent(UnityEngine.Transform,System.Boolean)
+IL_0164: call UnityEngine.Camera UnityEngine.Camera::get_main()
+IL_0169: ldnull
+IL_016a: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+IL_016f: brfalse IL_0184
+IL_0174: ldarg.0
+IL_0175: call UnityEngine.Camera UnityEngine.Camera::get_main()
+IL_017a: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+IL_017f: stfld UnityEngine.Transform Manager.Sound::_listener
+IL_0184: ret
+METHOD UnityEngine.AudioClip LoadAudioBase::get_clip()
+IL_0000: ldarg.0
+IL_0001: ldfld UnityEngine.AudioClip LoadAudioBase::<clip>k__BackingField
+IL_0006: ret
+METHOD System.Void LoadAudioBase::set_clip(UnityEngine.AudioClip)
+IL_0000: ldarg.0
+IL_0001: ldarg.1
+IL_0002: stfld UnityEngine.AudioClip LoadAudioBase::<clip>k__BackingField
+IL_0007: ret
+METHOD System.Void LoadAudioBase::Init(UnityEngine.AudioSource)
+IL_0000: ldarg.0
+IL_0001: ldarg.1
+IL_0002: call System.Void LoadAudioBase::set_audioSource(UnityEngine.AudioSource)
+IL_0007: ldarg.0
+IL_0008: call UnityEngine.Transform UnityEngine.Component::get_transform()
+IL_000d: ldarg.1
+IL_000e: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+IL_0013: ldc.i4.0
+IL_0014: callvirt System.Void UnityEngine.Transform::SetParent(UnityEngine.Transform,System.Boolean)
+IL_0019: ldarg.0
+IL_001a: call System.Void AssetLoader::Init()
+IL_001f: ret
+METHOD System.Collections.IEnumerator LoadAudioBase::_Init()
+IL_0000: newobj System.Void LoadAudioBase/<_Init>c__Iterator0::.ctor()
+IL_0005: stloc.0
+IL_0006: ldloc.0
+IL_0007: ldarg.0
+IL_0008: stfld LoadAudioBase LoadAudioBase/<_Init>c__Iterator0::$this
+IL_000d: ldloc.0
+IL_000e: ret
+METHOD System.Collections.IEnumerator LoadAudioBase::Play(UnityEngine.GameObject)
+IL_0000: newobj System.Void LoadAudioBase/<Play>c__Iterator1::.ctor()
+IL_0005: stloc.0
+IL_0006: ldloc.0
+IL_0007: ldarg.1
+IL_0008: stfld UnityEngine.GameObject LoadAudioBase/<Play>c__Iterator1::fadeOut
+IL_000d: ldloc.0
+IL_000e: ldarg.0
+IL_000f: stfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_0014: ldloc.0
+IL_0015: ret
+METHOD System.Collections.IEnumerator LoadAudioBase::<_Init>__BaseCallProxy0()
+IL_0000: ldarg.0
+IL_0001: call System.Collections.IEnumerator AssetLoader::_Init()
+IL_0006: ret
+METHOD System.Boolean LoadAudioBase/<_Init>c__Iterator0::MoveNext()
+IL_0000: ldarg.0
+IL_0001: ldfld System.Int32 LoadAudioBase/<_Init>c__Iterator0::$PC
+IL_0006: stloc.0
+IL_0007: ldarg.0
+IL_0008: ldc.i4.m1
+IL_0009: stfld System.Int32 LoadAudioBase/<_Init>c__Iterator0::$PC
+IL_000e: ldloc.0
+IL_000f: switch IL_0021,IL_0076
+IL_001c: br IL_010f
+IL_0021: ldarg.0
+IL_0022: ldfld LoadAudioBase LoadAudioBase/<_Init>c__Iterator0::$this
+IL_0027: call System.Boolean AssetLoader::get_initialized()
+IL_002c: brfalse IL_0036
+IL_0031: br IL_010f
+IL_0036: ldarg.0
+IL_0037: ldfld LoadAudioBase LoadAudioBase/<_Init>c__Iterator0::$this
+IL_003c: ldfld System.Boolean AssetLoader::isAsync
+IL_0041: brfalse IL_007b
+IL_0046: ldarg.0
+IL_0047: ldarg.0
+IL_0048: ldfld LoadAudioBase LoadAudioBase/<_Init>c__Iterator0::$this
+IL_004d: ldarg.0
+IL_004e: ldfld LoadAudioBase LoadAudioBase/<_Init>c__Iterator0::$this
+IL_0053: call System.Collections.IEnumerator LoadAudioBase::<_Init>__BaseCallProxy0()
+IL_0058: call UnityEngine.Coroutine UnityEngine.MonoBehaviour::StartCoroutine(System.Collections.IEnumerator)
+IL_005d: stfld System.Object LoadAudioBase/<_Init>c__Iterator0::$current
+IL_0062: ldarg.0
+IL_0063: ldfld System.Boolean LoadAudioBase/<_Init>c__Iterator0::$disposing
+IL_0068: brtrue.s IL_0071
+IL_006a: ldarg.0
+IL_006b: ldc.i4.1
+IL_006c: stfld System.Int32 LoadAudioBase/<_Init>c__Iterator0::$PC
+IL_0071: br IL_0111
+IL_0076: br IL_0092
+IL_007b: ldarg.0
+IL_007c: ldfld LoadAudioBase LoadAudioBase/<_Init>c__Iterator0::$this
+IL_0081: ldarg.0
+IL_0082: ldfld LoadAudioBase LoadAudioBase/<_Init>c__Iterator0::$this
+IL_0087: call System.Collections.IEnumerator LoadAudioBase::<_Init>__BaseCallProxy0()
+IL_008c: call UnityEngine.Coroutine UnityEngine.MonoBehaviour::StartCoroutine(System.Collections.IEnumerator)
+IL_0091: pop
+IL_0092: ldarg.0
+IL_0093: ldfld LoadAudioBase LoadAudioBase/<_Init>c__Iterator0::$this
+IL_0098: ldarg.0
+IL_0099: ldfld LoadAudioBase LoadAudioBase/<_Init>c__Iterator0::$this
+IL_009e: call UnityEngine.Object AssetLoader::get_loadObject()
+IL_00a3: isinst UnityEngine.AudioClip
+IL_00a8: call System.Void LoadAudioBase::set_clip(UnityEngine.AudioClip)
+IL_00ad: ldarg.0
+IL_00ae: ldfld LoadAudioBase LoadAudioBase/<_Init>c__Iterator0::$this
+IL_00b3: call UnityEngine.AudioClip LoadAudioBase::get_clip()
+IL_00b8: ldnull
+IL_00b9: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_00be: brfalse IL_0103
+IL_00c3: ldarg.0
+IL_00c4: ldfld LoadAudioBase LoadAudioBase/<_Init>c__Iterator0::$this
+IL_00c9: call UnityEngine.AudioSource LoadAudioBase::get_audioSource()
+IL_00ce: ldnull
+IL_00cf: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+IL_00d4: brfalse IL_00f3
+IL_00d9: ldarg.0
+IL_00da: ldfld LoadAudioBase LoadAudioBase/<_Init>c__Iterator0::$this
+IL_00df: call UnityEngine.AudioSource LoadAudioBase::get_audioSource()
+IL_00e4: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+IL_00e9: call System.Void UnityEngine.Object::Destroy(UnityEngine.Object)
+IL_00ee: br IL_0103
+IL_00f3: ldarg.0
+IL_00f4: ldfld LoadAudioBase LoadAudioBase/<_Init>c__Iterator0::$this
+IL_00f9: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+IL_00fe: call System.Void UnityEngine.Object::Destroy(UnityEngine.Object)
+IL_0103: br IL_010f
+IL_0108: ldarg.0
+IL_0109: ldc.i4.m1
+IL_010a: stfld System.Int32 LoadAudioBase/<_Init>c__Iterator0::$PC
+IL_010f: ldc.i4.0
+IL_0110: ret
+IL_0111: ldc.i4.1
+IL_0112: ret
+METHOD System.Boolean LoadAudioBase/<Play>c__Iterator1::MoveNext()
+IL_0000: ldarg.0
+IL_0001: ldfld System.Int32 LoadAudioBase/<Play>c__Iterator1::$PC
+IL_0006: stloc.0
+IL_0007: ldarg.0
+IL_0008: ldc.i4.m1
+IL_0009: stfld System.Int32 LoadAudioBase/<Play>c__Iterator1::$PC
+IL_000e: ldloc.0
+IL_000f: switch IL_002d,IL_0072,IL_00b1,IL_00d1,IL_01eb
+IL_0028: br IL_0249
+IL_002d: ldarg.0
+IL_002e: ldfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_0033: call UnityEngine.AudioSource LoadAudioBase::get_audioSource()
+IL_0038: callvirt System.Boolean UnityEngine.AudioSource::get_playOnAwake()
+IL_003d: brfalse IL_0047
+IL_0042: br IL_0249
+IL_0047: ldarg.0
+IL_0048: ldarg.0
+IL_0049: ldftn System.Boolean LoadAudioBase/<Play>c__Iterator1::<>m__0()
+IL_004f: newobj System.Void System.Func`1<System.Boolean>::.ctor(System.Object,System.IntPtr)
+IL_0054: newobj System.Void UnityEngine.WaitUntil::.ctor(System.Func`1<System.Boolean>)
+IL_0059: stfld System.Object LoadAudioBase/<Play>c__Iterator1::$current
+IL_005e: ldarg.0
+IL_005f: ldfld System.Boolean LoadAudioBase/<Play>c__Iterator1::$disposing
+IL_0064: brtrue.s IL_006d
+IL_0066: ldarg.0
+IL_0067: ldc.i4.1
+IL_0068: stfld System.Int32 LoadAudioBase/<Play>c__Iterator1::$PC
+IL_006d: br IL_024b
+IL_0072: ldarg.0
+IL_0073: ldfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_0078: ldfld System.Single LoadAudioBase::delayTime
+IL_007d: ldc.r4 0
+IL_0082: ble.un IL_00b1
+IL_0087: ldarg.0
+IL_0088: ldarg.0
+IL_0089: ldfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_008e: ldfld System.Single LoadAudioBase::delayTime
+IL_0093: newobj System.Void UnityEngine.WaitForSecondsRealtime::.ctor(System.Single)
+IL_0098: stfld System.Object LoadAudioBase/<Play>c__Iterator1::$current
+IL_009d: ldarg.0
+IL_009e: ldfld System.Boolean LoadAudioBase/<Play>c__Iterator1::$disposing
+IL_00a3: brtrue.s IL_00ac
+IL_00a5: ldarg.0
+IL_00a6: ldc.i4.2
+IL_00a7: stfld System.Int32 LoadAudioBase/<Play>c__Iterator1::$PC
+IL_00ac: br IL_024b
+IL_00b1: br IL_00d1
+IL_00b6: ldarg.0
+IL_00b7: ldnull
+IL_00b8: stfld System.Object LoadAudioBase/<Play>c__Iterator1::$current
+IL_00bd: ldarg.0
+IL_00be: ldfld System.Boolean LoadAudioBase/<Play>c__Iterator1::$disposing
+IL_00c3: brtrue.s IL_00cc
+IL_00c5: ldarg.0
+IL_00c6: ldc.i4.3
+IL_00c7: stfld System.Int32 LoadAudioBase/<Play>c__Iterator1::$PC
+IL_00cc: br IL_024b
+IL_00d1: ldarg.0
+IL_00d2: ldfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_00d7: call UnityEngine.AudioSource LoadAudioBase::get_audioSource()
+IL_00dc: callvirt System.Boolean UnityEngine.Behaviour::get_isActiveAndEnabled()
+IL_00e1: brfalse IL_00b6
+IL_00e6: ldarg.0
+IL_00e7: ldfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_00ec: ldfld System.Single LoadAudioBase::fadeTime
+IL_00f1: ldc.r4 0
+IL_00f6: ble.un IL_0122
+IL_00fb: ldarg.0
+IL_00fc: ldfld UnityEngine.GameObject LoadAudioBase/<Play>c__Iterator1::fadeOut
+IL_0101: ldarg.0
+IL_0102: ldfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_0107: call UnityEngine.AudioSource LoadAudioBase::get_audioSource()
+IL_010c: ldarg.0
+IL_010d: ldfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_0112: ldfld System.Single LoadAudioBase::fadeTime
+IL_0117: call UnityEngine.GameObject Manager.Sound::PlayFade(UnityEngine.GameObject,UnityEngine.AudioSource,System.Single)
+IL_011c: pop
+IL_011d: br IL_0132
+IL_0122: ldarg.0
+IL_0123: ldfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_0128: call UnityEngine.AudioSource LoadAudioBase::get_audioSource()
+IL_012d: callvirt System.Void UnityEngine.AudioSource::Play()
+IL_0132: ldarg.0
+IL_0133: ldfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_0138: call UnityEngine.AudioSource LoadAudioBase::get_audioSource()
+IL_013d: callvirt System.Boolean UnityEngine.AudioSource::get_loop()
+IL_0142: brfalse IL_014c
+IL_0147: br IL_0249
+IL_014c: ldarg.0
+IL_014d: ldarg.0
+IL_014e: ldfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_0153: call UnityEngine.AudioSource LoadAudioBase::get_audioSource()
+IL_0158: callvirt System.Single UnityEngine.AudioSource::get_pitch()
+IL_015d: stfld System.Single LoadAudioBase/<Play>c__Iterator1::<pitch>__0
+IL_0162: ldarg.0
+IL_0163: ldfld System.Single LoadAudioBase/<Play>c__Iterator1::<pitch>__0
+IL_0168: ldc.r4 0
+IL_016d: bne.un IL_017d
+IL_0172: ldarg.0
+IL_0173: ldc.r4 1
+IL_0178: stfld System.Single LoadAudioBase/<Play>c__Iterator1::<pitch>__0
+IL_017d: ldarg.0
+IL_017e: ldarg.0
+IL_017f: ldfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_0184: call UnityEngine.AudioSource LoadAudioBase::get_audioSource()
+IL_0189: callvirt UnityEngine.AudioClip UnityEngine.AudioSource::get_clip()
+IL_018e: callvirt System.Single UnityEngine.AudioClip::get_length()
+IL_0193: ldarg.0
+IL_0194: ldfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_0199: call UnityEngine.AudioSource LoadAudioBase::get_audioSource()
+IL_019e: callvirt System.Single UnityEngine.AudioSource::get_time()
+IL_01a3: sub
+IL_01a4: ldc.r4 1
+IL_01a9: ldarg.0
+IL_01aa: ldfld System.Single LoadAudioBase/<Play>c__Iterator1::<pitch>__0
+IL_01af: div
+IL_01b0: mul
+IL_01b1: stfld System.Single LoadAudioBase/<Play>c__Iterator1::<endTime>__0
+IL_01b6: ldarg.0
+IL_01b7: ldfld System.Single LoadAudioBase/<Play>c__Iterator1::<endTime>__0
+IL_01bc: ldc.r4 0
+IL_01c1: ble.un IL_01eb
+IL_01c6: ldarg.0
+IL_01c7: ldarg.0
+IL_01c8: ldfld System.Single LoadAudioBase/<Play>c__Iterator1::<endTime>__0
+IL_01cd: newobj System.Void UnityEngine.WaitForSecondsRealtime::.ctor(System.Single)
+IL_01d2: stfld System.Object LoadAudioBase/<Play>c__Iterator1::$current
+IL_01d7: ldarg.0
+IL_01d8: ldfld System.Boolean LoadAudioBase/<Play>c__Iterator1::$disposing
+IL_01dd: brtrue.s IL_01e6
+IL_01df: ldarg.0
+IL_01e0: ldc.i4.4
+IL_01e1: stfld System.Int32 LoadAudioBase/<Play>c__Iterator1::$PC
+IL_01e6: br IL_024b
+IL_01eb: ldarg.0
+IL_01ec: ldarg.0
+IL_01ed: ldfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_01f2: call UnityEngine.AudioSource LoadAudioBase::get_audioSource()
+IL_01f7: callvirt !!0 UnityEngine.Component::GetComponent<Sound.FadePlayer>()
+IL_01fc: stfld Sound.FadePlayer LoadAudioBase/<Play>c__Iterator1::<fadePlay>__0
+IL_0201: ldarg.0
+IL_0202: ldfld Sound.FadePlayer LoadAudioBase/<Play>c__Iterator1::<fadePlay>__0
+IL_0207: ldnull
+IL_0208: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+IL_020d: brfalse IL_022d
+IL_0212: ldarg.0
+IL_0213: ldfld Sound.FadePlayer LoadAudioBase/<Play>c__Iterator1::<fadePlay>__0
+IL_0218: ldarg.0
+IL_0219: ldfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_021e: ldfld System.Single LoadAudioBase::fadeTime
+IL_0223: callvirt System.Void Sound.FadePlayer::Stop(System.Single)
+IL_0228: br IL_0242
+IL_022d: ldarg.0
+IL_022e: ldfld LoadAudioBase LoadAudioBase/<Play>c__Iterator1::$this
+IL_0233: call UnityEngine.AudioSource LoadAudioBase::get_audioSource()
+IL_0238: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+IL_023d: call System.Void UnityEngine.Object::Destroy(UnityEngine.Object)
+IL_0242: ldarg.0
+IL_0243: ldc.i4.m1
+IL_0244: stfld System.Int32 LoadAudioBase/<Play>c__Iterator1::$PC
+IL_0249: ldc.i4.0
+IL_024a: ret
+IL_024b: ldc.i4.1
+IL_024c: ret

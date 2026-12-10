@@ -10,3 +10,5 @@ No scene file is selected or loaded by this test. The native source semantics, n
 
 ## Runtime result
 Focus1 completed 6 smoke and 8 assertion groups across three sessions. Native browser closed/open/closed and persisted False/True/False values verified; no file selection or scene load. Both intermediate logs and terminal diagnostics clean, 24/24 exact state rehash, unchanged user media/scenes, closed runtime and FIFO released. Evidence prefix: single-agent-rev70-startup-load-focus1. Promoted startupLoad:restart.
+
+Rev72 regression: both restart smoke phase names exercised on the updated timeout/dialog classifier and latest adapter. Three launches, 6 smoke +8 groups PASS, False/True/False browser state and native XML persistence, unchanged media/scenes, 24/24 rehash, no diagnostics, FIFO free. Evidence single-agent-rev72-startup-load-focus1-*.

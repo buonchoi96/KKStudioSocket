@@ -192,7 +192,7 @@ function Run-Test([string]$name,[string[]]$testArgs,[Diagnostics.Process]$studio
         # assertion-failure release. Timeouts, unexpected errors, and other paths
         # remain fail-closed. A failed test is never recorded as a PASS.
         $eligible=($FocusNativeCharacterStatus -and $name -ceq 'native-character-status') -or
-            ($FocusNativeOptionNested -and $name -ceq 'native-option-nested' -and ($env:KKSTUDIOSOCKET_VERIFY_GUIDE_DRAG -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_FK_ITEM -ceq '1')) -or
+            ($FocusNativeOptionNested -and $name -ceq 'native-option-nested' -and ($env:KKSTUDIOSOCKET_VERIFY_GUIDE_DRAG -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_FK_ITEM -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_GUIDE_SNAP -ceq '1')) -or
             ($FocusNativeSound -and $name -ceq 'native-sound' -and $env:KKSTUDIOSOCKET_VERIFY_EXTERNAL_AUDIO -ceq '1') -or
             ($FocusNativeTimestampSave -and $name -ceq 'native-scene-timestamped-save') -or
             ($FocusNativeMapMob -and $name -ceq 'native-map-mob-color')
@@ -385,6 +385,7 @@ try{
     Run-Test 'native-config-audio' @('tests\native_config_audio.py')
     Run-Test 'native-option-light' @('tests\native_option_light.py')
     Run-Test 'native-config-colors' @('tests\native_config_colors.py')
+    if($env:KKSTUDIOSOCKET_VERIFY_MAP_MOB -ceq '1'){Run-Test 'native-map-mob-color' @('tests\native_map_mob_color.py',$game)}
     Run-Test 'native-option-nested' @('tests\native_option_nested.py')
     Run-Test 'native-route-edit' @('tests\native_route_edit.py')
     Run-Test 'native-route-playback' @('tests\native_route_playback.py')

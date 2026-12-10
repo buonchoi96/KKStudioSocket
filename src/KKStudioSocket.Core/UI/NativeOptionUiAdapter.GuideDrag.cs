@@ -187,6 +187,10 @@ namespace KKStudioSocket.UI
             if(!KnownGuidePatches(axisMethod)||methods.Concat(baseMethods).Any(m=>!KnownGuidePatches(m)))throw new UiCommandException("unsupported_layout","Exact audited native drag callback ABI required");
             if(b0 is global::Studio.GuideMove&&(DragDelegate(Field(b0,"onDragAction") as Delegate).Length!=0||DragDelegate(Field(b0,"onEndDragAction") as Delegate).Length!=0))throw new UiCommandException("unsupported_layout","Unexpected guide move delegates");
             if(EventSystem.current==null)throw new UiCommandException("unsupported_state","Native EventSystem unavailable");
+            bool snap=cmd.action=="snapGuideAxis";
+            var guide=snap?SnapControl(cmd,o):null;
+            float expectedSnap=snap?SnapPreflight(cmd,o,guide,axisMethod):0f;
+            int snapCalls=0;
             var pos=model.pos;var scale=model.scale;var rot=model.rot;
             var data=new PointerEventData(EventSystem.current){button=PointerEventData.InputButton.Left,pressPosition=Vector2.zero,position=new Vector2(cmd.vector[0],cmd.vector[1]),delta=new Vector2(cmd.vector[0],cmd.vector[1]),pointerDrag=b0.gameObject};
             bool began=false;
@@ -194,10 +198,19 @@ namespace KKStudioSocket.UI
             {
                 methods[0].Invoke(b0,new object[]{data});methods[1].Invoke(b0,new object[]{data});began=true;
                 if(!object.ReferenceEquals(mgr.operationTarget,o.guideObject)||!(bool)Field(b0,"<isDrag>k__BackingField"))throw new UiCommandException("unexpected_readback","Native drag did not acquire exact target");
-                methods[2].Invoke(b0,new object[]{data});
+                if(snap)snapCalls=InvokeSnap(guide,axisMethod,()=>methods[2].Invoke(b0,new object[]{data}));
+                else methods[2].Invoke(b0,new object[]{data});
             }
             finally{if(began)methods[3].Invoke(b0,new object[]{data});}
             if(!DragIdle(o)||!DragExtraIdle(b0)||model.rot!=rot||(cmd.option=="move"?model.scale!=scale:model.pos!=pos))throw new UiCommandException("unexpected_readback","Native drag changed unrelated state or retained ownership");
+            if(snap)
+            {
+                var delta=model.pos-pos;var expected=Vector3.zero;expected[axis]=expectedSnap;
+                if((delta-expected).sqrMagnitude>1e-6f||snapCalls!=1)
+                    throw new UiCommandException("unexpected_readback","Native snap delta mismatch: actual="+delta+" expected="+expected);
+                return new{state=DragContext(cmd),positionDelta=DragVector(delta),scaleDelta=DragVector(model.scale-scale),
+                    expectedStep=expectedSnap,snapPredicateCalls=snapCalls,scopedHookRemoved=true};
+            }
             return new{state=DragContext(cmd),positionDelta=DragVector(model.pos-pos),scaleDelta=DragVector(model.scale-scale)};
         }
 #endif

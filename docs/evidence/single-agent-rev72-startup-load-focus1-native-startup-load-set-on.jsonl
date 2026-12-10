@@ -1,0 +1,3 @@
+{"test": "native_startup_load_browser_closed", "status": "PASS", "phase": "set-on"}
+{"test": "native_startup_load_persisted_choice", "status": "PASS", "phase": "set-on", "row": 1}
+{"test": "native_startup_load_set_choice", "status": "PASS", "phase": "set-on", "row": 0}

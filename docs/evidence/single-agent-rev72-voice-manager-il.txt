@@ -1,0 +1,384 @@
+﻿MVID 24b68f41-fe8c-4fca-8a8e-43730a27bc25
+System.Collections.Generic.Dictionary`2<System.Int32,VoiceInfo/Param> Manager.Voice::_voiceInfoDic
+System.Collections.Generic.List`1<VoiceInfo/Param> Manager.Voice::<voiceInfoList>k__BackingField
+UnityEngine.Transform Manager.Voice::rootSetting
+UnityEngine.Transform Manager.Voice::rootPlay
+UnityEngine.Transform Manager.Voice::ASCacheRoot
+UnityEngine.GameObject[] Manager.Voice::settingObjects
+System.Collections.Generic.Dictionary`2<System.Int32,UnityEngine.Transform> Manager.Voice::voiceDic
+System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.Dictionary`2<System.String,UnityEngine.AudioSource>> Manager.Voice::dicASCache
+Config.VoiceSystem Manager.Voice::<_Config>k__BackingField
+System.String Manager.Voice::UserPath
+System.String Manager.Voice::FileName
+System.String Manager.Voice::RootName
+System.String Manager.Voice::ElementName
+Illusion.Elements.Xml.Control Manager.Voice::xmlCtrl
+System.Comparison`1<VoiceInfo/Param> Manager.Voice::<>f__am$cache0
+System.Func`2<System.String,System.String> Manager.Voice::<>f__mg$cache0
+System.Func`2<UnityEngine.Transform,System.Boolean> Manager.Voice::<>f__am$cache1
+System.Action`1<UnityEngine.GameObject> Manager.Voice::<>f__am$cache2
+System.Action`1<UnityEngine.GameObject> Manager.Voice::<>f__am$cache3
+System.Action`1<UnityEngine.GameObject> Manager.Voice::<>f__am$cache4
+System.Action`1<UnityEngine.GameObject> Manager.Voice::<>f__mg$cache1
+System.Func`2<VoiceInfo/Param,System.Int32> Manager.Voice::<>f__am$cache5
+System.Func`2<VoiceInfo/Param,VoiceInfo/Param> Manager.Voice::<>f__am$cache6
+METHOD System.Boolean Manager.Voice::IsVoiceCheck(System.Int32)
+IL_0000: ldarg.0
+IL_0001: ldfld System.Collections.Generic.Dictionary`2<System.Int32,UnityEngine.Transform> Manager.Voice::voiceDic
+IL_0006: ldarg.1
+IL_0007: ldloca.s V_0
+IL_0009: callvirt System.Boolean System.Collections.Generic.Dictionary`2<System.Int32,UnityEngine.Transform>::TryGetValue(!0,!1&)
+IL_000e: brtrue IL_0015
+IL_0013: ldc.i4.0
+IL_0014: ret
+IL_0015: ldloc.0
+IL_0016: callvirt System.Int32 UnityEngine.Transform::get_childCount()
+IL_001b: ldc.i4.0
+IL_001c: ceq
+IL_001e: ldc.i4.0
+IL_001f: ceq
+IL_0021: ret
+METHOD System.Boolean Manager.Voice::IsVoiceCheck(UnityEngine.Transform,System.Boolean)
+IL_0000: ldarg.0
+IL_0001: ldfld System.Collections.Generic.Dictionary`2<System.Int32,UnityEngine.Transform> Manager.Voice::voiceDic
+IL_0006: callvirt System.Collections.Generic.Dictionary`2/ValueCollection<!0,!1> System.Collections.Generic.Dictionary`2<System.Int32,UnityEngine.Transform>::get_Values()
+IL_000b: callvirt System.Collections.Generic.Dictionary`2/ValueCollection/Enumerator<!0,!1> System.Collections.Generic.Dictionary`2/ValueCollection<System.Int32,UnityEngine.Transform>::GetEnumerator()
+IL_0010: stloc.1
+IL_0011: br IL_0098
+IL_0016: ldloca.s V_1
+IL_0018: call !1 System.Collections.Generic.Dictionary`2/ValueCollection/Enumerator<System.Int32,UnityEngine.Transform>::get_Current()
+IL_001d: stloc.0
+IL_001e: ldc.i4.0
+IL_001f: stloc.2
+IL_0020: br IL_008c
+IL_0025: ldloc.0
+IL_0026: ldloc.2
+IL_0027: callvirt UnityEngine.Transform UnityEngine.Transform::GetChild(System.Int32)
+IL_002c: callvirt !!0 UnityEngine.Component::GetComponentInChildren<LoadVoice>()
+IL_0031: stloc.3
+IL_0032: ldloc.3
+IL_0033: ldnull
+IL_0034: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_0039: brfalse IL_0043
+IL_003e: leave IL_0088
+IL_0043: ldloc.3
+IL_0044: ldfld UnityEngine.Transform LoadVoice::voiceTrans
+IL_0049: ldarg.1
+IL_004a: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_004f: brfalse IL_0088
+IL_0054: ldarg.2
+IL_0055: brtrue IL_0080
+IL_005a: ldloc.3
+IL_005b: callvirt UnityEngine.AudioSource LoadAudioBase::get_audioSource()
+IL_0060: ldnull
+IL_0061: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+IL_0066: brfalse IL_0080
+IL_006b: ldloc.3
+IL_006c: callvirt UnityEngine.AudioSource LoadAudioBase::get_audioSource()
+IL_0071: callvirt System.Boolean UnityEngine.AudioSource::get_loop()
+IL_0076: brfalse IL_0080
+IL_007b: leave IL_0088
+IL_0080: ldc.i4.1
+IL_0081: stloc.s V_4
+IL_0083: leave IL_00b9
+IL_0088: ldloc.2
+IL_0089: ldc.i4.1
+IL_008a: add
+IL_008b: stloc.2
+IL_008c: ldloc.2
+IL_008d: ldloc.0
+IL_008e: callvirt System.Int32 UnityEngine.Transform::get_childCount()
+IL_0093: blt IL_0025
+IL_0098: ldloca.s V_1
+IL_009a: call System.Boolean System.Collections.Generic.Dictionary`2/ValueCollection/Enumerator<System.Int32,UnityEngine.Transform>::MoveNext()
+IL_009f: brtrue IL_0016
+IL_00a4: leave IL_00b7
+IL_00a9: ldloca.s V_1
+IL_00ab: constrained. System.Collections.Generic.Dictionary`2/ValueCollection/Enumerator<System.Int32,UnityEngine.Transform>
+IL_00b1: callvirt System.Void System.IDisposable::Dispose()
+IL_00b6: endfinally
+IL_00b7: ldc.i4.0
+IL_00b8: ret
+IL_00b9: ldloc.s V_4
+IL_00bb: ret
+METHOD System.Boolean Manager.Voice::IsVoiceCheck(System.Int32,UnityEngine.Transform,System.Boolean)
+IL_0000: ldarg.0
+IL_0001: ldfld System.Collections.Generic.Dictionary`2<System.Int32,UnityEngine.Transform> Manager.Voice::voiceDic
+IL_0006: ldarg.1
+IL_0007: ldloca.s V_0
+IL_0009: callvirt System.Boolean System.Collections.Generic.Dictionary`2<System.Int32,UnityEngine.Transform>::TryGetValue(!0,!1&)
+IL_000e: brtrue IL_0015
+IL_0013: ldc.i4.0
+IL_0014: ret
+IL_0015: ldc.i4.0
+IL_0016: stloc.1
+IL_0017: br IL_007d
+IL_001c: ldloc.0
+IL_001d: ldloc.1
+IL_001e: callvirt UnityEngine.Transform UnityEngine.Transform::GetChild(System.Int32)
+IL_0023: callvirt !!0 UnityEngine.Component::GetComponentInChildren<LoadVoice>()
+IL_0028: stloc.2
+IL_0029: ldloc.2
+IL_002a: ldnull
+IL_002b: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_0030: brfalse IL_003a
+IL_0035: br IL_0079
+IL_003a: ldloc.2
+IL_003b: ldfld UnityEngine.Transform LoadVoice::voiceTrans
+IL_0040: ldarg.2
+IL_0041: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_0046: brfalse IL_0079
+IL_004b: ldarg.3
+IL_004c: brtrue IL_0077
+IL_0051: ldloc.2
+IL_0052: callvirt UnityEngine.AudioSource LoadAudioBase::get_audioSource()
+IL_0057: ldnull
+IL_0058: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+IL_005d: brfalse IL_0077
+IL_0062: ldloc.2
+IL_0063: callvirt UnityEngine.AudioSource LoadAudioBase::get_audioSource()
+IL_0068: callvirt System.Boolean UnityEngine.AudioSource::get_loop()
+IL_006d: brfalse IL_0077
+IL_0072: br IL_0079
+IL_0077: ldc.i4.1
+IL_0078: ret
+IL_0079: ldloc.1
+IL_007a: ldc.i4.1
+IL_007b: add
+IL_007c: stloc.1
+IL_007d: ldloc.1
+IL_007e: ldloc.0
+IL_007f: callvirt System.Int32 UnityEngine.Transform::get_childCount()
+IL_0084: blt IL_001c
+IL_0089: ldc.i4.0
+IL_008a: ret
+METHOD System.Boolean Manager.Voice::IsVoiceCheck()
+IL_0000: ldarg.0
+IL_0001: ldfld System.Collections.Generic.Dictionary`2<System.Int32,UnityEngine.Transform> Manager.Voice::voiceDic
+IL_0006: callvirt System.Collections.Generic.Dictionary`2/ValueCollection<!0,!1> System.Collections.Generic.Dictionary`2<System.Int32,UnityEngine.Transform>::get_Values()
+IL_000b: ldsfld System.Func`2<UnityEngine.Transform,System.Boolean> Manager.Voice::<>f__am$cache1
+IL_0010: brtrue.s IL_0023
+IL_0012: ldnull
+IL_0013: ldftn System.Boolean Manager.Voice::<IsVoiceCheck>m__3(UnityEngine.Transform)
+IL_0019: newobj System.Void System.Func`2<UnityEngine.Transform,System.Boolean>::.ctor(System.Object,System.IntPtr)
+IL_001e: stsfld System.Func`2<UnityEngine.Transform,System.Boolean> Manager.Voice::<>f__am$cache1
+IL_0023: ldsfld System.Func`2<UnityEngine.Transform,System.Boolean> Manager.Voice::<>f__am$cache1
+IL_0028: call System.Boolean System.Linq.Enumerable::Any<UnityEngine.Transform>(System.Collections.Generic.IEnumerable`1<!!0>,System.Func`2<!!0,System.Boolean>)
+IL_002d: ret
+METHOD UnityEngine.Transform Manager.Voice::Play(System.Int32,System.String,System.String,System.Single,System.Single,System.Single,System.Boolean,UnityEngine.Transform,Manager.Voice/Type,System.Int32,System.Boolean,System.Boolean,System.Boolean)
+IL_0000: ldstr "Voice Loading"
+IL_0005: newobj System.Void UnityEngine.GameObject::.ctor(System.String)
+IL_000a: call !!0 UnityEngine.GameObject::AddComponent<LoadVoice>()
+IL_000f: stloc.0
+IL_0010: ldloc.0
+IL_0011: ldarg.1
+IL_0012: stfld System.Int32 LoadVoice::no
+IL_0017: ldloc.0
+IL_0018: ldarg.2
+IL_0019: stfld System.String AssetLoader::assetBundleName
+IL_001e: ldloc.0
+IL_001f: ldarg.3
+IL_0020: stfld System.String AssetLoader::assetName
+IL_0025: ldloc.0
+IL_0026: ldarg.s pitch
+IL_0028: stfld System.Single LoadVoice::pitch
+IL_002d: ldloc.0
+IL_002e: ldarg.s delayTime
+IL_0030: stfld System.Single LoadAudioBase::delayTime
+IL_0035: ldloc.0
+IL_0036: ldarg.s fadeTime
+IL_0038: stfld System.Single LoadAudioBase::fadeTime
+IL_003d: ldloc.0
+IL_003e: ldarg.s isAsync
+IL_0040: stfld System.Boolean AssetLoader::isAsync
+IL_0045: ldloc.0
+IL_0046: ldarg.s voiceTrans
+IL_0048: stfld UnityEngine.Transform LoadVoice::voiceTrans
+IL_004d: ldloc.0
+IL_004e: ldarg.s type
+IL_0050: stfld Manager.Voice/Type LoadVoice::type
+IL_0055: ldloc.0
+IL_0056: ldarg.s settingNo
+IL_0058: stfld System.Int32 LoadAudioBase::settingNo
+IL_005d: ldloc.0
+IL_005e: ldarg.s isPlayEndDelete
+IL_0060: stfld System.Boolean LoadVoice::isPlayEndDelete
+IL_0065: ldloc.0
+IL_0066: ldarg.s isBundleUnload
+IL_0068: stfld System.Boolean AssetLoader::isBundleUnload
+IL_006d: ldloc.0
+IL_006e: ldarg.s is2D
+IL_0070: stfld System.Boolean LoadVoice::is2D
+IL_0075: ldarg.0
+IL_0076: ldfld System.Collections.Generic.Dictionary`2<System.Int32,UnityEngine.Transform> Manager.Voice::voiceDic
+IL_007b: ldarg.1
+IL_007c: ldloca.s V_1
+IL_007e: callvirt System.Boolean System.Collections.Generic.Dictionary`2<System.Int32,UnityEngine.Transform>::TryGetValue(!0,!1&)
+IL_0083: brtrue IL_008a
+IL_0088: ldnull
+IL_0089: ret
+IL_008a: call T Singleton`1<Manager.Sound>::get_Instance()
+IL_008f: ldloc.1
+IL_0090: ldloc.0
+IL_0091: ldarg.0
+IL_0092: ldfld UnityEngine.GameObject[] Manager.Voice::settingObjects
+IL_0097: ldarg.s type
+IL_0099: ldelem.ref
+IL_009a: callvirt UnityEngine.Transform Manager.Sound::SetParent(UnityEngine.Transform,LoadAudioBase,UnityEngine.GameObject)
+IL_009f: ret
+METHOD System.Void Manager.Voice::Stop(System.Int32)
+IL_0000: ldarg.0
+IL_0001: ldfld System.Collections.Generic.Dictionary`2<System.Int32,UnityEngine.Transform> Manager.Voice::voiceDic
+IL_0006: ldarg.1
+IL_0007: ldloca.s V_0
+IL_0009: callvirt System.Boolean System.Collections.Generic.Dictionary`2<System.Int32,UnityEngine.Transform>::TryGetValue(!0,!1&)
+IL_000e: brtrue IL_0014
+IL_0013: ret
+IL_0014: newobj System.Void System.Collections.Generic.List`1<UnityEngine.GameObject>::.ctor()
+IL_0019: stloc.1
+IL_001a: ldc.i4.0
+IL_001b: stloc.2
+IL_001c: br IL_0037
+IL_0021: ldloc.1
+IL_0022: ldloc.0
+IL_0023: ldloc.2
+IL_0024: callvirt UnityEngine.Transform UnityEngine.Transform::GetChild(System.Int32)
+IL_0029: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+IL_002e: callvirt System.Void System.Collections.Generic.List`1<UnityEngine.GameObject>::Add(!0)
+IL_0033: ldloc.2
+IL_0034: ldc.i4.1
+IL_0035: add
+IL_0036: stloc.2
+IL_0037: ldloc.2
+IL_0038: ldloc.0
+IL_0039: callvirt System.Int32 UnityEngine.Transform::get_childCount()
+IL_003e: blt IL_0021
+IL_0043: ldloc.1
+IL_0044: ldsfld System.Action`1<UnityEngine.GameObject> Manager.Voice::<>f__am$cache3
+IL_0049: brtrue.s IL_005c
+IL_004b: ldnull
+IL_004c: ldftn System.Void Manager.Voice::<Stop>m__5(UnityEngine.GameObject)
+IL_0052: newobj System.Void System.Action`1<UnityEngine.GameObject>::.ctor(System.Object,System.IntPtr)
+IL_0057: stsfld System.Action`1<UnityEngine.GameObject> Manager.Voice::<>f__am$cache3
+IL_005c: ldsfld System.Action`1<UnityEngine.GameObject> Manager.Voice::<>f__am$cache3
+IL_0061: callvirt System.Void System.Collections.Generic.List`1<UnityEngine.GameObject>::ForEach(System.Action`1<!0>)
+IL_0066: ret
+METHOD System.Void Manager.Voice::Stop(UnityEngine.Transform)
+IL_0000: newobj System.Void System.Collections.Generic.List`1<UnityEngine.GameObject>::.ctor()
+IL_0005: stloc.0
+IL_0006: ldarg.0
+IL_0007: ldfld System.Collections.Generic.Dictionary`2<System.Int32,UnityEngine.Transform> Manager.Voice::voiceDic
+IL_000c: callvirt System.Collections.Generic.Dictionary`2/ValueCollection<!0,!1> System.Collections.Generic.Dictionary`2<System.Int32,UnityEngine.Transform>::get_Values()
+IL_0011: callvirt System.Collections.Generic.Dictionary`2/ValueCollection/Enumerator<!0,!1> System.Collections.Generic.Dictionary`2/ValueCollection<System.Int32,UnityEngine.Transform>::GetEnumerator()
+IL_0016: stloc.2
+IL_0017: br IL_007e
+IL_001c: ldloca.s V_2
+IL_001e: call !1 System.Collections.Generic.Dictionary`2/ValueCollection/Enumerator<System.Int32,UnityEngine.Transform>::get_Current()
+IL_0023: stloc.1
+IL_0024: ldc.i4.0
+IL_0025: stloc.3
+IL_0026: br IL_0072
+IL_002b: ldloc.1
+IL_002c: ldloc.3
+IL_002d: callvirt UnityEngine.Transform UnityEngine.Transform::GetChild(System.Int32)
+IL_0032: stloc.s V_4
+IL_0034: ldloc.s V_4
+IL_0036: callvirt !!0 UnityEngine.Component::GetComponentInChildren<LoadVoice>()
+IL_003b: stloc.s V_5
+IL_003d: ldloc.s V_5
+IL_003f: ldnull
+IL_0040: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_0045: brfalse IL_004f
+IL_004a: leave IL_006e
+IL_004f: ldloc.s V_5
+IL_0051: ldfld UnityEngine.Transform LoadVoice::voiceTrans
+IL_0056: ldarg.1
+IL_0057: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_005c: brfalse IL_006e
+IL_0061: ldloc.0
+IL_0062: ldloc.s V_4
+IL_0064: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+IL_0069: callvirt System.Void System.Collections.Generic.List`1<UnityEngine.GameObject>::Add(!0)
+IL_006e: ldloc.3
+IL_006f: ldc.i4.1
+IL_0070: add
+IL_0071: stloc.3
+IL_0072: ldloc.3
+IL_0073: ldloc.1
+IL_0074: callvirt System.Int32 UnityEngine.Transform::get_childCount()
+IL_0079: blt IL_002b
+IL_007e: ldloca.s V_2
+IL_0080: call System.Boolean System.Collections.Generic.Dictionary`2/ValueCollection/Enumerator<System.Int32,UnityEngine.Transform>::MoveNext()
+IL_0085: brtrue IL_001c
+IL_008a: leave IL_009d
+IL_008f: ldloca.s V_2
+IL_0091: constrained. System.Collections.Generic.Dictionary`2/ValueCollection/Enumerator<System.Int32,UnityEngine.Transform>
+IL_0097: callvirt System.Void System.IDisposable::Dispose()
+IL_009c: endfinally
+IL_009d: ldloc.0
+IL_009e: ldsfld System.Action`1<UnityEngine.GameObject> Manager.Voice::<>f__am$cache4
+IL_00a3: brtrue.s IL_00b6
+IL_00a5: ldnull
+IL_00a6: ldftn System.Void Manager.Voice::<Stop>m__6(UnityEngine.GameObject)
+IL_00ac: newobj System.Void System.Action`1<UnityEngine.GameObject>::.ctor(System.Object,System.IntPtr)
+IL_00b1: stsfld System.Action`1<UnityEngine.GameObject> Manager.Voice::<>f__am$cache4
+IL_00b6: ldsfld System.Action`1<UnityEngine.GameObject> Manager.Voice::<>f__am$cache4
+IL_00bb: callvirt System.Void System.Collections.Generic.List`1<UnityEngine.GameObject>::ForEach(System.Action`1<!0>)
+IL_00c0: ret
+METHOD System.Void Manager.Voice::Stop(System.Int32,UnityEngine.Transform)
+IL_0000: ldarg.0
+IL_0001: ldfld System.Collections.Generic.Dictionary`2<System.Int32,UnityEngine.Transform> Manager.Voice::voiceDic
+IL_0006: ldarg.1
+IL_0007: ldloca.s V_0
+IL_0009: callvirt System.Boolean System.Collections.Generic.Dictionary`2<System.Int32,UnityEngine.Transform>::TryGetValue(!0,!1&)
+IL_000e: brtrue IL_0014
+IL_0013: ret
+IL_0014: newobj System.Void System.Collections.Generic.List`1<UnityEngine.GameObject>::.ctor()
+IL_0019: stloc.1
+IL_001a: ldc.i4.0
+IL_001b: stloc.2
+IL_001c: br IL_0065
+IL_0021: ldloc.0
+IL_0022: ldloc.2
+IL_0023: callvirt UnityEngine.Transform UnityEngine.Transform::GetChild(System.Int32)
+IL_0028: stloc.3
+IL_0029: ldloc.3
+IL_002a: callvirt !!0 UnityEngine.Component::GetComponentInChildren<LoadVoice>()
+IL_002f: stloc.s V_4
+IL_0031: ldloc.s V_4
+IL_0033: ldnull
+IL_0034: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_0039: brfalse IL_0043
+IL_003e: br IL_0061
+IL_0043: ldloc.s V_4
+IL_0045: ldfld UnityEngine.Transform LoadVoice::voiceTrans
+IL_004a: ldarg.2
+IL_004b: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_0050: brfalse IL_0061
+IL_0055: ldloc.1
+IL_0056: ldloc.3
+IL_0057: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+IL_005c: callvirt System.Void System.Collections.Generic.List`1<UnityEngine.GameObject>::Add(!0)
+IL_0061: ldloc.2
+IL_0062: ldc.i4.1
+IL_0063: add
+IL_0064: stloc.2
+IL_0065: ldloc.2
+IL_0066: ldloc.0
+IL_0067: callvirt System.Int32 UnityEngine.Transform::get_childCount()
+IL_006c: blt IL_0021
+IL_0071: ldloc.1
+IL_0072: ldsfld System.Action`1<UnityEngine.GameObject> Manager.Voice::<>f__mg$cache1
+IL_0077: brtrue.s IL_008a
+IL_0079: ldnull
+IL_007a: ldftn System.Void UnityEngine.Object::Destroy(UnityEngine.Object)
+IL_0080: newobj System.Void System.Action`1<UnityEngine.GameObject>::.ctor(System.Object,System.IntPtr)
+IL_0085: stsfld System.Action`1<UnityEngine.GameObject> Manager.Voice::<>f__mg$cache1
+IL_008a: ldsfld System.Action`1<UnityEngine.GameObject> Manager.Voice::<>f__mg$cache1
+IL_008f: callvirt System.Void System.Collections.Generic.List`1<UnityEngine.GameObject>::ForEach(System.Action`1<!0>)
+IL_0094: ret
+METHOD System.Void Manager.Voice::Load()
+IL_0000: ldarg.0
+IL_0001: ldfld Illusion.Elements.Xml.Control Manager.Voice::xmlCtrl
+IL_0006: callvirt System.Void Illusion.Elements.Xml.Control::Read()
+IL_000b: ret

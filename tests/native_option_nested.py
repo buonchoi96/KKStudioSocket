@@ -316,6 +316,89 @@ async def main():
                     await option_choice("initialPosition",prior_choices["initialPosition"]["row"])
                 passed("native_option_guide_drag_restore")
 
+            if os.environ.get("KKSTUDIOSOCKET_VERIFY_GUIDE_SNAP")=="1":
+                await open_option()
+                snap0=next(x for x in await opt("choices") if x["id"]=="snap")["row"]
+                speed0=next(x for x in await opt("scalars") if x["id"]=="speed")["model"]
+                axis0=await opt("fkLineContext");drag0=None
+                view0=await raw(type="camera",command="getview")
+                try:
+                    await option_choice("initialPosition",0)
+                    item=(await cube())["objectId"]
+                    await workspace("setTab",option="manipulate");await workspace("select",objectIds=[item])
+                    drag0=await opt("guideDragContext",objectId=item)
+                    await opt("setAxis",row=axis0["row"],number=int(axis0["axis"]),value=True)
+                    d=await opt("guideDragContext",objectId=item)
+                    await opt("setGuideMode",objectId=item,row=d["mode"],number=0)
+                    await raw(type="camera",command="setview",pos=view0["pos"],rot=[20,35,0],fov=view0["fov"])
+                    await asyncio.sleep(.2)
+                    view=await raw(type="camera",command="getview")
+                    assert same(view["rot"],[20,35,0]),view
+                    async def ready(handle):
+                        for _ in range(40):
+                            s=await opt("guideSnapState",objectId=item,row=handle)
+                            assert s["patchCompatible"] and s["idle"],s
+                            if s["ready"] and s["enabled"]:return s
+                            await asyncio.sleep(.1)
+                        raise AssertionError(("Native snap handle not ready",s))
+                    for row,step in enumerate((.01,.1,1)):
+                        speed=2 if row==1 else 1
+                        await open_option()
+                        assert (await option_choice("snap",row))["row"]==row
+                        assert near((await opt("setSlider",name="speed",number=speed))["model"],speed)
+                        await workspace("setTab",option="manipulate");await workspace("select",objectIds=[item])
+                        for axis in (0,1,2):
+                            d=await opt("guideDragContext",objectId=item)
+                            controls=[x for x in d["controls"] if x["kind"]=="move" and x["axis"]==axis and x["bound"]]
+                            assert len(controls)==1,d
+                            handle=controls[0]["row"]
+                            s=await ready(handle)
+                            assert s["row"]==row and near(s["step"],step),s
+                            d=await opt("guideDragContext",objectId=item)
+                            abi=await opt("guideDragAbi",objectId=item)
+                            args=dict(objectId=item,option="move",row=handle,number=speed,parentId=row,value=True)
+                            await opt("snapGuideAxis",**dict(args,parentId=(row+1)%3,vector=[8,4]),expect="selection_mismatch")
+                            assert await opt("guideDragContext",objectId=item)==d
+                            r=await opt("snapGuideAxis",**args,vector=[8,4])
+                            delta=r["positionDelta"]
+                            assert r["snapPredicateCalls"]==1 and r["scopedHookRemoved"] and r["state"]["idle"],r
+                            assert near(abs(delta[axis]),step) and all(near(x,0) for i,x in enumerate(delta) if i!=axis) and near(delta[axis],r["expectedStep"]),r
+                            assert same(r["state"]["scale"],d["scale"]) and same(r["state"]["rotation"],d["rotation"]),r
+                            await ready(handle);await asyncio.sleep(.1)
+                            end=await opt("guideDragContext",objectId=item)
+                            assert same([x-y for x,y in zip(end["world"],d["world"])],delta),(d,end,delta)
+                            assert await opt("guideDragAbi",objectId=item)==abi
+                            rev=await opt("snapGuideAxis",**args,vector=[-8,-4])
+                            assert rev["snapPredicateCalls"]==1 and rev["scopedHookRemoved"] and same(rev["positionDelta"],[-x for x in delta]),rev
+                            await ready(handle);await asyncio.sleep(.1)
+                            restored=await opt("guideDragContext",objectId=item)
+                            assert same(restored["position"],d["position"]) and same(restored["world"],d["world"]) and same(restored["scale"],d["scale"]) and same(restored["rotation"],d["rotation"]),restored
+                            assert await opt("guideDragAbi",objectId=item)==abi
+                            passed("native_option_guide_snap_step",row=row,axis=axis,step=step,speed=speed,delta=delta)
+                    # The native normal move callback still works after every scoped hook is removed.
+                    args.pop("parentId")
+                    r=await opt("dragGuideAxis",**args,vector=[8,4])
+                    assert .001<abs(r["positionDelta"][axis])<1,r
+                    rev=await opt("dragGuideAxis",**args,vector=[-8,-4])
+                    assert same(rev["positionDelta"],[-x for x in r["positionDelta"]]),rev
+                    passed("native_option_guide_snap_normal_move")
+                finally:
+                    if item is not None:
+                        if drag0 is not None:
+                            await workspace("setTab",option="manipulate");await workspace("select",objectIds=[item])
+                            d=await opt("guideDragContext",objectId=item)
+                            if d["mode"]!=drag0["mode"]:await opt("setGuideMode",objectId=item,row=d["mode"],number=drag0["mode"])
+                        await raw(type="delete",id=item);item=None
+                    await raw(type="camera",command="setview",pos=view0["pos"],rot=view0["rot"],fov=view0["fov"])
+                    view=await raw(type="camera",command="getview")
+                    assert same(view["pos"],view0["pos"]) and same(view["rot"],view0["rot"]) and near(view["fov"],view0["fov"]),view
+                    current=await opt("fkLineContext")
+                    if current["axis"]!=axis0["axis"]:await opt("setAxis",row=current["row"],number=int(current["axis"]),value=axis0["axis"])
+                    await open_option();await opt("setSlider",name="speed",number=speed0)
+                    await option_choice("snap",snap0)
+                    await option_choice("initialPosition",prior_choices["initialPosition"]["row"])
+                passed("native_option_guide_snap_restore")
+
             await ensure_section("routeSystem")
             await choice("routeLimit",0)
             await workspace("setTab",option="add")

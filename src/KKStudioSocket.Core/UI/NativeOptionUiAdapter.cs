@@ -172,7 +172,7 @@ namespace KKStudioSocket.UI
         public object Describe()
         {
 #if KK
-            return new{id=Id,available=global::Studio.Studio.Instance!=null,actions=new[]{"scalars","choices","guideScale","guideDragContext","guideDragAbi","setGuideMode","dragGuideAxis","setSlider","setInput","setChoice","sections","setSection","routeWidth","setRouteSlider","setRouteInput","nestedChoices","setNestedChoice","fkLine","setFKLine","startFKLineObservation","fkLineObservation","fkLineContext","setAxis","fkColors","fkItemCatalog","fkItemGuides","fkCharacterGuides","fkPalette","openFKColor","setFKColor","closeFKColor"}};
+            return new{id=Id,available=global::Studio.Studio.Instance!=null,actions=new[]{"scalars","choices","guideScale","guideDragContext","guideDragAbi","guideSnapState","setGuideMode","dragGuideAxis","snapGuideAxis","setSlider","setInput","setChoice","sections","setSection","routeWidth","setRouteSlider","setRouteInput","nestedChoices","setNestedChoice","fkLine","setFKLine","startFKLineObservation","fkLineObservation","fkLineContext","setAxis","fkColors","fkItemCatalog","fkItemGuides","fkCharacterGuides","fkPalette","openFKColor","setFKColor","closeFKColor"}};
 #else
             return new{id=Id,available=false,code="unsupported_game"};
 #endif
@@ -187,7 +187,8 @@ namespace KKStudioSocket.UI
             if(cmd.action=="guideDragContext")return DragContext(cmd);
             if(cmd.action=="guideDragAbi")return GuideDragAbi(cmd);
             if(cmd.action=="setGuideMode")return SetGuideMode(cmd);
-            if(cmd.action=="dragGuideAxis")return DragAxis(cmd);
+            if(cmd.action=="guideSnapState")return GuideSnapState(cmd);
+            if(cmd.action=="dragGuideAxis"||cmd.action=="snapGuideAxis")return DragAxis(cmd);
             var c=Menu();
             if(cmd.action=="scalars")return Scalars.Select(s=>ScalarState(c,s)).ToArray();
             if(cmd.action=="choices")return Choices.Select(g=>ChoiceState(c,g)).ToArray();

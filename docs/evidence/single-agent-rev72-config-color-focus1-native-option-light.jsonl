@@ -1,0 +1,38 @@
+{"test": "native_option_initial", "status": "OBSERVED", "scalars": [{"id": "cameraX", "value": 1.0, "text": "1.00", "min": 0.0, "max": 4.0, "wholeNumbers": false, "model": 1.0, "runtime": 1.0, "sliderEnabled": true, "inputEnabled": true}, {"id": "cameraY", "value": 1.0, "text": "1.00", "min": 0.0, "max": 4.0, "wholeNumbers": false, "model": 1.0, "runtime": 1.0, "sliderEnabled": true, "inputEnabled": true}, {"id": "cameraSpeed", "value": 1.0, "text": "1.00", "min": 0.5, "max": 5.0, "wholeNumbers": false, "model": 1.0, "runtime": 1.0, "sliderEnabled": true, "inputEnabled": true}, {"id": "size", "value": 1.0, "text": "1.00", "min": 0.1, "max": 4.0, "wholeNumbers": false, "model": 1.0, "sliderEnabled": true, "inputEnabled": true}, {"id": "speed", "value": 1.0, "text": "1.00", "min": 0.01, "max": 5.0, "wholeNumbers": false, "model": 1.0, "sliderEnabled": true, "inputEnabled": true}], "choices": [{"id": "initialPosition", "row": 0, "model": 0, "options": [{"row": 0, "name": "Toggle Add Position Zero", "value": true, "enabled": true}, {"row": 1, "name": "Toggle Add Position Camera", "value": false, "enabled": true}]}, {"id": "selectedState", "row": 0, "model": 0, "options": [{"row": 0, "name": "Toggle Selected State All", "value": true, "enabled": true}, {"row": 1, "name": "Toggle Selected State Select", "value": false, "enabled": true}], "mask": 1073741824, "expectedMask": 1073741824}, {"id": "autoHide", "row": 1, "model": true, "options": [{"row": 0, "name": "Toggle Auto Hide On", "value": false, "enabled": true}, {"row": 1, "name": "Toggle Auto Hide Off", "value": true, "enabled": true}]}, {"id": "autoSelect", "row": 0, "model": true, "options": [{"row": 0, "name": "Toggle Auto Select On", "value": true, "enabled": true}, {"row": 1, "name": "Toggle Auto Select Off", "value": false, "enabled": true}]}, {"id": "snap", "row": 0, "model": 0, "options": [{"row": 0, "name": "Toggle Snap 0", "value": true, "enabled": true}, {"row": 1, "name": "Toggle Snap 1", "value": false, "enabled": true}, {"row": 2, "name": "Toggle Snap 2", "value": false, "enabled": true}]}]}
+{"test": "native_option_scalar", "status": "PASS", "control": "cameraX", "action": "setSlider", "runtimeIndependent": true}
+{"test": "native_option_scalar", "status": "PASS", "control": "cameraX", "action": "setInput", "runtimeIndependent": true}
+{"test": "native_option_scalar", "status": "PASS", "control": "cameraY", "action": "setSlider", "runtimeIndependent": true}
+{"test": "native_option_scalar", "status": "PASS", "control": "cameraY", "action": "setInput", "runtimeIndependent": true}
+{"test": "native_option_scalar", "status": "PASS", "control": "cameraSpeed", "action": "setSlider", "runtimeIndependent": true}
+{"test": "native_option_scalar", "status": "PASS", "control": "cameraSpeed", "action": "setInput", "runtimeIndependent": true}
+{"test": "native_option_scalar", "status": "PASS", "control": "size", "action": "setSlider", "runtimeIndependent": false}
+{"test": "native_option_scalar", "status": "PASS", "control": "size", "action": "setInput", "runtimeIndependent": false}
+{"test": "native_option_scalar", "status": "PASS", "control": "speed", "action": "setSlider", "runtimeIndependent": false}
+{"test": "native_option_scalar", "status": "PASS", "control": "speed", "action": "setInput", "runtimeIndependent": false}
+{"test": "native_option_choice", "status": "PASS", "control": "initialPosition", "row": 0}
+{"test": "native_option_choice", "status": "PASS", "control": "initialPosition", "row": 1}
+{"test": "native_option_choice", "status": "PASS", "control": "selectedState", "row": 0}
+{"test": "native_option_choice", "status": "PASS", "control": "selectedState", "row": 1}
+{"test": "native_option_choice", "status": "PASS", "control": "autoHide", "row": 0}
+{"test": "native_option_choice", "status": "PASS", "control": "autoHide", "row": 1}
+{"test": "native_option_choice", "status": "PASS", "control": "autoSelect", "row": 0}
+{"test": "native_option_choice", "status": "PASS", "control": "autoSelect", "row": 1}
+{"test": "native_option_choice", "status": "PASS", "control": "snap", "row": 0}
+{"test": "native_option_choice", "status": "PASS", "control": "snap", "row": 1}
+{"test": "native_option_choice", "status": "PASS", "control": "snap", "row": 2}
+{"test": "native_option_guide_scale", "status": "PASS", "action": "setSlider", "guide": {"objectId": 0, "model": 1.309, "rate": 1.0, "scaleRot": 0.05, "scaleSelect": 0.1, "scales": [[1.309, 1.309, 1.309], [1.079925, 1.079925, 1.079925], [1.309, 1.309, 1.309], [0.13090001, 0.13090001, 0.13090001], [0.01309, 0.01309, 0.01309]], "expected": [1.309, 1.07992506, 1.309, 0.13090001, 0.01309], "matches": true}}
+{"test": "native_option_guide_scale", "status": "PASS", "action": "setInput", "guide": {"objectId": 0, "model": 2.713, "rate": 1.0, "scaleRot": 0.05, "scaleSelect": 0.1, "scales": [[2.713, 2.713, 2.713], [2.238225, 2.238225, 2.238225], [2.713, 2.713, 2.713], [0.271300018, 0.271300018, 0.271300018], [0.02713, 0.02713, 0.02713]], "expected": [2.713, 2.23822522, 2.713, 0.271300018, 0.02713], "matches": true}}
+{"test": "native_option_restoration", "status": "PASS"}
+{"test": "native_camera_light_initial", "status": "OBSERVED", "state": {"controls": [{"id": "intensity", "value": 1.0, "model": 1.0, "text": "1.00", "min": 0.1, "max": 2.0, "sliderMin": 0.1, "sliderMax": 2.0, "wholeNumbers": false, "sliderEnabled": true, "inputEnabled": true, "resetEnabled": true}, {"id": "x", "value": 0.0, "model": 0.0, "text": "000", "min": 0.0, "max": 359.0, "sliderMin": 0.0, "sliderMax": 359.0, "wholeNumbers": true, "sliderEnabled": true, "inputEnabled": true, "resetEnabled": true}, {"id": "y", "value": 0.0, "model": 0.0, "text": "000", "min": 0.0, "max": 359.0, "sliderMin": 0.0, "sliderMax": 359.0, "wholeNumbers": true, "sliderEnabled": true, "inputEnabled": true, "resetEnabled": true}], "color": [1.0, 1.0, 1.0, 1.0], "renderColor": [1.0, 1.0, 1.0, 1.0], "swatch": [1.0, 1.0, 1.0, 1.0], "colorEnabled": true, "shadow": true, "shadowToggle": true, "shadowEnabled": true, "renderShadow": "Soft", "renderIntensity": 1.0, "rotation": [0.0, 0.0], "quaternion": [0.0, 0.0, 0.0, 1.0], "rotationMatches": true, "lightEnabled": true}}
+{"test": "native_camera_light_scalar", "status": "PASS", "control": "intensity", "action": "setSlider"}
+{"test": "native_camera_light_scalar", "status": "PASS", "control": "intensity", "action": "setInput"}
+{"test": "native_camera_light_scalar", "status": "PASS", "control": "intensity", "action": "reset"}
+{"test": "native_camera_light_scalar", "status": "PASS", "control": "x", "action": "setSlider"}
+{"test": "native_camera_light_scalar", "status": "PASS", "control": "x", "action": "setInput"}
+{"test": "native_camera_light_scalar", "status": "PASS", "control": "x", "action": "reset"}
+{"test": "native_camera_light_scalar", "status": "PASS", "control": "y", "action": "setSlider"}
+{"test": "native_camera_light_scalar", "status": "PASS", "control": "y", "action": "setInput"}
+{"test": "native_camera_light_scalar", "status": "PASS", "control": "y", "action": "reset"}
+{"test": "native_camera_light_shadow", "status": "PASS"}
+{"test": "native_camera_light_color", "status": "PASS"}
+{"test": "native_camera_light_restoration", "status": "PASS"}
