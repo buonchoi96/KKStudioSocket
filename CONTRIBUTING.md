@@ -396,3 +396,5 @@ Authoritative revision 27 final continuous regression: rev27-final-full, 54 scri
 - Native registration regression also verifies FK downstream renderer colors on disposable stock characters, exact normal/highlight/material/emission values and preference restoration, catalog pagination. Shared invalid pagination returns invalid_pagination. No arbitrary FK item load.
 
 - FK panel trial opt-in KKSTUDIOSOCKET_VERIFY_FK_PANEL=1; inspect kinematicPatches on ABI mismatch. Do not weaken opposite-IK or patch guards; default 98-group registration baseline retained.
+
+- Rev59 FK panel checks default; line experiment opt-in KKSTUDIOSOCKET_VERIFY_FK_LINE=1. Never bypass KKUS HideFKLinesWithAxis prefix; verify native axis/raycaster and restore preferences. No line coverage PASS without positive actual GL segment calls and original render frames.

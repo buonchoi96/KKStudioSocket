@@ -70,3 +70,6 @@
 
 ## Revision 15 / Rev58
 - Entry bb0171a clean. Focus1 actual ABI inventory, focus2 nonempty Stiletto heel registry blocked; both terminal reconciled. Exact patch set and target-only HeelInfos guard, focus3 2+116 PASS both stock fixtures, 18 new FK groups, 9 rows promoted. 972 pose hashes/absent voice dir, 82/17/130 hashes, 24 states independently rehashed, zero stderr/diagnostics, runtime closed/gate free. 995/1340, native 373/440. KK staged/installed 5DAB47084BC33B796C9F57D23FA893F6095E2AFEA24A8D70C19BF154A75CCBF0. Next normal FK regression baseline, bounded GL line observer and safe item renderer.
+
+## Revision 16 / Rev59
+- Entry a57d53f verified. Bounded native FK line observer implemented; focus1 KKUS prefix rejected, focus2 three callbacks zero segments, focus3 originalFrames=0 confirmed KKUS suppression; all three terminal/reconciled, 24 states rehashed each, 82/17/130 hashes unchanged, 972 pose count/absent voice dir, no residual fixtures/diagnostics; no final manifest marker. Final context build PASS staged not deployed, line trial opt-in and FK default. 995/1340 PASS, native 373/440; line implemented-unverified. Next native axis callback/context and real segments, default 116 group regression. F free 1807220736 bytes.

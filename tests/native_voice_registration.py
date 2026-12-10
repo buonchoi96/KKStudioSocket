@@ -647,42 +647,86 @@ async def main():
                             t=next(t for t in state["toggles"] if t["option"]==option)
                             args=dict(option=option,row=t["row"],number=int(t["value"]),itemKey=state["modelKey"],value=value);args.update(kw)
                             return await reg("setFKToggle",**args)
-                        if os.environ.get("KKSTUDIOSOCKET_VERIFY_FK_PANEL")=="1":
-                            ik=await ik_panel();fk_prior_ik=ik["enabled"]
-                            if fk_prior_ik:ik=await ik_toggle(ik,"function",False)
-                            fk=await fk_panel();print(json.dumps(dict(test="native_fk_kinematic_abi",status="OBSERVED",sex=sex,patches=fk["kinematicPatches"],supported=fk["kinematicAbi"])),flush=True)
-                            assert fk["consistent"] and fk["kinematicAbi"] and not fk["ikEnabled"],fk
-                            fk_original=fk["enabled"];fk_flags=fk["flags"][:]
-                            try:
-                                await fk_toggle(fk,"function",not fk_original,itemKey="stale",expect="target_changed")
-                                fk=await fk_toggle(fk,"function",True)
-                                assert fk["enabled"] and fk["controllerEnabled"] and fk["consistent"] and not fk["ikEnabled"],fk
-                                # Native group interactability is refreshed on reopening the panel.
-                                await ik_panel();fk=await fk_panel()
-                                passed("native_fk_function",sex=sex)
-                                for i,name in enumerate(("hair","neck","breast","body","rightHand","leftHand","skirt")):
-                                    t=next(x for x in fk["toggles"] if x["option"]==name)
-                                    if not t["enabled"]:
-                                        await fk_toggle(fk,name,not t["value"],expect="control_disabled")
-                                        print(json.dumps(dict(test="native_fk_group_disabled",status="OBSERVED",sex=sex,group=name)),flush=True)
-                                        continue
-                                    old=fk["flags"][:];expected=old[:];expected[i]=not expected[i]
-                                    changed=await fk_toggle(fk,name,expected[i]);assert changed["consistent"] and changed["flags"]==expected,changed
-                                    group=next(x for x in changed["groups"] if x["option"]==name)
-                                    assert group["total"]>0 and group["active"]==(group["total"] if expected[i] else 0),group
-                                    fk=await fk_toggle(changed,name,old[i]);assert fk["flags"]==old and fk["consistent"],fk
-                                    group=next(x for x in fk["groups"] if x["option"]==name)
-                                    assert group["active"]==(group["total"] if old[i] else 0),group
-                                    passed("native_fk_group",sex=sex,group=name,bones=group["total"])
-                                assert fk["flags"]==fk_flags and not fk["visibilityControl"]["enabled"],fk
-                            finally:
-                                fk=await fk_panel()
-                                for i,name in enumerate(("hair","neck","breast","body","rightHand","leftHand","skirt")):
-                                    if fk["flags"][i]!=fk_flags[i]:fk=await fk_toggle(fk,name,fk_flags[i])
-                                if fk["enabled"]!=fk_original:fk=await fk_toggle(fk,"function",fk_original)
-                                ik=await ik_panel()
-                                if ik["enabled"]!=fk_prior_ik:ik=await ik_toggle(ik,"function",fk_prior_ik)
-                            passed("native_fk_restore",sex=sex)
+                        ik=await ik_panel();fk_prior_ik=ik["enabled"]
+                        if fk_prior_ik:ik=await ik_toggle(ik,"function",False)
+                        fk=await fk_panel();print(json.dumps(dict(test="native_fk_kinematic_abi",status="OBSERVED",sex=sex,patches=fk["kinematicPatches"],supported=fk["kinematicAbi"])),flush=True)
+                        assert fk["consistent"] and fk["kinematicAbi"] and not fk["ikEnabled"],fk
+                        fk_original=fk["enabled"];fk_flags=fk["flags"][:]
+                        try:
+                            await fk_toggle(fk,"function",not fk_original,itemKey="stale",expect="target_changed")
+                            fk=await fk_toggle(fk,"function",True)
+                            assert fk["enabled"] and fk["controllerEnabled"] and fk["consistent"] and not fk["ikEnabled"],fk
+                            # Native group interactability is refreshed on reopening the panel.
+                            await ik_panel();fk=await fk_panel()
+                            passed("native_fk_function",sex=sex)
+                            for i,name in enumerate(("hair","neck","breast","body","rightHand","leftHand","skirt")):
+                                t=next(x for x in fk["toggles"] if x["option"]==name)
+                                if not t["enabled"]:
+                                    await fk_toggle(fk,name,not t["value"],expect="control_disabled")
+                                    print(json.dumps(dict(test="native_fk_group_disabled",status="OBSERVED",sex=sex,group=name)),flush=True)
+                                    continue
+                                old=fk["flags"][:];expected=old[:];expected[i]=not expected[i]
+                                changed=await fk_toggle(fk,name,expected[i]);assert changed["consistent"] and changed["flags"]==expected,changed
+                                group=next(x for x in changed["groups"] if x["option"]==name)
+                                assert group["total"]>0 and group["active"]==(group["total"] if expected[i] else 0),group
+                                fk=await fk_toggle(changed,name,old[i]);assert fk["flags"]==old and fk["consistent"],fk
+                                group=next(x for x in fk["groups"] if x["option"]==name)
+                                assert group["active"]==(group["total"] if old[i] else 0),group
+                                passed("native_fk_group",sex=sex,group=name,bones=group["total"])
+                            assert fk["flags"]==fk_flags and not fk["visibilityControl"]["enabled"],fk
+                            if os.environ.get("KKSTUDIOSOCKET_VERIFY_FK_LINE")=="1":
+                                # The observer must see actual native GL line segments, not just a preference toggle.
+                                await work("setTab",option="system")
+                                system=await ui("nativeSystem","panels");line_old_system=system["selected"]
+                                option_row=next(x["row"] for x in system["panels"] if x["name"]=="Option")
+                                if line_old_system!=option_row:await ui("nativeSystem","setPanel",row=line_old_system,number=option_row)
+                                async def line_opt(action,**kw):return await ui("nativeOption",action,**kw)
+                                line_section=next(x for x in await line_opt("sections") if x["id"]=="charaFKColor")
+                                line_prior=None
+                                try:
+                                    if not line_section["expanded"]:await line_opt("setSection",name="charaFKColor",value=True)
+                                    line_prior=await line_opt("fkLine");assert line_prior["enabled"] and line_prior["model"]==line_prior["toggle"]
+                                    async def observe_line(value):
+                                        state=await line_opt("setFKLine",value=value);assert state["model"]==state["toggle"]==value,state
+                                        await work("setTab",option="manipulate");await work("select",objectIds=[actor])
+                                        context=await line_opt("fkLineContext");print(json.dumps(dict(test="native_fk_line_context",status="OBSERVED",sex=sex,context=context)),flush=True)
+                                        ticket=await line_opt("startFKLineObservation",objectId=actor,value=value)
+                                        await line_opt("fkLineObservation",objectId=actor,itemKey="stale",expect="selection_mismatch")
+                                        for _ in range(100):
+                                            state=await line_opt("fkLineObservation",objectId=actor,itemKey=ticket["token"])
+                                            if not state["pending"]:break
+                                            await asyncio.sleep(.06)
+                                        assert state["verified"] and state["clean"] and state["frames"]>=3,state
+                                        assert (state["segments"]>0 and state["draws"]>0) if value else (state["segments"]==state["draws"]==0),state
+                                        await work("setTab",option="system")
+                                        current_system=await ui("nativeSystem","panels")
+                                        if current_system["selected"]!=option_row:await ui("nativeSystem","setPanel",row=current_system["selected"],number=option_row)
+                                        current_section=next(x for x in await line_opt("sections") if x["id"]=="charaFKColor")
+                                        if not current_section["expanded"]:await line_opt("setSection",name="charaFKColor",value=True)
+                                        return state
+                                    on=await observe_line(True);off=await observe_line(False)
+                                    passed("native_fk_line_segments",sex=sex,on=on["segments"],off=off["segments"],onFrames=on["frames"],offFrames=off["frames"])
+                                finally:
+                                    await work("setTab",option="system")
+                                    current_system=await ui("nativeSystem","panels")
+                                    if current_system["selected"]!=option_row:await ui("nativeSystem","setPanel",row=current_system["selected"],number=option_row)
+                                    current_section=next(x for x in await line_opt("sections") if x["id"]=="charaFKColor")
+                                    if not current_section["expanded"]:await line_opt("setSection",name="charaFKColor",value=True)
+                                    if line_prior is not None:
+                                        restored=await line_opt("setFKLine",value=line_prior["model"]);assert restored["model"]==restored["toggle"]==line_prior["model"]
+                                    current=next(x for x in await line_opt("sections") if x["id"]=="charaFKColor")
+                                    if current["expanded"]!=line_section["expanded"]:await line_opt("setSection",name="charaFKColor",value=line_section["expanded"])
+                                    system=await ui("nativeSystem","panels")
+                                    if system["selected"]!=line_old_system:await ui("nativeSystem","setPanel",row=system["selected"],number=line_old_system)
+                                    await work("setTab",option="manipulate");await work("select",objectIds=[actor])
+                        finally:
+                            fk=await fk_panel()
+                            for i,name in enumerate(("hair","neck","breast","body","rightHand","leftHand","skirt")):
+                                if fk["flags"][i]!=fk_flags[i]:fk=await fk_toggle(fk,name,fk_flags[i])
+                            if fk["enabled"]!=fk_original:fk=await fk_toggle(fk,"function",fk_original)
+                            ik=await ik_panel()
+                            if ik["enabled"]!=fk_prior_ik:ik=await ik_toggle(ik,"function",fk_prior_ik)
+                        passed("native_fk_restore",sex=sex)
                         # Native FK preference callback -> actual guide renderer on the same disposable stock actor.
                         async def opt(action,**kw):return await ui("nativeOption",action,**kw)
                         await work("setTab",option="system")
