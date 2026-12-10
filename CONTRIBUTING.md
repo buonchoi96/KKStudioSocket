@@ -406,3 +406,5 @@ Authoritative revision 27 final continuous regression: rev27-final-full, 54 scri
 - Rev61 native-option-nested baseline 28 groups (previous 24 + four stock cube insertion/autoHide/autoSelect/restoration). Keep exact camera target, native model/world position and tree/guide selection checks. Do not auto-load unreviewed FK catalog assets.
 
 - Rev62 native-route-playback default 10 groups (previous 7 + speed/completion/loop). Route loop speed must configure the last point as well. Compare actual tween time and position, not only settings.
+
+- Rev63 orientation/ease trial is opt-in KKSTUDIOSOCKET_VERIFY_ROUTE_ORIENT=1. JSON null axis omitted for XY; use optional lookup. Preserve default 10 route-playback baseline until trial passes.

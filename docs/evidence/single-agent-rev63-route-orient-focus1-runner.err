@@ -1,0 +1,7 @@
+native-route-playback failed (1)
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:195 char:9
++         throw $message
++         ~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (native-route-playback failed (1):String) [], RuntimeException
+    + FullyQualifiedErrorId : native-route-playback failed (1)
+ 

@@ -1,0 +1,42 @@
+Studio FIFO acquired: single-agent-rev63-route-orient-focus1 (PID 5280)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+native-route-edit PASS assertions=19
+{"test": "native_route_playback_inventory", "status": "OBSERVED", "state": {"total": 2, "items": [{"row": 0, "objectId": 0, "name": "Route", "modelName": "\u30eb\u30fc\u30c8", "points": 3, "playing": false, "ended": false, "index": 0, "position": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "sprite": 0, "indicator": [1.0, 1.0, 1.0, 1.0], "playEnabled": true, "selectEnabled": true, "selected": false}, {"row": 1, "objectId": 11, "name": "Route", "modelName": "\u30eb\u30fc\u30c8", "points": 3, "playing": false, "ended": false, "index": 0, "position": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "sprite": 0, "indicator": [1.0, 1.0, 1.0, 1.0], "playEnabled": true, "selectEnabled": true, "selected": true}], "playAllEnabled": true, "restartAllEnabled": true, "stopAllEnabled": true}}
+{"test": "native_route_list_select", "status": "PASS"}
+{"test": "native_route_list_play", "status": "PASS", "position": [0.08532504, 0.0, 0.02133126]}
+{"test": "native_route_list_stop", "status": "PASS"}
+{"test": "native_route_play_all", "status": "PASS"}
+{"test": "native_route_restart_all", "status": "PASS"}
+{"test": "native_route_stop_all", "status": "PASS"}
+{"test": "native_route_motion_speed", "status": "PASS", "durations": [2.99999928, 1.49999964]}
+{"test": "native_route_motion_completion", "status": "PASS", "position": [4.0, 2.0, 4.0]}
+{"test": "native_route_motion_loop", "status": "PASS", "segments": [0, 1, 2]}
+{"test": "native_route_orientation_sample", "status": "OBSERVED", "orient": 1, "forward": [0.6664624, 0.333185852, 0.6669445], "rotation": [0.156170353, -0.37701267, -0.0646547452, -0.9106547], "tween": {"instanceId": -75170, "running": true, "paused": false, "index": 0, "segmentCount": 2, "time": 2.99999928, "runningTime": 1.40664685, "percentage": 0.468882382, "ease": 21, "loopType": 0, "speed": 3.0, "orientToPath": true, "pathCount": 2, "pathPoints": [[0.0, 0.0, 0.0], [2.0, 1.0, 2.0]], "hasSpline": true}}
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\native_route_playback.py", line 219, in <module>
+    if __name__=="__main__":asyncio.run(main())
+                            ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_route_playback.py", line 192, in main
+    assert m["orient"]==orient and t["orientToPath"] and t["axis"]==("y" if orient==2 else None),m
+                                                         ~^^^^^^^^
+KeyError: 'axis'
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+Restored 24 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261210-090912442
+WARNING: Studio FIFO owner retained for single-agent-rev63-route-orient-focus1; do not clear automatically. Inspect 
+runner evidence and process identity.

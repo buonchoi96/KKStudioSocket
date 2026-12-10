@@ -1,5 +1,5 @@
 """Verify native Route list and playback using disposable non-coincident paths."""
-import asyncio,json,math
+import asyncio,json,math,os
 import websockets
 
 def distance(a,b):return math.sqrt(sum((x-y)**2 for x,y in zip(a,b)))
@@ -177,6 +177,36 @@ async def main():
             assert wrapped and len(seen)>=2,(seen,m)
             passed("native_route_motion_loop",segments=sorted(seen))
             await stop()
+            if os.environ.get("KKSTUDIOSOCKET_VERIFY_ROUTE_ORIENT")=="1":
+                async def midpoint():
+                    for _ in range(100):
+                        m=await motion()
+                        if m["playing"] and m["tweenCount"]==1:
+                            t=m["tweens"][0]
+                            if t["running"] and t["index"]==0 and .46<=t["percentage"]<=.57:return m
+                        await asyncio.sleep(.025)
+                    raise AssertionError(("midpoint unavailable",m))
+                for orient in (1,2):
+                    await configure(3,False,orient=orient)
+                    await start();m=await midpoint();t=m["tweens"][0];f=m["forward"]
+                    print(json.dumps(dict(test="native_route_orientation_sample",status="OBSERVED",orient=orient,forward=f,rotation=m["rotation"],tween=t)),flush=True)
+                    assert m["orient"]==orient and t["orientToPath"] and t.get("axis")==("y" if orient==2 else None),m
+                    assert abs(f[0])>.25 and f[2]>.25,m
+                    if orient==1:assert f[1]>.12,m
+                    else:assert abs(f[1])<.025,m
+                    passed("native_route_motion_orient",orient=orient,forward=f)
+                    await stop()
+                samples=[]
+                for ease in (0,1):
+                    await configure(3,False,ease=ease)
+                    await start();m=await midpoint();t=m["tweens"][0]
+                    fraction=distance(m["position"],positions[0])/distance(positions[1],positions[0])
+                    assert t["ease"]==(21 if ease==0 else 0) and t["time"]>0 and 0<fraction<1,m
+                    samples.append(dict(ease=t["ease"],percentage=t["percentage"],fraction=fraction,time=t["time"]))
+                    await stop()
+                print(json.dumps(dict(test="native_route_ease_samples",status="OBSERVED",samples=samples)),flush=True)
+                assert abs(samples[0]["time"]-samples[1]["time"])<.001 and samples[0]["fraction"]-samples[1]["fraction"]>.12,samples
+                passed("native_route_motion_ease",samples=samples)
         finally:
             if ids:
                 await select(ids[0])

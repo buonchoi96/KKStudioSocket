@@ -1,0 +1,16 @@
+﻿{
+    "session":  "single-agent-rev63-route-orient-focus1",
+    "runnerPid":  5280,
+    "startTicks":  "639324653025804974",
+    "ticket":  "a48f1276238f44469eb08d245d3508bf",
+    "matchingLiveProcesses":  0,
+    "listenerCount":  0,
+    "exactRestorationRows":  24,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "runtimeMatchedErrors":  0,
+    "unityMatchedExceptions":  0,
+    "outcome":  "reconciled-terminal-failure",
+    "authorization":  "Single-agent operator objective, own completed runner",
+    "utc":  "2026-12-10T02:12:10.8536689Z"
+}

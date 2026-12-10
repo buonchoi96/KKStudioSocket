@@ -23,3 +23,5 @@ Existing native_option_nested.py searches ordinary names but requires group 0 an
 Rev61 focused: 2+28 PASS; initialPosition, autoHide and autoSelect verified actual native Add cube callbacks, model/world and selection/root readback, exact restoration. Optional FK catalog provenance metadata added; ordinary term search returned no qualified candidates, no asset loaded. Next bounded catalog inventory and Route active tween readback.
 
 Rev62 motionState exact childRoot tween readback implemented. Focus1 last loop point speed default 2 caused bounded poll failure; reconciled, configure all points when loop=true. Focus2 2+19+10 PASS actual speed time ratio, completion position/tween removal and same tween loop wrap. Remaining XY/Y/ease/link actual motion. GitHub cross-check damody2026/OK_Studio 735be849a74adb88038aea88888bfb771b46dcef Plugins/OKStudio/Source/OKStudio/Private/OKStudioImport.cpp; importer approximation is not runtime evidence.
+
+Rev63 focus1 actual XY forward observed; test KeyError on omitted null axis, terminal reconciled, corrected optional lookup, new trial opt-in. Verify Y and ease before coverage promotion.
