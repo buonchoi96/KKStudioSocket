@@ -104,29 +104,67 @@ async def main():
                     assert g["row"]==target and [x["row"] for x in g["options"] if x["value"]]==[target],g
                     passed("native_option_nested_choice",control=name,row=target)
             assert await opt("nestedChoices")==choices
-            # Use only an explicitly recognized stock ordinary FK item, never user cards.
-            candidates=[]
-            for term in ("door","fan","chair","lamp","扇風機","ドア","椅子","照明"):
-                cat=await opt("fkItemCatalog",search=term,limit=200)
-                candidates.extend(x for x in cat["items"] if x["group"]==0 and x["name"].lower() in (term.lower(),"electric fan","desk fan","ceiling fan","table lamp"))
-            print(json.dumps(dict(test="native_fk_stock_candidates",status="OBSERVED",items=candidates[:10]),ensure_ascii=True),flush=True)
-            if candidates:
-                x=candidates[0]
-                item=(await raw(type="add",command="item",group=x["group"],category=x["category"],itemId=x["itemId"]))["objectId"]
+            # Catalog metadata only: do not instantiate unreviewed FK assets.
+            candidates={}
+            for term in ("door","fan","chair","lamp","gate","window","umbrella","\u6247\u98a8\u6a5f","\u30c9\u30a2","\u6905\u5b50","\u7167\u660e","\u5098"):
+                cat=await opt("fkItemCatalog",search=term,limit=200,option="provenance")
+                compact=await opt("fkItemCatalog",search=term,limit=200)
+                assert cat["total"]==compact["total"]
+                assert [{k:x[k] for k in ("group","category","itemId","name","bones")} for x in cat["items"]]==compact["items"]
+                for x in cat["items"]:
+                    if x["bones"]>0 and x["bundlePath"] and x["fileName"]:candidates[(x["group"],x["category"],x["itemId"])]=x
+            await opt("fkItemCatalog",option="invalid",expect="invalid_value")
+            print(json.dumps(dict(test="native_fk_stock_candidates",status="OBSERVED",items=list(candidates.values())[:40]),ensure_ascii=True),flush=True)
+            # Ordinary cube only: prove native insertion and root/selection effects.
+            prior_choices={x["id"]:x for x in await opt("choices")}
+            original_view=await raw(type="camera",command="getview")
+            target=[4.25,2.5,-3.75]
+            async def option_choice(name,row):
+                c=next(x for x in await opt("choices") if x["id"]==name)
+                return await opt("setChoice",name=name,row=c["row"],number=row)
+            async def add(action,**kw):return await ui("nativeAdd",action,**kw)
+            async def cube():
+                await workspace("setTab",option="add")
+                p=await add("panels");r=next(x for x in p["panels"] if x["id"]=="item")
+                await add("setPanel",row=p["selected"],number=r["row"])
+                g=await add("groups",limit=200);r=next(x for x in g["items"] if x["id"]==0)
+                await add("selectGroup",row=0,name=r["name"],number=g["selected"],limit=200)
+                c=await add("categories",limit=200);r=next(x for x in c["page"]["items"] if x["id"]==0)
+                await add("selectCategory",row=0,name=r["name"],number=c["page"]["selected"],parentId=0,limit=200)
+                a=await add("items",limit=200);r=next(x for x in a["page"]["items"] if x["id"]==1)
+                return await add("addItem",row=1,name=r["name"],parentId=0,number=0,value=True,objectIds=[])
+            try:
+                assert original_view["mode"]=="free",original_view
+                await raw(type="camera",command="setview",pos=target,rot=original_view["rot"],fov=original_view["fov"])
+                assert same((await raw(type="camera",command="getview"))["pos"],target)
+                for mode,hide,select in ((0,False,False),(1,True,True)):
+                    await open_option()
+                    assert (await option_choice("initialPosition",mode))["model"]==mode
+                    assert (await option_choice("autoHide",int(hide)))["model"] is hide
+                    assert (await option_choice("autoSelect",int(not select)))["model"] is select
+                    assert (await workspace("selection"))["objectIds"]==[]
+                    created=await cube();item=created["objectId"]
+                    assert created["group"]==created["category"]==0 and created["catalogId"]==1 and created["rendererCount"]>0,created
+                    expected=target if mode else [0,0,0]
+                    assert same(created["position"],expected) and same(created["modelPosition"],expected),created
+                    actual=await workspace("selection");menu=await workspace("menu")
+                    assert created["selected"] is select and actual["objectIds"]==actual["guideIds"]==([item] if select else []),actual
+                    assert menu["tab"]==("none" if hide else "add"),menu
+                    await raw(type="delete",id=item);item=None
+                    assert await raw(type="tree")==[]
+                passed("native_option_add_initial_position",origin=[0,0,0],cameraTarget=target)
+                passed("native_option_add_auto_hide")
+                passed("native_option_add_auto_select")
+            finally:
+                if item is not None:await raw(type="delete",id=item);item=None
                 await open_option()
-                await ensure_section("itemFKColor")
-                g0=await opt("fkItemGuides",objectId=item)
-                print(json.dumps(dict(test="native_fk_item_initial",status="OBSERVED",guides=g0)),flush=True)
-                if g0["renderVerified"]:
-                    p=await opt("openFKColor",name="item")
-                    for v in ([.27,.52,.79],next(c for c in colors if c["id"]=="item")["model"][:3]):
-                        await opt("setFKColor",name="item",itemKey=p["token"],vector=v)
-                        g=await opt("fkItemGuides",objectId=item)
-                        assert g["renderVerified"] and g["total"]==g0["total"] and all(same(b["render"],[x*.75 for x in v]+[.25]) for b in g["items"]),g
-                    await opt("closeFKColor",itemKey=p["token"])
-                    passed("native_fk_item_render",bones=g0["total"],name=x["name"])
-                await raw(type="delete",id=item);item=None
-                await open_option()
+                for name in ("initialPosition","autoHide","autoSelect"):
+                    restored=await option_choice(name,prior_choices[name]["row"])
+                    assert restored["model"]==prior_choices[name]["model"],restored
+                await raw(type="camera",command="setview",**{k:original_view[k] for k in ("pos","rot","fov")})
+                restored=await raw(type="camera",command="getview")
+                assert all(same(restored[k],original_view[k]) for k in ("pos","rot")) and near(restored["fov"],original_view["fov"]),restored
+            passed("native_option_add_restoration")
             assert await raw(type="tree")==[]
 
             await ensure_section("routeSystem")

@@ -960,3 +960,5 @@ Rev59 (implemented-unverified): nativeOption fkLineContext reads axis/raycaster/
 Rev60: nativeOption fkLineContext includes exact axis button row/bound/enabled/consistent and subcamera mask. setAxis(row,number=prior 0/1,value=desired bool) invokes exact native StudioScene.OnClickAxis persistent button binding; validates axis/raycaster/icon/mask readback. Both fixtures verified 60 actual GL segments on, zero off, three original render frames per state and clean observer removal, original KKUS prefix retained. Line trial PASS, default enable/full regression pending.
 
 Rev60 full verification: native axis and FK line checks are default regression (73 scripts/1044 groups). Same verified scope as focused trial; no plugin bypass.
+
+Rev61: nativeOption choices includes model value (native bool/int); nativeAdd creation includes modelPosition alongside actual world position. FK item catalog option=provenance adds manifest/bundlePath/fileName, default compact response unchanged. Native Add cube actual initialPosition/autoHide/autoSelect effects and restoration PASS; FK asset name search found no qualified candidate, item renderer pending.

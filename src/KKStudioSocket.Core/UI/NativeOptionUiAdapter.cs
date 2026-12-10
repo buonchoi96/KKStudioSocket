@@ -149,7 +149,7 @@ namespace KKStudioSocket.UI
         private static object ChoiceState(global::Studio.OptionCtrl c,Choice g)
         {
             var a=Toggles(c,g);
-            return new{id=g.id,row=Selected(g),options=a.Select((t,i)=>new{row=i,name=t.gameObject.name,value=t.isOn,enabled=Enabled(t)}).ToArray(),
+            return new{id=g.id,row=Selected(g),model=Field(global::Studio.Studio.optionSystem,g.model),options=a.Select((t,i)=>new{row=i,name=t.gameObject.name,value=t.isOn,enabled=Enabled(t)}).ToArray(),
                 mask=g.id=="selectedState"?(int?)Mask(c):null,expectedMask=g.id=="selectedState"?(int?)ExpectedMask():null};
         }
         private static object SetChoice(global::Studio.OptionCtrl c,UiCommand cmd)

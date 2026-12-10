@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
@@ -72,6 +72,7 @@ namespace KKStudioSocket.UI
                 rendererCount=item==null?(int?)null:item.objectItem.GetComponentsInChildren<Renderer>(true).Length,
                 lightCount=light==null?(int?)null:light.objectLight.GetComponentsInChildren<Light>(true).Length,
                 position=tr==null?null:new[]{tr.position.x,tr.position.y,tr.position.z},
+                modelPosition=new[]{o.objectInfo.changeAmount.pos.x,o.objectInfo.changeAmount.pos.y,o.objectInfo.changeAmount.pos.z},
                 selected=Studio().treeNodeCtrl.selectNodes.Contains(o.treeNodeObject)};
         }
         private static object AddCatalog(UiCommand cmd)
