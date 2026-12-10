@@ -19,6 +19,7 @@ A native FK item downstream test requires a disposable item with known catalog a
 
 - Focus1 failed before creation because resolver group/category were incorrectly equated with catalog group/category. Keep the two namespaces separate.
 - Runtime resolved item IDs change between launches. Never hard-code the observed local slot.
+- Full and focused runners derive the FK fixture game root from the authoritative resolved GamePath when KKSTUDIOSOCKET_VERIFY_FK_ITEM=1. A direct Python invocation requires KKSTUDIOSOCKET_FK_ITEM_GAME_PATH explicitly. Do not rely on a stale inherited game root or silently skip an enabled fixture. Rev74 expanded-full1 failed on the missing variable; Rev75 expanded-full1 passed the native-option-nested script with the variable absent in its caller.
 - Bone IDs may all be -1 for item guides; do not use these as unique row identifiers. The current renderer evidence is for the exact three-bone reviewed fixture, not arbitrary objects or unique bone control.
 - A third-party fixture is not a stock fixture. Record exact archive provenance and do not redistribute its binary.
 

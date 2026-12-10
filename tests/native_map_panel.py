@@ -64,6 +64,87 @@ async def main():
             assert o["consistent"] and o["ui"]==o["model"]==desired and o["activeCount"]==(o["count"] if desired else 0),q
             return q
 
+        async def transform(kind,axis,delta):
+            before=await add("mapPanelState")
+            model_key="position" if kind=="position" else "rotation"
+            input_kind="pos" if kind=="position" else "rot"
+            field=next(x for x in before["inputs"] if x["kind"]==input_kind and x["axis"]==axis)
+            assert field["enabled"] and field["bound"],field
+            original=before[model_key][axis]
+            desired=original+delta
+            try:
+                await add("setMapTransform",row=field["row"],number=before["map"],parentId=(axis+1)%3,name=kind,destination=desired,objectIds=[],expect="selection_mismatch")
+                assert await add("mapPanelState")==before
+                q=await add("setMapTransform",row=field["row"],number=before["map"],parentId=axis,name=kind,destination=desired,objectIds=[])
+                actual=q[model_key][axis]
+                if kind=="rotation":assert abs(((actual-(desired%360.0)+180.0)%360.0)-180.0)<0.001,(q,desired)
+                else:assert abs(actual-desired)<0.001,(q,desired)
+                if kind=="position":assert abs(q["actualPosition"][axis]-actual)<0.001,q
+                else:assert abs(((q["actualRotation"][axis]-actual+180.0)%360.0)-180.0)<0.1,q
+            finally:
+                q=await add("mapPanelState")
+                if abs(q[model_key][axis]-original)>0.0001:
+                    field=next(x for x in q["inputs"] if x["kind"]==input_kind and x["axis"]==axis)
+                    await add("setMapTransform",row=field["row"],number=q["map"],parentId=axis,name=kind,destination=original,objectIds=[])
+            q=await add("mapPanelState")
+            assert abs(q[model_key][axis]-original)<0.0001,q
+            passed("native_map_"+kind+"_axis",row=before["map"],axis=axis)
+        async def drag(index,delta):
+            before=await add("mapPanelState")
+            controls=before["dragControls"]
+            assert before["undoCompatible"],before
+            assert len(controls)==5 and all(x["enabled"] and x["bound"] for x in controls),controls
+            control=controls[index]
+            kind=control["kind"]
+            rotation=index>=2
+            key="rotation" if rotation else "position"
+            original=list(before[key])
+            try:
+                await add("setMapDrag",row=control["row"]+1,number=before["map"],parentId=index,name=kind,vector=delta,objectIds=[],expect="selection_mismatch")
+                assert await add("mapPanelState")==before
+                q=await add("setMapDrag",row=control["row"],number=before["map"],parentId=index,name=kind,vector=delta,objectIds=[])
+                if rotation:
+                    axis=index-2
+                    expected=(original[axis]+delta[axis])%360.0
+                    assert abs(((q[key][axis]-expected+180.0)%360.0)-180.0)<0.001,q
+                    assert abs(((q["actualRotation"][axis]-expected+180.0)%360.0)-180.0)<0.1,q
+                else:
+                    assert sum(abs(a-b) for a,b in zip(q[key],original))>0.001,q
+                    assert all(abs(a-b)<0.001 for a,b in zip(q["actualPosition"],q[key])),q
+            finally:
+                q=await add("mapPanelState")
+                if any(abs(a-b)>0.0001 for a,b in zip(q[key],original)):
+                    await add("setMapDrag",row=control["row"],number=q["map"],parentId=index,name=kind,vector=[-x for x in delta],objectIds=[])
+            q=await add("mapPanelState")
+            assert all(abs(a-b)<0.0005 for a,b in zip(q[key],original)),q
+            if not rotation:assert all(abs(a-b)<0.0005 for a,b in zip(q["actualPosition"],original)),q
+            passed("native_map_drag",row=before["map"],index=index,kind=kind)
+        async def sunlight():
+            before=await add("mapPanelState")
+            original=before["sun"]
+            assert before["sunRuntime"] is not None,before
+            buttons=before["sunButtons"]
+            assert len(buttons)==3 and all(x["enabled"] and x["bound"] for x in buttons),before
+            try:
+                await add("setMapSunLight",row=buttons[0]["row"]+1,number=before["map"],parentId=0,objectIds=[],expect="selection_mismatch")
+                assert await add("mapPanelState")==before
+                for index,b in enumerate(buttons):
+                    q=await add("setMapSunLight",row=b["row"],number=before["map"],parentId=index,objectIds=[])
+                    assert q["sun"]==index and sum(x["green"] for x in q["sunButtons"])==1 and q["sunButtons"][index]["green"],q
+                    runtime=q["sunRuntime"]
+                    assert runtime and runtime["type"]==index,runtime
+                    assert runtime["visibleActive"]==runtime["visibleCount"],runtime
+                    light=runtime["light"];expected=runtime["expected"]
+                    assert abs(light["intensity"]-expected["intensity"])<0.001,(light,expected)
+                    assert all(abs(a-b)<0.001 for a,b in zip(light["color"],expected["color"])),(light,expected)
+                    assert all(abs(((a-b+180.0)%360.0)-180.0)<0.1 for a,b in zip(light["euler"],expected["euler"])),(light,expected)
+                    passed("native_map_sunlight_type",row=before["map"],index=index)
+            finally:
+                q=await add("mapPanelState")
+                if q["sun"]!=original:
+                    b=q["sunButtons"][original]
+                    await add("setMapSunLight",row=b["row"],number=q["map"],parentId=original,objectIds=[])
+            assert (await add("mapPanelState"))["sun"]==original
         assert await raw(type="tree")==[]
         root=await workspace("menu")
         await workspace("setTab",option="add")
@@ -106,6 +187,14 @@ async def main():
                     assert q.get("pool") and q["pool"]["exactOptions"] and q["pool"]["children"]==q["option"]["count"] and not q["pool"]["autoHideEnabled"],q
                     assert m["mobRendererCount"]==0,m
                     passed("native_pool_map_option_inventory",row=r["id"],children=q["pool"]["children"],renderers=m["rendererCount"],autoHidePresent=q["pool"]["autoHidePresent"])
+                if r["id"]==23:
+                    for kind in ("position","rotation"):
+                        for axis in range(3):
+                            await transform(kind,axis,0.125 if kind=="position" else 7.25)
+                    deltas=([0.125,0.0,-0.0625],[0.0,0.125,0.0],[7.25,0.0,0.0],[0.0,7.25,0.0],[0.0,0.0,7.25])
+                    for index,delta in enumerate(deltas):
+                        await drag(index,delta)
+                    await sunlight()
                 o0=q["option"]["model"]
                 try:
                     await add("setMapOption",row=q["option"]["row"],number=q["map"],parentId=1-int(o0),value=not o0,objectIds=[],expect="selection_mismatch")

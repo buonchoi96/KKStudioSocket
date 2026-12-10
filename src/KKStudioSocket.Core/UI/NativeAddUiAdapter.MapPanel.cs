@@ -116,7 +116,7 @@ namespace KKStudioSocket.UI
                 actualRotation=p.root==null?null:MapVector(p.root.transform.localEulerAngles),
                 inputs=pos.Select((b,i)=>new{kind="pos",axis=i,row=b.GetInstanceID(),text=MapInputText(b),enabled=Enabled(b),bound=MapExactEvent(MapInputEvent(b),p.ctrl,"OnEndEditPos",new[]{typeof(int)},i)})
                     .Concat(rot.Select((b,i)=>new{kind="rot",axis=i,row=b.GetInstanceID(),text=MapInputText(b),enabled=Enabled(b),bound=MapExactEvent(MapInputEvent(b),p.ctrl,"OnEndEditRot",new[]{typeof(int)},i)})).ToArray(),
-                sun=model.sunLightType,sunButtons=sun.Select((b,i)=>new{index=i,row=b.GetInstanceID(),enabled=Enabled(b),green=b.image.color==Color.green,
+                dragControls=MapDragControls(p),undoCompatible=MapUndoPushCompatible(),sun=model.sunLightType,sunRuntime=MapSunRuntimeState(model.sunLightType),sunButtons=sun.Select((b,i)=>new{index=i,row=b.GetInstanceID(),enabled=Enabled(b),green=b.image.color==Color.green,
                     bound=MapExactEvent(b.onClick,p.ctrl,"<Awake>m__"+i,Type.EmptyTypes)}).ToArray()};
         }
         private static void ConfirmMapPanel(UiCommand cmd,MapPanelContext p)

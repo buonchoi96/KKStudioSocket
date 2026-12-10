@@ -1,0 +1,32 @@
+{"test": "native_character_fixture_metadata", "status": "PASS", "count": 4}
+{"test": "native_character_inventory", "status": "OBSERVED", "sex": "male", "total": 2, "state": {"sex": 0, "selected": -1, "sortKind": 0, "total": 6, "visible": 6, "delayed": false, "loadEnabled": false, "changeEnabled": false, "loadBinding": true, "changeBinding": true, "thumbnail": false, "thumbnailVisible": false, "width": 0, "height": 0, "sorts": [{"row": 0, "bound": true, "enabled": true, "direction": false, "indicator": true, "sprite": 1}, {"row": 1, "bound": true, "enabled": true, "direction": true, "indicator": false, "sprite": 1}]}, "fixtureRows": [{"row": 1, "name": "KKSS Fixture Zulu", "file": "KKStudioSocket_Fixture_f06f52719c5f4643ada2f0f0918517ab_male_1.png", "itemKey": "4c90fb9891374af7fba4eab3f7536b6a3b70c2d37288fdabc85df396d1c06c35", "selected": false, "bound": true, "enabled": true}, {"row": 2, "name": "KKSS Fixture Alpha", "file": "KKStudioSocket_Fixture_f06f52719c5f4643ada2f0f0918517ab_male_0.png", "itemKey": "5e36ed72aa68fee39920de12746b9c2d449a4c98dd513f135c5d367536838e66", "selected": false, "bound": true, "enabled": true}]}
+{"test": "native_character_discovery", "status": "PASS", "sex": "male"}
+{"test": "native_character_preview", "status": "PASS", "sex": "male", "width": 15, "height": 19}
+{"test": "native_character_select", "status": "PASS", "sex": "male"}
+{"test": "native_character_sort", "status": "PASS", "sex": "male", "row": 0}
+{"test": "native_character_sort", "status": "PASS", "sex": "male", "row": 1}
+{"test": "native_character_refresh", "status": "PASS", "sex": "male"}
+{"test": "native_character_load", "status": "PASS", "sex": "male", "rendererCount": 37, "bodyRendererCount": 9}
+{"test": "native_character_deselect_listener", "status": "PASS", "sex": "male"}
+{"test": "native_character_tree_listener", "status": "PASS", "sex": "male"}
+{"test": "native_character_change", "status": "PASS", "sex": "male", "rendererCount": 37, "bodyRendererCount": 9}
+{"test": "native_character_delete_listener", "status": "PASS", "sex": "male"}
+{"test": "native_character_load_selected", "status": "PASS", "sex": "male"}
+{"test": "native_character_batch_change", "status": "PASS", "sex": "male", "targets": 2}
+{"test": "native_character_batch_mixed_selection", "status": "PASS", "sex": "male", "targets": 2}
+{"test": "native_character_inventory", "status": "OBSERVED", "sex": "female", "total": 2, "state": {"sex": 1, "selected": -1, "sortKind": 0, "total": 54, "visible": 54, "delayed": false, "loadEnabled": false, "changeEnabled": false, "loadBinding": true, "changeBinding": true, "thumbnail": false, "thumbnailVisible": false, "width": 0, "height": 0, "sorts": [{"row": 0, "bound": true, "enabled": true, "direction": false, "indicator": true, "sprite": 1}, {"row": 1, "bound": true, "enabled": true, "direction": true, "indicator": false, "sprite": 1}]}, "fixtureRows": [{"row": 34, "name": "KKSS Fixture Zulu", "file": "KKStudioSocket_Fixture_f06f52719c5f4643ada2f0f0918517ab_female_1.png", "itemKey": "cebe814221b6847460b4934d3356041cbf080024fc32e1c11745ed1b52c0e76c", "selected": false, "bound": true, "enabled": true}, {"row": 35, "name": "KKSS Fixture Alpha", "file": "KKStudioSocket_Fixture_f06f52719c5f4643ada2f0f0918517ab_female_0.png", "itemKey": "a2644cf4c1360b6309d50cf12eae1055ed47129f3e5ecf52353daf9f6030322d", "selected": false, "bound": true, "enabled": true}]}
+{"test": "native_character_discovery", "status": "PASS", "sex": "female"}
+{"test": "native_character_preview", "status": "PASS", "sex": "female", "width": 21, "height": 19}
+{"test": "native_character_select", "status": "PASS", "sex": "female"}
+{"test": "native_character_sort", "status": "PASS", "sex": "female", "row": 0}
+{"test": "native_character_sort", "status": "PASS", "sex": "female", "row": 1}
+{"test": "native_character_refresh", "status": "PASS", "sex": "female"}
+{"test": "native_character_load", "status": "PASS", "sex": "female", "rendererCount": 49, "bodyRendererCount": 10}
+{"test": "native_character_deselect_listener", "status": "PASS", "sex": "female"}
+{"test": "native_character_tree_listener", "status": "PASS", "sex": "female"}
+{"test": "native_character_change", "status": "PASS", "sex": "female", "rendererCount": 49, "bodyRendererCount": 10}
+{"test": "native_character_delete_listener", "status": "PASS", "sex": "female"}
+{"test": "native_character_load_selected", "status": "PASS", "sex": "female"}
+{"test": "native_character_batch_change", "status": "PASS", "sex": "female", "targets": 2}
+{"test": "native_character_batch_mixed_selection", "status": "PASS", "sex": "female", "targets": 2}
+{"test": "native_character_cleanup", "status": "PASS"}

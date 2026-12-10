@@ -1,0 +1,7 @@
+{"test": "native_add_media_discovery", "status": "PASS", "control": "background", "total": 2}
+{"test": "native_add_media_load", "status": "PASS", "control": "background", "width": 13, "height": 17, "cameraEnabled": null}
+{"test": "native_add_media_clear", "status": "PASS", "control": "background", "texturePresent": true, "cameraEnabled": null}
+{"test": "native_add_media_discovery", "status": "PASS", "control": "frame", "total": 2}
+{"test": "native_add_media_load", "status": "PASS", "control": "frame", "width": 19, "height": 23, "cameraEnabled": true}
+{"test": "native_add_media_clear", "status": "PASS", "control": "frame", "texturePresent": false, "cameraEnabled": false}
+{"test": "native_add_media_cleanup", "status": "PASS"}

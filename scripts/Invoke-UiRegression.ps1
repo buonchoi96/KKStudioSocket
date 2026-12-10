@@ -46,6 +46,11 @@ if($FocusPostMaterial -and ($FocusGeBo -or $FocusSceneSettings -or $FocusAddonLi
 Set-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
 $root=(Get-Location).Path
 $game=(Resolve-Path -LiteralPath $GamePath).Path
+# Derive the FK fixture root from the authoritative runner game path, not the caller environment.
+if($env:KKSTUDIOSOCKET_VERIFY_FK_ITEM -ceq '1'){
+    if(!(Test-Path -LiteralPath (Join-Path $game 'CharaStudio.exe'))){throw 'FK fixture game path is not a Studio installation'}
+    $env:KKSTUDIOSOCKET_FK_ITEM_GAME_PATH=$game
+}
 . (Join-Path $PSScriptRoot 'StudioRuntimeQueue.ps1')
 $queueDirectory=Join-Path $root 'docs\agent-reports\runtime-queue'
 $queueOwner=Enter-StudioRuntimeQueue $queueDirectory $EvidencePrefix $QueueWaitSeconds
@@ -409,6 +414,7 @@ try{
     Run-Test 'native-option-light' @('tests\native_option_light.py')
     Run-Test 'native-config-colors' @('tests\native_config_colors.py')
     if($env:KKSTUDIOSOCKET_VERIFY_MAP_MOB -ceq '1'){Run-Test 'native-map-mob-color' @('tests\native_map_mob_color.py',$game)}
+    if($env:KKSTUDIOSOCKET_VERIFY_MAP_PANEL -ceq '1'){Run-Test 'native-map-panel' @('tests\native_map_panel.py',$game)}
     Run-Test 'native-option-nested' @('tests\native_option_nested.py')
     Run-Test 'native-route-edit' @('tests\native_route_edit.py')
     Run-Test 'native-route-playback' @('tests\native_route_playback.py')

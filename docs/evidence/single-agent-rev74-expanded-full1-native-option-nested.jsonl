@@ -1,0 +1,19 @@
+{"test": "native_option_section_disabled_guard", "status": "PASS", "control": "charaFKColor"}
+{"test": "native_option_section_disabled_guard", "status": "PASS", "control": "itemFKColor"}
+{"test": "native_option_section_disabled_guard", "status": "PASS", "control": "routeSystem"}
+{"test": "native_option_section_disabled_guard", "status": "PASS", "control": "etc"}
+{"test": "native_fk_inventory", "status": "OBSERVED", "colors": [{"id": "hair", "index": 0, "model": [1.0, 1.0, 1.0, 1.0], "swatch": [1.0, 1.0, 1.0, 1.0], "enabled": true, "alphaEditable": false}, {"id": "neck", "index": 1, "model": [1.0, 1.0, 1.0, 1.0], "swatch": [1.0, 1.0, 1.0, 1.0], "enabled": true, "alphaEditable": false}, {"id": "breast", "index": 2, "model": [1.0, 1.0, 1.0, 1.0], "swatch": [1.0, 1.0, 1.0, 1.0], "enabled": true, "alphaEditable": false}, {"id": "body", "index": 3, "model": [1.0, 1.0, 1.0, 1.0], "swatch": [1.0, 1.0, 1.0, 1.0], "enabled": true, "alphaEditable": false}, {"id": "rightHand", "index": 4, "model": [1.0, 1.0, 1.0, 1.0], "swatch": [1.0, 1.0, 1.0, 1.0], "enabled": true, "alphaEditable": false}, {"id": "leftHand", "index": 5, "model": [1.0, 1.0, 1.0, 1.0], "swatch": [1.0, 1.0, 1.0, 1.0], "enabled": true, "alphaEditable": false}, {"id": "skirt", "index": 6, "model": [1.0, 1.0, 1.0, 1.0], "swatch": [1.0, 1.0, 1.0, 1.0], "enabled": true, "alphaEditable": false}, {"id": "item", "index": 7, "model": [1.0, 1.0, 1.0, 1.0], "swatch": [1.0, 1.0, 1.0, 1.0], "enabled": true, "alphaEditable": false}]}
+{"test": "native_option_fk_line_setting", "status": "PASS"}
+{"test": "native_fk_color_setting", "status": "PASS", "control": "hair"}
+{"test": "native_fk_color_setting", "status": "PASS", "control": "neck"}
+{"test": "native_fk_color_setting", "status": "PASS", "control": "breast"}
+{"test": "native_fk_color_setting", "status": "PASS", "control": "body"}
+{"test": "native_fk_color_setting", "status": "PASS", "control": "rightHand"}
+{"test": "native_fk_color_setting", "status": "PASS", "control": "leftHand"}
+{"test": "native_fk_color_setting", "status": "PASS", "control": "skirt"}
+{"test": "native_fk_color_setting", "status": "PASS", "control": "item"}
+{"test": "native_option_nested_choice", "status": "PASS", "control": "routeLimit", "row": 1}
+{"test": "native_option_nested_choice", "status": "PASS", "control": "routeLimit", "row": 0}
+{"test": "native_option_nested_choice", "status": "PASS", "control": "startupLoad", "row": 0}
+{"test": "native_option_nested_choice", "status": "PASS", "control": "startupLoad", "row": 1}
+{"test": "native_fk_stock_candidates", "status": "OBSERVED", "items": [{"group": 6001, "category": 7021, "itemId": 100014952, "name": "[MakotoYuki90]Wall street", "bones": 3, "manifest": "", "bundlePath": "studio/makotoyuki90/kk_fantasy_map_pack_5.unity3d", "fileName": "[MakotoYuki90]Wall"}, {"group": 83860, "category": 838620, "itemId": 100007579, "name": "Haruka's Robot", "bones": 13, "manifest": "", "bundlePath": "studio/harukastudio.unity3d", "fileName": "Robot"}, {"group": 83860, "category": 838620, "itemId": 100007580, "name": "Haruka's Robot Coat", "bones": 64, "manifest": "", "bundlePath": "studio/harukastudio.unity3d", "fileName": "RobotC"}]}

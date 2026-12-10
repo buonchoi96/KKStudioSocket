@@ -1,0 +1,21 @@
+﻿{
+    "session":  "single-agent-rev74-map-drag-focus4",
+    "outcome":  "verified-terminal-test-failure",
+    "test":  {
+                 "test":  "native-map-panel",
+                 "pid":  16508,
+                 "startTicks":  "639324966897215875",
+                 "exitCode":  1,
+                 "message":  "native-map-panel failed (1)"
+             },
+    "ownedTestCount":  2,
+    "ownedStudioCount":  1,
+    "matchingLiveProcesses":  0,
+    "portListening":  false,
+    "restorationRows":  24,
+    "cardHashes":  null,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "matchedErrors":  0,
+    "unityErrors":  0
+}

@@ -60,6 +60,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeAddUiAdapter.MapProvenance.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeAddUiAdapter.ItemBinding.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeAddUiAdapter.MapPanel.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\NativeAddUiAdapter.MapPanelTransform.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeAddUiAdapter.Direct.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeAddUiAdapter.Media.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeAddUiAdapter.Character.cs" />

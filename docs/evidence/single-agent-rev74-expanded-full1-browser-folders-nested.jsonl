@@ -1,0 +1,6 @@
+{"test": "browser_folder_native_pagination", "status": "PASS", "depth": 1, "total": 2}
+{"test": "browser_folder_empty_page_guard", "status": "PASS", "page": -1, "pages": 0}
+{"test": "browser_folder_native_nested_child", "status": "PASS", "depth": 3}
+{"test": "browser_folder_native_parent_navigation", "status": "PASS"}
+{"test": "browser_folder_native_root_boundary", "status": "PASS"}
+{"test": "browser_folder_nested_cleanup", "status": "PASS"}

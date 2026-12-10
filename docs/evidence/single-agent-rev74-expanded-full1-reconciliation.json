@@ -1,0 +1,18 @@
+﻿{
+    "session":  "single-agent-rev74-expanded-full1",
+    "ticket":  "8fdcea777c5144ffbe4c327d66e993fa",
+    "pid":  3888,
+    "startTicks":  "639324981437088638",
+    "outcome":  "reconciled-terminal-configuration-failure",
+    "reason":  "Missing FK_ITEM_GAME_PATH",
+    "exactRestorationRows":  24,
+    "cardHashes":  82,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "wavHashes":  0,
+    "runtimeMatchedErrors":  0,
+    "unityMatchedExceptions":  0,
+    "matchingLiveProcesses":  0,
+    "listenerCount":  0,
+    "utc":  "2026-12-10T11:41:34.8124179Z"
+}

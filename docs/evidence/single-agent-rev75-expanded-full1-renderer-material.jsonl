@@ -1,0 +1,23 @@
+{"test": "renderer_material_native_filter_selection_registry", "status": "PASS", "propertyCount": 40}
+{"test": "renderer_positive_shader_search", "status": "PASS", "shader": "Shader Forge/main_item_studio_alpha"}
+{"test": "typed_fixture_availability", "kind": "Enum", "status": "NOT_AVAILABLE"}
+{"test": "renderer_material_native_property", "status": "PASS", "kind": "RenderQueue", "name": "RenderQueue", "value": 2450}
+{"test": "renderer_material_native_property", "status": "PASS", "kind": "Float", "name": "_alpha", "value": 0.37}
+{"test": "renderer_material_native_property", "status": "PASS", "kind": "Color", "name": "_Color", "value": [0.199999958, 0.399999976, 0.6, 1.0]}
+{"test": "renderer_material_native_property", "status": "PASS", "kind": "TextureOffset", "name": "_AnotherRamp", "value": [0.25, 0.75]}
+{"test": "renderer_material_native_property", "status": "PASS", "kind": "TextureScale", "name": "_AnotherRamp", "value": [1.5, 2.0]}
+{"test": "renderer_material_native_property", "status": "PASS", "kind": "Boolean", "name": "_ambientshadowOFF", "value": true}
+{"test": "renderer_material_native_property", "status": "PASS", "kind": "Vector4", "name": "_Patternuv1", "value": [0.2, 0.4, 0.6, 0.8]}
+{"test": "renderer_native_render_type", "status": "PASS", "original": "Transparent", "value": "TransparentCutout"}
+{"test": "renderer_native_keyword_add_remove", "status": "PASS", "keyword": "KKSTUDIOSOCKET_FIXTURE_FLAG"}
+{"test": "original_keyword_fixture_availability", "status": "NOT_AVAILABLE"}
+{"test": "renderer_native_appearance_persistence", "status": "PASS", "state": {"renderType": "TransparentCutout", "renderTypeOverridden": true, "originalRenderType": "Transparent", "keywords": ["KKSTUDIOSOCKET_FIXTURE_FLAG"], "enabledOverrides": ["KKSTUDIOSOCKET_FIXTURE_FLAG"], "disabledOverrides": [], "materialDirty": true}}
+{"test": "renderer_native_render_type_reset", "status": "PASS", "state": {"renderType": "Transparent", "renderTypeOverridden": false, "keywords": ["KKSTUDIOSOCKET_FIXTURE_FLAG"], "enabledOverrides": ["KKSTUDIOSOCKET_FIXTURE_FLAG"], "disabledOverrides": [], "materialDirty": true}}
+{"test": "renderer_native_keyword_reset", "status": "PASS", "state": {"renderType": "Transparent", "renderTypeOverridden": false, "keywords": [], "enabledOverrides": [], "disabledOverrides": [], "materialDirty": true}}
+{"test": "renderer_material_native_persistence", "status": "PASS"}
+{"test": "renderer_material_native_reset", "status": "PASS"}
+{"test": "renderer_only_native_persistence", "status": "PASS", "baseline": {"enabled": true, "receiveShadows": true, "shadowCastingMode": 1, "reflectionProbeUsage": 1}, "live": {"enabled": false, "receiveShadows": false, "shadowCastingMode": 2, "reflectionProbeUsage": 0}}
+{"test": "renderer_only_native_reset_persistence", "status": "PASS", "live": {"enabled": true, "receiveShadows": true, "shadowCastingMode": 1, "reflectionProbeUsage": 1}}
+{"test": "renderer_native_appearance_reset_persistence", "status": "PASS", "state": {"renderType": "Transparent", "renderTypeOverridden": false, "keywords": [], "enabledOverrides": [], "disabledOverrides": [], "materialDirty": false}}
+{"test": "renderer_material_native_reset_persistence", "status": "PASS"}
+{"test": "renderer_material_fixture_cleanup", "status": "PASS"}

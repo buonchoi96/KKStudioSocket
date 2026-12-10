@@ -218,7 +218,7 @@ namespace KKStudioSocket.UI
         public object Describe()
         {
 #if KK
-            return new{id=Id,available=Studio()!=null,actions=new[]{"panels","setPanel","groups","selectGroup","categories","selectCategory","items","addItem","lights","addLight","maps","mapState","setMap","mapPanelState","setMapPanel","setMapOption","directButtons","addDirect","mediaCatalog","mediaState","setMedia","characterCatalog","characterState","selectCharacter","previewCharacter","sortCharacter","refreshCharacter","loadCharacter","changeCharacter","changeCharacters","characterObjectState"}};
+            return new{id=Id,available=Studio()!=null,actions=new[]{"panels","setPanel","groups","selectGroup","categories","selectCategory","items","addItem","lights","addLight","maps","mapState","setMap","mapPanelState","setMapPanel","setMapOption","setMapTransform","setMapSunLight","setMapDrag","directButtons","addDirect","mediaCatalog","mediaState","setMedia","characterCatalog","characterState","selectCharacter","previewCharacter","sortCharacter","refreshCharacter","loadCharacter","changeCharacter","changeCharacters","characterObjectState"}};
 #else
             return new{id=Id,available=false,code="unsupported_game"};
 #endif
@@ -246,6 +246,9 @@ namespace KKStudioSocket.UI
                 case "setMap":return SetMap(cmd);
                 case "setMapPanel":return SetMapPanel(cmd);
                 case "setMapOption":return SetMapOption(cmd);
+                case "setMapTransform":return SetMapTransform(cmd);
+                case "setMapSunLight":return SetMapSunLight(cmd);
+                case "setMapDrag":return SetMapDrag(cmd);
                 case "addDirect":return AddDirect(cmd);
                 case "setMedia":return SetMedia(cmd);
                 case "selectCharacter":return SelectCharacter(cmd);
