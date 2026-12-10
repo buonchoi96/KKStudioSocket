@@ -1,0 +1,21 @@
+﻿{
+    "session":  "single-agent-rev57-fk-panel-focus1",
+    "runnerPid":  3792,
+    "startTicks":  "639324581475406578",
+    "ticket":  "1b22286d095949adb1986bbf1ba58251",
+    "matchingLiveProcesses":  0,
+    "listenerCount":  0,
+    "exactRestorationRows":  24,
+    "cardHashes":  82,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "poseFileCount":  972,
+    "poseManifestMarker":  "not emitted because test failed; no manifest assertion failure",
+    "voiceDirectoryAbsent":  true,
+    "fixtureDirs":  0,
+    "runtimeMatchedErrors":  0,
+    "unityMatchedExceptions":  0,
+    "outcome":  "reconciled-terminal-failure",
+    "authorization":  "Single-agent operator objective, own completed runner",
+    "utc":  "2026-12-10T00:14:36.5632583Z"
+}

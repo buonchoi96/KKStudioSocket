@@ -394,3 +394,5 @@ Authoritative revision 27 final continuous regression: rev27-final-full, 54 scri
 - Rev55 DAT focus requires no trial environment flag: use -FocusNativeRegistration -VerifyNativePoseDat with KKSTUDIOSOCKET_EXPECT_POSE_FORMAT=dat, unset KKSTUDIOSOCKET_VERIFY_POSE_LOAD. Assert actual normal route and exact config restoration.
 
 - Native registration regression also verifies FK downstream renderer colors on disposable stock characters, exact normal/highlight/material/emission values and preference restoration, catalog pagination. Shared invalid pagination returns invalid_pagination. No arbitrary FK item load.
+
+- FK panel trial opt-in KKSTUDIOSOCKET_VERIFY_FK_PANEL=1; inspect kinematicPatches on ABI mismatch. Do not weaken opposite-IK or patch guards; default 98-group registration baseline retained.

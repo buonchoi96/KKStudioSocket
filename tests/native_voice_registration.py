@@ -482,6 +482,9 @@ async def main():
                             # Exercise exact native IK controls on stock character before saving.
                             async def ik_panel():
                                 roots=await reg("registrationRoots")
+                                if roots["selected"]!=1:
+                                    await reg("openRegistrationRoot",option="pose",row=roots["poseRootRow"],number=roots["selected"])
+                                    roots=await reg("registrationRoots")
                                 return await reg("openIKPanel",row=1,number=roots["kinematic"])
                             async def ik_toggle(state,option,value,**kw):
                                 t=next(x for x in state["toggles"] if x["option"]==option)
@@ -633,6 +636,53 @@ async def main():
                         assert not pose_dir.exists()
                         passed("native_pose_folder_parent",sex=sex)
                         await check_name("pose");await close("pose")
+                        # Verify native FK callbacks without concurrent IK or arbitrary transform edits.
+                        async def fk_panel():
+                            rr=await reg("registrationRoots")
+                            if rr["selected"]!=1:
+                                await reg("openRegistrationRoot",option="pose",row=rr["poseRootRow"],number=rr["selected"])
+                                rr=await reg("registrationRoots")
+                            return await reg("openFKPanel",row=0,number=rr["kinematic"])
+                        async def fk_toggle(state,option,value,**kw):
+                            t=next(t for t in state["toggles"] if t["option"]==option)
+                            args=dict(option=option,row=t["row"],number=int(t["value"]),itemKey=state["modelKey"],value=value);args.update(kw)
+                            return await reg("setFKToggle",**args)
+                        if os.environ.get("KKSTUDIOSOCKET_VERIFY_FK_PANEL")=="1":
+                            ik=await ik_panel();fk_prior_ik=ik["enabled"]
+                            if fk_prior_ik:ik=await ik_toggle(ik,"function",False)
+                            fk=await fk_panel();print(json.dumps(dict(test="native_fk_kinematic_abi",status="OBSERVED",sex=sex,patches=fk["kinematicPatches"],supported=fk["kinematicAbi"])),flush=True)
+                            assert fk["consistent"] and fk["kinematicAbi"] and not fk["ikEnabled"],fk
+                            fk_original=fk["enabled"];fk_flags=fk["flags"][:]
+                            try:
+                                await fk_toggle(fk,"function",not fk_original,itemKey="stale",expect="target_changed")
+                                fk=await fk_toggle(fk,"function",True)
+                                assert fk["enabled"] and fk["controllerEnabled"] and fk["consistent"] and not fk["ikEnabled"],fk
+                                # Native group interactability is refreshed on reopening the panel.
+                                await ik_panel();fk=await fk_panel()
+                                passed("native_fk_function",sex=sex)
+                                for i,name in enumerate(("hair","neck","breast","body","rightHand","leftHand","skirt")):
+                                    t=next(x for x in fk["toggles"] if x["option"]==name)
+                                    if not t["enabled"]:
+                                        await fk_toggle(fk,name,not t["value"],expect="control_disabled")
+                                        print(json.dumps(dict(test="native_fk_group_disabled",status="OBSERVED",sex=sex,group=name)),flush=True)
+                                        continue
+                                    old=fk["flags"][:];expected=old[:];expected[i]=not expected[i]
+                                    changed=await fk_toggle(fk,name,expected[i]);assert changed["consistent"] and changed["flags"]==expected,changed
+                                    group=next(x for x in changed["groups"] if x["option"]==name)
+                                    assert group["total"]>0 and group["active"]==(group["total"] if expected[i] else 0),group
+                                    fk=await fk_toggle(changed,name,old[i]);assert fk["flags"]==old and fk["consistent"],fk
+                                    group=next(x for x in fk["groups"] if x["option"]==name)
+                                    assert group["active"]==(group["total"] if old[i] else 0),group
+                                    passed("native_fk_group",sex=sex,group=name,bones=group["total"])
+                                assert fk["flags"]==fk_flags and not fk["visibilityControl"]["enabled"],fk
+                            finally:
+                                fk=await fk_panel()
+                                for i,name in enumerate(("hair","neck","breast","body","rightHand","leftHand","skirt")):
+                                    if fk["flags"][i]!=fk_flags[i]:fk=await fk_toggle(fk,name,fk_flags[i])
+                                if fk["enabled"]!=fk_original:fk=await fk_toggle(fk,"function",fk_original)
+                                ik=await ik_panel()
+                                if ik["enabled"]!=fk_prior_ik:ik=await ik_toggle(ik,"function",fk_prior_ik)
+                            passed("native_fk_restore",sex=sex)
                         # Native FK preference callback -> actual guide renderer on the same disposable stock actor.
                         async def opt(action,**kw):return await ui("nativeOption",action,**kw)
                         await work("setTab",option="system")

@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\native_voice_registration.py", line 772, in <module>
+    asyncio.run(main())
+    ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_voice_registration.py", line 652, in main
+    fk=await fk_panel();assert fk["consistent"] and fk["kinematicAbi"] and not fk["ikEnabled"],fk
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'objectId': 0, 'modelKey': '84A5E698442B338C50174A7F2E0E3536E4E17010DD1DA230003279A17C60D218', 'enabled': False, 'ikEnabled': False, 'controllerEnabled': False, 'flags': [False, True, False, True, False, False, False], 'consistent': True, 'kinematicAbi': False, 'groups': [{'option': 'hair', 'total': 9, 'active': 0}, {'option': 'neck', 'total': 2, 'active': 0}, {'option': 'breast', 'total': 10, 'active': 0}, {'option': 'body', 'total': 29, 'active': 0}, {'option': 'rightHand', 'total': 15, 'active': 0}, {'option': 'leftHand', 'total': 15, 'active': 0}, {'option': 'skirt', 'total': 48, 'active': 0}], 'visibilityControl': {'row': 203156, 'enabled': False, 'value': False}, 'toggles': [{'option': 'function', 'row': 200112, 'value': False, 'bound': True, 'enabled': True}, {'option': 'hair', 'row': 202760, 'value': False, 'bound': True, 'enabled': True}, {'option': 'neck', 'row': 202186, 'value': True, 'bound': True, 'enabled': True}, {'option': 'breast', 'row': 202278, 'value': False, 'bound': True, 'enabled': True}, {'option': 'body', 'row': 205282, 'value': True, 'bound': True, 'enabled': True}, {'option': 'rightHand', 'row': 200684, 'value': False, 'bound': True, 'enabled': True}, {'option': 'leftHand', 'row': 200500, 'value': False, 'bound': True, 'enabled': True}, {'option': 'skirt', 'row': 200584, 'value': False, 'bound': True, 'enabled': True}]}

@@ -1,0 +1,74 @@
+Studio FIFO acquired: single-agent-rev57-fk-panel-focus2 (PID 7236)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+{"test": "native_registration_load_ready", "status": "OBSERVED", "sex": "male", "selected": 1, "delayed": false, "loadEnabled": true}
+{"test": "native_registration_roots", "status": "OBSERVED", "sex": "male", "data": {"selected": -1, "kinematic": -1, "voiceRow": 3, "poseRootRow": 1, "poseRow": 7, "voiceActive": false, "voiceRegistrationActive": false, "poseActive": false, "rootButtons": [{"row": 1, "bound": true, "enabled": true}, {"row": 3, "bound": true, "enabled": true}], "poseBound": true, "poseEnabled": false}}
+{"test": "native_voice_root", "status": "PASS", "sex": "male"}
+{"test": "native_voice_expansion", "status": "PASS", "sex": "male"}
+{"test": "native_voice_repeat", "status": "PASS", "sex": "male"}
+{"test": "native_voice_registration_open", "status": "PASS", "sex": "male"}
+{"test": "native_registration_name", "status": "PASS", "sex": "male", "kind": "voice"}
+{"test": "native_voice_registration_save", "status": "PASS", "sex": "male", "bytes": 46}
+{"test": "native_voice_registration_select", "status": "PASS", "sex": "male"}
+{"test": "native_voice_registration_load_nonempty", "status": "PASS", "sex": "male"}
+{"test": "native_voice_registration_import", "status": "PASS", "sex": "male"}
+{"test": "native_voice_registration_save_nonempty", "status": "PASS", "sex": "male", "bytes": 76}
+{"test": "native_voice_row_select", "status": "PASS", "sex": "male"}
+{"test": "native_voice_row_delete", "status": "PASS", "sex": "male"}
+{"test": "native_voice_row_delete_all", "status": "PASS", "sex": "male"}
+{"test": "native_voice_registration_load_replace", "status": "PASS", "sex": "male"}
+{"test": "native_voice_registration_delete_cancel", "status": "PASS", "sex": "male"}
+{"test": "native_voice_registration_delete_confirm", "status": "PASS", "sex": "male"}
+{"test": "native_registration_close", "status": "PASS", "sex": "male", "kind": "voice"}
+{"test": "native_pose_root", "status": "OBSERVED", "sex": "male", "data": {"selected": 1, "kinematic": -1, "voiceRow": 3, "poseRootRow": 1, "poseRow": 7, "voiceActive": false, "voiceRegistrationActive": false, "poseActive": false, "rootButtons": [{"row": 1, "bound": true, "enabled": true}, {"row": 3, "bound": true, "enabled": true}], "poseBound": true, "poseEnabled": true}}
+{"test": "native_pose_open", "status": "PASS", "sex": "male"}
+{"test": "native_pose_catalog_readonly", "status": "PASS", "sex": "male", "rows": 0}
+{"test": "native_pose_folder_child", "status": "PASS", "sex": "male"}
+{"test": "native_pose_file_select", "status": "PASS", "sex": "male"}
+{"test": "native_pose_delete_cancel", "status": "PASS", "sex": "male"}
+{"test": "native_pose_delete_confirm", "status": "PASS", "sex": "male"}
+{"test": "native_ik_function", "status": "PASS", "sex": "male"}
+{"test": "native_ik_group", "status": "PASS", "sex": "male", "group": "body"}
+{"test": "native_ik_group", "status": "PASS", "sex": "male", "group": "rightLeg"}
+{"test": "native_ik_group", "status": "PASS", "sex": "male", "group": "leftLeg"}
+{"test": "native_ik_group", "status": "PASS", "sex": "male", "group": "rightHand"}
+{"test": "native_ik_group", "status": "PASS", "sex": "male", "group": "leftHand"}
+{"test": "native_ik_all", "status": "PASS", "sex": "male"}
+{"test": "native_animation_speed_pause", "status": "PASS", "sex": "male"}
+{"test": "native_pose_save_png", "status": "PASS", "sex": "male", "bytes": 19042, "extensionBytes": 200}
+{"test": "native_pose_png_select", "status": "PASS", "sex": "male"}
+{"test": "native_pose_load_abi", "status": "OBSERVED", "sex": "male", "abi": {"supported": true, "pngEnabled": true, "datEnabled": true, "trialEnabled": false, "clickLoad": {"prefix": [], "postfix": ["CharaStateX.Koikatu.AnimationPatch::PoseLoadPatch@keelhauled.charastatex.harmony"], "transpiler": [], "finalizer": []}, "load": {"prefix": ["ExtensibleSaveFormat.ExtendedSave+Hooks::PauseCtrl_Load@com.bepis.bepinex.extendedsave", "CameraFrameMask.Koikatu.CameraFrameMask::MaskFramesPatch@harmony-auto-7eb544a6-d2ea-4ff1-8ae3-daf2dd00b36a", "KK_Plugins.PoseTools.Hooks::PauseCtrl_Load@harmony-auto-9256bd71-4403-4bd9-acd6-eb95ee7bff21"], "postfix": [], "transpiler": [], "finalizer": []}, "fileLoad": {"prefix": [], "postfix": ["ExtensibleSaveFormat.ExtendedSave+Hooks::PauseCtrl_FileInfo_Load@com.bepis.bepinex.extendedsave"], "transpiler": [], "finalizer": []}, "apply": {"prefix": ["IllusionFixes.PoseLoad+Hooks::PauseCtrl_FileInfo_Apply@harmony-auto-fc3b7298-33e1-4f56-98ee-027c8243b5e0"], "postfix": ["KK_Plugins.FKIK+Hooks::Apply@harmony-auto-07d53d55-4520-4fc5-a2ec-81f7053fd931"], "transpiler": [], "finalizer": []}}}
+{"test": "native_pose_load_png", "status": "PASS", "sex": "male"}
+{"test": "native_pose_png_delete", "status": "PASS", "sex": "male"}
+{"test": "native_animation_speed_restore", "status": "PASS", "sex": "male"}
+{"test": "native_pose_folder_parent", "status": "PASS", "sex": "male"}
+{"test": "native_registration_name", "status": "PASS", "sex": "male", "kind": "pose"}
+{"test": "native_pose_close_disabled_guard", "status": "PASS", "sex": "male"}
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\native_voice_registration.py", line 772, in <module>
+    asyncio.run(main())
+    ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_voice_registration.py", line 652, in main
+    fk=await fk_panel();assert fk["consistent"] and fk["kinematicAbi"] and not fk["ikEnabled"],fk
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'objectId': 0, 'modelKey': '84A5E698442B338C50174A7F2E0E3536E4E17010DD1DA230003279A17C60D218', 'enabled': False, 'ikEnabled': False, 'controllerEnabled': False, 'flags': [False, True, False, True, False, False, False], 'consistent': True, 'kinematicAbi': False, 'groups': [{'option': 'hair', 'total': 9, 'active': 0}, {'option': 'neck', 'total': 2, 'active': 0}, {'option': 'breast', 'total': 10, 'active': 0}, {'option': 'body', 'total': 29, 'active': 0}, {'option': 'rightHand', 'total': 15, 'active': 0}, {'option': 'leftHand', 'total': 15, 'active': 0}, {'option': 'skirt', 'total': 48, 'active': 0}], 'visibilityControl': {'row': 203156, 'enabled': False, 'value': False}, 'toggles': [{'option': 'function', 'row': 200112, 'value': False, 'bound': True, 'enabled': True}, {'option': 'hair', 'row': 202760, 'value': False, 'bound': True, 'enabled': True}, {'option': 'neck', 'row': 202186, 'value': True, 'bound': True, 'enabled': True}, {'option': 'breast', 'row': 202278, 'value': False, 'bound': True, 'enabled': True}, {'option': 'body', 'row': 205282, 'value': True, 'bound': True, 'enabled': True}, {'option': 'rightHand', 'row': 200684, 'value': False, 'bound': True, 'enabled': True}, {'option': 'leftHand', 'row': 200500, 'value': False, 'bound': True, 'enabled': True}, {'option': 'skirt', 'row': 200584, 'value': False, 'bound': True, 'enabled': True}]}
+Unchanged user card hashes: 82
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+Restored 24 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261210-071648397
+WARNING: Studio FIFO owner retained for single-agent-rev57-fk-panel-focus2; do not clear automatically. Inspect runner 
+evidence and process identity.
