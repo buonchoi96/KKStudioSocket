@@ -67,3 +67,6 @@
 
 ## Revision 14 / Rev57
 - Reconciled 3b9894f clean/pushed. FK panel and function/seven toggles implemented; focus1 root mismatch fixed, focus2 male exact bindings and model observed but Harmony ABI rejected. Both runners terminal/reconciled, 24 exact states rehashed each, 82/17/130 hashes unchanged, no residual fixtures/diagnostics; 972 pose count (no final manifest marker). Final diagnostic build PASS staged not deployed, explicit FK trial only. Nine new unverified and one hidden native row; 986/1340, native 364/440. Next actual kinematicPatches inventory and dual fixture verification; full 73/1006 and focused 98 baselines retained.
+
+## Revision 15 / Rev58
+- Entry bb0171a clean. Focus1 actual ABI inventory, focus2 nonempty Stiletto heel registry blocked; both terminal reconciled. Exact patch set and target-only HeelInfos guard, focus3 2+116 PASS both stock fixtures, 18 new FK groups, 9 rows promoted. 972 pose hashes/absent voice dir, 82/17/130 hashes, 24 states independently rehashed, zero stderr/diagnostics, runtime closed/gate free. 995/1340, native 373/440. KK staged/installed 5DAB47084BC33B796C9F57D23FA893F6095E2AFEA24A8D70C19BF154A75CCBF0. Next normal FK regression baseline, bounded GL line observer and safe item renderer.
