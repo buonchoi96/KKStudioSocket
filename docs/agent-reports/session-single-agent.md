@@ -76,3 +76,5 @@
 
 ## Revision 17 / Rev60
 - Entry 08405e0 clean/pushed. Native axis exact callback and model/raycaster/icon/mask verified; focus1 2+120 PASS both fixtures, actual GL segments 60 on/0 off over three original render frames each, axis/line restoration, KKUS retained. 972 pose hashes/absent voice dir, 82/17/130 hashes unchanged, 24 exact states independently rehashed, zero stderr/matched diagnostics, runtime closed/gate free. 997/1340, native 375/440. KK staged/installed 78A6245CB3BD883D1C5A0F15108C9F1004DA8BC9DD2E2DAB2C546D803DDC6BB8. Next default line test/full regression and ordinary FK item fixture.
+
+- Rev60 full1 73/1044 PASS (+38 registration, all other counts unchanged), default FK panel/axis/line verified, 15 light variants retained, 972 pose hashes/absent voice dir and 82/17/130 hashes unchanged, 24 exact states independently rehashed, zero stderr/diagnostics, gate free. Coverage 997/1340 native 375/440. KK staged/installed CAE080C949A9D66C4BEE21366C74F8408EA8204156CA20B514ECD9E51F95E6B5. F 1.76 GB. Next safe FK item metadata/provenance and native Option/Route downstream; source audit in docs/native-option-route-downstream-plan.md.

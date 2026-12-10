@@ -674,65 +674,64 @@ async def main():
                                 assert group["active"]==(group["total"] if old[i] else 0),group
                                 passed("native_fk_group",sex=sex,group=name,bones=group["total"])
                             assert fk["flags"]==fk_flags and not fk["visibilityControl"]["enabled"],fk
-                            if os.environ.get("KKSTUDIOSOCKET_VERIFY_FK_LINE")=="1":
-                                # The observer must see actual native GL line segments, not just a preference toggle.
-                                await work("setTab",option="system")
-                                system=await ui("nativeSystem","panels");line_old_system=system["selected"]
-                                option_row=next(x["row"] for x in system["panels"] if x["name"]=="Option")
-                                if line_old_system!=option_row:await ui("nativeSystem","setPanel",row=line_old_system,number=option_row)
-                                async def line_opt(action,**kw):return await ui("nativeOption",action,**kw)
-                                line_section=next(x for x in await line_opt("sections") if x["id"]=="charaFKColor")
-                                line_prior=None
-                                try:
-                                    if not line_section["expanded"]:await line_opt("setSection",name="charaFKColor",value=True)
-                                    line_prior=await line_opt("fkLine");assert line_prior["enabled"] and line_prior["model"]==line_prior["toggle"]
-                                    async def observe_line(value):
-                                        state=await line_opt("setFKLine",value=value);assert state["model"]==state["toggle"]==value,state
-                                        await work("setTab",option="manipulate");await work("select",objectIds=[actor])
-                                        context=await line_opt("fkLineContext");print(json.dumps(dict(test="native_fk_line_context",status="OBSERVED",sex=sex,context=context)),flush=True)
-                                        assert context["bound"] and context["enabled"] and context["consistent"],context
-                                        async def axis(state,value,**kw):
-                                            args=dict(row=state["row"],number=int(state["axis"]),value=value);args.update(kw)
-                                            return await line_opt("setAxis",**args)
-                                        await axis(context,not context["axis"],row=0,expect="selection_mismatch")
-                                        original_axis=context["axis"]
-                                        context=await axis(context,True)
-                                        assert context["axis"] and context["raycaster"] and context["consistent"],context
-                                        try:
-                                            ticket=await line_opt("startFKLineObservation",objectId=actor,value=value)
-                                            await line_opt("fkLineObservation",objectId=actor,itemKey="stale",expect="selection_mismatch")
-                                            for _ in range(100):
-                                                state=await line_opt("fkLineObservation",objectId=actor,itemKey=ticket["token"])
-                                                if not state["pending"]:break
-                                                await asyncio.sleep(.06)
-                                            assert state["verified"] and state["clean"] and state["frames"]>=3,state
-                                            assert (state["segments"]>0 and state["draws"]>0) if value else (state["segments"]==state["draws"]==0),state
-                                        finally:
-                                            context=await line_opt("fkLineContext")
-                                            restored_axis=await axis(context,original_axis)
-                                            assert restored_axis["axis"]==restored_axis["raycaster"]==original_axis and restored_axis["consistent"],restored_axis
-                                        await work("setTab",option="system")
-                                        current_system=await ui("nativeSystem","panels")
-                                        if current_system["selected"]!=option_row:await ui("nativeSystem","setPanel",row=current_system["selected"],number=option_row)
-                                        current_section=next(x for x in await line_opt("sections") if x["id"]=="charaFKColor")
-                                        if not current_section["expanded"]:await line_opt("setSection",name="charaFKColor",value=True)
-                                        return state
-                                    on=await observe_line(True);off=await observe_line(False)
-                                    passed("native_fk_line_segments",sex=sex,on=on["segments"],off=off["segments"],onFrames=on["originalFrames"],offFrames=off["originalFrames"])
-                                    passed("native_axis_restore",sex=sex)
-                                finally:
+                            # The observer must see actual native GL line segments, not just a preference toggle.
+                            await work("setTab",option="system")
+                            system=await ui("nativeSystem","panels");line_old_system=system["selected"]
+                            option_row=next(x["row"] for x in system["panels"] if x["name"]=="Option")
+                            if line_old_system!=option_row:await ui("nativeSystem","setPanel",row=line_old_system,number=option_row)
+                            async def line_opt(action,**kw):return await ui("nativeOption",action,**kw)
+                            line_section=next(x for x in await line_opt("sections") if x["id"]=="charaFKColor")
+                            line_prior=None
+                            try:
+                                if not line_section["expanded"]:await line_opt("setSection",name="charaFKColor",value=True)
+                                line_prior=await line_opt("fkLine");assert line_prior["enabled"] and line_prior["model"]==line_prior["toggle"]
+                                async def observe_line(value):
+                                    state=await line_opt("setFKLine",value=value);assert state["model"]==state["toggle"]==value,state
+                                    await work("setTab",option="manipulate");await work("select",objectIds=[actor])
+                                    context=await line_opt("fkLineContext");print(json.dumps(dict(test="native_fk_line_context",status="OBSERVED",sex=sex,context=context)),flush=True)
+                                    assert context["bound"] and context["enabled"] and context["consistent"],context
+                                    async def axis(state,value,**kw):
+                                        args=dict(row=state["row"],number=int(state["axis"]),value=value);args.update(kw)
+                                        return await line_opt("setAxis",**args)
+                                    await axis(context,not context["axis"],row=0,expect="selection_mismatch")
+                                    original_axis=context["axis"]
+                                    context=await axis(context,True)
+                                    assert context["axis"] and context["raycaster"] and context["consistent"],context
+                                    try:
+                                        ticket=await line_opt("startFKLineObservation",objectId=actor,value=value)
+                                        await line_opt("fkLineObservation",objectId=actor,itemKey="stale",expect="selection_mismatch")
+                                        for _ in range(100):
+                                            state=await line_opt("fkLineObservation",objectId=actor,itemKey=ticket["token"])
+                                            if not state["pending"]:break
+                                            await asyncio.sleep(.06)
+                                        assert state["verified"] and state["clean"] and state["frames"]>=3,state
+                                        assert (state["segments"]>0 and state["draws"]>0) if value else (state["segments"]==state["draws"]==0),state
+                                    finally:
+                                        context=await line_opt("fkLineContext")
+                                        restored_axis=await axis(context,original_axis)
+                                        assert restored_axis["axis"]==restored_axis["raycaster"]==original_axis and restored_axis["consistent"],restored_axis
                                     await work("setTab",option="system")
                                     current_system=await ui("nativeSystem","panels")
                                     if current_system["selected"]!=option_row:await ui("nativeSystem","setPanel",row=current_system["selected"],number=option_row)
                                     current_section=next(x for x in await line_opt("sections") if x["id"]=="charaFKColor")
                                     if not current_section["expanded"]:await line_opt("setSection",name="charaFKColor",value=True)
-                                    if line_prior is not None:
-                                        restored=await line_opt("setFKLine",value=line_prior["model"]);assert restored["model"]==restored["toggle"]==line_prior["model"]
-                                    current=next(x for x in await line_opt("sections") if x["id"]=="charaFKColor")
-                                    if current["expanded"]!=line_section["expanded"]:await line_opt("setSection",name="charaFKColor",value=line_section["expanded"])
-                                    system=await ui("nativeSystem","panels")
-                                    if system["selected"]!=line_old_system:await ui("nativeSystem","setPanel",row=system["selected"],number=line_old_system)
-                                    await work("setTab",option="manipulate");await work("select",objectIds=[actor])
+                                    return state
+                                on=await observe_line(True);off=await observe_line(False)
+                                passed("native_fk_line_segments",sex=sex,on=on["segments"],off=off["segments"],onFrames=on["originalFrames"],offFrames=off["originalFrames"])
+                                passed("native_axis_restore",sex=sex)
+                            finally:
+                                await work("setTab",option="system")
+                                current_system=await ui("nativeSystem","panels")
+                                if current_system["selected"]!=option_row:await ui("nativeSystem","setPanel",row=current_system["selected"],number=option_row)
+                                current_section=next(x for x in await line_opt("sections") if x["id"]=="charaFKColor")
+                                if not current_section["expanded"]:await line_opt("setSection",name="charaFKColor",value=True)
+                                if line_prior is not None:
+                                    restored=await line_opt("setFKLine",value=line_prior["model"]);assert restored["model"]==restored["toggle"]==line_prior["model"]
+                                current=next(x for x in await line_opt("sections") if x["id"]=="charaFKColor")
+                                if current["expanded"]!=line_section["expanded"]:await line_opt("setSection",name="charaFKColor",value=line_section["expanded"])
+                                system=await ui("nativeSystem","panels")
+                                if system["selected"]!=line_old_system:await ui("nativeSystem","setPanel",row=system["selected"],number=line_old_system)
+                                await work("setTab",option="manipulate");await work("select",objectIds=[actor])
                         finally:
                             fk=await fk_panel()
                             for i,name in enumerate(("hair","neck","breast","body","rightHand","leftHand","skirt")):

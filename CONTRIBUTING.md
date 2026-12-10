@@ -400,3 +400,5 @@ Authoritative revision 27 final continuous regression: rev27-final-full, 54 scri
 - Rev59 FK panel checks default; line experiment opt-in KKSTUDIOSOCKET_VERIFY_FK_LINE=1. Never bypass KKUS HideFKLinesWithAxis prefix; verify native axis/raycaster and restore preferences. No line coverage PASS without positive actual GL segment calls and original render frames.
 
 - Rev60 native axis and FK line trial passes both stock fixtures. Native axis is initially false; enable via setAxis and restore original in finally, verify original render frames and positive/zero segment counts. Do not bypass KKUS. Explicit trial currently KKSTUDIOSOCKET_VERIFY_FK_LINE=1.
+
+- Rev60 full: FK panel and axis/line assertions now default, no trial flag required. Baseline 73 scripts/1044 groups including 120 native registration groups. Preserve exact original render frames, positive/zero segment counts, axis restoration and KKUS prefix.
