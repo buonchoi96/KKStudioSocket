@@ -28,7 +28,9 @@ async def main():
             await workspace("setTab",option="system")
             p=await ui("nativeSystem","panels")
             row=next(x["row"] for x in p["panels"] if x["name"]=="Option")
-            return await ui("nativeSystem","setPanel",row=p["selected"],number=row)
+            q=await ui("nativeSystem","setPanel",row=p["selected"],number=row)
+            assert q["selected"]==row and next(x for x in q["panels"] if x["row"]==row)["visible"],q
+            return q
         await open_option()
         sections=await opt("sections")
         assert {s["id"] for s in sections}=={"charaFKColor","itemFKColor","routeSystem","etc"},sections
@@ -38,6 +40,17 @@ async def main():
             if not sec["expanded"]:
                 sec=await opt("setSection",name=name,value=True)
             assert sec["expanded"] and sec["visible"],sec
+        async def verify_section_toggle(name):
+            sec=next(x for x in await opt("sections") if x["id"]==name)
+            if not sec["apiEnabled"]:
+                print(json.dumps(dict(test="native_option_section_runtime_gate",status="OBSERVED",control=name,state=sec)),flush=True)
+                return False
+            original=sec["expanded"]
+            for target in (not original,original):
+                state=await opt("setSection",name=name,value=target)
+                assert state["apiEnabled"] and state["expanded"]==target and state["visible"]==target,state
+            passed("native_option_section",control=name,initialExpanded=original,uiButtonActive=sec["buttonActive"])
+            return True
         async def choice(name,target):
             g=next(x for x in await opt("nestedChoices") if x["id"]==name)
             return await opt("setNestedChoice",name=name,row=g["row"],number=target)
@@ -47,14 +60,8 @@ async def main():
             return await route("state",objectId=oid)
         try:
             for sec in sections:
-                if not sec["enabled"]:
-                    await opt("setSection",name=sec["id"],value=not sec["expanded"],expect="control_disabled")
-                    passed("native_option_section_disabled_guard",control=sec["id"])
-                    continue
-                for v in (False,True):
-                    s=await opt("setSection",name=sec["id"],value=v)
-                    assert s["expanded"]==v and s["visible"]==v,s
-                passed("native_option_section",control=sec["id"])
+                assert sec["apiEnabled"],sec
+                await verify_section_toggle(sec["id"])
             colors=await opt("fkColors")
             assert [c["id"] for c in colors]==["hair","neck","breast","body","rightHand","leftHand","skirt","item"],colors
             print(json.dumps(dict(test="native_fk_inventory",status="OBSERVED",colors=colors)),flush=True)
@@ -167,7 +174,12 @@ async def main():
                     created=await fk_add("addItem",row=fixture["itemId"],name=name,parentId=fixture["group"],number=fixture["category"],value=True,objectIds=[])
                     item=created["objectId"]
                     assert created["catalogId"]==fixture["itemId"] and created["rendererCount"]>0,created
+                    selected=await workspace("select",objectIds=[item])
+                    assert selected["objectIds"]==[item],selected
                     await open_option()
+                    await verify_section_toggle("charaFKColor")
+                    await verify_section_toggle("itemFKColor")
+                    await verify_section_toggle("etc")
                     await ensure_section("itemFKColor")
                     initial=await opt("fkItemGuides",objectId=item,limit=200)
                     print(json.dumps(dict(test="native_fk_item_initial_guides",status="OBSERVED",state=initial),ensure_ascii=True),flush=True)
@@ -426,8 +438,11 @@ async def main():
             s=await route("addPoint",objectId=oid,row=s["points"],value=True)
             assert s["points"]==s["modelPoints"]==12,s
             passed("native_route_limit_disabled",points=s["points"])
+            selected=await workspace("select",objectIds=[oid])
+            assert selected["objectIds"]==[oid],selected
             await open_option()
             await ensure_section("routeSystem")
+            await verify_section_toggle("routeSystem")
             w=await opt("routeWidth")
             assert w["renderedCount"]==1 and w["renderMatches"],w
             for action,f in (("setRouteSlider",.31),("setRouteInput",.67)):

@@ -1205,3 +1205,16 @@ Phase 1 is not complete. Reconcile the nine unmatched runtime records, identify 
 After the remaining upgrades and regression tests, implement the plugin discovery/observation/action protocol with main-thread dispatch, explicit stable IDs and capability reporting. Start with ConfigurationManager and Timeline; use source-supported APIs and native controls. Do not treat manual window observation as WebSocket coverage.
 
 Downloads are staged under bin/updates; clean/rebuild removes this directory. Preserve or redownload using recorded release URLs/digests before running another upgrade batch. Rollback manifests are under the game's _AgentBackups directory. Do not run upgrades when Studio is open.
+
+## Rev76 — Native Option section event qualification
+
+- Reconciled Focus1–Focus3 as terminal and fully restored. Focus4 exposed a stale negative-guard assertion after the adapter gained a callable-event path; its runner failed closed and restored 24/24 preference/cache files, 17 media hashes and 130 scene hashes, with zero diagnostics.
+- Focus5 built/deployed Release and passed smoke (2) plus native-option-nested (34 assertions). All four OptionCtrl.CommonInfo sections (charaFKColor, itemFKColor, routeSystem, etc) collapsed and re-expanded via their registered native Button.onClick events, with exact root.activeSelf and activeInHierarchy readback. Their header Button GameObjects were inactive in the tested hierarchy; apiEnabled therefore distinguishes callable native events from visible UI interactivity. This does not claim the hidden header is mouse-clickable.
+- Terminal cleanup: 24/24 exact preference/cache restoration, unchanged 17 media and 130 scene hashes, empty test stderr, zero matched/Unity errors, CharaStudio closed, port 8765 closed and FIFO released. Evidence prefix: single-agent-rev76-option-section-focus5.
+- Coverage promoted only the four expand rows; the four former disabled-guard rows now document the inactive-header/native-event distinction. Next: qualify native route playback and remaining native UI gaps; do not mark unavailable physical controls as clickable.
+## Rev76 — Native route edit and playback regression
+
+- FocusNativeRouteEdit completed terminally: Release build/deploy, smoke 2, native-route-edit 19 assertions and native-route-playback 14 assertions all passed.
+- Runtime evidence covers route name/model/tree readback, loop/line toggles, all three orientation choices, native color palette, point speed slider/input, all ease choices, connection choices and point-link state. Playback verifies list selection, single-route play/stop, play-all, restart-all, stop-all, motion speed, actual movement/completion, loop wrap, orientation, easing and linked interpolation.
+- Cleanup: 24/24 exact preference/cache restoration, unchanged 17 media and 130 scene hashes, empty test stderr, zero matched/Unity errors, CharaStudio and port 8765 closed, FIFO released. Evidence prefix: single-agent-rev76-route-focus1.
+- Keep MPRouteCtrl.OnValueChangedPlay source-only/unimplemented: the focused test verifies RouteControl's actual list and all-route handlers, not that separate callback. Do not promote it based on adjacent playback coverage.

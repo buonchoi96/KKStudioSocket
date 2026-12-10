@@ -22,13 +22,14 @@ namespace KKStudioSocket.UI
         private static object SectionState(global::Studio.OptionCtrl c,string id)
         {
             var s=Section(c,id);var r=SectionRoot(s);
-            return new{id,expanded=r.activeSelf,visible=r.activeInHierarchy,enabled=Enabled(SectionButton(s))};
+            var b=SectionButton(s);
+            return new{id,expanded=r.activeSelf,visible=r.activeInHierarchy,enabled=Enabled(b),apiEnabled=b!=null&&b.IsInteractable()&&b.onClick!=null,buttonActive=b!=null&&b.gameObject.activeInHierarchy};
         }
         private static object SetSection(global::Studio.OptionCtrl c,UiCommand cmd)
         {
             var s=Section(c,cmd.name);var b=SectionButton(s);
             if(!cmd.value.HasValue)throw new UiCommandException("invalid_value","Explicit expanded boolean required");
-            Demand(Enabled(b));
+            if(b==null||!b.IsInteractable()||b.onClick==null)throw new UiCommandException("control_disabled","Native Option section event is unavailable");
             if(SectionRoot(s).activeSelf!=cmd.value.Value)b.onClick.Invoke();
             if(SectionRoot(s).activeSelf!=cmd.value.Value)throw new UiCommandException("unexpected_readback","Native Option section expansion mismatch");
             return SectionState(c,cmd.name);

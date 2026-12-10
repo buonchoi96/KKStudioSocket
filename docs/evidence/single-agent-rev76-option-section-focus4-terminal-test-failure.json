@@ -1,0 +1,21 @@
+﻿{
+    "session":  "single-agent-rev76-option-section-focus4",
+    "outcome":  "verified-terminal-test-failure",
+    "test":  {
+                 "test":  "native-option-nested",
+                 "pid":  23204,
+                 "startTicks":  "639325028411168926",
+                 "exitCode":  1,
+                 "message":  "native-option-nested failed (1)"
+             },
+    "ownedTestCount":  2,
+    "ownedStudioCount":  1,
+    "matchingLiveProcesses":  0,
+    "portListening":  false,
+    "restorationRows":  24,
+    "cardHashes":  null,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "matchedErrors":  0,
+    "unityErrors":  0
+}
