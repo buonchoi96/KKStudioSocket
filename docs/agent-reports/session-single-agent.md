@@ -85,3 +85,6 @@
 - Rev62 motionState exact childRoot tween. Focus1 loop timeout (last point default speed) reconciled; focus2 2+19+10 PASS, 3 new route downstream rows: speed actual duration 3/1.5s, natural completion [4,2,4], loop 0/1/2/0. 17/130 hashes unchanged, 24 states rehashed, no stderr/diagnostics, gate free. 1003/1340 native 381/440. KK staged/installed 487442ABF008C53732F630D38F0232E8BF84BE0AC41F2176826BF8115519BD4C. Next orient/ease/link and ordinary FK item provenance; full pending.
 
 - Rev63 orientation trial focus1 observed XY actual forward [0.6664624,0.333185852,0.6669445], failed test null axis omitted by serializer. Reconciled terminal, 24 exact states rehashed, 17/130 hashes unchanged, zero matched diagnostics, gate free. Corrected optional axis lookup and made new orient/ease tests opt-in KKSTUDIOSOCKET_VERIFY_ROUTE_ORIENT=1; syntax PASS, no new coverage credit. Next explicit trial and linked interpolation.
+
+## Revision 19 / Rev63
+- Reconciled timeout at 9e485a9, clean/pushed/gate free. Focus2 2+19+13 PASS, actual XY/Y forward and linear/ease-in displacement, +3 rows. 17/130 hashes unchanged, 24 states rehashed, zero stderr/diagnostics. Default 13 playback groups, syntax PASS. 1006/1340 native 384/440, staged/installed BF46E2D80C98D5A7DAEACDFB560EB97B0C41B72C5312A0DD8DB8350002CE7A38. Next link interpolation and safe FK item provenance.

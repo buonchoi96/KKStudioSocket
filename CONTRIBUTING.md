@@ -408,3 +408,5 @@ Authoritative revision 27 final continuous regression: rev27-final-full, 54 scri
 - Rev62 native-route-playback default 10 groups (previous 7 + speed/completion/loop). Route loop speed must configure the last point as well. Compare actual tween time and position, not only settings.
 
 - Rev63 orientation/ease trial is opt-in KKSTUDIOSOCKET_VERIFY_ROUTE_ORIENT=1. JSON null axis omitted for XY; use optional lookup. Preserve default 10 route-playback baseline until trial passes.
+
+- Rev63 focus2 verified orientation/ease; trial flag removed, default route-playback baseline now 13 groups.

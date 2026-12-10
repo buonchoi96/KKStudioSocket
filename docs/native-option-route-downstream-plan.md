@@ -25,3 +25,5 @@ Rev61 focused: 2+28 PASS; initialPosition, autoHide and autoSelect verified actu
 Rev62 motionState exact childRoot tween readback implemented. Focus1 last loop point speed default 2 caused bounded poll failure; reconciled, configure all points when loop=true. Focus2 2+19+10 PASS actual speed time ratio, completion position/tween removal and same tween loop wrap. Remaining XY/Y/ease/link actual motion. GitHub cross-check damody2026/OK_Studio 735be849a74adb88038aea88888bfb771b46dcef Plugins/OKStudio/Source/OKStudio/Private/OKStudioImport.cpp; importer approximation is not runtime evidence.
 
 Rev63 focus1 actual XY forward observed; test KeyError on omitted null axis, terminal reconciled, corrected optional lookup, new trial opt-in. Verify Y and ease before coverage promotion.
+
+Rev63 focus2 2+19+13 PASS, actual XY/Y forward and linear/ease-in displacement at matched progress. Default trial enabled. Remaining link interpolation must compare native segment merging and actual path curvature.
