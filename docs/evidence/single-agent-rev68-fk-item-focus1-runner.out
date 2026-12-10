@@ -1,0 +1,52 @@
+Studio FIFO acquired: single-agent-rev68-fk-item-focus1 (PID 28380)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+{"test": "native_option_section_disabled_guard", "status": "PASS", "control": "charaFKColor"}
+{"test": "native_option_section_disabled_guard", "status": "PASS", "control": "itemFKColor"}
+{"test": "native_option_section_disabled_guard", "status": "PASS", "control": "routeSystem"}
+{"test": "native_option_section_disabled_guard", "status": "PASS", "control": "etc"}
+{"test": "native_fk_inventory", "status": "OBSERVED", "colors": [{"id": "hair", "index": 0, "model": [1.0, 1.0, 1.0, 1.0], "swatch": [1.0, 1.0, 1.0, 1.0], "enabled": true, "alphaEditable": false}, {"id": "neck", "index": 1, "model": [1.0, 1.0, 1.0, 1.0], "swatch": [1.0, 1.0, 1.0, 1.0], "enabled": true, "alphaEditable": false}, {"id": "breast", "index": 2, "model": [1.0, 1.0, 1.0, 1.0], "swatch": [1.0, 1.0, 1.0, 1.0], "enabled": true, "alphaEditable": false}, {"id": "body", "index": 3, "model": [1.0, 1.0, 1.0, 1.0], "swatch": [1.0, 1.0, 1.0, 1.0], "enabled": true, "alphaEditable": false}, {"id": "rightHand", "index": 4, "model": [1.0, 1.0, 1.0, 1.0], "swatch": [1.0, 1.0, 1.0, 1.0], "enabled": true, "alphaEditable": false}, {"id": "leftHand", "index": 5, "model": [1.0, 1.0, 1.0, 1.0], "swatch": [1.0, 1.0, 1.0, 1.0], "enabled": true, "alphaEditable": false}, {"id": "skirt", "index": 6, "model": [1.0, 1.0, 1.0, 1.0], "swatch": [1.0, 1.0, 1.0, 1.0], "enabled": true, "alphaEditable": false}, {"id": "item", "index": 7, "model": [1.0, 1.0, 1.0, 1.0], "swatch": [1.0, 1.0, 1.0, 1.0], "enabled": true, "alphaEditable": false}]}
+{"test": "native_option_fk_line_setting", "status": "PASS"}
+{"test": "native_fk_color_setting", "status": "PASS", "control": "hair"}
+{"test": "native_fk_color_setting", "status": "PASS", "control": "neck"}
+{"test": "native_fk_color_setting", "status": "PASS", "control": "breast"}
+{"test": "native_fk_color_setting", "status": "PASS", "control": "body"}
+{"test": "native_fk_color_setting", "status": "PASS", "control": "rightHand"}
+{"test": "native_fk_color_setting", "status": "PASS", "control": "leftHand"}
+{"test": "native_fk_color_setting", "status": "PASS", "control": "skirt"}
+{"test": "native_fk_color_setting", "status": "PASS", "control": "item"}
+{"test": "native_option_nested_choice", "status": "PASS", "control": "routeLimit", "row": 1}
+{"test": "native_option_nested_choice", "status": "PASS", "control": "routeLimit", "row": 0}
+{"test": "native_option_nested_choice", "status": "PASS", "control": "startupLoad", "row": 0}
+{"test": "native_option_nested_choice", "status": "PASS", "control": "startupLoad", "row": 1}
+{"test": "native_fk_stock_candidates", "status": "OBSERVED", "items": [{"group": 6001, "category": 7021, "itemId": 100015158, "name": "[MakotoYuki90]Wall street", "bones": 3, "manifest": "", "bundlePath": "studio/makotoyuki90/kk_fantasy_map_pack_5.unity3d", "fileName": "[MakotoYuki90]Wall"}, {"group": 83860, "category": 838620, "itemId": 100007785, "name": "Haruka's Robot", "bones": 13, "manifest": "", "bundlePath": "studio/harukastudio.unity3d", "fileName": "Robot"}, {"group": 83860, "category": 838620, "itemId": 100007786, "name": "Haruka's Robot Coat", "bones": 64, "manifest": "", "bundlePath": "studio/harukastudio.unity3d", "fileName": "RobotC"}]}
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\native_option_nested.py", line 393, in <module>
+    if __name__=="__main__":asyncio.run(main())
+                            ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_option_nested.py", line 144, in main
+    assert fixture["resolutions"]==[dict(guid="makotoyuki90.kk_fantasy_map_pack_5",slot=3185,localSlot=fixture["itemId"],group=6001,category=7021)],fixture
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'group': 6001, 'category': 7021, 'itemId': 100015158, 'name': '[MakotoYuki90]Wall street', 'bones': 3, 'manifest': '', 'bundlePath': 'studio/makotoyuki90/kk_fantasy_map_pack_5.unity3d', 'fileName': '[MakotoYuki90]Wall', 'resolutions': [{'guid': 'makotoyuki90.kk_fantasy_map_pack_5', 'slot': 3185, 'localSlot': 100015158, 'group': 0, 'category': 0}]}
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+Restored 24 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261210-133217457
+Studio running: False
+Port listening: False
+Matched errors: 0
+Unity matched exceptions: 0
+Studio FIFO released after verified terminal test failure: single-agent-rev68-fk-item-focus1

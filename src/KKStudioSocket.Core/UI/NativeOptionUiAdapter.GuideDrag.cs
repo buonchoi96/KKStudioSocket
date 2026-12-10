@@ -185,7 +185,8 @@ namespace KKStudioSocket.UI
             var axisMethod=t.GetMethod("AxisMove",flags,null,cmd.option=="move"?new[]{typeof(Vector2),typeof(bool).MakeByRefType()}:new[]{typeof(Vector2)},null);
             var baseMethods=new[]{"OnBeginDrag","OnDrag","OnEndDrag"}.Select(n=>typeof(global::Studio.GuideBase).GetMethod(n,flags,null,new[]{typeof(PointerEventData)},null)).ToArray();
             if(!KnownGuidePatches(axisMethod)||methods.Concat(baseMethods).Any(m=>!KnownGuidePatches(m)))throw new UiCommandException("unsupported_layout","Exact audited native drag callback ABI required");
-            if(b0 is global::Studio.GuideMove&&(DragDelegate(Field(b0,"onDragAction") as Delegate).Length!=0||DragDelegate(Field(b0,"onEndDragAction") as Delegate).Length!=0))throw new UiCommandException("unsupported_layout","Unexpected guide move delegates"); new UiCommandException("unsupported_state","Native EventSystem unavailable");
+            if(b0 is global::Studio.GuideMove&&(DragDelegate(Field(b0,"onDragAction") as Delegate).Length!=0||DragDelegate(Field(b0,"onEndDragAction") as Delegate).Length!=0))throw new UiCommandException("unsupported_layout","Unexpected guide move delegates");
+            if(EventSystem.current==null)throw new UiCommandException("unsupported_state","Native EventSystem unavailable");
             var pos=model.pos;var scale=model.scale;var rot=model.rot;
             var data=new PointerEventData(EventSystem.current){button=PointerEventData.InputButton.Left,pressPosition=Vector2.zero,position=new Vector2(cmd.vector[0],cmd.vector[1]),delta=new Vector2(cmd.vector[0],cmd.vector[1]),pointerDrag=b0.gameObject};
             bool began=false;

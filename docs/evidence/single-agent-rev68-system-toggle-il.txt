@@ -1,0 +1,376 @@
+﻿ASSEMBLY 24b68f41-fe8c-4fca-8a8e-43730a27bc25 SHA256 902B9A237337B17A64514BDB0D857B460ECE4FB6A57C658375DD32C5FA504C45
+TYPE Studio.SystemButtonCtrl/AmplifyOcculusionEffectInfo
+UnityEngine.UI.Toggle Studio.SystemButtonCtrl/AmplifyOcculusionEffectInfo::toggleEnable
+UnityEngine.UI.Button Studio.SystemButtonCtrl/AmplifyOcculusionEffectInfo::buttonColor
+Studio.SystemButtonCtrl/InputCombination Studio.SystemButtonCtrl/AmplifyOcculusionEffectInfo::icRadius
+AmplifyOcclusionEffect Studio.SystemButtonCtrl/AmplifyOcculusionEffectInfo::<aoe>k__BackingField
+METHOD System.Void Studio.SystemButtonCtrl/AmplifyOcculusionEffectInfo::Init(UnityEngine.Sprite[],AmplifyOcclusionEffect)
+IL_0000: ldarg.0
+IL_0001: ldarg.1
+IL_0002: call System.Void Studio.SystemButtonCtrl/EffectInfo::Init(UnityEngine.Sprite[])
+IL_0007: ldarg.0
+IL_0008: ldarg.2
+IL_0009: call System.Void Studio.SystemButtonCtrl/AmplifyOcculusionEffectInfo::set_aoe(AmplifyOcclusionEffect)
+IL_000e: ldarg.0
+IL_000f: ldfld UnityEngine.UI.Toggle Studio.SystemButtonCtrl/AmplifyOcculusionEffectInfo::toggleEnable
+IL_0014: ldfld UnityEngine.UI.Toggle/ToggleEvent UnityEngine.UI.Toggle::onValueChanged
+IL_0019: ldarg.0
+IL_001a: ldftn System.Void Studio.SystemButtonCtrl/AmplifyOcculusionEffectInfo::OnValueChangedEnable(System.Boolean)
+IL_0020: newobj System.Void UnityEngine.Events.UnityAction`1<System.Boolean>::.ctor(System.Object,System.IntPtr)
+IL_0025: callvirt System.Void UnityEngine.Events.UnityEvent`1<System.Boolean>::AddListener(UnityEngine.Events.UnityAction`1<!0>)
+IL_002a: ldarg.0
+IL_002b: ldfld UnityEngine.UI.Button Studio.SystemButtonCtrl/AmplifyOcculusionEffectInfo::buttonColor
+IL_0030: callvirt UnityEngine.UI.Button/ButtonClickedEvent UnityEngine.UI.Button::get_onClick()
+IL_0035: ldarg.0
+IL_0036: ldftn System.Void Studio.SystemButtonCtrl/AmplifyOcculusionEffectInfo::OnClickColor()
+IL_003c: newobj System.Void UnityEngine.Events.UnityAction::.ctor(System.Object,System.IntPtr)
+IL_0041: callvirt System.Void UnityEngine.Events.UnityEvent::AddListener(UnityEngine.Events.UnityAction)
+IL_0046: ldarg.0
+IL_0047: ldfld Studio.SystemButtonCtrl/InputCombination Studio.SystemButtonCtrl/AmplifyOcculusionEffectInfo::icRadius
+IL_004c: ldfld UnityEngine.UI.Slider Studio.SystemButtonCtrl/InputCombination::slider
+IL_0051: callvirt UnityEngine.UI.Slider/SliderEvent UnityEngine.UI.Slider::get_onValueChanged()
+IL_0056: ldarg.0
+IL_0057: ldftn System.Void Studio.SystemButtonCtrl/AmplifyOcculusionEffectInfo::OnValueChangedRadius(System.Single)
+IL_005d: newobj System.Void UnityEngine.Events.UnityAction`1<System.Single>::.ctor(System.Object,System.IntPtr)
+IL_0062: callvirt System.Void UnityEngine.Events.UnityEvent`1<System.Single>::AddListener(UnityEngine.Events.UnityAction`1<!0>)
+IL_0067: ldarg.0
+IL_0068: ldfld Studio.SystemButtonCtrl/InputCombination Studio.SystemButtonCtrl/AmplifyOcculusionEffectInfo::icRadius
+IL_006d: ldfld UnityEngine.UI.InputField Studio.SystemButtonCtrl/InputCombination::input
+IL_0072: callvirt UnityEngine.UI.InputField/SubmitEvent UnityEngine.UI.InputField::get_onEndEdit()
+IL_0077: ldarg.0
+IL_0078: ldftn System.Void Studio.SystemButtonCtrl/AmplifyOcculusionEffectInfo::OnEndEditRadius(System.String)
+IL_007e: newobj System.Void UnityEngine.Events.UnityAction`1<System.String>::.ctor(System.Object,System.IntPtr)
+IL_0083: callvirt System.Void UnityEngine.Events.UnityEvent`1<System.String>::AddListener(UnityEngine.Events.UnityAction`1<!0>)
+IL_0088: ldarg.0
+IL_0089: ldfld Studio.SystemButtonCtrl/InputCombination Studio.SystemButtonCtrl/AmplifyOcculusionEffectInfo::icRadius
+IL_008e: ldfld UnityEngine.UI.Button Studio.SystemButtonCtrl/InputCombination::buttonDefault
+IL_0093: callvirt UnityEngine.UI.Button/ButtonClickedEvent UnityEngine.UI.Button::get_onClick()
+IL_0098: ldarg.0
+IL_0099: ldftn System.Void Studio.SystemButtonCtrl/AmplifyOcculusionEffectInfo::OnClickRadiusDef()
+IL_009f: newobj System.Void UnityEngine.Events.UnityAction::.ctor(System.Object,System.IntPtr)
+IL_00a4: callvirt System.Void UnityEngine.Events.UnityEvent::AddListener(UnityEngine.Events.UnityAction)
+IL_00a9: ret
+METHOD System.Void Studio.SystemButtonCtrl/AmplifyOcculusionEffectInfo::UpdateInfo()
+IL_0000: ldarg.0
+IL_0001: call System.Void Studio.SystemButtonCtrl/EffectInfo::UpdateInfo()
+IL_0006: ldarg.0
+IL_0007: ldc.i4.1
+IL_0008: call System.Void Studio.SystemButtonCtrl/EffectInfo::set_isUpdateInfo(System.Boolean)
+IL_000d: ldarg.0
+IL_000e: ldfld UnityEngine.UI.Toggle Studio.SystemButtonCtrl/AmplifyOcculusionEffectInfo::toggleEnable
+IL_0013: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0018: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_001d: ldfld System.Boolean Studio.SceneInfo::enableAOE
+IL_0022: callvirt System.Void UnityEngine.UI.Toggle::set_isOn(System.Boolean)
+IL_0027: ldarg.0
+IL_0028: ldfld UnityEngine.UI.Button Studio.SystemButtonCtrl/AmplifyOcculusionEffectInfo::buttonColor
+IL_002d: callvirt UnityEngine.UI.Image UnityEngine.UI.Selectable::get_image()
+IL_0032: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0037: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_003c: ldfld UnityEngine.Color Studio.SceneInfo::aoeColor
+IL_0041: callvirt System.Void UnityEngine.UI.Graphic::set_color(UnityEngine.Color)
+IL_0046: ldarg.0
+IL_0047: ldfld Studio.SystemButtonCtrl/InputCombination Studio.SystemButtonCtrl/AmplifyOcculusionEffectInfo::icRadius
+IL_004c: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0051: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_0056: ldfld System.Single Studio.SceneInfo::aoeRadius
+IL_005b: callvirt System.Void Studio.SystemButtonCtrl/InputCombination::set_value(System.Single)
+IL_0060: ldarg.0
+IL_0061: call AmplifyOcclusionEffect Studio.SystemButtonCtrl/AmplifyOcculusionEffectInfo::get_aoe()
+IL_0066: ldnull
+IL_0067: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+IL_006c: brfalse IL_00bf
+IL_0071: ldarg.0
+IL_0072: call AmplifyOcclusionEffect Studio.SystemButtonCtrl/AmplifyOcculusionEffectInfo::get_aoe()
+IL_0077: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_007c: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_0081: ldfld System.Boolean Studio.SceneInfo::enableAOE
+IL_0086: callvirt System.Void UnityEngine.Behaviour::set_enabled(System.Boolean)
+IL_008b: ldarg.0
+IL_008c: call AmplifyOcclusionEffect Studio.SystemButtonCtrl/AmplifyOcculusionEffectInfo::get_aoe()
+IL_0091: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0096: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_009b: ldfld UnityEngine.Color Studio.SceneInfo::aoeColor
+IL_00a0: stfld UnityEngine.Color AmplifyOcclusionBase::Tint
+IL_00a5: ldarg.0
+IL_00a6: call AmplifyOcclusionEffect Studio.SystemButtonCtrl/AmplifyOcculusionEffectInfo::get_aoe()
+IL_00ab: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_00b0: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_00b5: ldfld System.Single Studio.SceneInfo::aoeRadius
+IL_00ba: stfld System.Single AmplifyOcclusionBase::Radius
+IL_00bf: ldarg.0
+IL_00c0: ldc.i4.0
+IL_00c1: call System.Void Studio.SystemButtonCtrl/EffectInfo::set_isUpdateInfo(System.Boolean)
+IL_00c6: ret
+METHOD System.Void Studio.SystemButtonCtrl/AmplifyOcculusionEffectInfo::OnValueChangedEnable(System.Boolean)
+IL_0000: ldarg.0
+IL_0001: call System.Boolean Studio.SystemButtonCtrl/EffectInfo::get_isUpdateInfo()
+IL_0006: brfalse IL_000c
+IL_000b: ret
+IL_000c: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0011: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_0016: ldarg.1
+IL_0017: stfld System.Boolean Studio.SceneInfo::enableVignette
+IL_001c: ldarg.0
+IL_001d: call AmplifyOcclusionEffect Studio.SystemButtonCtrl/AmplifyOcculusionEffectInfo::get_aoe()
+IL_0022: ldarg.1
+IL_0023: callvirt System.Void UnityEngine.Behaviour::set_enabled(System.Boolean)
+IL_0028: ret
+TYPE Studio.SystemButtonCtrl/SelfShadowInfo
+UnityEngine.UI.Toggle Studio.SystemButtonCtrl/SelfShadowInfo::toggleEnable
+METHOD System.Void Studio.SystemButtonCtrl/SelfShadowInfo::Init(UnityEngine.Sprite[])
+IL_0000: ldarg.0
+IL_0001: ldarg.1
+IL_0002: call System.Void Studio.SystemButtonCtrl/EffectInfo::Init(UnityEngine.Sprite[])
+IL_0007: ldarg.0
+IL_0008: ldfld UnityEngine.UI.Toggle Studio.SystemButtonCtrl/SelfShadowInfo::toggleEnable
+IL_000d: ldfld UnityEngine.UI.Toggle/ToggleEvent UnityEngine.UI.Toggle::onValueChanged
+IL_0012: ldarg.0
+IL_0013: ldftn System.Void Studio.SystemButtonCtrl/SelfShadowInfo::OnValueChangedEnable(System.Boolean)
+IL_0019: newobj System.Void UnityEngine.Events.UnityAction`1<System.Boolean>::.ctor(System.Object,System.IntPtr)
+IL_001e: callvirt System.Void UnityEngine.Events.UnityEvent`1<System.Boolean>::AddListener(UnityEngine.Events.UnityAction`1<!0>)
+IL_0023: ret
+METHOD System.Void Studio.SystemButtonCtrl/SelfShadowInfo::UpdateInfo()
+IL_0000: ldarg.0
+IL_0001: call System.Void Studio.SystemButtonCtrl/EffectInfo::UpdateInfo()
+IL_0006: ldarg.0
+IL_0007: ldc.i4.1
+IL_0008: call System.Void Studio.SystemButtonCtrl/EffectInfo::set_isUpdateInfo(System.Boolean)
+IL_000d: ldarg.0
+IL_000e: ldfld UnityEngine.UI.Toggle Studio.SystemButtonCtrl/SelfShadowInfo::toggleEnable
+IL_0013: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0018: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_001d: ldfld System.Boolean Studio.SceneInfo::enableShadow
+IL_0022: callvirt System.Void UnityEngine.UI.Toggle::set_isOn(System.Boolean)
+IL_0027: ldarg.0
+IL_0028: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_002d: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_0032: ldfld System.Boolean Studio.SceneInfo::enableShadow
+IL_0037: call System.Void Studio.SystemButtonCtrl/SelfShadowInfo::Set(System.Boolean)
+IL_003c: ldarg.0
+IL_003d: ldc.i4.0
+IL_003e: call System.Void Studio.SystemButtonCtrl/EffectInfo::set_isUpdateInfo(System.Boolean)
+IL_0043: ret
+METHOD System.Void Studio.SystemButtonCtrl/SelfShadowInfo::OnValueChangedEnable(System.Boolean)
+IL_0000: ldarg.0
+IL_0001: call System.Boolean Studio.SystemButtonCtrl/EffectInfo::get_isUpdateInfo()
+IL_0006: brfalse IL_000c
+IL_000b: ret
+IL_000c: ldarg.0
+IL_000d: ldarg.1
+IL_000e: call System.Void Studio.SystemButtonCtrl/SelfShadowInfo::Set(System.Boolean)
+IL_0013: ret
+TYPE Studio.SystemButtonCtrl/EtcInfo
+UnityEngine.UI.Toggle Studio.SystemButtonCtrl/EtcInfo::toggleFaceNormal
+UnityEngine.UI.Toggle Studio.SystemButtonCtrl/EtcInfo::toggleFaceShadow
+UnityEngine.UI.Dropdown Studio.SystemButtonCtrl/EtcInfo::dropdownRamp
+Studio.SystemButtonCtrl/InputCombination Studio.SystemButtonCtrl/EtcInfo::icAmbientShadow
+Studio.SystemButtonCtrl/InputCombination Studio.SystemButtonCtrl/EtcInfo::icLineColor
+Studio.SystemButtonCtrl/InputCombination Studio.SystemButtonCtrl/EtcInfo::icLineWidth
+UnityEngine.UI.Button Studio.SystemButtonCtrl/EtcInfo::buttonAmbientShadow
+UnityEngine.Texture Studio.SystemButtonCtrl/EtcInfo::texRamp
+System.Collections.Generic.List`1<System.Int32> Studio.SystemButtonCtrl/EtcInfo::lstID
+System.Func`2<System.Collections.Generic.KeyValuePair`2<System.Int32,ListInfoBase>,System.Int32> Studio.SystemButtonCtrl/EtcInfo::<>f__am$cache0
+System.Predicate`1<System.Int32> Studio.SystemButtonCtrl/EtcInfo::<>f__am$cache1
+METHOD System.Void Studio.SystemButtonCtrl/EtcInfo::Init(UnityEngine.Sprite[])
+IL_0000: newobj System.Void Studio.SystemButtonCtrl/EtcInfo/<Init>c__AnonStorey0::.ctor()
+IL_0005: stloc.0
+IL_0006: ldarg.0
+IL_0007: ldarg.1
+IL_0008: call System.Void Studio.SystemButtonCtrl/EffectInfo::Init(UnityEngine.Sprite[])
+IL_000d: ldloc.0
+IL_000e: call T Singleton`1<Manager.Character>::get_Instance()
+IL_0013: callvirt ChaListControl Manager.Character::get_chaListCtrl()
+IL_0018: ldc.i4 432
+IL_001d: callvirt System.Collections.Generic.Dictionary`2<System.Int32,ListInfoBase> ChaListControl::GetCategoryInfo(ChaListDefine/CategoryNo)
+IL_0022: stfld System.Collections.Generic.Dictionary`2<System.Int32,ListInfoBase> Studio.SystemButtonCtrl/EtcInfo/<Init>c__AnonStorey0::dic
+IL_0027: ldarg.0
+IL_0028: ldloc.0
+IL_0029: ldfld System.Collections.Generic.Dictionary`2<System.Int32,ListInfoBase> Studio.SystemButtonCtrl/EtcInfo/<Init>c__AnonStorey0::dic
+IL_002e: ldsfld System.Func`2<System.Collections.Generic.KeyValuePair`2<System.Int32,ListInfoBase>,System.Int32> Studio.SystemButtonCtrl/EtcInfo::<>f__am$cache0
+IL_0033: brtrue.s IL_0046
+IL_0035: ldnull
+IL_0036: ldftn System.Int32 Studio.SystemButtonCtrl/EtcInfo::<Init>m__0(System.Collections.Generic.KeyValuePair`2<System.Int32,ListInfoBase>)
+IL_003c: newobj System.Void System.Func`2<System.Collections.Generic.KeyValuePair`2<System.Int32,ListInfoBase>,System.Int32>::.ctor(System.Object,System.IntPtr)
+IL_0041: stsfld System.Func`2<System.Collections.Generic.KeyValuePair`2<System.Int32,ListInfoBase>,System.Int32> Studio.SystemButtonCtrl/EtcInfo::<>f__am$cache0
+IL_0046: ldsfld System.Func`2<System.Collections.Generic.KeyValuePair`2<System.Int32,ListInfoBase>,System.Int32> Studio.SystemButtonCtrl/EtcInfo::<>f__am$cache0
+IL_004b: call System.Collections.Generic.IEnumerable`1<!!1> System.Linq.Enumerable::Select<System.Collections.Generic.KeyValuePair`2<System.Int32,ListInfoBase>,System.Int32>(System.Collections.Generic.IEnumerable`1<!!0>,System.Func`2<!!0,!!1>)
+IL_0050: call System.Collections.Generic.List`1<!!0> System.Linq.Enumerable::ToList<System.Int32>(System.Collections.Generic.IEnumerable`1<!!0>)
+IL_0055: stfld System.Collections.Generic.List`1<System.Int32> Studio.SystemButtonCtrl/EtcInfo::lstID
+IL_005a: ldarg.0
+IL_005b: ldfld UnityEngine.UI.Dropdown Studio.SystemButtonCtrl/EtcInfo::dropdownRamp
+IL_0060: ldarg.0
+IL_0061: ldfld System.Collections.Generic.List`1<System.Int32> Studio.SystemButtonCtrl/EtcInfo::lstID
+IL_0066: ldloc.0
+IL_0067: ldftn UnityEngine.UI.Dropdown/OptionData Studio.SystemButtonCtrl/EtcInfo/<Init>c__AnonStorey0::<>m__0(System.Int32)
+IL_006d: newobj System.Void System.Func`2<System.Int32,UnityEngine.UI.Dropdown/OptionData>::.ctor(System.Object,System.IntPtr)
+IL_0072: call System.Collections.Generic.IEnumerable`1<!!1> System.Linq.Enumerable::Select<System.Int32,UnityEngine.UI.Dropdown/OptionData>(System.Collections.Generic.IEnumerable`1<!!0>,System.Func`2<!!0,!!1>)
+IL_0077: call System.Collections.Generic.List`1<!!0> System.Linq.Enumerable::ToList<UnityEngine.UI.Dropdown/OptionData>(System.Collections.Generic.IEnumerable`1<!!0>)
+IL_007c: callvirt System.Void UnityEngine.UI.Dropdown::set_options(System.Collections.Generic.List`1<UnityEngine.UI.Dropdown/OptionData>)
+IL_0081: ldarg.0
+IL_0082: ldfld UnityEngine.UI.Dropdown Studio.SystemButtonCtrl/EtcInfo::dropdownRamp
+IL_0087: callvirt UnityEngine.UI.Dropdown/DropdownEvent UnityEngine.UI.Dropdown::get_onValueChanged()
+IL_008c: ldarg.0
+IL_008d: ldftn System.Void Studio.SystemButtonCtrl/EtcInfo::OnValueChangedRamp(System.Int32)
+IL_0093: newobj System.Void UnityEngine.Events.UnityAction`1<System.Int32>::.ctor(System.Object,System.IntPtr)
+IL_0098: callvirt System.Void UnityEngine.Events.UnityEvent`1<System.Int32>::AddListener(UnityEngine.Events.UnityAction`1<!0>)
+IL_009d: ldarg.0
+IL_009e: ldfld Studio.SystemButtonCtrl/InputCombination Studio.SystemButtonCtrl/EtcInfo::icAmbientShadow
+IL_00a3: ldfld UnityEngine.UI.Slider Studio.SystemButtonCtrl/InputCombination::slider
+IL_00a8: callvirt UnityEngine.UI.Slider/SliderEvent UnityEngine.UI.Slider::get_onValueChanged()
+IL_00ad: ldarg.0
+IL_00ae: ldftn System.Void Studio.SystemButtonCtrl/EtcInfo::OnValueChangedAmbientShadow(System.Single)
+IL_00b4: newobj System.Void UnityEngine.Events.UnityAction`1<System.Single>::.ctor(System.Object,System.IntPtr)
+IL_00b9: callvirt System.Void UnityEngine.Events.UnityEvent`1<System.Single>::AddListener(UnityEngine.Events.UnityAction`1<!0>)
+IL_00be: ldarg.0
+IL_00bf: ldfld Studio.SystemButtonCtrl/InputCombination Studio.SystemButtonCtrl/EtcInfo::icAmbientShadow
+IL_00c4: ldfld UnityEngine.UI.InputField Studio.SystemButtonCtrl/InputCombination::input
+IL_00c9: callvirt UnityEngine.UI.InputField/OnChangeEvent UnityEngine.UI.InputField::get_onValueChanged()
+IL_00ce: ldarg.0
+IL_00cf: ldftn System.Void Studio.SystemButtonCtrl/EtcInfo::OnEndEditAmbientShadow(System.String)
+IL_00d5: newobj System.Void UnityEngine.Events.UnityAction`1<System.String>::.ctor(System.Object,System.IntPtr)
+IL_00da: callvirt System.Void UnityEngine.Events.UnityEvent`1<System.String>::AddListener(UnityEngine.Events.UnityAction`1<!0>)
+IL_00df: ldarg.0
+IL_00e0: ldfld Studio.SystemButtonCtrl/InputCombination Studio.SystemButtonCtrl/EtcInfo::icAmbientShadow
+IL_00e5: ldfld UnityEngine.UI.Button Studio.SystemButtonCtrl/InputCombination::buttonDefault
+IL_00ea: callvirt UnityEngine.UI.Button/ButtonClickedEvent UnityEngine.UI.Button::get_onClick()
+IL_00ef: ldarg.0
+IL_00f0: ldftn System.Void Studio.SystemButtonCtrl/EtcInfo::OnClickAmbientShadowDef()
+IL_00f6: newobj System.Void UnityEngine.Events.UnityAction::.ctor(System.Object,System.IntPtr)
+IL_00fb: callvirt System.Void UnityEngine.Events.UnityEvent::AddListener(UnityEngine.Events.UnityAction)
+IL_0100: ldarg.0
+IL_0101: ldfld Studio.SystemButtonCtrl/InputCombination Studio.SystemButtonCtrl/EtcInfo::icLineColor
+IL_0106: ldfld UnityEngine.UI.Slider Studio.SystemButtonCtrl/InputCombination::slider
+IL_010b: callvirt UnityEngine.UI.Slider/SliderEvent UnityEngine.UI.Slider::get_onValueChanged()
+IL_0110: ldarg.0
+IL_0111: ldftn System.Void Studio.SystemButtonCtrl/EtcInfo::OnValueChangedLineColor(System.Single)
+IL_0117: newobj System.Void UnityEngine.Events.UnityAction`1<System.Single>::.ctor(System.Object,System.IntPtr)
+IL_011c: callvirt System.Void UnityEngine.Events.UnityEvent`1<System.Single>::AddListener(UnityEngine.Events.UnityAction`1<!0>)
+IL_0121: ldarg.0
+IL_0122: ldfld Studio.SystemButtonCtrl/InputCombination Studio.SystemButtonCtrl/EtcInfo::icLineColor
+IL_0127: ldfld UnityEngine.UI.InputField Studio.SystemButtonCtrl/InputCombination::input
+IL_012c: callvirt UnityEngine.UI.InputField/OnChangeEvent UnityEngine.UI.InputField::get_onValueChanged()
+IL_0131: ldarg.0
+IL_0132: ldftn System.Void Studio.SystemButtonCtrl/EtcInfo::OnEndEditLineColor(System.String)
+IL_0138: newobj System.Void UnityEngine.Events.UnityAction`1<System.String>::.ctor(System.Object,System.IntPtr)
+IL_013d: callvirt System.Void UnityEngine.Events.UnityEvent`1<System.String>::AddListener(UnityEngine.Events.UnityAction`1<!0>)
+IL_0142: ldarg.0
+IL_0143: ldfld Studio.SystemButtonCtrl/InputCombination Studio.SystemButtonCtrl/EtcInfo::icLineColor
+IL_0148: ldfld UnityEngine.UI.Button Studio.SystemButtonCtrl/InputCombination::buttonDefault
+IL_014d: callvirt UnityEngine.UI.Button/ButtonClickedEvent UnityEngine.UI.Button::get_onClick()
+IL_0152: ldarg.0
+IL_0153: ldftn System.Void Studio.SystemButtonCtrl/EtcInfo::OnClickLineColorDef()
+IL_0159: newobj System.Void UnityEngine.Events.UnityAction::.ctor(System.Object,System.IntPtr)
+IL_015e: callvirt System.Void UnityEngine.Events.UnityEvent::AddListener(UnityEngine.Events.UnityAction)
+IL_0163: ldarg.0
+IL_0164: ldfld Studio.SystemButtonCtrl/InputCombination Studio.SystemButtonCtrl/EtcInfo::icLineWidth
+IL_0169: ldfld UnityEngine.UI.Slider Studio.SystemButtonCtrl/InputCombination::slider
+IL_016e: callvirt UnityEngine.UI.Slider/SliderEvent UnityEngine.UI.Slider::get_onValueChanged()
+IL_0173: ldarg.0
+IL_0174: ldftn System.Void Studio.SystemButtonCtrl/EtcInfo::OnValueChangedLineWidth(System.Single)
+IL_017a: newobj System.Void UnityEngine.Events.UnityAction`1<System.Single>::.ctor(System.Object,System.IntPtr)
+IL_017f: callvirt System.Void UnityEngine.Events.UnityEvent`1<System.Single>::AddListener(UnityEngine.Events.UnityAction`1<!0>)
+IL_0184: ldarg.0
+IL_0185: ldfld Studio.SystemButtonCtrl/InputCombination Studio.SystemButtonCtrl/EtcInfo::icLineWidth
+IL_018a: ldfld UnityEngine.UI.InputField Studio.SystemButtonCtrl/InputCombination::input
+IL_018f: callvirt UnityEngine.UI.InputField/OnChangeEvent UnityEngine.UI.InputField::get_onValueChanged()
+IL_0194: ldarg.0
+IL_0195: ldftn System.Void Studio.SystemButtonCtrl/EtcInfo::OnEndEditLineWidth(System.String)
+IL_019b: newobj System.Void UnityEngine.Events.UnityAction`1<System.String>::.ctor(System.Object,System.IntPtr)
+IL_01a0: callvirt System.Void UnityEngine.Events.UnityEvent`1<System.String>::AddListener(UnityEngine.Events.UnityAction`1<!0>)
+IL_01a5: ldarg.0
+IL_01a6: ldfld Studio.SystemButtonCtrl/InputCombination Studio.SystemButtonCtrl/EtcInfo::icLineWidth
+IL_01ab: ldfld UnityEngine.UI.Button Studio.SystemButtonCtrl/InputCombination::buttonDefault
+IL_01b0: callvirt UnityEngine.UI.Button/ButtonClickedEvent UnityEngine.UI.Button::get_onClick()
+IL_01b5: ldarg.0
+IL_01b6: ldftn System.Void Studio.SystemButtonCtrl/EtcInfo::OnClickLineWidthDef()
+IL_01bc: newobj System.Void UnityEngine.Events.UnityAction::.ctor(System.Object,System.IntPtr)
+IL_01c1: callvirt System.Void UnityEngine.Events.UnityEvent::AddListener(UnityEngine.Events.UnityAction)
+IL_01c6: ldarg.0
+IL_01c7: ldfld UnityEngine.UI.Button Studio.SystemButtonCtrl/EtcInfo::buttonAmbientShadow
+IL_01cc: callvirt UnityEngine.UI.Button/ButtonClickedEvent UnityEngine.UI.Button::get_onClick()
+IL_01d1: ldarg.0
+IL_01d2: ldftn System.Void Studio.SystemButtonCtrl/EtcInfo::OnClickAmbientShadow()
+IL_01d8: newobj System.Void UnityEngine.Events.UnityAction::.ctor(System.Object,System.IntPtr)
+IL_01dd: callvirt System.Void UnityEngine.Events.UnityEvent::AddListener(UnityEngine.Events.UnityAction)
+IL_01e2: ret
+METHOD System.Void Studio.SystemButtonCtrl/EtcInfo::UpdateInfo()
+IL_0000: ldarg.0
+IL_0001: call System.Void Studio.SystemButtonCtrl/EffectInfo::UpdateInfo()
+IL_0006: ldarg.0
+IL_0007: ldc.i4.1
+IL_0008: call System.Void Studio.SystemButtonCtrl/EffectInfo::set_isUpdateInfo(System.Boolean)
+IL_000d: ldarg.0
+IL_000e: ldfld UnityEngine.UI.Dropdown Studio.SystemButtonCtrl/EtcInfo::dropdownRamp
+IL_0013: ldarg.0
+IL_0014: ldfld System.Collections.Generic.List`1<System.Int32> Studio.SystemButtonCtrl/EtcInfo::lstID
+IL_0019: ldsfld System.Predicate`1<System.Int32> Studio.SystemButtonCtrl/EtcInfo::<>f__am$cache1
+IL_001e: brtrue.s IL_0031
+IL_0020: ldnull
+IL_0021: ldftn System.Boolean Studio.SystemButtonCtrl/EtcInfo::<UpdateInfo>m__1(System.Int32)
+IL_0027: newobj System.Void System.Predicate`1<System.Int32>::.ctor(System.Object,System.IntPtr)
+IL_002c: stsfld System.Predicate`1<System.Int32> Studio.SystemButtonCtrl/EtcInfo::<>f__am$cache1
+IL_0031: ldsfld System.Predicate`1<System.Int32> Studio.SystemButtonCtrl/EtcInfo::<>f__am$cache1
+IL_0036: callvirt System.Int32 System.Collections.Generic.List`1<System.Int32>::FindIndex(System.Predicate`1<!0>)
+IL_003b: callvirt System.Void UnityEngine.UI.Dropdown::set_value(System.Int32)
+IL_0040: ldarg.0
+IL_0041: ldfld Studio.SystemButtonCtrl/InputCombination Studio.SystemButtonCtrl/EtcInfo::icAmbientShadow
+IL_0046: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_004b: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_0050: ldfld System.Single Studio.SceneInfo::ambientShadowG
+IL_0055: callvirt System.Void Studio.SystemButtonCtrl/InputCombination::set_value(System.Single)
+IL_005a: ldarg.0
+IL_005b: ldfld Studio.SystemButtonCtrl/InputCombination Studio.SystemButtonCtrl/EtcInfo::icLineColor
+IL_0060: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0065: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_006a: ldfld System.Single Studio.SceneInfo::lineColorG
+IL_006f: callvirt System.Void Studio.SystemButtonCtrl/InputCombination::set_value(System.Single)
+IL_0074: ldarg.0
+IL_0075: ldfld Studio.SystemButtonCtrl/InputCombination Studio.SystemButtonCtrl/EtcInfo::icLineWidth
+IL_007a: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_007f: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_0084: ldfld System.Single Studio.SceneInfo::lineWidthG
+IL_0089: callvirt System.Void Studio.SystemButtonCtrl/InputCombination::set_value(System.Single)
+IL_008e: ldarg.0
+IL_008f: ldfld UnityEngine.UI.Button Studio.SystemButtonCtrl/EtcInfo::buttonAmbientShadow
+IL_0094: callvirt UnityEngine.UI.Image UnityEngine.UI.Selectable::get_image()
+IL_0099: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_009e: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_00a3: ldfld UnityEngine.Color Studio.SceneInfo::ambientShadow
+IL_00a8: callvirt System.Void UnityEngine.UI.Graphic::set_color(UnityEngine.Color)
+IL_00ad: ldarg.0
+IL_00ae: call System.Void Studio.SystemButtonCtrl/EtcInfo::SetRamp()
+IL_00b3: ldarg.0
+IL_00b4: call System.Void Studio.SystemButtonCtrl/EtcInfo::SetLineColor()
+IL_00b9: ldarg.0
+IL_00ba: call System.Void Studio.SystemButtonCtrl/EtcInfo::SetLineWidth()
+IL_00bf: ldarg.0
+IL_00c0: call System.Void Studio.SystemButtonCtrl/EtcInfo::SetAmbientShadow()
+IL_00c5: ldarg.0
+IL_00c6: ldc.i4.0
+IL_00c7: call System.Void Studio.SystemButtonCtrl/EffectInfo::set_isUpdateInfo(System.Boolean)
+IL_00cc: ret
+METHOD System.Void Studio.SystemButtonCtrl/EtcInfo::OnValueChangedFaceNormal(System.Boolean)
+IL_0000: ldarg.0
+IL_0001: call System.Boolean Studio.SystemButtonCtrl/EffectInfo::get_isUpdateInfo()
+IL_0006: brfalse IL_000c
+IL_000b: ret
+IL_000c: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0011: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_0016: ldarg.1
+IL_0017: stfld System.Boolean Studio.SceneInfo::faceNormal
+IL_001c: ldarg.0
+IL_001d: call System.Void Studio.SystemButtonCtrl/EtcInfo::SetFaceNormal()
+IL_0022: ret
+METHOD System.Void Studio.SystemButtonCtrl/EtcInfo::OnValueChangedFaceShadow(System.Boolean)
+IL_0000: ldarg.0
+IL_0001: call System.Boolean Studio.SystemButtonCtrl/EffectInfo::get_isUpdateInfo()
+IL_0006: brfalse IL_000c
+IL_000b: ret
+IL_000c: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0011: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_0016: ldarg.1
+IL_0017: stfld System.Boolean Studio.SceneInfo::faceShadow
+IL_001c: ldarg.0
+IL_001d: call System.Void Studio.SystemButtonCtrl/EtcInfo::SetFaceShadow()
+IL_0022: ret

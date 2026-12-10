@@ -1,5 +1,5 @@
 """Verify native Option nested controls and route behavior on disposable fixtures."""
-import asyncio,json,math,os
+import asyncio,json,math,os,csv,hashlib,zipfile
 import websockets
 
 def near(a,b):return math.isclose(a,b,abs_tol=.001,rel_tol=1e-5)
@@ -115,6 +115,89 @@ async def main():
                     if x["bones"]>0 and x["bundlePath"] and x["fileName"]:candidates[(x["group"],x["category"],x["itemId"])]=x
             await opt("fkItemCatalog",option="invalid",expect="invalid_value")
             print(json.dumps(dict(test="native_fk_stock_candidates",status="OBSERVED",items=list(candidates.values())[:40]),ensure_ascii=True),flush=True)
+            # Explicitly scoped installed environment-prop fixture, never an arbitrary asset.
+            if os.environ.get("KKSTUDIOSOCKET_VERIFY_FK_ITEM")=="1":
+                from pathlib import Path
+                game=Path(os.environ["KKSTUDIOSOCKET_FK_ITEM_GAME_PATH"])
+                name="[MakotoYuki90]Wall street"
+                bundle="studio/makotoyuki90/kk_fantasy_map_pack_5.unity3d"
+                asset="[MakotoYuki90]Wall"
+                archives=list((game/"mods").rglob("[[]MakotoYuki90]Fantasy Map Pack 5 v1.0.zipmod"))
+                assert len(archives)==1,archives
+                archive=archives[0]
+                archive_hash=hashlib.sha256(archive.read_bytes()).hexdigest()
+                assert archive_hash=="7de91b5ee6e4d98d524c4c804a8612e86320f8f6e39f903e5edf70bbd206d757",archive_hash
+                with zipfile.ZipFile(archive) as z:
+                    bundle_hash=hashlib.sha256(z.read("abdata/"+bundle)).hexdigest()
+                    assert bundle_hash=="65fae3f28a3979142ad956235764ab854c49c7ab3bbc86a06d04e7f3c7ab4c0b",bundle_hash
+                    item_csv=[n for n in z.namelist() if n.endswith("/ItemList_14_6001_7021.csv")]
+                    bone_csv=[n for n in z.namelist() if n.endswith("/ItemBoneList_6001_7021.csv")]
+                    assert len(item_csv)==len(bone_csv)==1
+                    source=[r for r in csv.DictReader(z.read(item_csv[0]).decode("utf-8-sig").splitlines()) if r["ID"]=="3185"]
+                    assert len(source)==1 and source[0]["Name"]==name and source[0]["Bundle Path"]==bundle and source[0]["File Name"]==asset,source
+                    bones=[r for r in csv.reader(z.read(bone_csv[0]).decode("utf-8-sig").splitlines()) if r[0]=="3185"]
+                    assert len(bones)==1 and len(bones[0])==4,bones
+                resolved=await opt("fkItemCatalog",search=name,option="resolvedProvenance",limit=10)
+                exact=[x for x in resolved["items"] if x["name"]==name and x["group"]==6001 and x["category"]==7021 and x["bones"]==3 and x["bundlePath"]==bundle and x["fileName"]==asset]
+                assert resolved["total"]==len(exact)==1,resolved
+                fixture=exact[0]
+                # Resolver Group/Category are zero for this item; native catalog IDs above are authoritative.
+                assert fixture["resolutions"]==[dict(guid="makotoyuki90.kk_fantasy_map_pack_5",slot=3185,localSlot=fixture["itemId"],group=0,category=0)],fixture
+                print(json.dumps(dict(test="native_fk_item_provenance",status="OBSERVED",fixture=fixture,archiveSHA256=archive_hash,bundleSHA256=bundle_hash),ensure_ascii=True),flush=True)
+                assert await raw(type="tree")==[]
+                async def fk_add(action,**kw):return await ui("nativeAdd",action,**kw)
+                palette=None
+                item_color=next(x for x in colors if x["id"]=="item")
+                original=item_color["model"][:3]
+                try:
+                    await workspace("setTab",option="add")
+                    a=await fk_add("panels");r=next(x for x in a["panels"] if x["id"]=="item")
+                    await fk_add("setPanel",row=a["selected"],number=r["row"])
+                    a=await fk_add("groups",search="MakotoYuki90",limit=200)
+                    rows=[x for x in a["items"] if x["id"]==fixture["group"]]
+                    assert len(rows)==1,rows
+                    await fk_add("selectGroup",row=rows[0]["id"],name=rows[0]["name"],number=a["selected"])
+                    a=await fk_add("categories",search="Fantasy map pack 5",limit=200)
+                    rows=[x for x in a["page"]["items"] if x["id"]==fixture["category"]]
+                    assert len(rows)==1,rows
+                    await fk_add("selectCategory",row=rows[0]["id"],name=rows[0]["name"],parentId=fixture["group"],number=a["page"]["selected"])
+                    a=await fk_add("items",search=name,limit=200)
+                    rows=[x for x in a["page"]["items"] if x["id"]==fixture["itemId"] and x["name"]==name]
+                    assert len(rows)==1,a
+                    created=await fk_add("addItem",row=fixture["itemId"],name=name,parentId=fixture["group"],number=fixture["category"],value=True,objectIds=[])
+                    item=created["objectId"]
+                    assert created["catalogId"]==fixture["itemId"] and created["rendererCount"]>0,created
+                    await open_option()
+                    await ensure_section("itemFKColor")
+                    initial=await opt("fkItemGuides",objectId=item,limit=200)
+                    print(json.dumps(dict(test="native_fk_item_initial_guides",status="OBSERVED",state=initial),ensure_ascii=True),flush=True)
+                    assert initial["total"]==3 and initial["renderVerified"] and len({x["guideId"] for x in initial["items"]})==3 and all(x["guideId"]!=0 for x in initial["items"]),initial
+                    target_rgb=[.19,.47,.83] if not same(original,[.19,.47,.83]) else [.74,.25,.38]
+                    palette=await opt("openFKColor",name="item")
+                    assert palette["owned"] and palette["visible"] and palette["id"]=="item",palette
+                    try:
+                        for rgb in (target_rgb,original):
+                            await opt("setFKColor",name="item",itemKey=palette["token"],vector=rgb)
+                            state=await opt("fkItemGuides",objectId=item,limit=200)
+                            assert state["total"]==3 and state["renderVerified"] and len(state["items"])==3,state
+                            assert [(x["boneId"],x["guideId"]) for x in state["items"]]==[(x["boneId"],x["guideId"]) for x in initial["items"]],state
+                            for row in state["items"]:
+                                assert row["matches"] and same(row["normal"],[x*.75 for x in rgb]+[.25]) and same(row["render"],[x*.75 for x in rgb]+[.25]),row
+                            print(json.dumps(dict(test="native_fk_item_color_readback",status="OBSERVED",rgb=rgb,state=state),ensure_ascii=True),flush=True)
+                    finally:
+                        await opt("setFKColor",name="item",itemKey=palette["token"],vector=original)
+                        await opt("closeFKColor",itemKey=palette["token"]);palette=None
+                    assert await opt("fkColors")==colors
+                    passed("native_fk_item_renderer",bones=3,fixtureGuid=fixture["resolutions"][0]["guid"],sourceSlot=3185)
+                finally:
+                    if palette is not None and palette["owned"]:
+                        await opt("setFKColor",name="item",itemKey=palette["token"],vector=original)
+                        await opt("closeFKColor",itemKey=palette["token"])
+                    if item is not None:
+                        await raw(type="delete",id=item);item=None
+                    await open_option()
+                assert await raw(type="tree")==[]
+                passed("native_fk_item_restoration")
             # Ordinary cube only: prove native insertion and root/selection effects.
             prior_choices={x["id"]:x for x in await opt("choices")}
             original_view=await raw(type="camera",command="getview")

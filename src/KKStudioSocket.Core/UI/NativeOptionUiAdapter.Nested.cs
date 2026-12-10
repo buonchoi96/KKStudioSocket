@@ -143,7 +143,7 @@ namespace KKStudioSocket.UI
         private static readonly int[] FKPartMasks={128,256,512,1,32,64,1024};
         private sealed class FKGuideRow
         {
-            public int boneId,group;
+            public int boneId,group,guideId;
             public float[] normal,highlight,render,emission;
             public bool normalMatches,highlightMatches,renderMatches,emissionMatches,matches;
         }
@@ -151,7 +151,7 @@ namespace KKStudioSocket.UI
         {
             var guide=Field(bone,"<guideObject>k__BackingField") as global::Studio.GuideObject;
             var select=guide==null?null:guide.guideSelect;
-            var row=new FKGuideRow{boneId=(int)Field(bone,"<boneID>k__BackingField"),group=group};
+            var row=new FKGuideRow{boneId=(int)Field(bone,"<boneID>k__BackingField"),group=group,guideId=guide==null?0:guide.GetInstanceID()};
             if(select==null)return row;
             var model=ColorModel(group);var expected=new Color(model.r*.75f,model.g*.75f,model.b*.75f,.25f);
             var expectedHighlight=new Color(model.r,model.g,model.b,1f);
@@ -176,11 +176,20 @@ namespace KKStudioSocket.UI
         }
         private static object FKItemCatalog(UiCommand cmd)
         {
-            FKPage(cmd);if(!string.IsNullOrEmpty(cmd.option)&&cmd.option!="provenance")throw new UiCommandException("invalid_value","Use default compact catalog or provenance option");var entries=global::Studio.Info.Instance.dicItemLoadInfo.OrderBy(g=>g.Key).SelectMany(g=>g.Value.OrderBy(c=>c.Key).SelectMany(c=>c.Value.OrderBy(i=>i.Key)
+            FKPage(cmd);if(!string.IsNullOrEmpty(cmd.option)&&cmd.option!="provenance"&&cmd.option!="resolvedProvenance")throw new UiCommandException("invalid_value","Use default compact catalog, provenance or resolvedProvenance option");var entries=global::Studio.Info.Instance.dicItemLoadInfo.OrderBy(g=>g.Key).SelectMany(g=>g.Value.OrderBy(c=>c.Key).SelectMany(c=>c.Value.OrderBy(i=>i.Key)
                 .Where(i=>i.Value.bones!=null&&i.Value.bones.Count>0).Select(i=>new{group=g.Key,category=c.Key,itemId=i.Key,name=i.Value.name,bones=i.Value.bones.Count})));
             if(!string.IsNullOrEmpty(cmd.search))entries=entries.Where(x=>x.name.IndexOf(cmd.search,StringComparison.OrdinalIgnoreCase)>=0);
             var rows=entries.ToArray();var page=rows.Skip(cmd.offset).Take(cmd.limit).ToArray();
             if(cmd.option=="provenance")return new{total=rows.Length,items=page.Select(x=>{var info=global::Studio.Info.Instance.dicItemLoadInfo[x.group][x.category][x.itemId];return new{x.group,x.category,x.itemId,x.name,x.bones,manifest=info.manifest,bundlePath=info.bundlePath,fileName=info.fileName};}).ToArray()};
+            if(cmd.option=="resolvedProvenance")
+            {
+                var resolver=FKItemResolver();
+                return new{total=rows.Length,items=page.Select(x=>{
+                    var info=global::Studio.Info.Instance.dicItemLoadInfo[x.group][x.category][x.itemId];
+                    return new{x.group,x.category,x.itemId,x.name,x.bones,manifest=info.manifest,bundlePath=info.bundlePath,fileName=info.fileName,
+                        resolutions=FKItemResolutions(resolver,x.itemId)};
+                }).ToArray()};
+            }
             return new{total=rows.Length,items=page};
         }
         private static object FKItemGuides(UiCommand cmd)

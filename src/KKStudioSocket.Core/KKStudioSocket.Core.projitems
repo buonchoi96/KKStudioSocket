@@ -50,6 +50,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeOptionUiAdapter.Nested.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeOptionUiAdapter.FKLine.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeOptionUiAdapter.GuideDrag.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\NativeOptionUiAdapter.ItemProvenance.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeRouteUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeAddUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeAddUiAdapter.Catalog.cs" />
@@ -63,6 +64,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeRouteUiAdapter.Playback.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeCameraLightUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeSystemUiAdapter.Extras.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\NativeSystemUiAdapter.ToggleCompatibility.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeExitUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\GeBoCameraNavigationUiAdapters.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\StudioAddonLiteUiAdapter.cs" />

@@ -55,8 +55,20 @@ async def main():
                 passed("native_system_effect_expand",effect=name,controls=e["scalars"])
                 if e.get("toggle"):
                     v=not e["toggle"]["value"]
+                    before=await req("diagnosticToggles") if name in ("aoe","selfShadow") else None
                     s=await req("setToggle",name=name,value=v)
                     assert s["toggle"]["value"]==s["toggle"]["model"]==s["toggle"]["render"]==v,s
+                    if before is not None:
+                        after=await req("diagnosticToggles")
+                        if name=="aoe":
+                            assert after["aoe"]["ui"]==after["aoe"]["model"]==after["aoe"]["render"]==v,after
+                            assert after["aoe"]["vignetteModel"]==before["aoe"]["vignetteModel"] and after["selfShadow"]==before["selfShadow"],after
+                            assert s["scalars"]==e["scalars"],s
+                        else:
+                            assert after["selfShadow"]["ui"]==after["selfShadow"]["model"]==v,after
+                            assert after["selfShadow"]["quality"]==before["selfShadow"]["quality"]//2*2+(0 if v else 1),after
+                            assert after["aoe"]==before["aoe"],after
+                        print(json.dumps(dict(test="native_system_corrected_toggle_readback",status="OBSERVED",effect=name,before=before,after=after)),flush=True)
                     s=await req("setToggle",name=name,value=True)
                     passed("native_system_effect_toggle",effect=name)
                 for x in e["scalars"]:

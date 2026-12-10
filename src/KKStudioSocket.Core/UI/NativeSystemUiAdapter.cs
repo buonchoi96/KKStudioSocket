@@ -103,14 +103,14 @@ namespace KKStudioSocket.UI
             new Effect("vignette","vignetteInfo","vignetteAndChromaticAberration","enableVignette"),
             new Effect("ace","amplifyColorEffectInfo","amplifyColorEffect",null,
                 new Scalar("blend","icBlend","aceBlend","BlendAmount",0f,1f)),
-            new Effect("aoe","amplifyOcculusionEffectInfo","amplifyOcclusionEffect",null,
+            new Effect("aoe","amplifyOcculusionEffectInfo","amplifyOcclusionEffect","enableAOE",
                 new Scalar("radius","icRadius","aoeRadius","Radius",0f,1f)),
             new Effect("sun","sunShaftsInfo","_sunShafts","enableSunShafts"),
             new Effect("etc","etcInfo",null,null,
                 new Scalar("ambientShadow","icAmbientShadow","ambientShadowG","_ambientshadowG",0f,1f),
                 new Scalar("lineColor","icLineColor","lineColorG","_LineColorG",0f,1f),
                 new Scalar("lineWidth","icLineWidth","lineWidthG","_linewidthG",0f,1f)),
-            new Effect("selfShadow","selfShadowInfo",null,null)
+            new Effect("selfShadow","selfShadowInfo",null,"enableShadow")
         };
 
         private static Effect FindEffect(string id)
@@ -135,7 +135,7 @@ namespace KKStudioSocket.UI
             var toggle=e.enabledModel==null?null:(Toggle)Field(c,"toggleEnable");
             return new{id=e.id,panel=EffectPanel(m,c),expanded=Expanded(c),expandEnabled=Enabled(ButtonOf(c)),
                 visible=((GameObject)Field(c,"obj")).activeInHierarchy,
-                toggle=toggle==null?null:new{value=toggle.isOn,model=(bool)Field(Instance().sceneInfo,e.enabledModel),render=r.enabled,enabled=Enabled(toggle)},
+                toggle=toggle==null?null:new{value=toggle.isOn,model=(bool)Field(Instance().sceneInfo,e.enabledModel),render=ToggleRender(e,r),enabled=Enabled(toggle)},
                 scalars=e.scalars.Select(s=>ScalarState(c,r,s)).ToArray()};
         }
         private static void Demand(bool ok){if(!ok)throw new UiCommandException("control_disabled","Native control not interactable");}
@@ -201,8 +201,9 @@ namespace KKStudioSocket.UI
                 if(e0.enabledModel==null)throw new UiCommandException("unknown_control","Toggle not mapped for this effect");
                 if(!cmd.value.HasValue)throw new UiCommandException("invalid_value","Explicit toggle boolean required");
                 var t=(Toggle)Field(c,"toggleEnable");Demand(Enabled(t));
-                t.isOn=cmd.value.Value;
-                if(t.isOn!=cmd.value.Value||(bool)Field(Instance().sceneInfo,e0.enabledModel)!=cmd.value.Value||r.enabled!=cmd.value.Value)
+                if(e0.id=="aoe"||e0.id=="selfShadow")ApplyCorrectedToggle(m,e0,c,r,t,cmd.value.Value);
+                else t.isOn=cmd.value.Value;
+                if(t.isOn!=cmd.value.Value||(bool)Field(Instance().sceneInfo,e0.enabledModel)!=cmd.value.Value||ToggleRender(e0,r)!=cmd.value.Value)
                     throw new UiCommandException("unexpected_readback","Native toggle model/render mismatch");
                 return EffectState(m,e0);
             }

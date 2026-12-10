@@ -189,7 +189,7 @@ function Run-Test([string]$name,[string[]]$testArgs,[Diagnostics.Process]$studio
         # assertion-failure release. Timeouts, unexpected errors, and other paths
         # remain fail-closed. A failed test is never recorded as a PASS.
         $eligible=($FocusNativeCharacterStatus -and $name -ceq 'native-character-status') -or
-            ($FocusNativeOptionNested -and $name -ceq 'native-option-nested' -and $env:KKSTUDIOSOCKET_VERIFY_GUIDE_DRAG -ceq '1')
+            ($FocusNativeOptionNested -and $name -ceq 'native-option-nested' -and ($env:KKSTUDIOSOCKET_VERIFY_GUIDE_DRAG -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_FK_ITEM -ceq '1'))
         if($eligible -and
             $proc.HasExited -and $proc.ExitCode -eq 1 -and
             (Get-Content -LiteralPath $err -Raw) -match '(?m)^AssertionError:'){

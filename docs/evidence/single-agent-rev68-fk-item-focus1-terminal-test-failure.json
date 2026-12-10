@@ -1,0 +1,21 @@
+﻿{
+    "session":  "single-agent-rev68-fk-item-focus1",
+    "outcome":  "verified-terminal-test-failure",
+    "test":  {
+                 "test":  "native-option-nested",
+                 "pid":  13096,
+                 "startTicks":  "639324812251552154",
+                 "exitCode":  1,
+                 "message":  "native-option-nested failed (1)"
+             },
+    "ownedTestCount":  2,
+    "ownedStudioCount":  1,
+    "matchingLiveProcesses":  0,
+    "portListening":  false,
+    "restorationRows":  24,
+    "cardHashes":  null,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "matchedErrors":  0,
+    "unityErrors":  0
+}
