@@ -1,0 +1,4 @@
+{"test": "native_tree_reparent", "status": "PASS", "node": {"objectId": 31, "name": "Cube (General)", "parentId": 0, "children": 0, "expanded": false, "visible": true, "active": false, "itemActive": true, "itemVisible": true, "rendererCount": 1, "enabledRenderers": 1, "worldPosition": [7.0, 8.0, 9.0], "selected": false}}
+{"test": "native_tree_expand_collapse", "status": "PASS"}
+{"test": "native_tree_unparent", "status": "PASS"}
+{"test": "native_tree_fixture_cleanup", "status": "PASS"}

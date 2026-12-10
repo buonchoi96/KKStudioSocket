@@ -189,7 +189,8 @@ function Run-Test([string]$name,[string[]]$testArgs,[Diagnostics.Process]$studio
         # assertion-failure release. Timeouts, unexpected errors, and other paths
         # remain fail-closed. A failed test is never recorded as a PASS.
         $eligible=($FocusNativeCharacterStatus -and $name -ceq 'native-character-status') -or
-            ($FocusNativeOptionNested -and $name -ceq 'native-option-nested' -and ($env:KKSTUDIOSOCKET_VERIFY_GUIDE_DRAG -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_FK_ITEM -ceq '1'))
+            ($FocusNativeOptionNested -and $name -ceq 'native-option-nested' -and ($env:KKSTUDIOSOCKET_VERIFY_GUIDE_DRAG -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_FK_ITEM -ceq '1')) -or
+            ($FocusNativeSound -and $name -ceq 'native-sound' -and $env:KKSTUDIOSOCKET_VERIFY_EXTERNAL_AUDIO -ceq '1')
         if($eligible -and
             $proc.HasExited -and $proc.ExitCode -eq 1 -and
             (Get-Content -LiteralPath $err -Raw) -match '(?m)^AssertionError:'){
@@ -237,6 +238,17 @@ function Card-Manifest {
     })
 }
 $cardBefore=if($cardEnabled){Card-Manifest}else{@()}
+$audioEnabled=$env:KKSTUDIOSOCKET_VERIFY_EXTERNAL_AUDIO -ceq '1'
+$audioFixture=$null
+$audioHash=$null
+$previousAudioName=$env:KKSTUDIOSOCKET_AUDIO_FIXTURE_NAME
+$audioRoot=Join-Path $game 'UserData\audio'
+function Audio-Manifest {
+    @(Get-ChildItem -LiteralPath $audioRoot -File -Filter '*.wav' | Sort-Object FullName | ForEach-Object {
+        "$($_.Name)|$($_.Length)|$((Get-FileHash -LiteralPath $_.FullName).Hash)"
+    })
+}
+$audioBefore=if($audioEnabled){Audio-Manifest}else{@()}
 $previousCardId=$env:KKSTUDIOSOCKET_CARD_FIXTURE_ID
 $p=$null
 try{
@@ -266,6 +278,28 @@ try{
         if([regex]::Matches($config,$pattern).Count -ne 1){throw 'Unknown PoseTools PNG configuration layout'}
         [IO.File]::WriteAllText($poseConfig,[regex]::Replace($config,$pattern,'Save pose data as png = false'),[Text.UTF8Encoding]::new($false))
         Write-Host 'PoseTools DAT fixture mode: exact original config backed up for terminal restoration'
+    }
+    if($audioEnabled){
+        $dir=Get-Item -LiteralPath $audioRoot
+        if(!$dir.PSIsContainer -or ($dir.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'Invalid audio fixture root'}
+        $name='KKStudioSocket_Fixture_'+[Guid]::NewGuid().ToString('N')+'.wav'
+        $path=Join-Path $audioRoot $name
+        $stream=[IO.File]::Open($path,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write)
+        $audioFixture=$path
+        try{
+            $b=New-Object IO.BinaryWriter($stream)
+            try{
+                $bytes=[byte[]]::new(160000)
+                $b.Write([Text.Encoding]::ASCII.GetBytes('RIFF'));$b.Write([uint32]($bytes.Length+36))
+                $b.Write([Text.Encoding]::ASCII.GetBytes('WAVEfmt '));$b.Write([uint32]16)
+                $b.Write([uint16]1);$b.Write([uint16]1);$b.Write([uint32]16000);$b.Write([uint32]32000)
+                $b.Write([uint16]2);$b.Write([uint16]16)
+                $b.Write([Text.Encoding]::ASCII.GetBytes('data'));$b.Write([uint32]$bytes.Length);$b.Write($bytes)
+            }finally{$b.Dispose()}
+        }finally{$stream.Dispose()}
+        $audioHash=(Get-FileHash -LiteralPath $audioFixture).Hash
+        $env:KKSTUDIOSOCKET_AUDIO_FIXTURE_NAME=$name
+        Write-Host "Owned silent WAV fixture SHA256: $audioHash"
     }
     if($cardEnabled){$env:KKSTUDIOSOCKET_CARD_FIXTURE_ID=$cardFixtureId}
     $env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$navFixtureDir
@@ -448,6 +482,16 @@ try{
         foreach($f in $files){if((Get-FileHash -LiteralPath $f.FullName).Hash -notin $hashes){throw "Navigation fixture changed: $($f.Name)"}}
         foreach($f in $files){Remove-Item -LiteralPath $f.FullName -Force}
         Remove-Item -LiteralPath $navFixtureDir
+    }
+    if($audioEnabled){
+        if($audioFixture){
+            if(!$audioHash -or !(Test-Path -LiteralPath $audioFixture) -or (Get-FileHash -LiteralPath $audioFixture).Hash -cne $audioHash){throw 'Owned audio fixture changed; preserving for inspection'}
+            Remove-Item -LiteralPath $audioFixture
+        }
+        $audioAfter=Audio-Manifest
+        if(($audioBefore -join '|') -cne ($audioAfter -join '|')){throw 'User audio manifest changed unexpectedly'}
+        $env:KKSTUDIOSOCKET_AUDIO_FIXTURE_NAME=$previousAudioName
+        Write-Host "Unchanged user WAV hashes: $($audioAfter.Count)"
     }
     foreach($record in $mediaFixtures){
         if(!(Test-Path -LiteralPath $record.Path)){throw 'Owned media fixture disappeared unexpectedly'}

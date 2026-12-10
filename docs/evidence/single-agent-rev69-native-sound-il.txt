@@ -1,0 +1,1126 @@
+﻿MVID 24b68f41-fe8c-4fca-8a8e-43730a27bc25
+SHA256 902B9A237337B17A64514BDB0D857B460ECE4FB6A57C658375DD32C5FA504C45
+TYPE Studio.OutsideSoundCtrl
+System.String Studio.OutsideSoundCtrl::dataPath
+Studio.BGMCtrl/Repeat Studio.OutsideSoundCtrl::m_Repeat
+System.String Studio.OutsideSoundCtrl::m_FileName
+System.Boolean Studio.OutsideSoundCtrl::m_Play
+UnityEngine.AudioSource Studio.OutsideSoundCtrl::audioSource
+METHOD System.Void Studio.OutsideSoundCtrl::Play()
+IL_0000: ldarg.0
+IL_0001: ldc.i4.1
+IL_0002: stfld System.Boolean Studio.OutsideSoundCtrl::m_Play
+IL_0007: ldarg.0
+IL_0008: ldarg.0
+IL_0009: ldfld System.String Studio.OutsideSoundCtrl::m_FileName
+IL_000e: call System.Void Studio.OutsideSoundCtrl::Play(System.String)
+IL_0013: ret
+METHOD System.Void Studio.OutsideSoundCtrl::Play(System.String)
+IL_0000: ldarg.0
+IL_0001: ldarg.1
+IL_0002: stfld System.String Studio.OutsideSoundCtrl::m_FileName
+IL_0007: ldarg.0
+IL_0008: ldfld System.Boolean Studio.OutsideSoundCtrl::m_Play
+IL_000d: brtrue IL_0013
+IL_0012: ret
+IL_0013: ldstr "audio"
+IL_0018: call System.String UserData::Create(System.String)
+IL_001d: ldarg.1
+IL_001e: call System.String System.String::Concat(System.String,System.String)
+IL_0023: stloc.0
+IL_0024: ldloc.0
+IL_0025: call System.Boolean System.IO.File::Exists(System.String)
+IL_002a: brtrue IL_0030
+IL_002f: ret
+IL_0030: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0035: callvirt Studio.BGMCtrl Studio.Studio::get_bgmCtrl()
+IL_003a: callvirt System.Boolean Studio.BGMCtrl::get_play()
+IL_003f: brfalse IL_0053
+IL_0044: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0049: callvirt Studio.BGMCtrl Studio.Studio::get_bgmCtrl()
+IL_004e: callvirt System.Void Studio.BGMCtrl::Stop()
+IL_0053: call T Singleton`1<Manager.Sound>::get_Instance()
+IL_0058: ldc.r4 0
+IL_005d: callvirt System.Void Manager.Sound::StopBGM(System.Single)
+IL_0062: ldloc.0
+IL_0063: call UnityEngine.AudioClip ExternalAudioClip::Load(System.String)
+IL_0068: stloc.1
+IL_0069: ldloc.1
+IL_006a: ldnull
+IL_006b: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_0070: brfalse IL_0076
+IL_0075: ret
+IL_0076: call T Singleton`1<Manager.Sound>::get_Instance()
+IL_007b: ldc.i4.0
+IL_007c: ldloc.1
+IL_007d: ldc.r4 0
+IL_0082: callvirt UnityEngine.AudioSource Manager.Sound::Play(Manager.Sound/Type,UnityEngine.AudioClip,System.Single)
+IL_0087: pop
+IL_0088: ret
+METHOD System.Void Studio.OutsideSoundCtrl::Stop()
+IL_0000: ldarg.0
+IL_0001: ldc.i4.0
+IL_0002: stfld System.Boolean Studio.OutsideSoundCtrl::m_Play
+IL_0007: call T Singleton`1<Manager.Sound>::get_Instance()
+IL_000c: ldc.i4.0
+IL_000d: callvirt System.Void Manager.Sound::Stop(Manager.Sound/Type)
+IL_0012: ret
+METHOD System.Void Studio.OutsideSoundCtrl::Load(System.IO.BinaryReader,System.Version)
+IL_0000: ldarg.0
+IL_0001: ldarg.1
+IL_0002: callvirt System.Int32 System.IO.BinaryReader::ReadInt32()
+IL_0007: stfld Studio.BGMCtrl/Repeat Studio.OutsideSoundCtrl::m_Repeat
+IL_000c: ldarg.0
+IL_000d: ldarg.1
+IL_000e: callvirt System.String System.IO.BinaryReader::ReadString()
+IL_0013: stfld System.String Studio.OutsideSoundCtrl::m_FileName
+IL_0018: ldarg.0
+IL_0019: ldarg.1
+IL_001a: callvirt System.Boolean System.IO.BinaryReader::ReadBoolean()
+IL_001f: stfld System.Boolean Studio.OutsideSoundCtrl::m_Play
+IL_0024: ret
+TYPE Studio.BGMControl
+UnityEngine.GameObject Studio.BGMControl::objectNode
+UnityEngine.Transform Studio.BGMControl::transformRoot
+UnityEngine.UI.Button Studio.BGMControl::buttonRepeat
+UnityEngine.Sprite[] Studio.BGMControl::spriteRepeat
+UnityEngine.UI.Button Studio.BGMControl::buttonStop
+UnityEngine.UI.Button Studio.BGMControl::buttonPlay
+UnityEngine.UI.Image Studio.BGMControl::imagePlayNow
+UnityEngine.UI.Button Studio.BGMControl::buttonPause
+UnityEngine.UI.Button Studio.BGMControl::buttonExpansion
+UnityEngine.Sprite[] Studio.BGMControl::spriteExpansion
+UnityEngine.GameObject Studio.BGMControl::objBottom
+System.Collections.Generic.Dictionary`2<System.Int32,Studio.StudioNode> Studio.BGMControl::dicNode
+METHOD System.Void Studio.BGMControl::OnClickRepeat()
+IL_0000: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0005: callvirt Studio.BGMCtrl Studio.Studio::get_bgmCtrl()
+IL_000a: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_000f: callvirt Studio.BGMCtrl Studio.Studio::get_bgmCtrl()
+IL_0014: callvirt Studio.BGMCtrl/Repeat Studio.BGMCtrl::get_repeat()
+IL_0019: brtrue IL_0024
+IL_001e: ldc.i4.1
+IL_001f: br IL_0025
+IL_0024: ldc.i4.0
+IL_0025: callvirt System.Void Studio.BGMCtrl::set_repeat(Studio.BGMCtrl/Repeat)
+IL_002a: ldarg.0
+IL_002b: ldfld UnityEngine.UI.Button Studio.BGMControl::buttonRepeat
+IL_0030: callvirt UnityEngine.UI.Image UnityEngine.UI.Selectable::get_image()
+IL_0035: ldarg.0
+IL_0036: ldfld UnityEngine.Sprite[] Studio.BGMControl::spriteRepeat
+IL_003b: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0040: callvirt Studio.BGMCtrl Studio.Studio::get_bgmCtrl()
+IL_0045: callvirt Studio.BGMCtrl/Repeat Studio.BGMCtrl::get_repeat()
+IL_004a: brtrue IL_0055
+IL_004f: ldc.i4.0
+IL_0050: br IL_0056
+IL_0055: ldc.i4.1
+IL_0056: ldelem.ref
+IL_0057: callvirt System.Void UnityEngine.UI.Image::set_sprite(UnityEngine.Sprite)
+IL_005c: ret
+METHOD System.Void Studio.BGMControl::OnClickStop()
+IL_0000: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0005: callvirt Studio.BGMCtrl Studio.Studio::get_bgmCtrl()
+IL_000a: callvirt System.Void Studio.BGMCtrl::Stop()
+IL_000f: ret
+METHOD System.Void Studio.BGMControl::OnClickPlay()
+IL_0000: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0005: callvirt Studio.BGMCtrl Studio.Studio::get_bgmCtrl()
+IL_000a: callvirt System.Void Studio.BGMCtrl::Play()
+IL_000f: ret
+METHOD System.Void Studio.BGMControl::OnClickPause()
+IL_0000: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0005: callvirt Studio.BGMCtrl Studio.Studio::get_bgmCtrl()
+IL_000a: callvirt System.Void Studio.BGMCtrl::Pause()
+IL_000f: ret
+METHOD System.Void Studio.BGMControl::OnClickExpansion()
+IL_0000: ldarg.0
+IL_0001: ldfld UnityEngine.GameObject Studio.BGMControl::objBottom
+IL_0006: ldarg.0
+IL_0007: ldfld UnityEngine.GameObject Studio.BGMControl::objBottom
+IL_000c: callvirt System.Boolean UnityEngine.GameObject::get_activeSelf()
+IL_0011: ldc.i4.0
+IL_0012: ceq
+IL_0014: callvirt System.Void UnityEngine.GameObject::SetActive(System.Boolean)
+IL_0019: ldarg.0
+IL_001a: ldfld UnityEngine.UI.Button Studio.BGMControl::buttonExpansion
+IL_001f: callvirt UnityEngine.UI.Image UnityEngine.UI.Selectable::get_image()
+IL_0024: ldarg.0
+IL_0025: ldfld UnityEngine.Sprite[] Studio.BGMControl::spriteExpansion
+IL_002a: ldarg.0
+IL_002b: ldfld UnityEngine.GameObject Studio.BGMControl::objBottom
+IL_0030: callvirt System.Boolean UnityEngine.GameObject::get_activeSelf()
+IL_0035: brfalse IL_0040
+IL_003a: ldc.i4.1
+IL_003b: br IL_0041
+IL_0040: ldc.i4.0
+IL_0041: ldelem.ref
+IL_0042: callvirt System.Void UnityEngine.UI.Image::set_sprite(UnityEngine.Sprite)
+IL_0047: ret
+METHOD System.Void Studio.BGMControl::OnClickSelect(System.Int32)
+IL_0000: ldnull
+IL_0001: stloc.0
+IL_0002: ldarg.0
+IL_0003: ldfld System.Collections.Generic.Dictionary`2<System.Int32,Studio.StudioNode> Studio.BGMControl::dicNode
+IL_0008: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_000d: callvirt Studio.BGMCtrl Studio.Studio::get_bgmCtrl()
+IL_0012: callvirt System.Int32 Studio.BGMCtrl::get_no()
+IL_0017: ldloca.s V_0
+IL_0019: callvirt System.Boolean System.Collections.Generic.Dictionary`2<System.Int32,Studio.StudioNode>::TryGetValue(!0,!1&)
+IL_001e: brfalse IL_002a
+IL_0023: ldloc.0
+IL_0024: ldc.i4.0
+IL_0025: callvirt System.Void Studio.StudioNode::set_select(System.Boolean)
+IL_002a: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_002f: callvirt Studio.BGMCtrl Studio.Studio::get_bgmCtrl()
+IL_0034: ldarg.1
+IL_0035: callvirt System.Void Studio.BGMCtrl::set_no(System.Int32)
+IL_003a: ldarg.0
+IL_003b: ldfld System.Collections.Generic.Dictionary`2<System.Int32,Studio.StudioNode> Studio.BGMControl::dicNode
+IL_0040: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0045: callvirt Studio.BGMCtrl Studio.Studio::get_bgmCtrl()
+IL_004a: callvirt System.Int32 Studio.BGMCtrl::get_no()
+IL_004f: ldloca.s V_0
+IL_0051: callvirt System.Boolean System.Collections.Generic.Dictionary`2<System.Int32,Studio.StudioNode>::TryGetValue(!0,!1&)
+IL_0056: brfalse IL_0062
+IL_005b: ldloc.0
+IL_005c: ldc.i4.1
+IL_005d: callvirt System.Void Studio.StudioNode::set_select(System.Boolean)
+IL_0062: ret
+METHOD System.Void Studio.BGMControl::Awake()
+IL_0000: ldarg.0
+IL_0001: ldfld UnityEngine.UI.Button Studio.BGMControl::buttonRepeat
+IL_0006: callvirt UnityEngine.UI.Button/ButtonClickedEvent UnityEngine.UI.Button::get_onClick()
+IL_000b: ldarg.0
+IL_000c: ldftn System.Void Studio.BGMControl::OnClickRepeat()
+IL_0012: newobj System.Void UnityEngine.Events.UnityAction::.ctor(System.Object,System.IntPtr)
+IL_0017: callvirt System.Void UnityEngine.Events.UnityEvent::AddListener(UnityEngine.Events.UnityAction)
+IL_001c: ldarg.0
+IL_001d: ldfld UnityEngine.UI.Button Studio.BGMControl::buttonStop
+IL_0022: callvirt UnityEngine.UI.Button/ButtonClickedEvent UnityEngine.UI.Button::get_onClick()
+IL_0027: ldarg.0
+IL_0028: ldftn System.Void Studio.BGMControl::OnClickStop()
+IL_002e: newobj System.Void UnityEngine.Events.UnityAction::.ctor(System.Object,System.IntPtr)
+IL_0033: callvirt System.Void UnityEngine.Events.UnityEvent::AddListener(UnityEngine.Events.UnityAction)
+IL_0038: ldarg.0
+IL_0039: ldfld UnityEngine.UI.Button Studio.BGMControl::buttonPlay
+IL_003e: callvirt UnityEngine.UI.Button/ButtonClickedEvent UnityEngine.UI.Button::get_onClick()
+IL_0043: ldarg.0
+IL_0044: ldftn System.Void Studio.BGMControl::OnClickPlay()
+IL_004a: newobj System.Void UnityEngine.Events.UnityAction::.ctor(System.Object,System.IntPtr)
+IL_004f: callvirt System.Void UnityEngine.Events.UnityEvent::AddListener(UnityEngine.Events.UnityAction)
+IL_0054: ldarg.0
+IL_0055: ldfld UnityEngine.UI.Button Studio.BGMControl::buttonPause
+IL_005a: callvirt UnityEngine.UI.Button/ButtonClickedEvent UnityEngine.UI.Button::get_onClick()
+IL_005f: ldarg.0
+IL_0060: ldftn System.Void Studio.BGMControl::OnClickPause()
+IL_0066: newobj System.Void UnityEngine.Events.UnityAction::.ctor(System.Object,System.IntPtr)
+IL_006b: callvirt System.Void UnityEngine.Events.UnityEvent::AddListener(UnityEngine.Events.UnityAction)
+IL_0070: ldarg.0
+IL_0071: ldfld UnityEngine.UI.Button Studio.BGMControl::buttonExpansion
+IL_0076: callvirt UnityEngine.UI.Button/ButtonClickedEvent UnityEngine.UI.Button::get_onClick()
+IL_007b: ldarg.0
+IL_007c: ldftn System.Void Studio.BGMControl::OnClickExpansion()
+IL_0082: newobj System.Void UnityEngine.Events.UnityAction::.ctor(System.Object,System.IntPtr)
+IL_0087: callvirt System.Void UnityEngine.Events.UnityEvent::AddListener(UnityEngine.Events.UnityAction)
+IL_008c: ldarg.0
+IL_008d: call System.Void Studio.BGMControl::InitList()
+IL_0092: ret
+TYPE Studio.ENVControl
+UnityEngine.GameObject Studio.ENVControl::objectNode
+UnityEngine.Transform Studio.ENVControl::transformRoot
+UnityEngine.UI.Button Studio.ENVControl::buttonRepeat
+UnityEngine.Sprite[] Studio.ENVControl::spriteRepeat
+UnityEngine.UI.Button Studio.ENVControl::buttonStop
+UnityEngine.UI.Button Studio.ENVControl::buttonPlay
+UnityEngine.UI.Image Studio.ENVControl::imagePlayNow
+UnityEngine.UI.Button Studio.ENVControl::buttonPause
+UnityEngine.UI.Button Studio.ENVControl::buttonExpansion
+UnityEngine.Sprite[] Studio.ENVControl::spriteExpansion
+UnityEngine.GameObject Studio.ENVControl::objBottom
+System.Collections.Generic.Dictionary`2<System.Int32,Studio.StudioNode> Studio.ENVControl::dicNode
+METHOD System.Void Studio.ENVControl::OnClickRepeat()
+IL_0000: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0005: callvirt Studio.ENVCtrl Studio.Studio::get_envCtrl()
+IL_000a: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_000f: callvirt Studio.ENVCtrl Studio.Studio::get_envCtrl()
+IL_0014: callvirt Studio.BGMCtrl/Repeat Studio.ENVCtrl::get_repeat()
+IL_0019: brtrue IL_0024
+IL_001e: ldc.i4.1
+IL_001f: br IL_0025
+IL_0024: ldc.i4.0
+IL_0025: callvirt System.Void Studio.ENVCtrl::set_repeat(Studio.BGMCtrl/Repeat)
+IL_002a: ldarg.0
+IL_002b: ldfld UnityEngine.UI.Button Studio.ENVControl::buttonRepeat
+IL_0030: callvirt UnityEngine.UI.Image UnityEngine.UI.Selectable::get_image()
+IL_0035: ldarg.0
+IL_0036: ldfld UnityEngine.Sprite[] Studio.ENVControl::spriteRepeat
+IL_003b: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0040: callvirt Studio.ENVCtrl Studio.Studio::get_envCtrl()
+IL_0045: callvirt Studio.BGMCtrl/Repeat Studio.ENVCtrl::get_repeat()
+IL_004a: brtrue IL_0055
+IL_004f: ldc.i4.0
+IL_0050: br IL_0056
+IL_0055: ldc.i4.1
+IL_0056: ldelem.ref
+IL_0057: callvirt System.Void UnityEngine.UI.Image::set_sprite(UnityEngine.Sprite)
+IL_005c: ret
+METHOD System.Void Studio.ENVControl::OnClickStop()
+IL_0000: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0005: callvirt Studio.ENVCtrl Studio.Studio::get_envCtrl()
+IL_000a: callvirt System.Void Studio.ENVCtrl::Stop()
+IL_000f: ret
+METHOD System.Void Studio.ENVControl::OnClickPlay()
+IL_0000: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0005: callvirt Studio.ENVCtrl Studio.Studio::get_envCtrl()
+IL_000a: callvirt System.Void Studio.ENVCtrl::Play()
+IL_000f: ret
+METHOD System.Void Studio.ENVControl::OnClickPause()
+IL_0000: ret
+METHOD System.Void Studio.ENVControl::OnClickExpansion()
+IL_0000: ldarg.0
+IL_0001: ldfld UnityEngine.GameObject Studio.ENVControl::objBottom
+IL_0006: ldarg.0
+IL_0007: ldfld UnityEngine.GameObject Studio.ENVControl::objBottom
+IL_000c: callvirt System.Boolean UnityEngine.GameObject::get_activeSelf()
+IL_0011: ldc.i4.0
+IL_0012: ceq
+IL_0014: callvirt System.Void UnityEngine.GameObject::SetActive(System.Boolean)
+IL_0019: ldarg.0
+IL_001a: ldfld UnityEngine.UI.Button Studio.ENVControl::buttonExpansion
+IL_001f: callvirt UnityEngine.UI.Image UnityEngine.UI.Selectable::get_image()
+IL_0024: ldarg.0
+IL_0025: ldfld UnityEngine.Sprite[] Studio.ENVControl::spriteExpansion
+IL_002a: ldarg.0
+IL_002b: ldfld UnityEngine.GameObject Studio.ENVControl::objBottom
+IL_0030: callvirt System.Boolean UnityEngine.GameObject::get_activeSelf()
+IL_0035: brfalse IL_0040
+IL_003a: ldc.i4.1
+IL_003b: br IL_0041
+IL_0040: ldc.i4.0
+IL_0041: ldelem.ref
+IL_0042: callvirt System.Void UnityEngine.UI.Image::set_sprite(UnityEngine.Sprite)
+IL_0047: ret
+METHOD System.Void Studio.ENVControl::OnClickSelect(System.Int32)
+IL_0000: ldnull
+IL_0001: stloc.0
+IL_0002: ldarg.0
+IL_0003: ldfld System.Collections.Generic.Dictionary`2<System.Int32,Studio.StudioNode> Studio.ENVControl::dicNode
+IL_0008: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_000d: callvirt Studio.ENVCtrl Studio.Studio::get_envCtrl()
+IL_0012: callvirt System.Int32 Studio.ENVCtrl::get_no()
+IL_0017: ldloca.s V_0
+IL_0019: callvirt System.Boolean System.Collections.Generic.Dictionary`2<System.Int32,Studio.StudioNode>::TryGetValue(!0,!1&)
+IL_001e: brfalse IL_002a
+IL_0023: ldloc.0
+IL_0024: ldc.i4.0
+IL_0025: callvirt System.Void Studio.StudioNode::set_select(System.Boolean)
+IL_002a: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_002f: callvirt Studio.ENVCtrl Studio.Studio::get_envCtrl()
+IL_0034: ldarg.1
+IL_0035: callvirt System.Void Studio.ENVCtrl::set_no(System.Int32)
+IL_003a: ldarg.0
+IL_003b: ldfld System.Collections.Generic.Dictionary`2<System.Int32,Studio.StudioNode> Studio.ENVControl::dicNode
+IL_0040: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0045: callvirt Studio.ENVCtrl Studio.Studio::get_envCtrl()
+IL_004a: callvirt System.Int32 Studio.ENVCtrl::get_no()
+IL_004f: ldloca.s V_0
+IL_0051: callvirt System.Boolean System.Collections.Generic.Dictionary`2<System.Int32,Studio.StudioNode>::TryGetValue(!0,!1&)
+IL_0056: brfalse IL_0062
+IL_005b: ldloc.0
+IL_005c: ldc.i4.1
+IL_005d: callvirt System.Void Studio.StudioNode::set_select(System.Boolean)
+IL_0062: ret
+METHOD System.Void Studio.ENVControl::Awake()
+IL_0000: ldarg.0
+IL_0001: ldfld UnityEngine.UI.Button Studio.ENVControl::buttonRepeat
+IL_0006: callvirt UnityEngine.UI.Button/ButtonClickedEvent UnityEngine.UI.Button::get_onClick()
+IL_000b: ldarg.0
+IL_000c: ldftn System.Void Studio.ENVControl::OnClickRepeat()
+IL_0012: newobj System.Void UnityEngine.Events.UnityAction::.ctor(System.Object,System.IntPtr)
+IL_0017: callvirt System.Void UnityEngine.Events.UnityEvent::AddListener(UnityEngine.Events.UnityAction)
+IL_001c: ldarg.0
+IL_001d: ldfld UnityEngine.UI.Button Studio.ENVControl::buttonStop
+IL_0022: callvirt UnityEngine.UI.Button/ButtonClickedEvent UnityEngine.UI.Button::get_onClick()
+IL_0027: ldarg.0
+IL_0028: ldftn System.Void Studio.ENVControl::OnClickStop()
+IL_002e: newobj System.Void UnityEngine.Events.UnityAction::.ctor(System.Object,System.IntPtr)
+IL_0033: callvirt System.Void UnityEngine.Events.UnityEvent::AddListener(UnityEngine.Events.UnityAction)
+IL_0038: ldarg.0
+IL_0039: ldfld UnityEngine.UI.Button Studio.ENVControl::buttonPlay
+IL_003e: callvirt UnityEngine.UI.Button/ButtonClickedEvent UnityEngine.UI.Button::get_onClick()
+IL_0043: ldarg.0
+IL_0044: ldftn System.Void Studio.ENVControl::OnClickPlay()
+IL_004a: newobj System.Void UnityEngine.Events.UnityAction::.ctor(System.Object,System.IntPtr)
+IL_004f: callvirt System.Void UnityEngine.Events.UnityEvent::AddListener(UnityEngine.Events.UnityAction)
+IL_0054: ldarg.0
+IL_0055: ldfld UnityEngine.UI.Button Studio.ENVControl::buttonPause
+IL_005a: callvirt UnityEngine.UI.Button/ButtonClickedEvent UnityEngine.UI.Button::get_onClick()
+IL_005f: ldarg.0
+IL_0060: ldftn System.Void Studio.ENVControl::OnClickPause()
+IL_0066: newobj System.Void UnityEngine.Events.UnityAction::.ctor(System.Object,System.IntPtr)
+IL_006b: callvirt System.Void UnityEngine.Events.UnityEvent::AddListener(UnityEngine.Events.UnityAction)
+IL_0070: ldarg.0
+IL_0071: ldfld UnityEngine.UI.Button Studio.ENVControl::buttonExpansion
+IL_0076: callvirt UnityEngine.UI.Button/ButtonClickedEvent UnityEngine.UI.Button::get_onClick()
+IL_007b: ldarg.0
+IL_007c: ldftn System.Void Studio.ENVControl::OnClickExpansion()
+IL_0082: newobj System.Void UnityEngine.Events.UnityAction::.ctor(System.Object,System.IntPtr)
+IL_0087: callvirt System.Void UnityEngine.Events.UnityEvent::AddListener(UnityEngine.Events.UnityAction)
+IL_008c: ldarg.0
+IL_008d: call System.Void Studio.ENVControl::InitList()
+IL_0092: ret
+TYPE Studio.OutsideSoundControl
+UnityEngine.GameObject Studio.OutsideSoundControl::objectNode
+UnityEngine.Transform Studio.OutsideSoundControl::transformRoot
+UnityEngine.UI.Button Studio.OutsideSoundControl::buttonRepeat
+UnityEngine.Sprite[] Studio.OutsideSoundControl::spriteRepeat
+UnityEngine.UI.Button Studio.OutsideSoundControl::buttonStop
+UnityEngine.UI.Button Studio.OutsideSoundControl::buttonPlay
+UnityEngine.UI.Image Studio.OutsideSoundControl::imagePlayNow
+UnityEngine.UI.Button Studio.OutsideSoundControl::buttonPause
+UnityEngine.UI.Button Studio.OutsideSoundControl::buttonExpansion
+UnityEngine.Sprite[] Studio.OutsideSoundControl::spriteExpansion
+UnityEngine.GameObject Studio.OutsideSoundControl::objBottom
+System.Collections.Generic.List`1<System.String> Studio.OutsideSoundControl::listPath
+System.Collections.Generic.Dictionary`2<System.Int32,Studio.StudioNode> Studio.OutsideSoundControl::dicNode
+System.Int32 Studio.OutsideSoundControl::select
+System.Func`2<System.String,System.String> Studio.OutsideSoundControl::<>f__mg$cache0
+System.Predicate`1<System.String> Studio.OutsideSoundControl::<>f__am$cache0
+METHOD System.Void Studio.OutsideSoundControl::OnClickRepeat()
+IL_0000: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0005: callvirt Studio.OutsideSoundCtrl Studio.Studio::get_outsideSoundCtrl()
+IL_000a: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_000f: callvirt Studio.OutsideSoundCtrl Studio.Studio::get_outsideSoundCtrl()
+IL_0014: callvirt Studio.BGMCtrl/Repeat Studio.OutsideSoundCtrl::get_repeat()
+IL_0019: brtrue IL_0024
+IL_001e: ldc.i4.1
+IL_001f: br IL_0025
+IL_0024: ldc.i4.0
+IL_0025: callvirt System.Void Studio.OutsideSoundCtrl::set_repeat(Studio.BGMCtrl/Repeat)
+IL_002a: ldarg.0
+IL_002b: ldfld UnityEngine.UI.Button Studio.OutsideSoundControl::buttonRepeat
+IL_0030: callvirt UnityEngine.UI.Image UnityEngine.UI.Selectable::get_image()
+IL_0035: ldarg.0
+IL_0036: ldfld UnityEngine.Sprite[] Studio.OutsideSoundControl::spriteRepeat
+IL_003b: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0040: callvirt Studio.OutsideSoundCtrl Studio.Studio::get_outsideSoundCtrl()
+IL_0045: callvirt Studio.BGMCtrl/Repeat Studio.OutsideSoundCtrl::get_repeat()
+IL_004a: brtrue IL_0055
+IL_004f: ldc.i4.0
+IL_0050: br IL_0056
+IL_0055: ldc.i4.1
+IL_0056: ldelem.ref
+IL_0057: callvirt System.Void UnityEngine.UI.Image::set_sprite(UnityEngine.Sprite)
+IL_005c: ret
+METHOD System.Void Studio.OutsideSoundControl::OnClickStop()
+IL_0000: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0005: callvirt Studio.OutsideSoundCtrl Studio.Studio::get_outsideSoundCtrl()
+IL_000a: callvirt System.Void Studio.OutsideSoundCtrl::Stop()
+IL_000f: ret
+METHOD System.Void Studio.OutsideSoundControl::OnClickPlay()
+IL_0000: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0005: callvirt Studio.OutsideSoundCtrl Studio.Studio::get_outsideSoundCtrl()
+IL_000a: callvirt System.Void Studio.OutsideSoundCtrl::Play()
+IL_000f: ret
+METHOD System.Void Studio.OutsideSoundControl::OnClickPause()
+IL_0000: ret
+METHOD System.Void Studio.OutsideSoundControl::OnClickExpansion()
+IL_0000: ldarg.0
+IL_0001: ldfld UnityEngine.GameObject Studio.OutsideSoundControl::objBottom
+IL_0006: ldarg.0
+IL_0007: ldfld UnityEngine.GameObject Studio.OutsideSoundControl::objBottom
+IL_000c: callvirt System.Boolean UnityEngine.GameObject::get_activeSelf()
+IL_0011: ldc.i4.0
+IL_0012: ceq
+IL_0014: callvirt System.Void UnityEngine.GameObject::SetActive(System.Boolean)
+IL_0019: ldarg.0
+IL_001a: ldfld UnityEngine.UI.Button Studio.OutsideSoundControl::buttonExpansion
+IL_001f: callvirt UnityEngine.UI.Image UnityEngine.UI.Selectable::get_image()
+IL_0024: ldarg.0
+IL_0025: ldfld UnityEngine.Sprite[] Studio.OutsideSoundControl::spriteExpansion
+IL_002a: ldarg.0
+IL_002b: ldfld UnityEngine.GameObject Studio.OutsideSoundControl::objBottom
+IL_0030: callvirt System.Boolean UnityEngine.GameObject::get_activeSelf()
+IL_0035: brfalse IL_0040
+IL_003a: ldc.i4.1
+IL_003b: br IL_0041
+IL_0040: ldc.i4.0
+IL_0041: ldelem.ref
+IL_0042: callvirt System.Void UnityEngine.UI.Image::set_sprite(UnityEngine.Sprite)
+IL_0047: ret
+METHOD System.Void Studio.OutsideSoundControl::OnClickSelect(System.Int32)
+IL_0000: ldnull
+IL_0001: stloc.0
+IL_0002: ldarg.0
+IL_0003: ldfld System.Collections.Generic.Dictionary`2<System.Int32,Studio.StudioNode> Studio.OutsideSoundControl::dicNode
+IL_0008: ldarg.0
+IL_0009: ldfld System.Int32 Studio.OutsideSoundControl::select
+IL_000e: ldloca.s V_0
+IL_0010: callvirt System.Boolean System.Collections.Generic.Dictionary`2<System.Int32,Studio.StudioNode>::TryGetValue(!0,!1&)
+IL_0015: brfalse IL_0021
+IL_001a: ldloc.0
+IL_001b: ldc.i4.0
+IL_001c: callvirt System.Void Studio.StudioNode::set_select(System.Boolean)
+IL_0021: ldarg.0
+IL_0022: ldarg.1
+IL_0023: stfld System.Int32 Studio.OutsideSoundControl::select
+IL_0028: ldarg.0
+IL_0029: ldfld System.Int32 Studio.OutsideSoundControl::select
+IL_002e: ldc.i4.m1
+IL_002f: beq IL_004f
+IL_0034: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0039: callvirt Studio.OutsideSoundCtrl Studio.Studio::get_outsideSoundCtrl()
+IL_003e: ldarg.0
+IL_003f: ldfld System.Collections.Generic.List`1<System.String> Studio.OutsideSoundControl::listPath
+IL_0044: ldarg.1
+IL_0045: callvirt !0 System.Collections.Generic.List`1<System.String>::get_Item(System.Int32)
+IL_004a: callvirt System.Void Studio.OutsideSoundCtrl::set_fileName(System.String)
+IL_004f: ldarg.0
+IL_0050: ldfld System.Collections.Generic.Dictionary`2<System.Int32,Studio.StudioNode> Studio.OutsideSoundControl::dicNode
+IL_0055: ldarg.0
+IL_0056: ldfld System.Int32 Studio.OutsideSoundControl::select
+IL_005b: ldloca.s V_0
+IL_005d: callvirt System.Boolean System.Collections.Generic.Dictionary`2<System.Int32,Studio.StudioNode>::TryGetValue(!0,!1&)
+IL_0062: brfalse IL_006e
+IL_0067: ldloc.0
+IL_0068: ldc.i4.1
+IL_0069: callvirt System.Void Studio.StudioNode::set_select(System.Boolean)
+IL_006e: ret
+METHOD System.Void Studio.OutsideSoundControl::Awake()
+IL_0000: ldarg.0
+IL_0001: ldfld UnityEngine.UI.Button Studio.OutsideSoundControl::buttonRepeat
+IL_0006: callvirt UnityEngine.UI.Button/ButtonClickedEvent UnityEngine.UI.Button::get_onClick()
+IL_000b: ldarg.0
+IL_000c: ldftn System.Void Studio.OutsideSoundControl::OnClickRepeat()
+IL_0012: newobj System.Void UnityEngine.Events.UnityAction::.ctor(System.Object,System.IntPtr)
+IL_0017: callvirt System.Void UnityEngine.Events.UnityEvent::AddListener(UnityEngine.Events.UnityAction)
+IL_001c: ldarg.0
+IL_001d: ldfld UnityEngine.UI.Button Studio.OutsideSoundControl::buttonStop
+IL_0022: callvirt UnityEngine.UI.Button/ButtonClickedEvent UnityEngine.UI.Button::get_onClick()
+IL_0027: ldarg.0
+IL_0028: ldftn System.Void Studio.OutsideSoundControl::OnClickStop()
+IL_002e: newobj System.Void UnityEngine.Events.UnityAction::.ctor(System.Object,System.IntPtr)
+IL_0033: callvirt System.Void UnityEngine.Events.UnityEvent::AddListener(UnityEngine.Events.UnityAction)
+IL_0038: ldarg.0
+IL_0039: ldfld UnityEngine.UI.Button Studio.OutsideSoundControl::buttonPlay
+IL_003e: callvirt UnityEngine.UI.Button/ButtonClickedEvent UnityEngine.UI.Button::get_onClick()
+IL_0043: ldarg.0
+IL_0044: ldftn System.Void Studio.OutsideSoundControl::OnClickPlay()
+IL_004a: newobj System.Void UnityEngine.Events.UnityAction::.ctor(System.Object,System.IntPtr)
+IL_004f: callvirt System.Void UnityEngine.Events.UnityEvent::AddListener(UnityEngine.Events.UnityAction)
+IL_0054: ldarg.0
+IL_0055: ldfld UnityEngine.UI.Button Studio.OutsideSoundControl::buttonPause
+IL_005a: callvirt UnityEngine.UI.Button/ButtonClickedEvent UnityEngine.UI.Button::get_onClick()
+IL_005f: ldarg.0
+IL_0060: ldftn System.Void Studio.OutsideSoundControl::OnClickPause()
+IL_0066: newobj System.Void UnityEngine.Events.UnityAction::.ctor(System.Object,System.IntPtr)
+IL_006b: callvirt System.Void UnityEngine.Events.UnityEvent::AddListener(UnityEngine.Events.UnityAction)
+IL_0070: ldarg.0
+IL_0071: ldfld UnityEngine.UI.Button Studio.OutsideSoundControl::buttonExpansion
+IL_0076: callvirt UnityEngine.UI.Button/ButtonClickedEvent UnityEngine.UI.Button::get_onClick()
+IL_007b: ldarg.0
+IL_007c: ldftn System.Void Studio.OutsideSoundControl::OnClickExpansion()
+IL_0082: newobj System.Void UnityEngine.Events.UnityAction::.ctor(System.Object,System.IntPtr)
+IL_0087: callvirt System.Void UnityEngine.Events.UnityEvent::AddListener(UnityEngine.Events.UnityAction)
+IL_008c: ldarg.0
+IL_008d: call System.Void Studio.OutsideSoundControl::InitList()
+IL_0092: ret
+TYPE Studio.SoundButtonCtrl
+Studio.SoundButtonCtrl/CommonInfo[] Studio.SoundButtonCtrl::ciRoot
+System.Int32 Studio.SoundButtonCtrl::select
+METHOD System.Void Studio.SoundButtonCtrl::OnClickButton(System.Int32)
+IL_0000: ldarg.0
+IL_0001: ldarg.0
+IL_0002: ldfld System.Int32 Studio.SoundButtonCtrl::select
+IL_0007: ldarg.1
+IL_0008: bne.un IL_0013
+IL_000d: ldc.i4.m1
+IL_000e: br IL_0014
+IL_0013: ldarg.1
+IL_0014: stfld System.Int32 Studio.SoundButtonCtrl::select
+IL_0019: ldc.i4.0
+IL_001a: stloc.0
+IL_001b: br IL_003a
+IL_0020: ldarg.0
+IL_0021: ldfld Studio.SoundButtonCtrl/CommonInfo[] Studio.SoundButtonCtrl::ciRoot
+IL_0026: ldloc.0
+IL_0027: ldelem.ref
+IL_0028: ldloc.0
+IL_0029: ldarg.0
+IL_002a: ldfld System.Int32 Studio.SoundButtonCtrl::select
+IL_002f: ceq
+IL_0031: callvirt System.Void Studio.SoundButtonCtrl/CommonInfo::set_active(System.Boolean)
+IL_0036: ldloc.0
+IL_0037: ldc.i4.1
+IL_0038: add
+IL_0039: stloc.0
+IL_003a: ldloc.0
+IL_003b: ldarg.0
+IL_003c: ldfld Studio.SoundButtonCtrl/CommonInfo[] Studio.SoundButtonCtrl::ciRoot
+IL_0041: ldlen
+IL_0042: conv.i4
+IL_0043: blt IL_0020
+IL_0048: ret
+METHOD System.Void Studio.SoundButtonCtrl::Start()
+IL_0000: ldarg.0
+IL_0001: ldc.i4.m1
+IL_0002: stfld System.Int32 Studio.SoundButtonCtrl::select
+IL_0007: ret
+TYPE Manager.Sound
+METHOD System.Collections.Generic.List`1<UnityEngine.AudioSource> Manager.Sound::GetPlayingList(Manager.Sound/Type)
+IL_0000: newobj System.Void System.Collections.Generic.List`1<UnityEngine.AudioSource>::.ctor()
+IL_0005: stloc.0
+IL_0006: ldarg.0
+IL_0007: ldfld UnityEngine.Transform[] Manager.Sound::typeObjects
+IL_000c: ldarg.1
+IL_000d: ldelem.ref
+IL_000e: stloc.1
+IL_000f: ldc.i4.0
+IL_0010: stloc.2
+IL_0011: br IL_002c
+IL_0016: ldloc.0
+IL_0017: ldloc.1
+IL_0018: ldloc.2
+IL_0019: callvirt UnityEngine.Transform UnityEngine.Transform::GetChild(System.Int32)
+IL_001e: callvirt !!0 UnityEngine.Component::GetComponent<UnityEngine.AudioSource>()
+IL_0023: callvirt System.Void System.Collections.Generic.List`1<UnityEngine.AudioSource>::Add(!0)
+IL_0028: ldloc.2
+IL_0029: ldc.i4.1
+IL_002a: add
+IL_002b: stloc.2
+IL_002c: ldloc.2
+IL_002d: ldloc.1
+IL_002e: callvirt System.Int32 UnityEngine.Transform::get_childCount()
+IL_0033: blt IL_0016
+IL_0038: ldloc.0
+IL_0039: ret
+METHOD UnityEngine.AudioSource Manager.Sound::Play(Manager.Sound/Type,UnityEngine.AudioClip,System.Single)
+IL_0000: newobj System.Void Manager.Sound/<Play>c__AnonStorey4::.ctor()
+IL_0005: stloc.0
+IL_0006: ldloc.0
+IL_0007: ldarg.3
+IL_0008: stfld System.Single Manager.Sound/<Play>c__AnonStorey4::fadeTime
+IL_000d: ldarg.0
+IL_000e: ldarg.1
+IL_000f: ldc.i4.0
+IL_0010: call UnityEngine.AudioSource Manager.Sound::Create(Manager.Sound/Type,System.Boolean)
+IL_0015: stloc.1
+IL_0016: ldloc.1
+IL_0017: ldarg.2
+IL_0018: callvirt System.Void UnityEngine.AudioSource::set_clip(UnityEngine.AudioClip)
+IL_001d: ldloc.1
+IL_001e: call T NullCheck::GetOrAddComponent<Sound.FadePlayer>(UnityEngine.Component)
+IL_0023: ldloc.0
+IL_0024: ldftn System.Void Manager.Sound/<Play>c__AnonStorey4::<>m__0(Sound.FadePlayer)
+IL_002a: newobj System.Void System.Action`1<Sound.FadePlayer>::.ctor(System.Object,System.IntPtr)
+IL_002f: call System.Boolean NullCheck::SafeProc<Sound.FadePlayer>(T,System.Action`1<T>)
+IL_0034: pop
+IL_0035: ldloc.1
+IL_0036: ret
+TYPE Studio.OutsideSoundControl
+METHOD System.Void Studio.OutsideSoundControl::InitList()
+IL_0000: ldc.i4.0
+IL_0001: stloc.0
+IL_0002: br IL_0021
+IL_0007: ldarg.0
+IL_0008: ldfld UnityEngine.Transform Studio.OutsideSoundControl::transformRoot
+IL_000d: ldloc.0
+IL_000e: callvirt UnityEngine.Transform UnityEngine.Transform::GetChild(System.Int32)
+IL_0013: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+IL_0018: call System.Void UnityEngine.Object::Destroy(UnityEngine.Object)
+IL_001d: ldloc.0
+IL_001e: ldc.i4.1
+IL_001f: add
+IL_0020: stloc.0
+IL_0021: ldloc.0
+IL_0022: ldarg.0
+IL_0023: ldfld UnityEngine.Transform Studio.OutsideSoundControl::transformRoot
+IL_0028: callvirt System.Int32 UnityEngine.Transform::get_childCount()
+IL_002d: blt IL_0007
+IL_0032: ldarg.0
+IL_0033: ldfld UnityEngine.Transform Studio.OutsideSoundControl::transformRoot
+IL_0038: callvirt System.Void UnityEngine.Transform::DetachChildren()
+IL_003d: ldarg.0
+IL_003e: ldstr "audio"
+IL_0043: call System.String UserData::Create(System.String)
+IL_0048: ldstr "*.wav"
+IL_004d: call System.String[] System.IO.Directory::GetFiles(System.String,System.String)
+IL_0052: ldsfld System.Func`2<System.String,System.String> Studio.OutsideSoundControl::<>f__mg$cache0
+IL_0057: brtrue.s IL_006a
+IL_0059: ldnull
+IL_005a: ldftn System.String System.IO.Path::GetFileName(System.String)
+IL_0060: newobj System.Void System.Func`2<System.String,System.String>::.ctor(System.Object,System.IntPtr)
+IL_0065: stsfld System.Func`2<System.String,System.String> Studio.OutsideSoundControl::<>f__mg$cache0
+IL_006a: ldsfld System.Func`2<System.String,System.String> Studio.OutsideSoundControl::<>f__mg$cache0
+IL_006f: call System.Collections.Generic.IEnumerable`1<!!1> System.Linq.Enumerable::Select<System.String,System.String>(System.Collections.Generic.IEnumerable`1<!!0>,System.Func`2<!!0,!!1>)
+IL_0074: call System.Collections.Generic.List`1<!!0> System.Linq.Enumerable::ToList<System.String>(System.Collections.Generic.IEnumerable`1<!!0>)
+IL_0079: stfld System.Collections.Generic.List`1<System.String> Studio.OutsideSoundControl::listPath
+IL_007e: ldarg.0
+IL_007f: ldfld System.Collections.Generic.List`1<System.String> Studio.OutsideSoundControl::listPath
+IL_0084: callvirt System.Int32 System.Collections.Generic.List`1<System.String>::get_Count()
+IL_0089: stloc.1
+IL_008a: ldc.i4.0
+IL_008b: stloc.2
+IL_008c: br IL_0118
+IL_0091: newobj System.Void Studio.OutsideSoundControl/<InitList>c__AnonStorey0::.ctor()
+IL_0096: stloc.3
+IL_0097: ldloc.3
+IL_0098: ldarg.0
+IL_0099: stfld Studio.OutsideSoundControl Studio.OutsideSoundControl/<InitList>c__AnonStorey0::$this
+IL_009e: ldarg.0
+IL_009f: ldfld UnityEngine.GameObject Studio.OutsideSoundControl::objectNode
+IL_00a4: call !!0 UnityEngine.Object::Instantiate<UnityEngine.GameObject>(!!0)
+IL_00a9: stloc.s V_4
+IL_00ab: ldloc.s V_4
+IL_00ad: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+IL_00b2: ldarg.0
+IL_00b3: ldfld UnityEngine.Transform Studio.OutsideSoundControl::transformRoot
+IL_00b8: ldc.i4.0
+IL_00b9: callvirt System.Void UnityEngine.Transform::SetParent(UnityEngine.Transform,System.Boolean)
+IL_00be: ldloc.s V_4
+IL_00c0: callvirt !!0 UnityEngine.GameObject::GetComponent<Studio.StudioNode>()
+IL_00c5: stloc.s V_5
+IL_00c7: ldloc.s V_5
+IL_00c9: ldc.i4.1
+IL_00ca: callvirt System.Void Studio.StudioNode::set_active(System.Boolean)
+IL_00cf: ldloc.3
+IL_00d0: ldloc.2
+IL_00d1: stfld System.Int32 Studio.OutsideSoundControl/<InitList>c__AnonStorey0::idx
+IL_00d6: ldloc.s V_5
+IL_00d8: ldloc.3
+IL_00d9: ldftn System.Void Studio.OutsideSoundControl/<InitList>c__AnonStorey0::<>m__0()
+IL_00df: newobj System.Void UnityEngine.Events.UnityAction::.ctor(System.Object,System.IntPtr)
+IL_00e4: callvirt System.Void Studio.StudioNode::set_addOnClick(UnityEngine.Events.UnityAction)
+IL_00e9: ldloc.s V_5
+IL_00eb: ldarg.0
+IL_00ec: ldfld System.Collections.Generic.List`1<System.String> Studio.OutsideSoundControl::listPath
+IL_00f1: ldloc.2
+IL_00f2: callvirt !0 System.Collections.Generic.List`1<System.String>::get_Item(System.Int32)
+IL_00f7: call System.String System.IO.Path::GetFileNameWithoutExtension(System.String)
+IL_00fc: callvirt System.Void Studio.StudioNode::set_text(System.String)
+IL_0101: ldarg.0
+IL_0102: ldfld System.Collections.Generic.Dictionary`2<System.Int32,Studio.StudioNode> Studio.OutsideSoundControl::dicNode
+IL_0107: ldloc.3
+IL_0108: ldfld System.Int32 Studio.OutsideSoundControl/<InitList>c__AnonStorey0::idx
+IL_010d: ldloc.s V_5
+IL_010f: callvirt System.Void System.Collections.Generic.Dictionary`2<System.Int32,Studio.StudioNode>::Add(!0,!1)
+IL_0114: ldloc.2
+IL_0115: ldc.i4.1
+IL_0116: add
+IL_0117: stloc.2
+IL_0118: ldloc.2
+IL_0119: ldloc.1
+IL_011a: blt IL_0091
+IL_011f: ldarg.0
+IL_0120: ldarg.0
+IL_0121: ldfld System.Collections.Generic.List`1<System.String> Studio.OutsideSoundControl::listPath
+IL_0126: ldsfld System.Predicate`1<System.String> Studio.OutsideSoundControl::<>f__am$cache0
+IL_012b: brtrue.s IL_013e
+IL_012d: ldnull
+IL_012e: ldftn System.Boolean Studio.OutsideSoundControl::<InitList>m__0(System.String)
+IL_0134: newobj System.Void System.Predicate`1<System.String>::.ctor(System.Object,System.IntPtr)
+IL_0139: stsfld System.Predicate`1<System.String> Studio.OutsideSoundControl::<>f__am$cache0
+IL_013e: ldsfld System.Predicate`1<System.String> Studio.OutsideSoundControl::<>f__am$cache0
+IL_0143: callvirt System.Int32 System.Collections.Generic.List`1<System.String>::FindIndex(System.Predicate`1<!0>)
+IL_0148: stfld System.Int32 Studio.OutsideSoundControl::select
+IL_014d: ldnull
+IL_014e: stloc.s V_6
+IL_0150: ldarg.0
+IL_0151: ldfld System.Collections.Generic.Dictionary`2<System.Int32,Studio.StudioNode> Studio.OutsideSoundControl::dicNode
+IL_0156: ldarg.0
+IL_0157: ldfld System.Int32 Studio.OutsideSoundControl::select
+IL_015c: ldloca.s V_6
+IL_015e: callvirt System.Boolean System.Collections.Generic.Dictionary`2<System.Int32,Studio.StudioNode>::TryGetValue(!0,!1&)
+IL_0163: brfalse IL_0170
+IL_0168: ldloc.s V_6
+IL_016a: ldc.i4.1
+IL_016b: callvirt System.Void Studio.StudioNode::set_select(System.Boolean)
+IL_0170: ret
+METHOD System.Void Studio.OutsideSoundControl::Update()
+IL_0000: ldarg.0
+IL_0001: ldfld UnityEngine.UI.Image Studio.OutsideSoundControl::imagePlayNow
+IL_0006: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_000b: callvirt Studio.OutsideSoundCtrl Studio.Studio::get_outsideSoundCtrl()
+IL_0010: callvirt System.Boolean Studio.OutsideSoundCtrl::get_play()
+IL_0015: callvirt System.Void UnityEngine.Behaviour::set_enabled(System.Boolean)
+IL_001a: ret
+TYPE Studio.OutsideSoundCtrl
+METHOD System.Void Studio.OutsideSoundCtrl::set_repeat(Studio.BGMCtrl/Repeat)
+IL_0000: ldarg.0
+IL_0001: ldflda Studio.BGMCtrl/Repeat Studio.OutsideSoundCtrl::m_Repeat
+IL_0006: ldarg.1
+IL_0007: call System.Boolean Studio.Utility::SetStruct<Studio.BGMCtrl/Repeat>(T&,T)
+IL_000c: brfalse IL_0035
+IL_0011: ldarg.0
+IL_0012: ldfld UnityEngine.AudioSource Studio.OutsideSoundCtrl::audioSource
+IL_0017: call System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+IL_001c: brfalse IL_0035
+IL_0021: ldarg.0
+IL_0022: ldfld UnityEngine.AudioSource Studio.OutsideSoundCtrl::audioSource
+IL_0027: ldarg.0
+IL_0028: call Studio.BGMCtrl/Repeat Studio.OutsideSoundCtrl::get_repeat()
+IL_002d: ldc.i4.1
+IL_002e: ceq
+IL_0030: callvirt System.Void UnityEngine.AudioSource::set_loop(System.Boolean)
+IL_0035: ret
+METHOD System.String Studio.OutsideSoundCtrl::get_fileName()
+IL_0000: ldarg.0
+IL_0001: ldfld System.String Studio.OutsideSoundCtrl::m_FileName
+IL_0006: ret
+METHOD System.Void Studio.OutsideSoundCtrl::set_fileName(System.String)
+IL_0000: ldarg.0
+IL_0001: ldfld System.String Studio.OutsideSoundCtrl::m_FileName
+IL_0006: ldarg.1
+IL_0007: call System.Boolean System.String::op_Inequality(System.String,System.String)
+IL_000c: brfalse IL_0018
+IL_0011: ldarg.0
+IL_0012: ldarg.1
+IL_0013: call System.Void Studio.OutsideSoundCtrl::Play(System.String)
+IL_0018: ret
+METHOD System.Boolean Studio.OutsideSoundCtrl::get_play()
+IL_0000: ldarg.0
+IL_0001: ldfld System.Boolean Studio.OutsideSoundCtrl::m_Play
+IL_0006: ret
+METHOD System.Void Studio.OutsideSoundCtrl::Load(System.IO.BinaryReader,System.Version)
+IL_0000: ldarg.0
+IL_0001: ldarg.1
+IL_0002: callvirt System.Int32 System.IO.BinaryReader::ReadInt32()
+IL_0007: stfld Studio.BGMCtrl/Repeat Studio.OutsideSoundCtrl::m_Repeat
+IL_000c: ldarg.0
+IL_000d: ldarg.1
+IL_000e: callvirt System.String System.IO.BinaryReader::ReadString()
+IL_0013: stfld System.String Studio.OutsideSoundCtrl::m_FileName
+IL_0018: ldarg.0
+IL_0019: ldarg.1
+IL_001a: callvirt System.Boolean System.IO.BinaryReader::ReadBoolean()
+IL_001f: stfld System.Boolean Studio.OutsideSoundCtrl::m_Play
+IL_0024: ret
+TYPE ExternalAudioClip
+METHOD UnityEngine.AudioClip ExternalAudioClip::Load(System.String)
+IL_0000: ldarg.0
+IL_0001: call WaveHeader WaveHeader::ReadWaveHeader(System.String)
+IL_0006: stloc.0
+IL_0007: ldloc.0
+IL_0008: brtrue IL_000f
+IL_000d: ldnull
+IL_000e: ret
+IL_000f: ldarg.0
+IL_0010: ldloc.0
+IL_0011: callvirt System.Int32 WaveHeader::get_TrueWavBufIndex()
+IL_0016: ldloc.0
+IL_0017: callvirt System.Int32 WaveHeader::get_TrueSamples()
+IL_001c: ldloc.0
+IL_001d: callvirt System.Int16 WaveHeader::get_Channels()
+IL_0022: ldloc.0
+IL_0023: callvirt System.Int16 WaveHeader::get_BitPerSample()
+IL_0028: call System.Single[] ExternalAudioClip::CreateRangedRawData(System.String,System.Int32,System.Int32,System.Int32,System.Int32)
+IL_002d: stloc.1
+IL_002e: ldloc.1
+IL_002f: ldlen
+IL_0030: conv.i4
+IL_0031: brtrue IL_0038
+IL_0036: ldnull
+IL_0037: ret
+IL_0038: ldarg.0
+IL_0039: call System.String System.IO.Path::GetFileNameWithoutExtension(System.String)
+IL_003e: stloc.2
+IL_003f: ldloc.2
+IL_0040: ldloc.1
+IL_0041: ldloc.0
+IL_0042: callvirt System.Int32 WaveHeader::get_TrueSamples()
+IL_0047: ldloc.0
+IL_0048: callvirt System.Int16 WaveHeader::get_Channels()
+IL_004d: ldloc.0
+IL_004e: callvirt System.Int32 WaveHeader::get_Frequency()
+IL_0053: call UnityEngine.AudioClip ExternalAudioClip::CreateClip(System.String,System.Single[],System.Int32,System.Int32,System.Int32)
+IL_0058: ret
+TYPE Studio.BGMControl
+METHOD System.Void Studio.BGMControl::InitList()
+IL_0000: ldc.i4.0
+IL_0001: stloc.0
+IL_0002: br IL_0021
+IL_0007: ldarg.0
+IL_0008: ldfld UnityEngine.Transform Studio.BGMControl::transformRoot
+IL_000d: ldloc.0
+IL_000e: callvirt UnityEngine.Transform UnityEngine.Transform::GetChild(System.Int32)
+IL_0013: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+IL_0018: call System.Void UnityEngine.Object::Destroy(UnityEngine.Object)
+IL_001d: ldloc.0
+IL_001e: ldc.i4.1
+IL_001f: add
+IL_0020: stloc.0
+IL_0021: ldloc.0
+IL_0022: ldarg.0
+IL_0023: ldfld UnityEngine.Transform Studio.BGMControl::transformRoot
+IL_0028: callvirt System.Int32 UnityEngine.Transform::get_childCount()
+IL_002d: blt IL_0007
+IL_0032: ldarg.0
+IL_0033: ldfld UnityEngine.Transform Studio.BGMControl::transformRoot
+IL_0038: callvirt System.Void UnityEngine.Transform::DetachChildren()
+IL_003d: call T Singleton`1<Studio.Info>::get_Instance()
+IL_0042: ldfld System.Collections.Generic.Dictionary`2<System.Int32,Studio.Info/LoadCommonInfo> Studio.Info::dicBGMLoadInfo
+IL_0047: callvirt System.Collections.Generic.Dictionary`2/Enumerator<!0,!1> System.Collections.Generic.Dictionary`2<System.Int32,Studio.Info/LoadCommonInfo>::GetEnumerator()
+IL_004c: stloc.2
+IL_004d: br IL_00de
+IL_0052: ldloca.s V_2
+IL_0054: call System.Collections.Generic.KeyValuePair`2<!0,!1> System.Collections.Generic.Dictionary`2/Enumerator<System.Int32,Studio.Info/LoadCommonInfo>::get_Current()
+IL_0059: stloc.1
+IL_005a: newobj System.Void Studio.BGMControl/<InitList>c__AnonStorey0::.ctor()
+IL_005f: stloc.3
+IL_0060: ldloc.3
+IL_0061: ldarg.0
+IL_0062: stfld Studio.BGMControl Studio.BGMControl/<InitList>c__AnonStorey0::$this
+IL_0067: ldarg.0
+IL_0068: ldfld UnityEngine.GameObject Studio.BGMControl::objectNode
+IL_006d: call !!0 UnityEngine.Object::Instantiate<UnityEngine.GameObject>(!!0)
+IL_0072: stloc.s V_4
+IL_0074: ldloc.s V_4
+IL_0076: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+IL_007b: ldarg.0
+IL_007c: ldfld UnityEngine.Transform Studio.BGMControl::transformRoot
+IL_0081: ldc.i4.0
+IL_0082: callvirt System.Void UnityEngine.Transform::SetParent(UnityEngine.Transform,System.Boolean)
+IL_0087: ldloc.s V_4
+IL_0089: callvirt !!0 UnityEngine.GameObject::GetComponent<Studio.StudioNode>()
+IL_008e: stloc.s V_5
+IL_0090: ldloc.s V_5
+IL_0092: ldc.i4.1
+IL_0093: callvirt System.Void Studio.StudioNode::set_active(System.Boolean)
+IL_0098: ldloc.3
+IL_0099: ldloca.s V_1
+IL_009b: call !0 System.Collections.Generic.KeyValuePair`2<System.Int32,Studio.Info/LoadCommonInfo>::get_Key()
+IL_00a0: stfld System.Int32 Studio.BGMControl/<InitList>c__AnonStorey0::idx
+IL_00a5: ldloc.s V_5
+IL_00a7: ldloc.3
+IL_00a8: ldftn System.Void Studio.BGMControl/<InitList>c__AnonStorey0::<>m__0()
+IL_00ae: newobj System.Void UnityEngine.Events.UnityAction::.ctor(System.Object,System.IntPtr)
+IL_00b3: callvirt System.Void Studio.StudioNode::set_addOnClick(UnityEngine.Events.UnityAction)
+IL_00b8: ldloc.s V_5
+IL_00ba: ldloca.s V_1
+IL_00bc: call !1 System.Collections.Generic.KeyValuePair`2<System.Int32,Studio.Info/LoadCommonInfo>::get_Value()
+IL_00c1: ldfld System.String Studio.Info/LoadCommonInfo::name
+IL_00c6: callvirt System.Void Studio.StudioNode::set_text(System.String)
+IL_00cb: ldarg.0
+IL_00cc: ldfld System.Collections.Generic.Dictionary`2<System.Int32,Studio.StudioNode> Studio.BGMControl::dicNode
+IL_00d1: ldloc.3
+IL_00d2: ldfld System.Int32 Studio.BGMControl/<InitList>c__AnonStorey0::idx
+IL_00d7: ldloc.s V_5
+IL_00d9: callvirt System.Void System.Collections.Generic.Dictionary`2<System.Int32,Studio.StudioNode>::Add(!0,!1)
+IL_00de: ldloca.s V_2
+IL_00e0: call System.Boolean System.Collections.Generic.Dictionary`2/Enumerator<System.Int32,Studio.Info/LoadCommonInfo>::MoveNext()
+IL_00e5: brtrue IL_0052
+IL_00ea: leave IL_00fd
+IL_00ef: ldloca.s V_2
+IL_00f1: constrained. System.Collections.Generic.Dictionary`2/Enumerator<System.Int32,Studio.Info/LoadCommonInfo>
+IL_00f7: callvirt System.Void System.IDisposable::Dispose()
+IL_00fc: endfinally
+IL_00fd: ldnull
+IL_00fe: stloc.s V_6
+IL_0100: ldarg.0
+IL_0101: ldfld System.Collections.Generic.Dictionary`2<System.Int32,Studio.StudioNode> Studio.BGMControl::dicNode
+IL_0106: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_010b: callvirt Studio.BGMCtrl Studio.Studio::get_bgmCtrl()
+IL_0110: callvirt System.Int32 Studio.BGMCtrl::get_no()
+IL_0115: ldloca.s V_6
+IL_0117: callvirt System.Boolean System.Collections.Generic.Dictionary`2<System.Int32,Studio.StudioNode>::TryGetValue(!0,!1&)
+IL_011c: brfalse IL_0129
+IL_0121: ldloc.s V_6
+IL_0123: ldc.i4.1
+IL_0124: callvirt System.Void Studio.StudioNode::set_select(System.Boolean)
+IL_0129: ret
+METHOD System.Void Studio.BGMControl::Update()
+IL_0000: ldarg.0
+IL_0001: ldfld UnityEngine.UI.Image Studio.BGMControl::imagePlayNow
+IL_0006: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_000b: callvirt Studio.BGMCtrl Studio.Studio::get_bgmCtrl()
+IL_0010: callvirt System.Boolean Studio.BGMCtrl::get_play()
+IL_0015: callvirt System.Void UnityEngine.Behaviour::set_enabled(System.Boolean)
+IL_001a: ret
+TYPE Studio.ENVControl
+METHOD System.Void Studio.ENVControl::InitList()
+IL_0000: ldc.i4.0
+IL_0001: stloc.0
+IL_0002: br IL_0021
+IL_0007: ldarg.0
+IL_0008: ldfld UnityEngine.Transform Studio.ENVControl::transformRoot
+IL_000d: ldloc.0
+IL_000e: callvirt UnityEngine.Transform UnityEngine.Transform::GetChild(System.Int32)
+IL_0013: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+IL_0018: call System.Void UnityEngine.Object::Destroy(UnityEngine.Object)
+IL_001d: ldloc.0
+IL_001e: ldc.i4.1
+IL_001f: add
+IL_0020: stloc.0
+IL_0021: ldloc.0
+IL_0022: ldarg.0
+IL_0023: ldfld UnityEngine.Transform Studio.ENVControl::transformRoot
+IL_0028: callvirt System.Int32 UnityEngine.Transform::get_childCount()
+IL_002d: blt IL_0007
+IL_0032: ldarg.0
+IL_0033: ldfld UnityEngine.Transform Studio.ENVControl::transformRoot
+IL_0038: callvirt System.Void UnityEngine.Transform::DetachChildren()
+IL_003d: call T Singleton`1<Studio.Info>::get_Instance()
+IL_0042: ldfld System.Collections.Generic.Dictionary`2<System.Int32,Studio.Info/LoadCommonInfo> Studio.Info::dicENVLoadInfo
+IL_0047: callvirt System.Collections.Generic.Dictionary`2/Enumerator<!0,!1> System.Collections.Generic.Dictionary`2<System.Int32,Studio.Info/LoadCommonInfo>::GetEnumerator()
+IL_004c: stloc.2
+IL_004d: br IL_00de
+IL_0052: ldloca.s V_2
+IL_0054: call System.Collections.Generic.KeyValuePair`2<!0,!1> System.Collections.Generic.Dictionary`2/Enumerator<System.Int32,Studio.Info/LoadCommonInfo>::get_Current()
+IL_0059: stloc.1
+IL_005a: newobj System.Void Studio.ENVControl/<InitList>c__AnonStorey0::.ctor()
+IL_005f: stloc.3
+IL_0060: ldloc.3
+IL_0061: ldarg.0
+IL_0062: stfld Studio.ENVControl Studio.ENVControl/<InitList>c__AnonStorey0::$this
+IL_0067: ldarg.0
+IL_0068: ldfld UnityEngine.GameObject Studio.ENVControl::objectNode
+IL_006d: call !!0 UnityEngine.Object::Instantiate<UnityEngine.GameObject>(!!0)
+IL_0072: stloc.s V_4
+IL_0074: ldloc.s V_4
+IL_0076: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+IL_007b: ldarg.0
+IL_007c: ldfld UnityEngine.Transform Studio.ENVControl::transformRoot
+IL_0081: ldc.i4.0
+IL_0082: callvirt System.Void UnityEngine.Transform::SetParent(UnityEngine.Transform,System.Boolean)
+IL_0087: ldloc.s V_4
+IL_0089: callvirt !!0 UnityEngine.GameObject::GetComponent<Studio.StudioNode>()
+IL_008e: stloc.s V_5
+IL_0090: ldloc.s V_5
+IL_0092: ldc.i4.1
+IL_0093: callvirt System.Void Studio.StudioNode::set_active(System.Boolean)
+IL_0098: ldloc.3
+IL_0099: ldloca.s V_1
+IL_009b: call !0 System.Collections.Generic.KeyValuePair`2<System.Int32,Studio.Info/LoadCommonInfo>::get_Key()
+IL_00a0: stfld System.Int32 Studio.ENVControl/<InitList>c__AnonStorey0::idx
+IL_00a5: ldloc.s V_5
+IL_00a7: ldloc.3
+IL_00a8: ldftn System.Void Studio.ENVControl/<InitList>c__AnonStorey0::<>m__0()
+IL_00ae: newobj System.Void UnityEngine.Events.UnityAction::.ctor(System.Object,System.IntPtr)
+IL_00b3: callvirt System.Void Studio.StudioNode::set_addOnClick(UnityEngine.Events.UnityAction)
+IL_00b8: ldloc.s V_5
+IL_00ba: ldloca.s V_1
+IL_00bc: call !1 System.Collections.Generic.KeyValuePair`2<System.Int32,Studio.Info/LoadCommonInfo>::get_Value()
+IL_00c1: ldfld System.String Studio.Info/LoadCommonInfo::name
+IL_00c6: callvirt System.Void Studio.StudioNode::set_text(System.String)
+IL_00cb: ldarg.0
+IL_00cc: ldfld System.Collections.Generic.Dictionary`2<System.Int32,Studio.StudioNode> Studio.ENVControl::dicNode
+IL_00d1: ldloc.3
+IL_00d2: ldfld System.Int32 Studio.ENVControl/<InitList>c__AnonStorey0::idx
+IL_00d7: ldloc.s V_5
+IL_00d9: callvirt System.Void System.Collections.Generic.Dictionary`2<System.Int32,Studio.StudioNode>::Add(!0,!1)
+IL_00de: ldloca.s V_2
+IL_00e0: call System.Boolean System.Collections.Generic.Dictionary`2/Enumerator<System.Int32,Studio.Info/LoadCommonInfo>::MoveNext()
+IL_00e5: brtrue IL_0052
+IL_00ea: leave IL_00fd
+IL_00ef: ldloca.s V_2
+IL_00f1: constrained. System.Collections.Generic.Dictionary`2/Enumerator<System.Int32,Studio.Info/LoadCommonInfo>
+IL_00f7: callvirt System.Void System.IDisposable::Dispose()
+IL_00fc: endfinally
+IL_00fd: ldnull
+IL_00fe: stloc.s V_6
+IL_0100: ldarg.0
+IL_0101: ldfld System.Collections.Generic.Dictionary`2<System.Int32,Studio.StudioNode> Studio.ENVControl::dicNode
+IL_0106: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_010b: callvirt Studio.ENVCtrl Studio.Studio::get_envCtrl()
+IL_0110: callvirt System.Int32 Studio.ENVCtrl::get_no()
+IL_0115: ldloca.s V_6
+IL_0117: callvirt System.Boolean System.Collections.Generic.Dictionary`2<System.Int32,Studio.StudioNode>::TryGetValue(!0,!1&)
+IL_011c: brfalse IL_0129
+IL_0121: ldloc.s V_6
+IL_0123: ldc.i4.1
+IL_0124: callvirt System.Void Studio.StudioNode::set_select(System.Boolean)
+IL_0129: ret
+METHOD System.Void Studio.ENVControl::Update()
+IL_0000: ldarg.0
+IL_0001: ldfld UnityEngine.UI.Image Studio.ENVControl::imagePlayNow
+IL_0006: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_000b: callvirt Studio.ENVCtrl Studio.Studio::get_envCtrl()
+IL_0010: callvirt System.Boolean Studio.ENVCtrl::get_play()
+IL_0015: callvirt System.Void UnityEngine.Behaviour::set_enabled(System.Boolean)
+IL_001a: ret
+TYPE Studio.ENVCtrl
+METHOD System.Void Studio.ENVCtrl::set_repeat(Studio.BGMCtrl/Repeat)
+IL_0000: ldarg.0
+IL_0001: ldflda Studio.BGMCtrl/Repeat Studio.ENVCtrl::m_Repeat
+IL_0006: ldarg.1
+IL_0007: call System.Boolean Studio.Utility::SetStruct<Studio.BGMCtrl/Repeat>(T&,T)
+IL_000c: brfalse IL_0035
+IL_0011: ldarg.0
+IL_0012: ldfld UnityEngine.AudioSource Studio.ENVCtrl::audioSource
+IL_0017: call System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+IL_001c: brfalse IL_0035
+IL_0021: ldarg.0
+IL_0022: ldfld UnityEngine.AudioSource Studio.ENVCtrl::audioSource
+IL_0027: ldarg.0
+IL_0028: call Studio.BGMCtrl/Repeat Studio.ENVCtrl::get_repeat()
+IL_002d: ldc.i4.1
+IL_002e: ceq
+IL_0030: callvirt System.Void UnityEngine.AudioSource::set_loop(System.Boolean)
+IL_0035: ret
+METHOD System.Boolean Studio.ENVCtrl::get_play()
+IL_0000: ldarg.0
+IL_0001: ldfld System.Boolean Studio.ENVCtrl::m_Play
+IL_0006: ret
+METHOD System.Void Studio.ENVCtrl::Load(System.IO.BinaryReader,System.Version)
+IL_0000: ldarg.0
+IL_0001: ldarg.1
+IL_0002: callvirt System.Int32 System.IO.BinaryReader::ReadInt32()
+IL_0007: stfld Studio.BGMCtrl/Repeat Studio.ENVCtrl::m_Repeat
+IL_000c: ldarg.0
+IL_000d: ldarg.1
+IL_000e: callvirt System.Int32 System.IO.BinaryReader::ReadInt32()
+IL_0013: stfld System.Int32 Studio.ENVCtrl::m_No
+IL_0018: ldarg.0
+IL_0019: ldarg.1
+IL_001a: callvirt System.Boolean System.IO.BinaryReader::ReadBoolean()
+IL_001f: stfld System.Boolean Studio.ENVCtrl::m_Play
+IL_0024: ret
+TYPE Studio.BGMCtrl
+METHOD System.Void Studio.BGMCtrl::set_repeat(Studio.BGMCtrl/Repeat)
+IL_0000: ldarg.0
+IL_0001: ldflda Studio.BGMCtrl/Repeat Studio.BGMCtrl::m_Repeat
+IL_0006: ldarg.1
+IL_0007: call System.Boolean Studio.Utility::SetStruct<Studio.BGMCtrl/Repeat>(T&,T)
+IL_000c: brfalse IL_0035
+IL_0011: ldarg.0
+IL_0012: ldfld UnityEngine.AudioSource Studio.BGMCtrl::audioSource
+IL_0017: call System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+IL_001c: brfalse IL_0035
+IL_0021: ldarg.0
+IL_0022: ldfld UnityEngine.AudioSource Studio.BGMCtrl::audioSource
+IL_0027: ldarg.0
+IL_0028: call Studio.BGMCtrl/Repeat Studio.BGMCtrl::get_repeat()
+IL_002d: ldc.i4.1
+IL_002e: ceq
+IL_0030: callvirt System.Void UnityEngine.AudioSource::set_loop(System.Boolean)
+IL_0035: ret
+METHOD System.Boolean Studio.BGMCtrl::get_play()
+IL_0000: ldarg.0
+IL_0001: ldfld System.Boolean Studio.BGMCtrl::m_Play
+IL_0006: ret
+METHOD System.Void Studio.BGMCtrl::Pause()
+IL_0000: ldarg.0
+IL_0001: ldfld System.Boolean Studio.BGMCtrl::m_Play
+IL_0006: brtrue IL_000c
+IL_000b: ret
+IL_000c: ldarg.0
+IL_000d: ldc.i4.1
+IL_000e: call System.Void Studio.BGMCtrl::set_isPause(System.Boolean)
+IL_0013: call T Singleton`1<Manager.Sound>::get_Instance()
+IL_0018: callvirt System.Void Manager.Sound::PauseBGM()
+IL_001d: ret
+METHOD System.Void Studio.BGMCtrl::Load(System.IO.BinaryReader,System.Version)
+IL_0000: ldarg.0
+IL_0001: ldarg.1
+IL_0002: callvirt System.Int32 System.IO.BinaryReader::ReadInt32()
+IL_0007: stfld Studio.BGMCtrl/Repeat Studio.BGMCtrl::m_Repeat
+IL_000c: ldarg.0
+IL_000d: ldarg.1
+IL_000e: callvirt System.Int32 System.IO.BinaryReader::ReadInt32()
+IL_0013: stfld System.Int32 Studio.BGMCtrl::m_No
+IL_0018: ldarg.0
+IL_0019: ldarg.1
+IL_001a: callvirt System.Boolean System.IO.BinaryReader::ReadBoolean()
+IL_001f: stfld System.Boolean Studio.BGMCtrl::m_Play
+IL_0024: ret

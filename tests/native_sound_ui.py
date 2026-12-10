@@ -1,5 +1,5 @@
 """Native Sound panels, stock catalogs and actual AudioSource playback."""
-import asyncio,json,time
+import asyncio,json,time,os
 import websockets
 
 async def main():
@@ -73,6 +73,40 @@ async def main():
                 else:
                     await req("setRepeat",name=name,value=not s["repeat"],expect="control_disabled")
                     passed("native_sound_repeat_disabled_guard",channel=name)
+                if name=="outside" and os.environ.get("KKSTUDIOSOCKET_VERIFY_EXTERNAL_AUDIO")=="1":
+                    fixture=os.environ["KKSTUDIOSOCKET_AUDIO_FIXTURE_NAME"]
+                    cat=await req("catalog",name=name,limit=200)
+                    matches=[x for x in cat["items"] if x["asset"]==fixture]
+                    assert len(matches)==1 and matches[0]["itemKey"] and matches[0]["enabled"],cat
+                    item=matches[0]
+                    assert s["row"]==-1 and not s["externalFile"] and s["externalManagerSources"]==0,s
+                    args=dict(name=name,row=item["id"],itemKey=item["itemKey"])
+                    await req("select",name=name,row=s["row"],objectId=item["id"],itemKey="stale",expect="selection_mismatch")
+                    try:
+                        s=await req("select",name=name,row=s["row"],objectId=item["id"],itemKey=item["itemKey"])
+                        assert s["row"]==item["id"] and s["selectedIds"]==[item["id"]] and s["externalFile"]==fixture and not s["modelPlaying"],s
+                        passed("native_external_audio_selection")
+                        await req("play",name=name,row=item["id"],itemKey="stale",expect="selection_mismatch")
+                        await req("play",**args)
+                        s=await until(name,lambda x:x["modelPlaying"] and x["sourcePlaying"] and x["indicator"] and x["externalActiveSources"]==1)
+                        assert s["clip"]==fixture[:-4] and abs(s["clipLength"]-5)<.05 and s["externalManagerSources"]==1,s
+                        t=s["time"]
+                        s=await until(name,lambda x:x["sourcePlaying"] and x["time"]>t+.05)
+                        passed("native_external_audio_play",duration=s["clipLength"],time=s["time"])
+                        await req("pause",**args,expect="unsupported_control")
+                        await req("stop",**args)
+                        s=await until(name,lambda x:not x["modelPlaying"] and not x["sourcePlaying"] and not x["indicator"] and x["externalManagerSources"]==0)
+                        passed("native_external_audio_stop")
+                    finally:
+                        s=await req("state",name=name)
+                        if s["modelPlaying"]:
+                            await req("stop",**args)
+                            s=await until(name,lambda x:not x["modelPlaying"] and x["externalManagerSources"]==0)
+                        if s["row"]==item["id"]:
+                            s=await req("select",**args,objectId=-1)
+                        assert s["row"]==-1 and not s["externalFile"] and not s["selectedIds"] and not s["modelPlaying"] and s["externalManagerSources"]==0,s
+                    passed("native_external_audio_restore")
+                    continue
                 if name=="outside":
                     await req("play",name=name,row=s["row"],expect="unsupported_control")
                     await req("pause",name=name,row=s["row"],expect="unsupported_control")

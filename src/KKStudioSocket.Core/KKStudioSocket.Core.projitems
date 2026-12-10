@@ -44,6 +44,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeSceneUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeSystemUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeSoundUiAdapter.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\NativeSoundUiAdapter.External.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeConfigUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeConfigUiAdapter.Colors.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeOptionUiAdapter.cs" />

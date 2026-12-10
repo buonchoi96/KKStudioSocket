@@ -12,7 +12,7 @@ using Studio;
 namespace KKStudioSocket.UI
 {
     // Native Sound tab. Use the actual list nodes and button callbacks.
-    internal sealed class NativeSoundUiAdapter : IUiAdapter
+    internal sealed partial class NativeSoundUiAdapter : IUiAdapter
     {
         public string Id {get{return "nativeSound";}}
 #if KK
@@ -110,14 +110,14 @@ namespace KKStudioSocket.UI
         private static string Key(StudioNode node,int id){return id.ToString()+":"+node.GetInstanceID().ToString();}
         private static string AssetName(Channel c,int id)
         {
-            if(c.id=="outside")return null;
+            if(c.id=="outside")return ExternalFile(c,id);
             global::Studio.Info.LoadCommonInfo item;
             var catalog=c.id=="bgm"?global::Studio.Info.Instance.dicBGMLoadInfo:global::Studio.Info.Instance.dicENVLoadInfo;
             return catalog.TryGetValue(id,out item)?item.fileName:null;
         }
         private static object State(Channel c)
         {
-            var source=c.Source;
+            var source=c.id=="outside"?ExternalSource(c):c.Source;
             var clip=source==null?null:source.clip;
             var repeatSprites=(Sprite[])Field(c.ui,"spriteRepeat");
             var expandSprites=(Sprite[])Field(c.ui,"spriteExpansion");
@@ -125,17 +125,18 @@ namespace KKStudioSocket.UI
                 row=c.Current,selectedIds=c.nodes.Where(x=>x.Value.select).Select(x=>x.Key).OrderBy(x=>x).ToArray(),
                 total=c.nodes.Count,repeat=c.Repeat,modelPlaying=c.Playing,paused=c.Paused,
                 sourcePlaying=source!=null&&source.isPlaying,sourceLoop=source!=null? (bool?)source.loop:null,
-                clip=clip!=null&&c.id!="outside"?clip.name:null,hasClip=clip!=null,clipLength=clip==null?0f:clip.length,
+                clip=clip!=null?clip.name:null,externalFile=c.id=="outside"?ExternalModelFile(c):null,hasClip=clip!=null,clipLength=clip==null?0f:clip.length,
                 time=source==null?0f:source.time,indicator=((Image)Field(c.ui,"imagePlayNow")).enabled,
                 repeatSpriteMatches=c.Button("buttonRepeat").image.sprite==repeatSprites[c.Repeat?1:0],
                 expansionSpriteMatches=c.Button("buttonExpansion").image.sprite==expandSprites[c.bottom.activeSelf?1:0],
+                externalManagerSources=c.id=="outside"?(int?)ManagerBgmSources().Length:null,externalActiveSources=c.id=="outside"?(int?)ManagerBgmSources().Count(x=>x.isPlaying):null,
                 controls=new{expand=Enabled(c.Button("buttonExpansion")),repeat=Enabled(c.Button("buttonRepeat")),
                     play=Enabled(c.Button("buttonPlay")),stop=Enabled(c.Button("buttonStop")),pause=Enabled(c.Button("buttonPause"))}};
         }
         private static object Catalog(Channel c,UiCommand cmd)
         {
             return new{current=c.Current,total=c.nodes.Count,items=c.nodes.OrderBy(x=>x.Key).Skip(cmd.offset).Take(cmd.limit).Select(x=>new{
-                id=x.Key,itemKey=Key(x.Value,x.Key),name=x.Value.text,asset=AssetName(c,x.Key),selected=x.Value.select,enabled=Enabled(x.Value.buttonUI)
+                id=x.Key,itemKey=c.id=="outside"?ExternalKey(c,x.Key):Key(x.Value,x.Key),name=x.Value.text,asset=AssetName(c,x.Key),selected=x.Value.select,enabled=Enabled(x.Value.buttonUI)
             }).ToArray()};
         }
 
@@ -154,9 +155,10 @@ namespace KKStudioSocket.UI
                 return State(c);
             }
             Demand(c.bottom.activeInHierarchy);
+            if(c.id=="outside")return ChangeExternal(c,cmd);
             if(cmd.action=="select")
             {
-                if(c.id=="outside")throw new UiCommandException("unsupported_control","External audio selection is not mapped");
+
                 if(cmd.row!=c.Current)throw new UiCommandException("selection_mismatch","Use current native sound selection ID");
                 StudioNode node;
                 if(!cmd.objectId.HasValue||!c.nodes.TryGetValue(cmd.objectId.Value,out node)||AssetName(c,cmd.objectId.Value)==null)
@@ -170,7 +172,7 @@ namespace KKStudioSocket.UI
                     throw new UiCommandException("unexpected_readback","Native audio selection mismatch");
                 return State(c);
             }
-            if(c.id=="outside")throw new UiCommandException("unsupported_control","External audio playback is not mapped");
+
             if(cmd.action=="pause"&&c.id!="bgm")
                 throw new UiCommandException("unsupported_control","Native ENV pause callback is empty");
             string button=cmd.action=="play"?"buttonPlay":cmd.action=="stop"?"buttonStop":cmd.action=="pause"?"buttonPause":null;
