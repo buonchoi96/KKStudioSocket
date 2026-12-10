@@ -1,0 +1,17 @@
+﻿MVID 24b68f41-fe8c-4fca-8a8e-43730a27bc25
+System.Void Studio.SceneInfo::.ctor() | IL_00c2: call T Singleton`1<Studio.MapCtrl>::get_Instance()
+System.Void Studio.SceneInfo::.ctor() | IL_00c7: ldftn System.Void Studio.MapCtrl::Reflect()
+System.Void Studio.SceneInfo::.ctor() | IL_00ed: call T Singleton`1<Studio.MapCtrl>::get_Instance()
+System.Void Studio.SceneInfo::.ctor() | IL_00f2: ldftn System.Void Studio.MapCtrl::Reflect()
+System.Boolean Studio.Studio::LoadScene(System.String) | IL_0088: call T Singleton`1<Studio.MapCtrl>::get_Instance()
+System.Boolean Studio.Studio::LoadScene(System.String) | IL_008d: callvirt System.Void Studio.MapCtrl::Reflect()
+System.Boolean Studio.Studio/<LoadSceneCoroutine>c__Iterator2::MoveNext() | IL_0128: call T Singleton`1<Studio.MapCtrl>::get_Instance()
+System.Boolean Studio.Studio/<LoadSceneCoroutine>c__Iterator2::MoveNext() | IL_012d: callvirt System.Void Studio.MapCtrl::Reflect()
+System.Void StudioScene::UpdateUI(System.Int32) | IL_015e: ldfld Studio.MapCtrl StudioScene/MapInfo::mapCtrl
+System.Void StudioScene::UpdateUI(System.Int32) | IL_0164: callvirt System.Void Studio.MapCtrl::set_active(System.Boolean)
+FIELD Studio.MapCtrl StudioScene/MapInfo::mapCtrl
+System.Void StudioScene/MapInfo::Update() | IL_0026: ldfld Studio.MapCtrl StudioScene/MapInfo::mapCtrl
+System.Void StudioScene/MapInfo::Update() | IL_0031: callvirt System.Void Studio.MapCtrl::set_active(System.Boolean)
+System.Void StudioScene/MapInfo::OnChangeMap() | IL_0048: ldfld Studio.MapCtrl StudioScene/MapInfo::mapCtrl
+System.Void StudioScene/MapInfo::OnChangeMap() | IL_004d: callvirt System.Void Studio.MapCtrl::Reflect()
+Scanned methods 30688

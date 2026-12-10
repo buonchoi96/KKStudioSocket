@@ -1,0 +1,657 @@
+﻿MVID 24b68f41-fe8c-4fca-8a8e-43730a27bc25
+TMPro.TMP_InputField[] Studio.MapCtrl::inputPos
+TMPro.TMP_InputField[] Studio.MapCtrl::inputRot
+Studio.MapDragButton[] Studio.MapCtrl::mapDragButton
+UnityEngine.UI.Button[] Studio.MapCtrl::buttonSunLight
+UnityEngine.UI.Toggle Studio.MapCtrl::toggleOption
+UnityEngine.Vector3 Studio.MapCtrl::oldValue
+UnityEngine.Transform Studio.MapCtrl::transMap
+METHOD System.Void Studio.MapCtrl::.ctor()
+IL_0000: ldarg.0
+IL_0001: call UnityEngine.Vector3 UnityEngine.Vector3::get_zero()
+IL_0006: stfld UnityEngine.Vector3 Studio.MapCtrl::oldValue
+IL_000b: ldarg.0
+IL_000c: call System.Void Singleton`1<Studio.MapCtrl>::.ctor()
+IL_0011: ret
+METHOD System.Void Studio.MapCtrl::set_active(System.Boolean)
+IL_0000: ldarg.0
+IL_0001: call UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+IL_0006: ldarg.1
+IL_0007: callvirt System.Void UnityEngine.GameObject::SetActive(System.Boolean)
+IL_000c: ldarg.1
+IL_000d: brfalse IL_0018
+IL_0012: ldarg.0
+IL_0013: call System.Void Studio.MapCtrl::UpdateUI()
+IL_0018: ret
+METHOD System.Void Studio.MapCtrl::UpdateUI()
+IL_0000: ldarg.0
+IL_0001: call System.Void Studio.MapCtrl::SetInputTextPos()
+IL_0006: ldarg.0
+IL_0007: call System.Void Studio.MapCtrl::SetInputTextRot()
+IL_000c: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0011: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_0016: ldfld System.Int32 Studio.SceneInfo::sunLightType
+IL_001b: stloc.0
+IL_001c: ldc.i4.0
+IL_001d: stloc.1
+IL_001e: br IL_004f
+IL_0023: ldarg.0
+IL_0024: ldfld UnityEngine.UI.Button[] Studio.MapCtrl::buttonSunLight
+IL_0029: ldloc.1
+IL_002a: ldelem.ref
+IL_002b: callvirt UnityEngine.UI.Image UnityEngine.UI.Selectable::get_image()
+IL_0030: ldloc.1
+IL_0031: ldloc.0
+IL_0032: bne.un IL_0041
+IL_0037: call UnityEngine.Color UnityEngine.Color::get_green()
+IL_003c: br IL_0046
+IL_0041: call UnityEngine.Color UnityEngine.Color::get_white()
+IL_0046: callvirt System.Void UnityEngine.UI.Graphic::set_color(UnityEngine.Color)
+IL_004b: ldloc.1
+IL_004c: ldc.i4.1
+IL_004d: add
+IL_004e: stloc.1
+IL_004f: ldloc.1
+IL_0050: ldarg.0
+IL_0051: ldfld UnityEngine.UI.Button[] Studio.MapCtrl::buttonSunLight
+IL_0056: ldlen
+IL_0057: conv.i4
+IL_0058: blt IL_0023
+IL_005d: ldarg.0
+IL_005e: ldfld UnityEngine.UI.Toggle Studio.MapCtrl::toggleOption
+IL_0063: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0068: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_006d: ldfld System.Boolean Studio.SceneInfo::mapOption
+IL_0072: callvirt System.Void UnityEngine.UI.Toggle::set_isOn(System.Boolean)
+IL_0077: ret
+METHOD System.Void Studio.MapCtrl::Reflect()
+IL_0000: call T Singleton`1<Studio.Map>::get_Instance()
+IL_0005: callvirt UnityEngine.GameObject Studio.Map::get_mapRoot()
+IL_000a: stloc.0
+IL_000b: ldloc.0
+IL_000c: ldnull
+IL_000d: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_0012: brfalse IL_0018
+IL_0017: ret
+IL_0018: ldloc.0
+IL_0019: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+IL_001e: stloc.1
+IL_001f: ldloc.1
+IL_0020: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0025: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_002a: ldfld Studio.ChangeAmount Studio.SceneInfo::caMap
+IL_002f: callvirt UnityEngine.Vector3 Studio.ChangeAmount::get_pos()
+IL_0034: callvirt System.Void UnityEngine.Transform::set_localPosition(UnityEngine.Vector3)
+IL_0039: ldloc.1
+IL_003a: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_003f: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_0044: ldfld Studio.ChangeAmount Studio.SceneInfo::caMap
+IL_0049: callvirt UnityEngine.Vector3 Studio.ChangeAmount::get_rot()
+IL_004e: call UnityEngine.Quaternion UnityEngine.Quaternion::Euler(UnityEngine.Vector3)
+IL_0053: callvirt System.Void UnityEngine.Transform::set_localRotation(UnityEngine.Quaternion)
+IL_0058: ldarg.0
+IL_0059: call System.Void Studio.MapCtrl::UpdateUI()
+IL_005e: ret
+METHOD System.Void Studio.MapCtrl::OnEndEditPos(System.Int32)
+IL_0000: ldarg.0
+IL_0001: ldarg.0
+IL_0002: ldfld TMPro.TMP_InputField[] Studio.MapCtrl::inputPos
+IL_0007: ldarg.1
+IL_0008: ldelem.ref
+IL_0009: call System.Single Studio.MapCtrl::InputToFloat(TMPro.TMP_InputField)
+IL_000e: stloc.0
+IL_000f: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0014: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_0019: ldfld Studio.ChangeAmount Studio.SceneInfo::caMap
+IL_001e: callvirt UnityEngine.Vector3 Studio.ChangeAmount::get_pos()
+IL_0023: stloc.1
+IL_0024: ldloca.s V_1
+IL_0026: ldarg.1
+IL_0027: call System.Single UnityEngine.Vector3::get_Item(System.Int32)
+IL_002c: ldloc.0
+IL_002d: beq IL_0076
+IL_0032: ldloc.1
+IL_0033: stloc.2
+IL_0034: ldloca.s V_1
+IL_0036: ldarg.1
+IL_0037: ldloc.0
+IL_0038: call System.Void UnityEngine.Vector3::set_Item(System.Int32,System.Single)
+IL_003d: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0042: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_0047: ldfld Studio.ChangeAmount Studio.SceneInfo::caMap
+IL_004c: ldloc.1
+IL_004d: callvirt System.Void Studio.ChangeAmount::set_pos(UnityEngine.Vector3)
+IL_0052: call T Singleton`1<Studio.UndoRedoManager>::get_Instance()
+IL_0057: newobj System.Void Studio.MapCommand/EqualsInfo::.ctor()
+IL_005c: stloc.3
+IL_005d: ldloc.3
+IL_005e: ldloc.1
+IL_005f: stfld UnityEngine.Vector3 Studio.MapCommand/EqualsInfo::newValue
+IL_0064: ldloc.3
+IL_0065: ldloc.2
+IL_0066: stfld UnityEngine.Vector3 Studio.MapCommand/EqualsInfo::oldValue
+IL_006b: ldloc.3
+IL_006c: newobj System.Void Studio.MapCommand/MoveEqualsCommand::.ctor(Studio.MapCommand/EqualsInfo)
+IL_0071: callvirt System.Void Studio.UndoRedoManager::Push(Studio.ICommand)
+IL_0076: ldarg.0
+IL_0077: call System.Void Studio.MapCtrl::SetInputTextPos()
+IL_007c: ret
+METHOD System.Void Studio.MapCtrl::OnEndEditRot(System.Int32)
+IL_0000: ldarg.0
+IL_0001: ldarg.0
+IL_0002: ldfld TMPro.TMP_InputField[] Studio.MapCtrl::inputRot
+IL_0007: ldarg.1
+IL_0008: ldelem.ref
+IL_0009: call System.Single Studio.MapCtrl::InputToFloat(TMPro.TMP_InputField)
+IL_000e: ldc.r4 360
+IL_0013: rem
+IL_0014: stloc.0
+IL_0015: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_001a: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_001f: ldfld Studio.ChangeAmount Studio.SceneInfo::caMap
+IL_0024: callvirt UnityEngine.Vector3 Studio.ChangeAmount::get_rot()
+IL_0029: stloc.1
+IL_002a: ldloca.s V_1
+IL_002c: ldarg.1
+IL_002d: call System.Single UnityEngine.Vector3::get_Item(System.Int32)
+IL_0032: ldloc.0
+IL_0033: beq IL_007c
+IL_0038: ldloc.1
+IL_0039: stloc.2
+IL_003a: ldloca.s V_1
+IL_003c: ldarg.1
+IL_003d: ldloc.0
+IL_003e: call System.Void UnityEngine.Vector3::set_Item(System.Int32,System.Single)
+IL_0043: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0048: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_004d: ldfld Studio.ChangeAmount Studio.SceneInfo::caMap
+IL_0052: ldloc.1
+IL_0053: callvirt System.Void Studio.ChangeAmount::set_rot(UnityEngine.Vector3)
+IL_0058: call T Singleton`1<Studio.UndoRedoManager>::get_Instance()
+IL_005d: newobj System.Void Studio.MapCommand/EqualsInfo::.ctor()
+IL_0062: stloc.3
+IL_0063: ldloc.3
+IL_0064: ldloc.1
+IL_0065: stfld UnityEngine.Vector3 Studio.MapCommand/EqualsInfo::newValue
+IL_006a: ldloc.3
+IL_006b: ldloc.2
+IL_006c: stfld UnityEngine.Vector3 Studio.MapCommand/EqualsInfo::oldValue
+IL_0071: ldloc.3
+IL_0072: newobj System.Void Studio.MapCommand/RotationEqualsCommand::.ctor(Studio.MapCommand/EqualsInfo)
+IL_0077: callvirt System.Void Studio.UndoRedoManager::Push(Studio.ICommand)
+IL_007c: ldarg.0
+IL_007d: call System.Void Studio.MapCtrl::SetInputTextRot()
+IL_0082: ret
+METHOD System.Single Studio.MapCtrl::InputToFloat(TMPro.TMP_InputField)
+IL_0000: ldc.r4 0
+IL_0005: stloc.0
+IL_0006: ldarg.1
+IL_0007: callvirt System.String TMPro.TMP_InputField::get_text()
+IL_000c: ldloca.s V_0
+IL_000e: call System.Boolean System.Single::TryParse(System.String,System.Single&)
+IL_0013: brfalse IL_001e
+IL_0018: ldloc.0
+IL_0019: br IL_0023
+IL_001e: ldc.r4 0
+IL_0023: ret
+METHOD System.Void Studio.MapCtrl::SetInputTextPos()
+IL_0000: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0005: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_000a: ldfld Studio.ChangeAmount Studio.SceneInfo::caMap
+IL_000f: callvirt UnityEngine.Vector3 Studio.ChangeAmount::get_pos()
+IL_0014: stloc.0
+IL_0015: ldc.i4.0
+IL_0016: stloc.1
+IL_0017: br IL_0042
+IL_001c: ldarg.0
+IL_001d: ldfld TMPro.TMP_InputField[] Studio.MapCtrl::inputPos
+IL_0022: ldloc.1
+IL_0023: ldelem.ref
+IL_0024: ldloca.s V_0
+IL_0026: ldloc.1
+IL_0027: call System.Single UnityEngine.Vector3::get_Item(System.Int32)
+IL_002c: stloc.2
+IL_002d: ldloca.s V_2
+IL_002f: ldstr "0.000"
+IL_0034: call System.String System.Single::ToString(System.String)
+IL_0039: callvirt System.Void TMPro.TMP_InputField::set_text(System.String)
+IL_003e: ldloc.1
+IL_003f: ldc.i4.1
+IL_0040: add
+IL_0041: stloc.1
+IL_0042: ldloc.1
+IL_0043: ldc.i4.3
+IL_0044: blt IL_001c
+IL_0049: ret
+METHOD System.Void Studio.MapCtrl::SetInputTextRot()
+IL_0000: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0005: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_000a: ldfld Studio.ChangeAmount Studio.SceneInfo::caMap
+IL_000f: callvirt UnityEngine.Vector3 Studio.ChangeAmount::get_rot()
+IL_0014: stloc.0
+IL_0015: ldc.i4.0
+IL_0016: stloc.1
+IL_0017: br IL_0042
+IL_001c: ldarg.0
+IL_001d: ldfld TMPro.TMP_InputField[] Studio.MapCtrl::inputRot
+IL_0022: ldloc.1
+IL_0023: ldelem.ref
+IL_0024: ldloca.s V_0
+IL_0026: ldloc.1
+IL_0027: call System.Single UnityEngine.Vector3::get_Item(System.Int32)
+IL_002c: stloc.2
+IL_002d: ldloca.s V_2
+IL_002f: ldstr "0.000"
+IL_0034: call System.String System.Single::ToString(System.String)
+IL_0039: callvirt System.Void TMPro.TMP_InputField::set_text(System.String)
+IL_003e: ldloc.1
+IL_003f: ldc.i4.1
+IL_0040: add
+IL_0041: stloc.1
+IL_0042: ldloc.1
+IL_0043: ldc.i4.3
+IL_0044: blt IL_001c
+IL_0049: ret
+METHOD System.Void Studio.MapCtrl::OnBeginDragTrans()
+IL_0000: ldarg.0
+IL_0001: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0006: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_000b: ldfld Studio.ChangeAmount Studio.SceneInfo::caMap
+IL_0010: callvirt UnityEngine.Vector3 Studio.ChangeAmount::get_pos()
+IL_0015: stfld UnityEngine.Vector3 Studio.MapCtrl::oldValue
+IL_001a: ldarg.0
+IL_001b: call T Singleton`1<Studio.Map>::get_Instance()
+IL_0020: callvirt UnityEngine.GameObject Studio.Map::get_mapRoot()
+IL_0025: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+IL_002a: stfld UnityEngine.Transform Studio.MapCtrl::transMap
+IL_002f: ret
+METHOD System.Void Studio.MapCtrl::OnEndDragTrans()
+IL_0000: call T Singleton`1<Studio.UndoRedoManager>::get_Instance()
+IL_0005: newobj System.Void Studio.MapCommand/EqualsInfo::.ctor()
+IL_000a: stloc.0
+IL_000b: ldloc.0
+IL_000c: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0011: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_0016: ldfld Studio.ChangeAmount Studio.SceneInfo::caMap
+IL_001b: callvirt UnityEngine.Vector3 Studio.ChangeAmount::get_pos()
+IL_0020: stfld UnityEngine.Vector3 Studio.MapCommand/EqualsInfo::newValue
+IL_0025: ldloc.0
+IL_0026: ldarg.0
+IL_0027: ldfld UnityEngine.Vector3 Studio.MapCtrl::oldValue
+IL_002c: stfld UnityEngine.Vector3 Studio.MapCommand/EqualsInfo::oldValue
+IL_0031: ldloc.0
+IL_0032: newobj System.Void Studio.MapCommand/MoveEqualsCommand::.ctor(Studio.MapCommand/EqualsInfo)
+IL_0037: callvirt System.Void Studio.UndoRedoManager::Push(Studio.ICommand)
+IL_003c: ldarg.0
+IL_003d: ldnull
+IL_003e: stfld UnityEngine.Transform Studio.MapCtrl::transMap
+IL_0043: ret
+METHOD System.Void Studio.MapCtrl::OnDragTransXZ()
+IL_0000: ldloca.s V_0
+IL_0002: ldstr "Mouse X"
+IL_0007: call System.Single UnityEngine.Input::GetAxis(System.String)
+IL_000c: ldc.r4 0
+IL_0011: ldstr "Mouse Y"
+IL_0016: call System.Single UnityEngine.Input::GetAxis(System.String)
+IL_001b: call System.Void UnityEngine.Vector3::.ctor(System.Single,System.Single,System.Single)
+IL_0020: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0025: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_002a: ldfld Studio.ChangeAmount Studio.SceneInfo::caMap
+IL_002f: dup
+IL_0030: callvirt UnityEngine.Vector3 Studio.ChangeAmount::get_pos()
+IL_0035: ldarg.0
+IL_0036: ldfld UnityEngine.Transform Studio.MapCtrl::transMap
+IL_003b: ldloc.0
+IL_003c: callvirt UnityEngine.Vector3 UnityEngine.Transform::TransformDirection(UnityEngine.Vector3)
+IL_0041: call UnityEngine.Vector3 UnityEngine.Vector3::op_Addition(UnityEngine.Vector3,UnityEngine.Vector3)
+IL_0046: callvirt System.Void Studio.ChangeAmount::set_pos(UnityEngine.Vector3)
+IL_004b: ret
+METHOD System.Void Studio.MapCtrl::OnDragTransY()
+IL_0000: ldloca.s V_0
+IL_0002: ldc.r4 0
+IL_0007: ldstr "Mouse Y"
+IL_000c: call System.Single UnityEngine.Input::GetAxis(System.String)
+IL_0011: ldc.r4 0
+IL_0016: call System.Void UnityEngine.Vector3::.ctor(System.Single,System.Single,System.Single)
+IL_001b: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0020: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_0025: ldfld Studio.ChangeAmount Studio.SceneInfo::caMap
+IL_002a: dup
+IL_002b: callvirt UnityEngine.Vector3 Studio.ChangeAmount::get_pos()
+IL_0030: ldarg.0
+IL_0031: ldfld UnityEngine.Transform Studio.MapCtrl::transMap
+IL_0036: ldloc.0
+IL_0037: callvirt UnityEngine.Vector3 UnityEngine.Transform::TransformDirection(UnityEngine.Vector3)
+IL_003c: call UnityEngine.Vector3 UnityEngine.Vector3::op_Addition(UnityEngine.Vector3,UnityEngine.Vector3)
+IL_0041: callvirt System.Void Studio.ChangeAmount::set_pos(UnityEngine.Vector3)
+IL_0046: ret
+METHOD System.Void Studio.MapCtrl::OnBeginDragRot()
+IL_0000: ldarg.0
+IL_0001: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0006: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_000b: ldfld Studio.ChangeAmount Studio.SceneInfo::caMap
+IL_0010: callvirt UnityEngine.Vector3 Studio.ChangeAmount::get_rot()
+IL_0015: stfld UnityEngine.Vector3 Studio.MapCtrl::oldValue
+IL_001a: ret
+METHOD System.Void Studio.MapCtrl::OnEndDragRot()
+IL_0000: call T Singleton`1<Studio.UndoRedoManager>::get_Instance()
+IL_0005: newobj System.Void Studio.MapCommand/EqualsInfo::.ctor()
+IL_000a: stloc.0
+IL_000b: ldloc.0
+IL_000c: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0011: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_0016: ldfld Studio.ChangeAmount Studio.SceneInfo::caMap
+IL_001b: callvirt UnityEngine.Vector3 Studio.ChangeAmount::get_rot()
+IL_0020: stfld UnityEngine.Vector3 Studio.MapCommand/EqualsInfo::newValue
+IL_0025: ldloc.0
+IL_0026: ldarg.0
+IL_0027: ldfld UnityEngine.Vector3 Studio.MapCtrl::oldValue
+IL_002c: stfld UnityEngine.Vector3 Studio.MapCommand/EqualsInfo::oldValue
+IL_0031: ldloc.0
+IL_0032: newobj System.Void Studio.MapCommand/RotationEqualsCommand::.ctor(Studio.MapCommand/EqualsInfo)
+IL_0037: callvirt System.Void Studio.UndoRedoManager::Push(Studio.ICommand)
+IL_003c: ret
+METHOD System.Void Studio.MapCtrl::OnDragRotX()
+IL_0000: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0005: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_000a: ldfld Studio.ChangeAmount Studio.SceneInfo::caMap
+IL_000f: callvirt UnityEngine.Vector3 Studio.ChangeAmount::get_rot()
+IL_0014: stloc.0
+IL_0015: ldloca.s V_0
+IL_0017: ldloca.s V_0
+IL_0019: ldfld System.Single UnityEngine.Vector3::x
+IL_001e: ldstr "Mouse Y"
+IL_0023: call System.Single UnityEngine.Input::GetAxis(System.String)
+IL_0028: add
+IL_0029: ldc.r4 360
+IL_002e: rem
+IL_002f: stfld System.Single UnityEngine.Vector3::x
+IL_0034: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0039: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_003e: ldfld Studio.ChangeAmount Studio.SceneInfo::caMap
+IL_0043: ldloc.0
+IL_0044: callvirt System.Void Studio.ChangeAmount::set_rot(UnityEngine.Vector3)
+IL_0049: ret
+METHOD System.Void Studio.MapCtrl::OnDragRotY()
+IL_0000: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0005: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_000a: ldfld Studio.ChangeAmount Studio.SceneInfo::caMap
+IL_000f: callvirt UnityEngine.Vector3 Studio.ChangeAmount::get_rot()
+IL_0014: stloc.0
+IL_0015: ldloca.s V_0
+IL_0017: ldloca.s V_0
+IL_0019: ldfld System.Single UnityEngine.Vector3::y
+IL_001e: ldstr "Mouse X"
+IL_0023: call System.Single UnityEngine.Input::GetAxis(System.String)
+IL_0028: add
+IL_0029: ldc.r4 360
+IL_002e: rem
+IL_002f: stfld System.Single UnityEngine.Vector3::y
+IL_0034: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0039: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_003e: ldfld Studio.ChangeAmount Studio.SceneInfo::caMap
+IL_0043: ldloc.0
+IL_0044: callvirt System.Void Studio.ChangeAmount::set_rot(UnityEngine.Vector3)
+IL_0049: ret
+METHOD System.Void Studio.MapCtrl::OnDragRotZ()
+IL_0000: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0005: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_000a: ldfld Studio.ChangeAmount Studio.SceneInfo::caMap
+IL_000f: callvirt UnityEngine.Vector3 Studio.ChangeAmount::get_rot()
+IL_0014: stloc.0
+IL_0015: ldloca.s V_0
+IL_0017: ldloca.s V_0
+IL_0019: ldfld System.Single UnityEngine.Vector3::z
+IL_001e: ldstr "Mouse X"
+IL_0023: call System.Single UnityEngine.Input::GetAxis(System.String)
+IL_0028: add
+IL_0029: ldc.r4 360
+IL_002e: rem
+IL_002f: stfld System.Single UnityEngine.Vector3::z
+IL_0034: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0039: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_003e: ldfld Studio.ChangeAmount Studio.SceneInfo::caMap
+IL_0043: ldloc.0
+IL_0044: callvirt System.Void Studio.ChangeAmount::set_rot(UnityEngine.Vector3)
+IL_0049: ret
+METHOD System.Void Studio.MapCtrl::OnClickSunLightType(System.Int32)
+IL_0000: call T Singleton`1<Studio.Map>::get_Instance()
+IL_0005: ldarg.1
+IL_0006: callvirt System.Void Studio.Map::set_sunType(SunLightInfo/Info/Type)
+IL_000b: ldc.i4.0
+IL_000c: stloc.0
+IL_000d: br IL_003e
+IL_0012: ldarg.0
+IL_0013: ldfld UnityEngine.UI.Button[] Studio.MapCtrl::buttonSunLight
+IL_0018: ldloc.0
+IL_0019: ldelem.ref
+IL_001a: callvirt UnityEngine.UI.Image UnityEngine.UI.Selectable::get_image()
+IL_001f: ldloc.0
+IL_0020: ldarg.1
+IL_0021: bne.un IL_0030
+IL_0026: call UnityEngine.Color UnityEngine.Color::get_green()
+IL_002b: br IL_0035
+IL_0030: call UnityEngine.Color UnityEngine.Color::get_white()
+IL_0035: callvirt System.Void UnityEngine.UI.Graphic::set_color(UnityEngine.Color)
+IL_003a: ldloc.0
+IL_003b: ldc.i4.1
+IL_003c: add
+IL_003d: stloc.0
+IL_003e: ldloc.0
+IL_003f: ldarg.0
+IL_0040: ldfld UnityEngine.UI.Button[] Studio.MapCtrl::buttonSunLight
+IL_0045: ldlen
+IL_0046: conv.i4
+IL_0047: blt IL_0012
+IL_004c: ret
+METHOD System.Void Studio.MapCtrl::OnValueChangedOption(System.Boolean)
+IL_0000: call T Singleton`1<Studio.Map>::get_Instance()
+IL_0005: ldarg.1
+IL_0006: callvirt System.Void Studio.Map::set_visibleOption(System.Boolean)
+IL_000b: ret
+METHOD System.Void Studio.MapCtrl::Awake()
+IL_0000: ldarg.0
+IL_0001: call System.Boolean Singleton`1<Studio.MapCtrl>::CheckInstance()
+IL_0006: brtrue IL_000c
+IL_000b: ret
+IL_000c: ldarg.0
+IL_000d: ldfld Studio.MapDragButton[] Studio.MapCtrl::mapDragButton
+IL_0012: ldc.i4.0
+IL_0013: ldelem.ref
+IL_0014: dup
+IL_0015: ldfld System.Action Studio.MapDragButton::onBeginDragFunc
+IL_001a: ldarg.0
+IL_001b: ldftn System.Void Studio.MapCtrl::OnBeginDragTrans()
+IL_0021: newobj System.Void System.Action::.ctor(System.Object,System.IntPtr)
+IL_0026: call System.Delegate System.Delegate::Combine(System.Delegate,System.Delegate)
+IL_002b: castclass System.Action
+IL_0030: stfld System.Action Studio.MapDragButton::onBeginDragFunc
+IL_0035: ldarg.0
+IL_0036: ldfld Studio.MapDragButton[] Studio.MapCtrl::mapDragButton
+IL_003b: ldc.i4.0
+IL_003c: ldelem.ref
+IL_003d: dup
+IL_003e: ldfld System.Action Studio.MapDragButton::onDragFunc
+IL_0043: ldarg.0
+IL_0044: ldftn System.Void Studio.MapCtrl::OnDragTransXZ()
+IL_004a: newobj System.Void System.Action::.ctor(System.Object,System.IntPtr)
+IL_004f: call System.Delegate System.Delegate::Combine(System.Delegate,System.Delegate)
+IL_0054: castclass System.Action
+IL_0059: stfld System.Action Studio.MapDragButton::onDragFunc
+IL_005e: ldarg.0
+IL_005f: ldfld Studio.MapDragButton[] Studio.MapCtrl::mapDragButton
+IL_0064: ldc.i4.0
+IL_0065: ldelem.ref
+IL_0066: dup
+IL_0067: ldfld System.Action Studio.MapDragButton::onEndDragFunc
+IL_006c: ldarg.0
+IL_006d: ldftn System.Void Studio.MapCtrl::OnEndDragTrans()
+IL_0073: newobj System.Void System.Action::.ctor(System.Object,System.IntPtr)
+IL_0078: call System.Delegate System.Delegate::Combine(System.Delegate,System.Delegate)
+IL_007d: castclass System.Action
+IL_0082: stfld System.Action Studio.MapDragButton::onEndDragFunc
+IL_0087: ldarg.0
+IL_0088: ldfld Studio.MapDragButton[] Studio.MapCtrl::mapDragButton
+IL_008d: ldc.i4.1
+IL_008e: ldelem.ref
+IL_008f: dup
+IL_0090: ldfld System.Action Studio.MapDragButton::onBeginDragFunc
+IL_0095: ldarg.0
+IL_0096: ldftn System.Void Studio.MapCtrl::OnBeginDragTrans()
+IL_009c: newobj System.Void System.Action::.ctor(System.Object,System.IntPtr)
+IL_00a1: call System.Delegate System.Delegate::Combine(System.Delegate,System.Delegate)
+IL_00a6: castclass System.Action
+IL_00ab: stfld System.Action Studio.MapDragButton::onBeginDragFunc
+IL_00b0: ldarg.0
+IL_00b1: ldfld Studio.MapDragButton[] Studio.MapCtrl::mapDragButton
+IL_00b6: ldc.i4.1
+IL_00b7: ldelem.ref
+IL_00b8: dup
+IL_00b9: ldfld System.Action Studio.MapDragButton::onDragFunc
+IL_00be: ldarg.0
+IL_00bf: ldftn System.Void Studio.MapCtrl::OnDragTransY()
+IL_00c5: newobj System.Void System.Action::.ctor(System.Object,System.IntPtr)
+IL_00ca: call System.Delegate System.Delegate::Combine(System.Delegate,System.Delegate)
+IL_00cf: castclass System.Action
+IL_00d4: stfld System.Action Studio.MapDragButton::onDragFunc
+IL_00d9: ldarg.0
+IL_00da: ldfld Studio.MapDragButton[] Studio.MapCtrl::mapDragButton
+IL_00df: ldc.i4.1
+IL_00e0: ldelem.ref
+IL_00e1: dup
+IL_00e2: ldfld System.Action Studio.MapDragButton::onEndDragFunc
+IL_00e7: ldarg.0
+IL_00e8: ldftn System.Void Studio.MapCtrl::OnEndDragTrans()
+IL_00ee: newobj System.Void System.Action::.ctor(System.Object,System.IntPtr)
+IL_00f3: call System.Delegate System.Delegate::Combine(System.Delegate,System.Delegate)
+IL_00f8: castclass System.Action
+IL_00fd: stfld System.Action Studio.MapDragButton::onEndDragFunc
+IL_0102: ldc.i4.0
+IL_0103: stloc.0
+IL_0104: br IL_0163
+IL_0109: ldarg.0
+IL_010a: ldfld Studio.MapDragButton[] Studio.MapCtrl::mapDragButton
+IL_010f: ldc.i4.2
+IL_0110: ldloc.0
+IL_0111: add
+IL_0112: ldelem.ref
+IL_0113: dup
+IL_0114: ldfld System.Action Studio.MapDragButton::onBeginDragFunc
+IL_0119: ldarg.0
+IL_011a: ldftn System.Void Studio.MapCtrl::OnBeginDragRot()
+IL_0120: newobj System.Void System.Action::.ctor(System.Object,System.IntPtr)
+IL_0125: call System.Delegate System.Delegate::Combine(System.Delegate,System.Delegate)
+IL_012a: castclass System.Action
+IL_012f: stfld System.Action Studio.MapDragButton::onBeginDragFunc
+IL_0134: ldarg.0
+IL_0135: ldfld Studio.MapDragButton[] Studio.MapCtrl::mapDragButton
+IL_013a: ldc.i4.2
+IL_013b: ldloc.0
+IL_013c: add
+IL_013d: ldelem.ref
+IL_013e: dup
+IL_013f: ldfld System.Action Studio.MapDragButton::onEndDragFunc
+IL_0144: ldarg.0
+IL_0145: ldftn System.Void Studio.MapCtrl::OnEndDragRot()
+IL_014b: newobj System.Void System.Action::.ctor(System.Object,System.IntPtr)
+IL_0150: call System.Delegate System.Delegate::Combine(System.Delegate,System.Delegate)
+IL_0155: castclass System.Action
+IL_015a: stfld System.Action Studio.MapDragButton::onEndDragFunc
+IL_015f: ldloc.0
+IL_0160: ldc.i4.1
+IL_0161: add
+IL_0162: stloc.0
+IL_0163: ldloc.0
+IL_0164: ldc.i4.3
+IL_0165: blt IL_0109
+IL_016a: ldarg.0
+IL_016b: ldfld Studio.MapDragButton[] Studio.MapCtrl::mapDragButton
+IL_0170: ldc.i4.2
+IL_0171: ldelem.ref
+IL_0172: dup
+IL_0173: ldfld System.Action Studio.MapDragButton::onDragFunc
+IL_0178: ldarg.0
+IL_0179: ldftn System.Void Studio.MapCtrl::OnDragRotX()
+IL_017f: newobj System.Void System.Action::.ctor(System.Object,System.IntPtr)
+IL_0184: call System.Delegate System.Delegate::Combine(System.Delegate,System.Delegate)
+IL_0189: castclass System.Action
+IL_018e: stfld System.Action Studio.MapDragButton::onDragFunc
+IL_0193: ldarg.0
+IL_0194: ldfld Studio.MapDragButton[] Studio.MapCtrl::mapDragButton
+IL_0199: ldc.i4.3
+IL_019a: ldelem.ref
+IL_019b: dup
+IL_019c: ldfld System.Action Studio.MapDragButton::onDragFunc
+IL_01a1: ldarg.0
+IL_01a2: ldftn System.Void Studio.MapCtrl::OnDragRotY()
+IL_01a8: newobj System.Void System.Action::.ctor(System.Object,System.IntPtr)
+IL_01ad: call System.Delegate System.Delegate::Combine(System.Delegate,System.Delegate)
+IL_01b2: castclass System.Action
+IL_01b7: stfld System.Action Studio.MapDragButton::onDragFunc
+IL_01bc: ldarg.0
+IL_01bd: ldfld Studio.MapDragButton[] Studio.MapCtrl::mapDragButton
+IL_01c2: ldc.i4.4
+IL_01c3: ldelem.ref
+IL_01c4: dup
+IL_01c5: ldfld System.Action Studio.MapDragButton::onDragFunc
+IL_01ca: ldarg.0
+IL_01cb: ldftn System.Void Studio.MapCtrl::OnDragRotZ()
+IL_01d1: newobj System.Void System.Action::.ctor(System.Object,System.IntPtr)
+IL_01d6: call System.Delegate System.Delegate::Combine(System.Delegate,System.Delegate)
+IL_01db: castclass System.Action
+IL_01e0: stfld System.Action Studio.MapDragButton::onDragFunc
+IL_01e5: ldarg.0
+IL_01e6: ldfld UnityEngine.UI.Button[] Studio.MapCtrl::buttonSunLight
+IL_01eb: ldc.i4.0
+IL_01ec: ldelem.ref
+IL_01ed: callvirt UnityEngine.UI.Button/ButtonClickedEvent UnityEngine.UI.Button::get_onClick()
+IL_01f2: ldarg.0
+IL_01f3: ldftn System.Void Studio.MapCtrl::<Awake>m__0()
+IL_01f9: newobj System.Void UnityEngine.Events.UnityAction::.ctor(System.Object,System.IntPtr)
+IL_01fe: callvirt System.Void UnityEngine.Events.UnityEvent::AddListener(UnityEngine.Events.UnityAction)
+IL_0203: ldarg.0
+IL_0204: ldfld UnityEngine.UI.Button[] Studio.MapCtrl::buttonSunLight
+IL_0209: ldc.i4.1
+IL_020a: ldelem.ref
+IL_020b: callvirt UnityEngine.UI.Button/ButtonClickedEvent UnityEngine.UI.Button::get_onClick()
+IL_0210: ldarg.0
+IL_0211: ldftn System.Void Studio.MapCtrl::<Awake>m__1()
+IL_0217: newobj System.Void UnityEngine.Events.UnityAction::.ctor(System.Object,System.IntPtr)
+IL_021c: callvirt System.Void UnityEngine.Events.UnityEvent::AddListener(UnityEngine.Events.UnityAction)
+IL_0221: ldarg.0
+IL_0222: ldfld UnityEngine.UI.Button[] Studio.MapCtrl::buttonSunLight
+IL_0227: ldc.i4.2
+IL_0228: ldelem.ref
+IL_0229: callvirt UnityEngine.UI.Button/ButtonClickedEvent UnityEngine.UI.Button::get_onClick()
+IL_022e: ldarg.0
+IL_022f: ldftn System.Void Studio.MapCtrl::<Awake>m__2()
+IL_0235: newobj System.Void UnityEngine.Events.UnityAction::.ctor(System.Object,System.IntPtr)
+IL_023a: callvirt System.Void UnityEngine.Events.UnityEvent::AddListener(UnityEngine.Events.UnityAction)
+IL_023f: ldarg.0
+IL_0240: ldfld UnityEngine.UI.Toggle Studio.MapCtrl::toggleOption
+IL_0245: ldfld UnityEngine.UI.Toggle/ToggleEvent UnityEngine.UI.Toggle::onValueChanged
+IL_024a: ldarg.0
+IL_024b: ldftn System.Void Studio.MapCtrl::<Awake>m__3(System.Boolean)
+IL_0251: newobj System.Void UnityEngine.Events.UnityAction`1<System.Boolean>::.ctor(System.Object,System.IntPtr)
+IL_0256: callvirt System.Void UnityEngine.Events.UnityEvent`1<System.Boolean>::AddListener(UnityEngine.Events.UnityAction`1<!0>)
+IL_025b: ret
+METHOD System.Void Studio.MapCtrl::<Awake>m__0()
+IL_0000: ldarg.0
+IL_0001: ldc.i4.0
+IL_0002: call System.Void Studio.MapCtrl::OnClickSunLightType(System.Int32)
+IL_0007: ret
+METHOD System.Void Studio.MapCtrl::<Awake>m__1()
+IL_0000: ldarg.0
+IL_0001: ldc.i4.1
+IL_0002: call System.Void Studio.MapCtrl::OnClickSunLightType(System.Int32)
+IL_0007: ret
+METHOD System.Void Studio.MapCtrl::<Awake>m__2()
+IL_0000: ldarg.0
+IL_0001: ldc.i4.2
+IL_0002: call System.Void Studio.MapCtrl::OnClickSunLightType(System.Int32)
+IL_0007: ret
+METHOD System.Void Studio.MapCtrl::<Awake>m__3(System.Boolean)
+IL_0000: ldarg.0
+IL_0001: ldarg.1
+IL_0002: call System.Void Studio.MapCtrl::OnValueChangedOption(System.Boolean)
+IL_0007: ret

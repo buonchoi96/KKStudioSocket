@@ -1,0 +1,55 @@
+Studio FIFO acquired: single-agent-rev73-map-panel-focus1 (PID 28280)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+{"test": "native_map_panel_none", "status": "OBSERVED", "state": {"map": -1, "loadedId": -1, "active": false, "panelVisible": false, "panelSelf": false, "button": {"row": 204492, "enabled": false, "bound": true, "green": false}, "option": {"row": 204482, "enabled": false, "bound": true, "ui": true, "model": true, "count": 0, "activeCount": 0, "hierarchyActiveCount": 0, "exactChildren": false, "consistent": false}, "position": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0], "inputs": [{"kind": "pos", "axis": 0, "row": 205384, "text": "", "enabled": false, "bound": true}, {"kind": "pos", "axis": 1, "row": 204458, "text": "", "enabled": false, "bound": true}, {"kind": "pos", "axis": 2, "row": 205132, "text": "", "enabled": false, "bound": true}, {"kind": "rot", "axis": 0, "row": 205414, "text": "", "enabled": false, "bound": true}, {"kind": "rot", "axis": 1, "row": 201064, "text": "", "enabled": false, "bound": true}, {"kind": "rot", "axis": 2, "row": 201904, "text": "", "enabled": false, "bound": true}], "sun": 0, "sunButtons": [{"index": 0, "row": 201380, "enabled": false, "green": false, "bound": true}, {"index": 1, "row": 205602, "enabled": false, "green": false, "bound": true}, {"index": 2, "row": 203988, "enabled": false, "green": false, "bound": true}]}}
+{"test": "native_map_panel_provenance", "status": "OBSERVED", "items": [{"id": 23, "name": "Pool", "selected": false, "enabled": true, "manifest": "", "bundlePath": "map/scene/pool.unity3d", "fileName": "Pool"}, {"id": 38, "name": "Crowded Train", "selected": false, "enabled": true, "bundlePath": "map/scene/traincrowded.unity3d", "fileName": "TrainCrowded"}, {"id": 39, "name": "Train", "selected": false, "enabled": true, "bundlePath": "map/scene/train.unity3d", "fileName": "Train"}]}
+{"test": "native_map_panel_loaded", "status": "OBSERVED", "row": 23, "state": {"map": 23, "loadedId": 23, "active": false, "panelVisible": false, "panelSelf": false, "button": {"row": 204492, "enabled": true, "bound": true, "green": false}, "option": {"row": 204482, "enabled": false, "bound": true, "ui": true, "model": true, "count": 4, "activeCount": 4, "hierarchyActiveCount": 4, "exactChildren": true, "consistent": true}, "position": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0], "actualPosition": [0.0, 0.0, 0.0], "actualRotation": [0.0, 0.0, 0.0], "inputs": [{"kind": "pos", "axis": 0, "row": 205384, "text": "0.000", "enabled": false, "bound": true}, {"kind": "pos", "axis": 1, "row": 204458, "text": "0.000", "enabled": false, "bound": true}, {"kind": "pos", "axis": 2, "row": 205132, "text": "0.000", "enabled": false, "bound": true}, {"kind": "rot", "axis": 0, "row": 205414, "text": "0.000", "enabled": false, "bound": true}, {"kind": "rot", "axis": 1, "row": 201064, "text": "0.000", "enabled": false, "bound": true}, {"kind": "rot", "axis": 2, "row": 201904, "text": "0.000", "enabled": false, "bound": true}], "sun": 0, "sunButtons": [{"index": 0, "row": 201380, "enabled": false, "green": true, "bound": true}, {"index": 1, "row": 205602, "enabled": false, "green": false, "bound": true}, {"index": 2, "row": 203988, "enabled": false, "green": false, "bound": true}]}}
+{"test": "native_map_panel_open_state", "status": "OBSERVED", "row": 23, "state": {"map": 23, "loadedId": 23, "active": true, "panelVisible": true, "panelSelf": true, "button": {"row": 204492, "enabled": true, "bound": true, "green": true}, "option": {"row": 204482, "enabled": true, "bound": true, "ui": true, "model": true, "count": 4, "activeCount": 4, "hierarchyActiveCount": 4, "exactChildren": true, "consistent": true}, "position": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0], "actualPosition": [0.0, 0.0, 0.0], "actualRotation": [0.0, 0.0, 0.0], "inputs": [{"kind": "pos", "axis": 0, "row": 205384, "text": "0.000", "enabled": true, "bound": true}, {"kind": "pos", "axis": 1, "row": 204458, "text": "0.000", "enabled": true, "bound": true}, {"kind": "pos", "axis": 2, "row": 205132, "text": "0.000", "enabled": true, "bound": true}, {"kind": "rot", "axis": 0, "row": 205414, "text": "0.000", "enabled": true, "bound": true}, {"kind": "rot", "axis": 1, "row": 201064, "text": "0.000", "enabled": true, "bound": true}, {"kind": "rot", "axis": 2, "row": 201904, "text": "0.000", "enabled": true, "bound": true}], "sun": 0, "sunButtons": [{"index": 0, "row": 201380, "enabled": true, "green": true, "bound": true}, {"index": 1, "row": 205602, "enabled": true, "green": false, "bound": true}, {"index": 2, "row": 203988, "enabled": true, "green": false, "bound": true}]}}
+{"test": "native_map_panel_open", "status": "PASS", "row": 23}
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\native_map_panel.py", line 106, in main
+    assert q["pool"] and q["pool"]["exactOptions"] and q["pool"]["children"]==q["option"]["count"] and not q["pool"]["autoHideEnabled"],q
+           ~^^^^^^^^
+KeyError: 'pool'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\native_map_panel.py", line 142, in <module>
+    if __name__=="__main__":asyncio.run(main())
+                            ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_map_panel.py", line 138, in main
+    s=await add("mapPanelState")
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_map_panel.py", line 30, in add
+    async def add(action,**p):return await ui("nativeAdd",action,**p)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_map_panel.py", line 29, in ui
+    async def ui(adapter,action,**p):return await raw(type="ui",adapter=adapter,action=action,**p)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_map_panel.py", line 27, in raw
+    assert r["type"]=="success",r
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'type': 'error', 'command': 'ui', 'adapter': 'nativeAdd', 'action': 'mapPanelState', 'code': 'unsupported_layout', 'message': 'Native map panel or option identity missing'}
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+Restored 24 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261210-164320139
+Studio running: False
+Port listening: False
+Matched errors: 0
+Unity matched exceptions: 0
+Studio FIFO released after verified terminal test failure: single-agent-rev73-map-panel-focus1

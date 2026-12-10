@@ -1,5 +1,5 @@
 """Verify actual native Add panel, catalog rows and creation on stock fixtures."""
-import asyncio,json
+import asyncio,json,sys
 import websockets
 
 async def main():
@@ -101,6 +101,16 @@ async def main():
             q=await add("items",limit=1,offset=1)
             assert q["page"]["total"]==a["page"]["total"] and q["page"]["items"]==a["page"]["items"][1:2],q
             passed("native_add_item_discovery")
+            if "--vanilla" in sys.argv:
+                binding=await add("items",option="binding",limit=200)
+                print(json.dumps(dict(test="native_item_binding_inventory",status="OBSERVED",state={k:v for k,v in binding.items() if k!="page"})),flush=True)
+                assert binding["group"]==binding["category"]==0,binding
+                assert binding["activeNodes"]==binding["boundRows"]==binding["vanillaRows"]==a["page"]["total"]>0,binding
+                assert binding["optimizedRows"]==0 and not any(binding[k] for k in ("prefixes","postfixes","transpilers","finalizers")),binding
+                assert binding["page"]==a["page"],binding
+                page=await add("items",option="binding",limit=1,offset=1)
+                assert page["page"]["items"]==a["page"]["items"][1:2] and page["page"]["total"]==a["page"]["total"],page
+                passed("native_item_vanilla_binding",rows=binding["vanillaRows"])
             await add("addItem",row=1,name=item["name"],parentId=0,number=0,value=True,objectIds=[999],expect="selection_mismatch")
             q=await add("addItem",row=1,name=item["name"],parentId=0,number=0,value=True,objectIds=[])
             ids.append(q["objectId"])

@@ -1,0 +1,148 @@
+﻿MVID 24b68f41-fe8c-4fca-8a8e-43730a27bc25
+METHOD System.Boolean Studio.Map::get_visibleOption()
+IL_0000: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0005: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_000a: ldfld System.Boolean Studio.SceneInfo::mapOption
+IL_000f: ret
+METHOD System.Void Studio.Map::set_visibleOption(System.Boolean)
+IL_0000: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_0005: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_000a: ldarg.1
+IL_000b: stfld System.Boolean Studio.SceneInfo::mapOption
+IL_0010: ldarg.0
+IL_0011: ldfld System.Collections.Generic.List`1<UnityEngine.GameObject> Studio.Map::lstOption
+IL_0016: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<UnityEngine.GameObject>::GetEnumerator()
+IL_001b: stloc.1
+IL_001c: br IL_0031
+IL_0021: ldloca.s V_1
+IL_0023: call !0 System.Collections.Generic.List`1/Enumerator<UnityEngine.GameObject>::get_Current()
+IL_0028: stloc.0
+IL_0029: ldloc.0
+IL_002a: ldarg.1
+IL_002b: call System.Boolean Illusion.Extensions.GameObjectExtensions::SetActiveIfDifferent(UnityEngine.GameObject,System.Boolean)
+IL_0030: pop
+IL_0031: ldloca.s V_1
+IL_0033: call System.Boolean System.Collections.Generic.List`1/Enumerator<UnityEngine.GameObject>::MoveNext()
+IL_0038: brtrue IL_0021
+IL_003d: leave IL_0050
+IL_0042: ldloca.s V_1
+IL_0044: constrained. System.Collections.Generic.List`1/Enumerator<UnityEngine.GameObject>
+IL_004a: callvirt System.Void System.IDisposable::Dispose()
+IL_004f: endfinally
+IL_0050: ret
+METHOD System.Void Studio.Map::Reserve(UnityEngine.SceneManagement.Scene,UnityEngine.SceneManagement.Scene)
+IL_0000: ldarg.0
+IL_0001: ldarga.s newScene
+IL_0003: call UnityEngine.GameObject[] UnityEngine.SceneManagement.Scene::GetRootGameObjects()
+IL_0008: ldsfld System.Func`2<UnityEngine.GameObject,System.Boolean> Studio.Map::<>f__am$cache0
+IL_000d: brtrue.s IL_0020
+IL_000f: ldnull
+IL_0010: ldftn System.Boolean Studio.Map::<Reserve>m__1(UnityEngine.GameObject)
+IL_0016: newobj System.Void System.Func`2<UnityEngine.GameObject,System.Boolean>::.ctor(System.Object,System.IntPtr)
+IL_001b: stsfld System.Func`2<UnityEngine.GameObject,System.Boolean> Studio.Map::<>f__am$cache0
+IL_0020: ldsfld System.Func`2<UnityEngine.GameObject,System.Boolean> Studio.Map::<>f__am$cache0
+IL_0025: call !!0 System.Linq.Enumerable::FirstOrDefault<UnityEngine.GameObject>(System.Collections.Generic.IEnumerable`1<!!0>,System.Func`2<!!0,System.Boolean>)
+IL_002a: call System.Void Studio.Map::set_mapRoot(UnityEngine.GameObject)
+IL_002f: ldarg.0
+IL_0030: call UnityEngine.GameObject Studio.Map::get_mapRoot()
+IL_0035: ldnull
+IL_0036: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_003b: brfalse IL_0041
+IL_0040: ret
+IL_0041: ldarg.0
+IL_0042: ldc.i4.0
+IL_0043: call System.Void Studio.Map::set_isLoading(System.Boolean)
+IL_0048: ldarg.0
+IL_0049: ldarg.0
+IL_004a: call UnityEngine.GameObject Studio.Map::get_mapRoot()
+IL_004f: callvirt !!0 UnityEngine.GameObject::GetComponent<SunLightInfo>()
+IL_0054: call System.Void Studio.Map::set_sunLightInfo(SunLightInfo)
+IL_0059: ldarg.0
+IL_005a: ldarg.0
+IL_005b: call SunLightInfo/Info/Type Studio.Map::get_sunType()
+IL_0060: call System.Void Studio.Map::set_sunType(SunLightInfo/Info/Type)
+IL_0065: ldarg.0
+IL_0066: call System.Int32 Studio.Map::get_no()
+IL_006b: stloc.0
+IL_006c: ldloc.0
+IL_006d: ldc.i4.s 23
+IL_006f: beq IL_0089
+IL_0074: ldloc.0
+IL_0075: ldc.i4.s 38
+IL_0077: beq IL_0102
+IL_007c: ldloc.0
+IL_007d: ldc.i4.s 39
+IL_007f: beq IL_0102
+IL_0084: br IL_015b
+IL_0089: ldarg.0
+IL_008a: call UnityEngine.GameObject Studio.Map::get_mapRoot()
+IL_008f: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+IL_0094: ldstr "pool_mob"
+IL_0099: call UnityEngine.GameObject IllusionUtility.GetUtility.TransformFindEx::FindLoop(UnityEngine.Transform,System.String)
+IL_009e: stloc.1
+IL_009f: ldloc.1
+IL_00a0: callvirt !!0 UnityEngine.GameObject::GetComponent<MobAutoHideComponent>()
+IL_00a5: stloc.2
+IL_00a6: ldloc.2
+IL_00a7: ldnull
+IL_00a8: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+IL_00ad: brfalse IL_00b9
+IL_00b2: ldloc.2
+IL_00b3: ldc.i4.0
+IL_00b4: callvirt System.Void UnityEngine.Behaviour::set_enabled(System.Boolean)
+IL_00b9: ldc.i4.0
+IL_00ba: stloc.3
+IL_00bb: br IL_00e0
+IL_00c0: ldarg.0
+IL_00c1: ldfld System.Collections.Generic.List`1<UnityEngine.GameObject> Studio.Map::lstOption
+IL_00c6: ldloc.1
+IL_00c7: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+IL_00cc: ldloc.3
+IL_00cd: callvirt UnityEngine.Transform UnityEngine.Transform::GetChild(System.Int32)
+IL_00d2: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+IL_00d7: callvirt System.Void System.Collections.Generic.List`1<UnityEngine.GameObject>::Add(!0)
+IL_00dc: ldloc.3
+IL_00dd: ldc.i4.1
+IL_00de: add
+IL_00df: stloc.3
+IL_00e0: ldloc.3
+IL_00e1: ldloc.1
+IL_00e2: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+IL_00e7: callvirt System.Int32 UnityEngine.Transform::get_childCount()
+IL_00ec: blt IL_00c0
+IL_00f1: ldarg.0
+IL_00f2: ldarg.0
+IL_00f3: call System.Boolean Studio.Map::get_visibleOption()
+IL_00f8: call System.Void Studio.Map::set_visibleOption(System.Boolean)
+IL_00fd: br IL_015b
+IL_0102: ldarg.0
+IL_0103: call UnityEngine.GameObject Studio.Map::get_mapRoot()
+IL_0108: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+IL_010d: ldstr "MapMobGroup"
+IL_0112: call UnityEngine.GameObject IllusionUtility.GetUtility.TransformFindEx::FindLoop(UnityEngine.Transform,System.String)
+IL_0117: stloc.s V_4
+IL_0119: ldloc.s V_4
+IL_011b: call System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+IL_0120: brtrue IL_012a
+IL_0125: br IL_015b
+IL_012a: ldarg.0
+IL_012b: ldfld System.Collections.Generic.List`1<UnityEngine.GameObject> Studio.Map::lstOption
+IL_0130: ldloc.s V_4
+IL_0132: callvirt System.Void System.Collections.Generic.List`1<UnityEngine.GameObject>::Add(!0)
+IL_0137: ldarg.0
+IL_0138: ldloc.s V_4
+IL_013a: callvirt !!0[] UnityEngine.GameObject::GetComponentsInChildren<UnityEngine.Renderer>()
+IL_013f: stfld UnityEngine.Renderer[] Studio.Map::mobRenderers
+IL_0144: ldarg.0
+IL_0145: call System.Void Studio.Map::ReflectMobColor()
+IL_014a: ldarg.0
+IL_014b: ldarg.0
+IL_014c: call System.Boolean Studio.Map::get_visibleOption()
+IL_0151: call System.Void Studio.Map::set_visibleOption(System.Boolean)
+IL_0156: br IL_015b
+IL_015b: ret
+METHOD System.Void Studio.MapCtrl::OnValueChangedOption(System.Boolean)
+IL_0000: call T Singleton`1<Studio.Map>::get_Instance()
+IL_0005: ldarg.1
+IL_0006: callvirt System.Void Studio.Map::set_visibleOption(System.Boolean)
+IL_000b: ret

@@ -1,0 +1,384 @@
+﻿MVID ff124b89-f861-41f6-977d-21d281cab80d
+SHA256 11CA8B4AB8F543BE93CAF4BB82072C9495DA0BD13A27DF0D3B21503EF3549591
+METHOD System.Boolean HSUS.Features.OptimizeNEO/ItemList_InitList_Patches::Prepare()
+IL_0000: call BepInEx.Configuration.ConfigEntry`1<System.Boolean> HSUS.HSUS::get_OptimizeStudio()
+IL_0005: callvirt !0 BepInEx.Configuration.ConfigEntry`1<System.Boolean>::get_Value()
+IL_000a: ret
+METHOD BepInEx.Configuration.ConfigEntry`1<System.Boolean> HSUS.HSUS::get_OptimizeStudio()
+IL_0000: ldsfld BepInEx.Configuration.ConfigEntry`1<System.Boolean> HSUS.HSUS::<OptimizeStudio>k__BackingField
+IL_0005: ret
+METHOD System.Void HSUS.HSUS::set_OptimizeStudio(BepInEx.Configuration.ConfigEntry`1<System.Boolean>)
+IL_0000: ldarg.0
+IL_0001: stsfld BepInEx.Configuration.ConfigEntry`1<System.Boolean> HSUS.HSUS::<OptimizeStudio>k__BackingField
+IL_0006: ret
+METHOD System.Void HSUS.HSUS::Awake()
+IL_0000: ldarg.0
+IL_0001: call System.Void ToolBox.GenericPlugin::Awake()
+IL_0006: ldarg.0
+IL_0007: call BepInEx.Logging.ManualLogSource BepInEx.BaseUnityPlugin::get_Logger()
+IL_000c: stsfld BepInEx.Logging.ManualLogSource HSUS.HSUS::Logger
+IL_0011: ldarg.0
+IL_0012: call BepInEx.Configuration.ConfigFile BepInEx.BaseUnityPlugin::get_Config()
+IL_0017: ldstr "Interface"
+IL_001c: ldstr "UI Scale in Game"
+IL_0021: ldc.r4 1
+IL_0026: ldstr "Scale all of the Canvas interfaces in game by this factor."
+IL_002b: callvirt BepInEx.Configuration.ConfigEntry`1<!!0> BepInEx.Configuration.ConfigFile::Bind<System.Single>(System.String,System.String,!!0,System.String)
+IL_0030: call System.Void HSUS.HSUS::set_UIScaleGame(BepInEx.Configuration.ConfigEntry`1<System.Single>)
+IL_0035: ldarg.0
+IL_0036: call BepInEx.Configuration.ConfigFile BepInEx.BaseUnityPlugin::get_Config()
+IL_003b: ldstr "Interface"
+IL_0040: ldstr "UI Scale in Studio"
+IL_0045: ldc.r4 1
+IL_004a: ldstr "Scale all of the Canvas interfaces in studio by this factor."
+IL_004f: callvirt BepInEx.Configuration.ConfigEntry`1<!!0> BepInEx.Configuration.ConfigFile::Bind<System.Single>(System.String,System.String,!!0,System.String)
+IL_0054: call System.Void HSUS.HSUS::set_UIScaleStudio(BepInEx.Configuration.ConfigEntry`1<System.Single>)
+IL_0059: ldarg.0
+IL_005a: call BepInEx.Configuration.ConfigFile BepInEx.BaseUnityPlugin::get_Config()
+IL_005f: ldstr "Interface"
+IL_0064: ldstr "Add search boxes to Character Maker"
+IL_0069: ldc.i4.1
+IL_006a: ldstr "Add search boxes to some of the lists in character maker (searching characters)."
+IL_006f: callvirt BepInEx.Configuration.ConfigEntry`1<!!0> BepInEx.Configuration.ConfigFile::Bind<System.Boolean>(System.String,System.String,!!0,System.String)
+IL_0074: call System.Void HSUS.HSUS::set_CharaMakerSearchboxes(BepInEx.Configuration.ConfigEntry`1<System.Boolean>)
+IL_0079: ldarg.0
+IL_007a: call BepInEx.Configuration.ConfigFile BepInEx.BaseUnityPlugin::get_Config()
+IL_007f: ldstr "Studio controls"
+IL_0084: ldstr "Show confirmation when pressing Delete key"
+IL_0089: ldc.i4.0
+IL_008a: ldstr "Helps avoid deleting studio objects by accident."
+IL_008f: callvirt BepInEx.Configuration.ConfigEntry`1<!!0> BepInEx.Configuration.ConfigFile::Bind<System.Boolean>(System.String,System.String,!!0,System.String)
+IL_0094: call System.Void HSUS.HSUS::set_DeleteConfirmationKey(BepInEx.Configuration.ConfigEntry`1<System.Boolean>)
+IL_0099: ldarg.0
+IL_009a: call BepInEx.Configuration.ConfigFile BepInEx.BaseUnityPlugin::get_Config()
+IL_009f: ldstr "Studio controls"
+IL_00a4: ldstr "Show confirmation when clicking Delete interface button"
+IL_00a9: ldc.i4.0
+IL_00aa: ldstr "Helps avoid deleting studio objects by accident."
+IL_00af: callvirt BepInEx.Configuration.ConfigEntry`1<!!0> BepInEx.Configuration.ConfigFile::Bind<System.Boolean>(System.String,System.String,!!0,System.String)
+IL_00b4: call System.Void HSUS.HSUS::set_DeleteConfirmationButton(BepInEx.Configuration.ConfigEntry`1<System.Boolean>)
+IL_00b9: ldarg.0
+IL_00ba: call BepInEx.Configuration.ConfigFile BepInEx.BaseUnityPlugin::get_Config()
+IL_00bf: ldstr "Interface"
+IL_00c4: ldstr "Improve Studio UI"
+IL_00c9: ldc.i4.1
+IL_00ca: ldstr "Adjust sizes and positions of some UI elements"
+IL_00cf: callvirt BepInEx.Configuration.ConfigEntry`1<!!0> BepInEx.Configuration.ConfigFile::Bind<System.Boolean>(System.String,System.String,!!0,System.String)
+IL_00d4: call System.Void HSUS.HSUS::set_ImproveStudioUI(BepInEx.Configuration.ConfigEntry`1<System.Boolean>)
+IL_00d9: ldarg.0
+IL_00da: call BepInEx.Configuration.ConfigFile BepInEx.BaseUnityPlugin::get_Config()
+IL_00df: ldstr "Interface"
+IL_00e4: ldstr "Add search boxes to Studio"
+IL_00e9: ldc.i4.1
+IL_00ea: ldstr "Add search boxes to some of the lists in character maker (searching characters). Changes how some studio lists work."
+IL_00ef: callvirt BepInEx.Configuration.ConfigEntry`1<!!0> BepInEx.Configuration.ConfigFile::Bind<System.Boolean>(System.String,System.String,!!0,System.String)
+IL_00f4: call System.Void HSUS.HSUS::set_OptimizeStudio(BepInEx.Configuration.ConfigEntry`1<System.Boolean>)
+IL_00f9: ldarg.0
+IL_00fa: call BepInEx.Configuration.ConfigFile BepInEx.BaseUnityPlugin::get_Config()
+IL_00ff: ldstr "Studio controls"
+IL_0104: ldstr "GenericFK"
+IL_0109: ldc.i4.1
+IL_010a: ldnull
+IL_010b: callvirt BepInEx.Configuration.ConfigEntry`1<!!0> BepInEx.Configuration.ConfigFile::Bind<System.Boolean>(System.String,System.String,!!0,BepInEx.Configuration.ConfigDescription)
+IL_0110: call System.Void HSUS.HSUS::set_GenericFK(BepInEx.Configuration.ConfigEntry`1<System.Boolean>)
+IL_0115: ldarg.0
+IL_0116: call BepInEx.Configuration.ConfigFile BepInEx.BaseUnityPlugin::get_Config()
+IL_011b: ldstr "Studio controls"
+IL_0120: ldstr "Improved Transform Operations"
+IL_0125: ldc.i4.1
+IL_0126: ldstr "Adds additional buttons to bottom left transform controls for copying and resetting. Allows dragging on the X/Y/Z labels to change values in the text boxes. Increases precision of values in the text boxes."
+IL_012b: callvirt BepInEx.Configuration.ConfigEntry`1<!!0> BepInEx.Configuration.ConfigFile::Bind<System.Boolean>(System.String,System.String,!!0,System.String)
+IL_0130: call System.Void HSUS.HSUS::set_ImprovedTransformOperations(BepInEx.Configuration.ConfigEntry`1<System.Boolean>)
+IL_0135: ldarg.0
+IL_0136: call BepInEx.Configuration.ConfigFile BepInEx.BaseUnityPlugin::get_Config()
+IL_013b: ldstr "Studio camera"
+IL_0140: ldstr "Camera Speed Base Factor"
+IL_0145: ldc.r4 1
+IL_014a: ldstr "Set base speed for camera keyboard controls. A value less than 1 is slower than vanilla speed. A value greater than one is faster than vanilla speed."
+IL_014f: ldc.r4 0.1
+IL_0154: ldc.r4 10
+IL_0159: newobj System.Void BepInEx.Configuration.AcceptableValueRange`1<System.Single>::.ctor(!0,!0)
+IL_015e: ldc.i4.0
+IL_015f: newarr System.Object
+IL_0164: newobj System.Void BepInEx.Configuration.ConfigDescription::.ctor(System.String,BepInEx.Configuration.AcceptableValueBase,System.Object[])
+IL_0169: callvirt BepInEx.Configuration.ConfigEntry`1<!!0> BepInEx.Configuration.ConfigFile::Bind<System.Single>(System.String,System.String,!!0,BepInEx.Configuration.ConfigDescription)
+IL_016e: call System.Void HSUS.HSUS::set_CamSpeedBaseFactor(BepInEx.Configuration.ConfigEntry`1<System.Single>)
+IL_0173: ldarg.0
+IL_0174: call BepInEx.Configuration.ConfigFile BepInEx.BaseUnityPlugin::get_Config()
+IL_0179: ldstr "Studio camera"
+IL_017e: ldstr "Camera Speed Modifier Keys"
+IL_0183: ldc.i4.1
+IL_0184: ldstr "While moving the camera hold LeftControl to slow camera down and LeftShift to speed it up."
+IL_0189: callvirt BepInEx.Configuration.ConfigEntry`1<!!0> BepInEx.Configuration.ConfigFile::Bind<System.Boolean>(System.String,System.String,!!0,System.String)
+IL_018e: call System.Void HSUS.HSUS::set_CameraShortcuts(BepInEx.Configuration.ConfigEntry`1<System.Boolean>)
+IL_0193: ldarg.0
+IL_0194: call BepInEx.Configuration.ConfigFile BepInEx.BaseUnityPlugin::get_Config()
+IL_0199: ldstr "Studio camera"
+IL_019e: ldstr "Speed Modifier Fast"
+IL_01a3: ldc.r4 4
+IL_01a8: ldstr "Speed multiplier when holding LeftShift"
+IL_01ad: ldc.r4 1
+IL_01b2: ldc.r4 100
+IL_01b7: newobj System.Void BepInEx.Configuration.AcceptableValueRange`1<System.Single>::.ctor(!0,!0)
+IL_01bc: ldc.i4.0
+IL_01bd: newarr System.Object
+IL_01c2: newobj System.Void BepInEx.Configuration.ConfigDescription::.ctor(System.String,BepInEx.Configuration.AcceptableValueBase,System.Object[])
+IL_01c7: callvirt BepInEx.Configuration.ConfigEntry`1<!!0> BepInEx.Configuration.ConfigFile::Bind<System.Single>(System.String,System.String,!!0,BepInEx.Configuration.ConfigDescription)
+IL_01cc: call System.Void HSUS.HSUS::set_CamSpeedFast(BepInEx.Configuration.ConfigEntry`1<System.Single>)
+IL_01d1: ldarg.0
+IL_01d2: call BepInEx.Configuration.ConfigFile BepInEx.BaseUnityPlugin::get_Config()
+IL_01d7: ldstr "Studio camera"
+IL_01dc: ldstr "Speed Modifier Slow"
+IL_01e1: ldc.r4 0.6
+IL_01e6: ldstr "Speed multiplier when holding LeftControl"
+IL_01eb: ldc.r4 0.01
+IL_01f0: ldc.r4 1
+IL_01f5: newobj System.Void BepInEx.Configuration.AcceptableValueRange`1<System.Single>::.ctor(!0,!0)
+IL_01fa: ldc.i4.0
+IL_01fb: newarr System.Object
+IL_0200: newobj System.Void BepInEx.Configuration.ConfigDescription::.ctor(System.String,BepInEx.Configuration.AcceptableValueBase,System.Object[])
+IL_0205: callvirt BepInEx.Configuration.ConfigEntry`1<!!0> BepInEx.Configuration.ConfigFile::Bind<System.Single>(System.String,System.String,!!0,BepInEx.Configuration.ConfigDescription)
+IL_020a: call System.Void HSUS.HSUS::set_CamSpeedSlow(BepInEx.Configuration.ConfigEntry`1<System.Single>)
+IL_020f: ldarg.0
+IL_0210: call BepInEx.Configuration.ConfigFile BepInEx.BaseUnityPlugin::get_Config()
+IL_0215: ldstr "Studio controls"
+IL_021a: ldstr "Alternative Center To Objects"
+IL_021f: ldc.i4.1
+IL_0220: ldstr "Change how pressing F centers the camera."
+IL_0225: callvirt BepInEx.Configuration.ConfigEntry`1<!!0> BepInEx.Configuration.ConfigFile::Bind<System.Boolean>(System.String,System.String,!!0,System.String)
+IL_022a: call System.Void HSUS.HSUS::set_AlternativeCenterToObjects(BepInEx.Configuration.ConfigEntry`1<System.Boolean>)
+IL_022f: ldarg.0
+IL_0230: call BepInEx.Configuration.ConfigFile BepInEx.BaseUnityPlugin::get_Config()
+IL_0235: ldstr "Performance"
+IL_023a: ldstr "Automatic Memory Cleaning"
+IL_023f: ldc.i4.0
+IL_0240: ldstr "Periodically clean memory from unused objects in case the game doesn't do it for whatever reason. When cleanup is performed the game/studio may stutter/lag for a moment."
+IL_0245: callvirt BepInEx.Configuration.ConfigEntry`1<!!0> BepInEx.Configuration.ConfigFile::Bind<System.Boolean>(System.String,System.String,!!0,System.String)
+IL_024a: call System.Void HSUS.HSUS::set_AutomaticMemoryClean(BepInEx.Configuration.ConfigEntry`1<System.Boolean>)
+IL_024f: ldarg.0
+IL_0250: call BepInEx.Configuration.ConfigFile BepInEx.BaseUnityPlugin::get_Config()
+IL_0255: ldstr "Performance"
+IL_025a: ldstr "Automatic Memory Cleaning Interval"
+IL_025f: ldc.i4 300
+IL_0264: ldstr "How often to clean memory."
+IL_0269: callvirt BepInEx.Configuration.ConfigEntry`1<!!0> BepInEx.Configuration.ConfigFile::Bind<System.Int32>(System.String,System.String,!!0,System.String)
+IL_026e: call System.Void HSUS.HSUS::set_AutomaticMemoryCleanInterval(BepInEx.Configuration.ConfigEntry`1<System.Int32>)
+IL_0273: ldarg.0
+IL_0274: call BepInEx.Configuration.ConfigFile BepInEx.BaseUnityPlugin::get_Config()
+IL_0279: ldstr "Interface"
+IL_027e: ldstr "Hide FK Lines With Axis"
+IL_0283: ldc.i4.1
+IL_0284: ldstr "When hiding axis using the axis button in the bottom left/pressing Q, also hide FK lines if they're enabled"
+IL_0289: callvirt BepInEx.Configuration.ConfigEntry`1<!!0> BepInEx.Configuration.ConfigFile::Bind<System.Boolean>(System.String,System.String,!!0,System.String)
+IL_028e: call System.Void HSUS.HSUS::set_HideFKLinesWithAxis(BepInEx.Configuration.ConfigEntry`1<System.Boolean>)
+IL_0293: ldarg.0
+IL_0294: call BepInEx.Configuration.ConfigFile BepInEx.BaseUnityPlugin::get_Config()
+IL_0299: ldstr "Improved Transform Operations"
+IL_029e: ldstr "Copy Transform"
+IL_02a3: ldc.i4.s 99
+IL_02a5: ldc.i4.1
+IL_02a6: newarr UnityEngine.KeyCode
+IL_02ab: dup
+IL_02ac: ldc.i4.0
+IL_02ad: ldc.i4 306
+IL_02b2: stelem.i4
+IL_02b3: newobj System.Void BepInEx.Configuration.KeyboardShortcut::.ctor(UnityEngine.KeyCode,UnityEngine.KeyCode[])
+IL_02b8: ldnull
+IL_02b9: callvirt BepInEx.Configuration.ConfigEntry`1<!!0> BepInEx.Configuration.ConfigFile::Bind<BepInEx.Configuration.KeyboardShortcut>(System.String,System.String,!!0,BepInEx.Configuration.ConfigDescription)
+IL_02be: call System.Void HSUS.HSUS::set_CopyTransformHotkey(BepInEx.Configuration.ConfigEntry`1<BepInEx.Configuration.KeyboardShortcut>)
+IL_02c3: ldarg.0
+IL_02c4: call BepInEx.Configuration.ConfigFile BepInEx.BaseUnityPlugin::get_Config()
+IL_02c9: ldstr "Improved Transform Operations"
+IL_02ce: ldstr "Paste Transform"
+IL_02d3: ldc.i4.s 118
+IL_02d5: ldc.i4.1
+IL_02d6: newarr UnityEngine.KeyCode
+IL_02db: dup
+IL_02dc: ldc.i4.0
+IL_02dd: ldc.i4 306
+IL_02e2: stelem.i4
+IL_02e3: newobj System.Void BepInEx.Configuration.KeyboardShortcut::.ctor(UnityEngine.KeyCode,UnityEngine.KeyCode[])
+IL_02e8: ldnull
+IL_02e9: callvirt BepInEx.Configuration.ConfigEntry`1<!!0> BepInEx.Configuration.ConfigFile::Bind<BepInEx.Configuration.KeyboardShortcut>(System.String,System.String,!!0,BepInEx.Configuration.ConfigDescription)
+IL_02ee: call System.Void HSUS.HSUS::set_PasteTransformHotkey(BepInEx.Configuration.ConfigEntry`1<BepInEx.Configuration.KeyboardShortcut>)
+IL_02f3: ldarg.0
+IL_02f4: call BepInEx.Configuration.ConfigFile BepInEx.BaseUnityPlugin::get_Config()
+IL_02f9: ldstr "Improved Transform Operations"
+IL_02fe: ldstr "Paste Transform (Postition Only)"
+IL_0303: ldsfld BepInEx.Configuration.KeyboardShortcut BepInEx.Configuration.KeyboardShortcut::Empty
+IL_0308: ldnull
+IL_0309: callvirt BepInEx.Configuration.ConfigEntry`1<!!0> BepInEx.Configuration.ConfigFile::Bind<BepInEx.Configuration.KeyboardShortcut>(System.String,System.String,!!0,BepInEx.Configuration.ConfigDescription)
+IL_030e: call System.Void HSUS.HSUS::set_PasteTransformPositionOnlyHotkey(BepInEx.Configuration.ConfigEntry`1<BepInEx.Configuration.KeyboardShortcut>)
+IL_0313: ldarg.0
+IL_0314: call BepInEx.Configuration.ConfigFile BepInEx.BaseUnityPlugin::get_Config()
+IL_0319: ldstr "Improved Transform Operations"
+IL_031e: ldstr "Paste Transform (Rotation Only)"
+IL_0323: ldsfld BepInEx.Configuration.KeyboardShortcut BepInEx.Configuration.KeyboardShortcut::Empty
+IL_0328: ldnull
+IL_0329: callvirt BepInEx.Configuration.ConfigEntry`1<!!0> BepInEx.Configuration.ConfigFile::Bind<BepInEx.Configuration.KeyboardShortcut>(System.String,System.String,!!0,BepInEx.Configuration.ConfigDescription)
+IL_032e: call System.Void HSUS.HSUS::set_PasteTransformRotationOnlyHotkey(BepInEx.Configuration.ConfigEntry`1<BepInEx.Configuration.KeyboardShortcut>)
+IL_0333: ldarg.0
+IL_0334: call BepInEx.Configuration.ConfigFile BepInEx.BaseUnityPlugin::get_Config()
+IL_0339: ldstr "Improved Transform Operations"
+IL_033e: ldstr "Paste Transform (Scale Only)"
+IL_0343: ldsfld BepInEx.Configuration.KeyboardShortcut BepInEx.Configuration.KeyboardShortcut::Empty
+IL_0348: ldnull
+IL_0349: callvirt BepInEx.Configuration.ConfigEntry`1<!!0> BepInEx.Configuration.ConfigFile::Bind<BepInEx.Configuration.KeyboardShortcut>(System.String,System.String,!!0,BepInEx.Configuration.ConfigDescription)
+IL_034e: call System.Void HSUS.HSUS::set_PasteTransformScaleOnlyHotkey(BepInEx.Configuration.ConfigEntry`1<BepInEx.Configuration.KeyboardShortcut>)
+IL_0353: ldarg.0
+IL_0354: call BepInEx.Configuration.ConfigFile BepInEx.BaseUnityPlugin::get_Config()
+IL_0359: ldstr "Improved Transform Operations"
+IL_035e: ldstr "Reset Transform"
+IL_0363: ldsfld BepInEx.Configuration.KeyboardShortcut BepInEx.Configuration.KeyboardShortcut::Empty
+IL_0368: ldnull
+IL_0369: callvirt BepInEx.Configuration.ConfigEntry`1<!!0> BepInEx.Configuration.ConfigFile::Bind<BepInEx.Configuration.KeyboardShortcut>(System.String,System.String,!!0,BepInEx.Configuration.ConfigDescription)
+IL_036e: call System.Void HSUS.HSUS::set_ResetTransformHotkey(BepInEx.Configuration.ConfigEntry`1<BepInEx.Configuration.KeyboardShortcut>)
+IL_0373: ldarg.0
+IL_0374: call BepInEx.Configuration.ConfigFile BepInEx.BaseUnityPlugin::get_Config()
+IL_0379: ldstr "Auto Joint Correction"
+IL_037e: ldstr "Auto Joint Correction"
+IL_0383: ldc.i4.1
+IL_0384: ldstr "If this is enabled, joint correction is automatically set as set here when adding a new character. Changes to this setting require a studio restart to take effect."
+IL_0389: callvirt BepInEx.Configuration.ConfigEntry`1<!!0> BepInEx.Configuration.ConfigFile::Bind<System.Boolean>(System.String,System.String,!!0,System.String)
+IL_038e: call System.Void HSUS.HSUS::set_AutoJointCorrection(BepInEx.Configuration.ConfigEntry`1<System.Boolean>)
+IL_0393: ldarg.0
+IL_0394: call BepInEx.Configuration.ConfigFile BepInEx.BaseUnityPlugin::get_Config()
+IL_0399: ldstr "Auto Joint Correction"
+IL_039e: ldstr "Default values"
+IL_03a3: ldc.i4 255
+IL_03a8: ldstr "Desired initial state of the joint correction toggles. This is applied if the Auto Joint Correction setting is enabled.
+- Arm correction affects shoulder, upperarm, elbow and upper hand
+- Forearm correction affects mainly the wrist area. It can cause the wrist to deform abnormally.
+- Leg correction affects the leg, knee and calf.
+- Thigh correction affects mainly the thigh area.
+- Crotch and Ankle correction is handled by PE, check its settings if you want to change those."
+IL_03ad: callvirt BepInEx.Configuration.ConfigEntry`1<!!0> BepInEx.Configuration.ConfigFile::Bind<HSUS.Features.AutoJointCorrection/JointCorrectionArea>(System.String,System.String,!!0,System.String)
+IL_03b2: call System.Void HSUS.HSUS::set_AutoJointCorrectionValues(BepInEx.Configuration.ConfigEntry`1<HSUS.Features.AutoJointCorrection/JointCorrectionArea>)
+IL_03b7: ldarg.0
+IL_03b8: stsfld HSUS.HSUS HSUS.HSUS::_self
+IL_03bd: ldarg.0
+IL_03be: ldfld System.Collections.Generic.List`1<HSUS.Features.IFeature> HSUS.HSUS::_features
+IL_03c3: ldarg.0
+IL_03c4: ldfld HSUS.Features.OptimizeCharaMaker HSUS.HSUS::_optimizeCharaMaker
+IL_03c9: callvirt System.Void System.Collections.Generic.List`1<HSUS.Features.IFeature>::Add(!0)
+IL_03ce: ldarg.0
+IL_03cf: ldfld System.Collections.Generic.List`1<HSUS.Features.IFeature> HSUS.HSUS::_features
+IL_03d4: ldarg.0
+IL_03d5: ldfld HSUS.Features.UIScale HSUS.HSUS::_uiScale
+IL_03da: callvirt System.Void System.Collections.Generic.List`1<HSUS.Features.IFeature>::Add(!0)
+IL_03df: ldarg.0
+IL_03e0: ldfld System.Collections.Generic.List`1<HSUS.Features.IFeature> HSUS.HSUS::_features
+IL_03e5: ldarg.0
+IL_03e6: ldfld HSUS.Features.DeleteConfirmation HSUS.HSUS::_deleteConfirmation
+IL_03eb: callvirt System.Void System.Collections.Generic.List`1<HSUS.Features.IFeature>::Add(!0)
+IL_03f0: ldarg.0
+IL_03f1: ldfld System.Collections.Generic.List`1<HSUS.Features.IFeature> HSUS.HSUS::_features
+IL_03f6: ldarg.0
+IL_03f7: ldfld HSUS.Features.ImproveNeoUI HSUS.HSUS::_improveNeoUi
+IL_03fc: callvirt System.Void System.Collections.Generic.List`1<HSUS.Features.IFeature>::Add(!0)
+IL_0401: ldarg.0
+IL_0402: ldfld System.Collections.Generic.List`1<HSUS.Features.IFeature> HSUS.HSUS::_features
+IL_0407: ldarg.0
+IL_0408: ldfld HSUS.Features.OptimizeNEO HSUS.HSUS::_optimizeNeo
+IL_040d: callvirt System.Void System.Collections.Generic.List`1<HSUS.Features.IFeature>::Add(!0)
+IL_0412: ldarg.0
+IL_0413: ldfld System.Collections.Generic.List`1<HSUS.Features.IFeature> HSUS.HSUS::_features
+IL_0418: ldarg.0
+IL_0419: ldfld HSUS.Features.GenericFK HSUS.HSUS::_genericFK
+IL_041e: callvirt System.Void System.Collections.Generic.List`1<HSUS.Features.IFeature>::Add(!0)
+IL_0423: ldarg.0
+IL_0424: ldfld System.Collections.Generic.List`1<HSUS.Features.IFeature> HSUS.HSUS::_features
+IL_0429: ldarg.0
+IL_042a: ldfld HSUS.Features.ImprovedTransformOperations HSUS.HSUS::_improvedTransformOperations
+IL_042f: callvirt System.Void System.Collections.Generic.List`1<HSUS.Features.IFeature>::Add(!0)
+IL_0434: ldarg.0
+IL_0435: ldfld System.Collections.Generic.List`1<HSUS.Features.IFeature> HSUS.HSUS::_features
+IL_043a: ldarg.0
+IL_043b: ldfld HSUS.Features.AutoJointCorrection HSUS.HSUS::_autoJointCorrection
+IL_0440: callvirt System.Void System.Collections.Generic.List`1<HSUS.Features.IFeature>::Add(!0)
+IL_0445: ldarg.0
+IL_0446: ldfld System.Collections.Generic.List`1<HSUS.Features.IFeature> HSUS.HSUS::_features
+IL_044b: ldarg.0
+IL_044c: ldfld HSUS.Features.CameraShortcuts HSUS.HSUS::_cameraShortcuts
+IL_0451: callvirt System.Void System.Collections.Generic.List`1<HSUS.Features.IFeature>::Add(!0)
+IL_0456: ldarg.0
+IL_0457: ldfld System.Collections.Generic.List`1<HSUS.Features.IFeature> HSUS.HSUS::_features
+IL_045c: ldarg.0
+IL_045d: ldfld HSUS.Features.SetVisibleToAllSelectedWorkspaceObjects HSUS.HSUS::_setVisibleToAllSelectedWorkspaceObjects
+IL_0462: callvirt System.Void System.Collections.Generic.List`1<HSUS.Features.IFeature>::Add(!0)
+IL_0467: ldarg.0
+IL_0468: ldfld System.Collections.Generic.List`1<HSUS.Features.IFeature> HSUS.HSUS::_features
+IL_046d: ldarg.0
+IL_046e: ldfld HSUS.Features.AlternativeCenterToObjects HSUS.HSUS::_alternativeCenterToObjects
+IL_0473: callvirt System.Void System.Collections.Generic.List`1<HSUS.Features.IFeature>::Add(!0)
+IL_0478: ldarg.0
+IL_0479: ldfld System.Collections.Generic.List`1<HSUS.Features.IFeature> HSUS.HSUS::_features
+IL_047e: ldarg.0
+IL_047f: ldfld HSUS.Features.FingersFKCopyButtons HSUS.HSUS::_fingersFKCopyButtons
+IL_0484: callvirt System.Void System.Collections.Generic.List`1<HSUS.Features.IFeature>::Add(!0)
+IL_0489: ldarg.0
+IL_048a: ldfld System.Collections.Generic.List`1<HSUS.Features.IFeature> HSUS.HSUS::_features
+IL_048f: ldarg.0
+IL_0490: ldfld HSUS.Features.AnimationOptionDisplay HSUS.HSUS::_animationOptionDisplay
+IL_0495: callvirt System.Void System.Collections.Generic.List`1<HSUS.Features.IFeature>::Add(!0)
+IL_049a: ldarg.0
+IL_049b: ldfld System.Collections.Generic.List`1<HSUS.Features.IFeature> HSUS.HSUS::_features
+IL_04a0: ldarg.0
+IL_04a1: ldfld HSUS.Features.FKColors HSUS.HSUS::_fkColors
+IL_04a6: callvirt System.Void System.Collections.Generic.List`1<HSUS.Features.IFeature>::Add(!0)
+IL_04ab: ldarg.0
+IL_04ac: ldfld System.Collections.Generic.List`1<HSUS.Features.IFeature> HSUS.HSUS::_features
+IL_04b1: ldarg.0
+IL_04b2: ldfld HSUS.Features.AutomaticMemoryClean HSUS.HSUS::_automaticMemoryClean
+IL_04b7: callvirt System.Void System.Collections.Generic.List`1<HSUS.Features.IFeature>::Add(!0)
+IL_04bc: call System.Void UILib.UIUtility::Init()
+IL_04c1: ldarg.0
+IL_04c2: ldstr "com.joan6694.illusionplugins.kkus"
+IL_04c7: call HarmonyLib.Harmony ToolBox.Extensions.HarmonyExtensions::CreateInstance(System.String)
+IL_04cc: stfld HarmonyLib.Harmony HSUS.HSUS::_harmonyInstance
+IL_04d1: ldarg.0
+IL_04d2: ldfld HarmonyLib.Harmony HSUS.HSUS::_harmonyInstance
+IL_04d7: call System.Reflection.Assembly System.Reflection.Assembly::GetExecutingAssembly()
+IL_04dc: callvirt System.Void HarmonyLib.Harmony::PatchAll(System.Reflection.Assembly)
+IL_04e1: ldarg.0
+IL_04e2: ldfld System.Collections.Generic.List`1<HSUS.Features.IFeature> HSUS.HSUS::_features
+IL_04e7: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<HSUS.Features.IFeature>::GetEnumerator()
+IL_04ec: stloc.0
+IL_04ed: br.s IL_0535
+IL_04ef: ldloca.s V_0
+IL_04f1: call !0 System.Collections.Generic.List`1/Enumerator<HSUS.Features.IFeature>::get_Current()
+IL_04f6: stloc.1
+IL_04f7: ldloc.1
+IL_04f8: callvirt System.Void HSUS.Features.IFeature::Awake()
+IL_04fd: leave.s IL_0535
+IL_04ff: stloc.2
+IL_0500: ldsfld BepInEx.Logging.ManualLogSource HSUS.HSUS::Logger
+IL_0505: ldstr "Couldn't call Awake for feature "
+IL_050a: ldloc.1
+IL_050b: dup
+IL_050c: brtrue.s IL_0512
+IL_050e: pop
+IL_050f: ldnull
+IL_0510: br.s IL_0517
+IL_0512: callvirt System.String System.Object::ToString()
+IL_0517: ldstr ":
+"
+IL_051c: ldloc.2
+IL_051d: dup
+IL_051e: brtrue.s IL_0524
+IL_0520: pop
+IL_0521: ldnull
+IL_0522: br.s IL_0529
+IL_0524: callvirt System.String System.Object::ToString()
+IL_0529: call System.String System.String::Concat(System.String,System.String,System.String,System.String)
+IL_052e: callvirt System.Void BepInEx.Logging.ManualLogSource::LogError(System.Object)
+IL_0533: leave.s IL_0535
+IL_0535: ldloca.s V_0
+IL_0537: call System.Boolean System.Collections.Generic.List`1/Enumerator<HSUS.Features.IFeature>::MoveNext()
+IL_053c: brtrue.s IL_04ef
+IL_053e: leave.s IL_054e
+IL_0540: ldloca.s V_0
+IL_0542: constrained. System.Collections.Generic.List`1/Enumerator<HSUS.Features.IFeature>
+IL_0548: callvirt System.Void System.IDisposable::Dispose()
+IL_054d: endfinally
+IL_054e: ret

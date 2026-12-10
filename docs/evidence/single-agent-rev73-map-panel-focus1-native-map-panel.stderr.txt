@@ -1,0 +1,34 @@
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\native_map_panel.py", line 106, in main
+    assert q["pool"] and q["pool"]["exactOptions"] and q["pool"]["children"]==q["option"]["count"] and not q["pool"]["autoHideEnabled"],q
+           ~^^^^^^^^
+KeyError: 'pool'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\native_map_panel.py", line 142, in <module>
+    if __name__=="__main__":asyncio.run(main())
+                            ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_map_panel.py", line 138, in main
+    s=await add("mapPanelState")
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_map_panel.py", line 30, in add
+    async def add(action,**p):return await ui("nativeAdd",action,**p)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_map_panel.py", line 29, in ui
+    async def ui(adapter,action,**p):return await raw(type="ui",adapter=adapter,action=action,**p)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_map_panel.py", line 27, in raw
+    assert r["type"]=="success",r
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'type': 'error', 'command': 'ui', 'adapter': 'nativeAdd', 'action': 'mapPanelState', 'code': 'unsupported_layout', 'message': 'Native map panel or option identity missing'}

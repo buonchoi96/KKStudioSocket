@@ -218,7 +218,7 @@ namespace KKStudioSocket.UI
         public object Describe()
         {
 #if KK
-            return new{id=Id,available=Studio()!=null,actions=new[]{"panels","setPanel","groups","selectGroup","categories","selectCategory","items","addItem","lights","addLight","maps","mapState","setMap","directButtons","addDirect","mediaCatalog","mediaState","setMedia","characterCatalog","characterState","selectCharacter","previewCharacter","sortCharacter","refreshCharacter","loadCharacter","changeCharacter","changeCharacters","characterObjectState"}};
+            return new{id=Id,available=Studio()!=null,actions=new[]{"panels","setPanel","groups","selectGroup","categories","selectCategory","items","addItem","lights","addLight","maps","mapState","setMap","mapPanelState","setMapPanel","setMapOption","directButtons","addDirect","mediaCatalog","mediaState","setMedia","characterCatalog","characterState","selectCharacter","previewCharacter","sortCharacter","refreshCharacter","loadCharacter","changeCharacter","changeCharacters","characterObjectState"}};
 #else
             return new{id=Id,available=false,code="unsupported_game"};
 #endif
@@ -230,6 +230,7 @@ namespace KKStudioSocket.UI
             if(cmd.action=="panels")return PanelState(Active<global::Studio.AddButtonCtrl>());
             if(cmd.action=="groups"||cmd.action=="categories"||cmd.action=="items"||cmd.action=="lights"||cmd.action=="maps")return Catalog(cmd);
             if(cmd.action=="mapState")return MapState();
+            if(cmd.action=="mapPanelState")return MapPanelState(ReadMapPanel());
             if(cmd.action=="directButtons")return DirectButtons();
             if(cmd.action=="characterObjectState")return CharacterObjectState(FindCharacter(cmd.objectId));
             if(cmd.action=="characterCatalog")return CharacterCatalog(cmd);
@@ -243,6 +244,8 @@ namespace KKStudioSocket.UI
                 case "selectGroup":case "selectCategory":return SelectCatalog(cmd);
                 case "addItem":case "addLight":return AddCatalog(cmd);
                 case "setMap":return SetMap(cmd);
+                case "setMapPanel":return SetMapPanel(cmd);
+                case "setMapOption":return SetMapOption(cmd);
                 case "addDirect":return AddDirect(cmd);
                 case "setMedia":return SetMedia(cmd);
                 case "selectCharacter":return SelectCharacter(cmd);

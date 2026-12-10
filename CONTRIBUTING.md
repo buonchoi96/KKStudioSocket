@@ -430,3 +430,7 @@ Rev71: FocusNativeMapMob is a separate sequential focused test for the two exact
 FocusNativeMapMob Focus4 passed exact train maps and independent engine color calibration; generic map variants remain unverified. Rev71 expanded baseline 74/1069 predates this adapter change.
 
 Rev72: KKSTUDIOSOCKET_VERIFY_GUIDE_SNAP=1 in FocusNativeOptionNested or full suite verifies all nine native axis/step combinations, inverse delta, readiness, camera restoration and exact patch cleanup. Use together with KKSTUDIOSOCKET_VERIFY_GUIDE_DRAG=1. Add KKSTUDIOSOCKET_VERIFY_MAP_MOB=1 to expanded full to verify the two stock train variants and mob color.
+
+Rev73: FocusNativeItemVanilla reuses native_add_catalog.py --vanilla and temporarily disables the exact audited KKUS Interface / Add search boxes to Studio setting within the runner restoration scope. Requires installed reviewed KKUS hash and true setting; original config is the 25th backed-up/restored state. Never change this configuration concurrently with Studio.
+
+FocusNativeMapPanel tests exact hash-qualified pool/train maps, actual native toolbar and option toggle, native clear and restoration. Focus2 17 groups PASS. Retain stock asset provenance and exact scene-set guards; no arbitrary map mutation.

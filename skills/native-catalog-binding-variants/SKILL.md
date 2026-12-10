@@ -1,0 +1,27 @@
+---
+name: native-catalog-binding-variants
+description: Qualify stock ItemList native and KKUS-optimized callback variants through a reversible startup configuration and exact live row/patch evidence.
+---
+
+## When to Use
+
+Use when testing or adapting native CharaStudio item catalog bindings that differ depending on the installed KKUS search-list optimization.
+
+## Procedure
+
+1. Audit the installed assembly MVID/hash and ItemList.InitList closure, plus the exact KKUS Harmony Prepare/config gate. The reviewed KKUS 1.15.0.1 gate uses OptimizeStudio and Interface / Add search boxes to Studio.
+2. Reuse the nativeAdd catalog and its exact group/category, captured callback owner, row and scene-set confirmation. Request items(option=binding) to compare active, bound, vanilla and optimized row counts and InitList patch inventory against the compact catalog and pagination.
+3. For vanilla qualification, run FocusNativeItemVanilla through the sequential runner. The runner verifies the installed KKUS hash and exact true setting, backs up the original config with other state files, changes only this setting before launch, and restores the exact original bytes after process termination. Do not remove a plugin or change live configuration.
+4. Verify all active rows use the native closure, zero optimized rows and empty InitList patch inventory. Use the exact native stock cube row and verify model ID, renderer, deletion, and empty tree.
+5. Require terminal cleanup, original config SHA256, all preference/cache hashes and FIFO release. Requalify the optimized variant on the restored original configuration before claiming new optimized diagnostic coverage.
+
+## Pitfalls
+
+- A successful catalog response alone does not distinguish native and patched closures.
+- Do not infer the KKUS setting from a friendly label without installed IL and exact config evidence. Unknown modules/config layouts fail closed.
+- Runtime cache membership is required for the known optimized binding. Do not disable arbitrary Harmony patches or change configuration while another runner owns Studio.
+- This is one variant of ItemList, not proof that every asset is safe or that all catalog creation variants are covered.
+
+## Verification
+
+Rev73 Focus1: 2 smoke +34 assertion groups PASS. 86 active/bound/vanilla rows, zero optimized, all InitList patch lists empty; exact pagination, stock cube creation/deletion. 25/25 preference/cache states independently rehashed including original KKUS config, 17 media/130 scenes unchanged, zero diagnostics, closed runtime and FIFO released. Evidence: docs/evidence/single-agent-rev73-item-vanilla-focus1-* and single-agent-rev73-kkus-vanilla-catalog-il.txt / single-agent-rev73-native-itemlist-il.txt. Pinned source reference: IllusionMods/HSPlugins ecff1b4143fd47a20dcd66d0f592965da8a8a336 UsefulStuff.Core/Features/OptimizeNEO.cs.

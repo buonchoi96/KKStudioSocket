@@ -25,6 +25,7 @@ namespace KKStudioSocket.UI
             if(cmd.action=="items")
             {
                 var c=Active<global::Studio.ItemList>();
+                if(cmd.option=="binding")return ItemBindingState(c,cmd);
                 var g=(int)Field(c,"group");var cat=(int)Field(c,"category");
                 return new{group=g,category=cat,page=Page(DynamicRows(c,false),-1,cmd)};
             }

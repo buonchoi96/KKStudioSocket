@@ -17,6 +17,7 @@ param(
     [switch]$FocusNative,
     [switch]$FocusNativeTimestampSave,
     [switch]$FocusNativeMapMob,
+    [switch]$FocusNativeMapPanel,
     [switch]$FocusNativeStartupLoad,
     [switch]$FocusNativeIntegration,
     [switch]$FocusNativeToolbar,
@@ -26,6 +27,7 @@ param(
     [switch]$FocusNativeOptionNested,
     [switch]$FocusNativeRouteEdit,
     [switch]$FocusNativeAdd,
+    [switch]$FocusNativeItemVanilla,
     [switch]$FocusNativeMedia,
     [switch]$FocusNativeCharacter,
     [switch]$FocusNativeCharacterStatus,
@@ -71,6 +73,14 @@ if($LASTEXITCODE -ne 0){throw 'Build/deploy failed'}
 $backup=Join-Path $root ('bin\ui-regression-pretest-'+(Get-Date -Format yyyyMMdd-HHmmssfff))
 New-Item -ItemType Directory -Path $backup -Force|Out-Null
 $paths=@('BepInEx\cache\KK_QuickAccessBox.cache','BepInEx\cache\KK_QuickAccessBox.recents','BepInEx\cache\KK_QuickAccessBox.faves','BepInEx\cache\KK_QuickAccessBox.blacklist','BepInEx\config\KK_QuickAccessBox.cfg','BepInEx\config\com.joan6694.illusionplugins.nodesconstraints.cfg','BepInEx\config\com.joan6694.illusionplugins.timeline.cfg','BepInEx\config\com.deathweasel.bepinex.materialeditor.cfg','BepInEx\config\com.gebo.BepInEx.StudioSceneInitialCamera.cfg','BepInEx\config\com.gebo.BepInEx.StudioSceneNavigation.cfg','UserData\config\system.xml','UserData\config\voice.xml','UserData\studio\option.xml','UserData\studio\work.dat','BepInEx\config\com.bepis.bepinex.configurationmanager.cfg','BepInEx\config\MarC0.FPSCounter.cfg','BepInEx\config\RendererEditor.cfg','BepInEx\config\keelhauled.studioaddonlite.cfg','BepInEx\config\com.deathweasel.bepinex.studiocustommasking.cfg','BepInEx\cache\StudioSceneNavigation.LastLoadedScene.data','BepInEx\config\com.gebo.BepInEx.StudioSceneNavigation.LastLoadedScene.data','UserData\studio\StudioSceneNavigation.LastLoadedScene.data','BepInEx\config\marco.FolderBrowser.cfg','BepInEx\config\com.bepis.bepinex.screenshotmanager.cfg')
+$kkusConfigRel='BepInEx\config\com.joan6694.illusionplugins.kkus.cfg'
+if($FocusNativeItemVanilla){
+    $configItem=Get-Item -LiteralPath (Join-Path $game $kkusConfigRel)
+    if($configItem.PSIsContainer -or ($configItem.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'Invalid KKUS configuration file'}
+    $dll=Join-Path $game 'BepInEx\plugins\KKUS.dll'
+    if((Get-FileHash -LiteralPath $dll).Hash -cne '11CA8B4AB8F543BE93CAF4BB82072C9495DA0BD13A27DF0D3B21503EF3549591'){throw 'Unreviewed KKUS module'}
+    $paths+=@($kkusConfigRel)
+}
 $poseConfigRel='BepInEx\config\com.deathweasel.bepinex.posefolders.cfg'
 if($VerifyNativePoseDat){
     if(-not (Test-Path -LiteralPath (Join-Path $game $poseConfigRel) -PathType Leaf)){throw 'PoseTools config missing'}
@@ -195,7 +205,9 @@ function Run-Test([string]$name,[string[]]$testArgs,[Diagnostics.Process]$studio
             ($FocusNativeOptionNested -and $name -ceq 'native-option-nested' -and ($env:KKSTUDIOSOCKET_VERIFY_GUIDE_DRAG -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_FK_ITEM -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_GUIDE_SNAP -ceq '1')) -or
             ($FocusNativeSound -and $name -ceq 'native-sound' -and $env:KKSTUDIOSOCKET_VERIFY_EXTERNAL_AUDIO -ceq '1') -or
             ($FocusNativeTimestampSave -and $name -ceq 'native-scene-timestamped-save') -or
-            ($FocusNativeMapMob -and $name -ceq 'native-map-mob-color')
+            ($FocusNativeMapMob -and $name -ceq 'native-map-mob-color') -or
+            ($FocusNativeMapPanel -and $name -ceq 'native-map-panel') -or
+            ($FocusNativeItemVanilla -and $name -ceq 'native-item-vanilla')
         if($eligible -and
             $proc.HasExited -and $proc.ExitCode -eq 1 -and
             (Get-Content -LiteralPath $err -Raw) -match '(?m)^AssertionError:'){
@@ -284,6 +296,16 @@ try{
         [IO.File]::WriteAllText($poseConfig,[regex]::Replace($config,$pattern,'Save pose data as png = false'),[Text.UTF8Encoding]::new($false))
         Write-Host 'PoseTools DAT fixture mode: exact original config backed up for terminal restoration'
     }
+    if($FocusNativeItemVanilla){
+        $kkusConfig=Join-Path $game $kkusConfigRel
+        $original=@($rows|Where-Object Path -eq $kkusConfig)
+        if($original.Count -ne 1 -or !$original[0].Present -or (Get-FileHash -LiteralPath $kkusConfig).Hash -cne $original[0].SHA256){throw 'KKUS original configuration changed'}
+        $config=[IO.File]::ReadAllText($kkusConfig)
+        $pattern='(?m)^Add search boxes to Studio = true(?=\r?$)'
+        if([regex]::Matches($config,$pattern).Count -ne 1){throw 'Expected exact enabled KKUS catalog setting'}
+        [IO.File]::WriteAllText($kkusConfig,[regex]::Replace($config,$pattern,'Add search boxes to Studio = false'),[Text.UTF8Encoding]::new($false))
+        Write-Host 'KKUS native catalog fixture mode: only exact search setting disabled; original backed up'
+    }
     if($audioEnabled){
         $dir=Get-Item -LiteralPath $audioRoot
         if(!$dir.PSIsContainer -or ($dir.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'Invalid audio fixture root'}
@@ -323,7 +345,7 @@ try{
         if(Get-NetTCPConnection -LocalPort 8765 -State Listen -ErrorAction SilentlyContinue){throw 'Listener remains after native exit'}
         '{"test":"native_exit_confirm_process_exit","status":"PASS","exitCode":0,"portListening":false}' | Set-Content (Join-Path $evidence "$EvidencePrefix-native-exit-terminal.jsonl") -Encoding UTF8
         Write-Host 'native-exit-terminal PASS assertions=1'
-    }elseif($FocusMaterialCharacter){Run-Test 'material-character-scope' @('tests\material_editor_character_scope.py',$cardFixtureId,$fixtureDir,$game);Run-Test 'material' @('tests\material_editor_ui.py')}elseif($FocusNativeRegistration){Run-Test 'native-voice-registration' @('tests\native_voice_registration.py',$cardFixtureId,$fixtureDir,$game)}elseif($FocusNativeCharacterStatus){Run-Test 'native-character-status' @('tests\native_character_status.py',$cardFixtureId,$fixtureDir,$game)}elseif($FocusNativeCharacter){Run-Test 'native-character-browser' @('tests\native_character_browser.py',$cardFixtureId,$fixtureDir,$game)}elseif($FocusNativeMedia){Run-Test 'native-add-media' @('tests\native_add_media.py',$mediaFixtureName);Run-Test 'native-add-catalog' @('tests\native_add_catalog.py')}elseif($FocusNativeAdd){Run-Test 'native-add-catalog' @('tests\native_add_catalog.py')}elseif($FocusNativeRouteEdit){Run-Test 'native-route-edit' @('tests\native_route_edit.py');Run-Test 'native-route-playback' @('tests\native_route_playback.py')}elseif($FocusNativeOptionNested){Run-Test 'native-option-nested' @('tests\native_option_nested.py')}elseif($FocusNativeOptionLight){Run-Test 'native-option-light' @('tests\native_option_light.py');Run-Test 'native-config-colors' @('tests\native_config_colors.py')}elseif($FocusNativeSound){Run-Test 'native-sound' @('tests\native_sound_ui.py');Run-Test 'native-config-audio' @('tests\native_config_audio.py')}elseif($FocusNativeSystem){Run-Test 'native-system' @('tests\native_system_ui.py');Run-Test 'native-system-advanced' @('tests\native_system_advanced.py')}elseif($FocusNativeToolbar){Run-Test 'native-workspace-toolbar' @('tests\native_workspace_toolbar.py');Run-Test 'native-hierarchy' @('tests\native_workspace_hierarchy.py')}elseif($FocusNativeIntegration){
+    }elseif($FocusMaterialCharacter){Run-Test 'material-character-scope' @('tests\material_editor_character_scope.py',$cardFixtureId,$fixtureDir,$game);Run-Test 'material' @('tests\material_editor_ui.py')}elseif($FocusNativeRegistration){Run-Test 'native-voice-registration' @('tests\native_voice_registration.py',$cardFixtureId,$fixtureDir,$game)}elseif($FocusNativeCharacterStatus){Run-Test 'native-character-status' @('tests\native_character_status.py',$cardFixtureId,$fixtureDir,$game)}elseif($FocusNativeCharacter){Run-Test 'native-character-browser' @('tests\native_character_browser.py',$cardFixtureId,$fixtureDir,$game)}elseif($FocusNativeMedia){Run-Test 'native-add-media' @('tests\native_add_media.py',$mediaFixtureName);Run-Test 'native-add-catalog' @('tests\native_add_catalog.py')}elseif($FocusNativeAdd){Run-Test 'native-add-catalog' @('tests\native_add_catalog.py')}elseif($FocusNativeItemVanilla){Run-Test 'native-item-vanilla' @('tests\native_add_catalog.py','--vanilla')}elseif($FocusNativeRouteEdit){Run-Test 'native-route-edit' @('tests\native_route_edit.py');Run-Test 'native-route-playback' @('tests\native_route_playback.py')}elseif($FocusNativeOptionNested){Run-Test 'native-option-nested' @('tests\native_option_nested.py')}elseif($FocusNativeOptionLight){Run-Test 'native-option-light' @('tests\native_option_light.py');Run-Test 'native-config-colors' @('tests\native_config_colors.py')}elseif($FocusNativeSound){Run-Test 'native-sound' @('tests\native_sound_ui.py');Run-Test 'native-config-audio' @('tests\native_config_audio.py')}elseif($FocusNativeSystem){Run-Test 'native-system' @('tests\native_system_ui.py');Run-Test 'native-system-advanced' @('tests\native_system_advanced.py')}elseif($FocusNativeToolbar){Run-Test 'native-workspace-toolbar' @('tests\native_workspace_toolbar.py');Run-Test 'native-hierarchy' @('tests\native_workspace_hierarchy.py')}elseif($FocusNativeIntegration){
         Run-Test 'gebo-config' @('tests\gebo_scene_config.py')
         Run-Test 'browser-folders-nested' @('tests\browser_folders_nested.py',$navFixtureDir)
         Run-Test 'native-scene-init' @('tests\native_scene_init.py')
@@ -356,6 +378,7 @@ try{
             $p.Id|Set-Content bin\agent-studio.pid
             Run-Test ('restart-smoke-'+$phase) @('tests\smoke.py') $p
         }
+    }elseif($FocusNativeMapPanel){Run-Test 'native-map-panel' @('tests\native_map_panel.py',$game)
     }elseif($FocusNativeMapMob){Run-Test 'native-map-mob-color' @('tests\native_map_mob_color.py',$game)
     }elseif($FocusNativeTimestampSave){Run-Test 'native-scene-timestamped-save' @('tests\native_scene_timestamped_save.py',$nativeFixtureDir)
     }elseif($FocusNative){Run-Test 'native-scene-init' @('tests\native_scene_init.py');Run-Test 'native-scene-delete' @('tests\native_scene_delete.py',$nativeFixtureDir);Run-Test 'native-scene-browser' @('tests\native_scene_browser.py',$nativeFixtureDir)}else{

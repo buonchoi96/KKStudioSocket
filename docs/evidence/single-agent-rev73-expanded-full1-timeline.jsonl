@@ -1,0 +1,25 @@
+{"test": "timeline_adapter_discovery", "status": "PASS"}
+{"initial": {"open": false, "playing": false, "time": 0.0, "duration": 10.0, "speed": 1.0, "fps": 60, "blockLength": 10.0, "divisions": 10, "selectedObjectId": 0, "zoom": 1.0, "help": false, "tracks": 0, "selected": 0, "keyframeWindow": false, "selectedKeyframes": 0}}
+{"test": "timeline_window_open", "status": "PASS"}
+{"test": "setDuration", "status": "PASS", "value": 8}
+{"test": "setFrameRate", "status": "PASS", "value": 24}
+{"test": "setBlockLength", "status": "PASS", "value": 1}
+{"test": "setDivisions", "status": "PASS", "value": 4}
+{"test": "timeline_invalid_values", "status": "PASS"}
+{"test": "timeline_zoom_controls", "status": "PASS", "initial": 1.0, "final": 0.997499943}
+{"test": "timeline_help_toggle", "status": "PASS"}
+{"test": "timeline_track_create_discover", "status": "PASS", "track": {"trackId": -1360497416, "owner": "Timeline", "model": "cameraFOV", "name": "Camera FOV", "writable": true, "enabled": true, "selected": false, "keyframes": 0}}
+{"test": "timeline_track_select_clear", "status": "PASS"}
+{"test": "timeline_keyframe_capture_discover", "status": "PASS", "keys": [{"time": 0.0, "value": 30.0, "selected": false}, {"time": 2.0, "value": 50.0, "selected": false}]}
+{"test": "timeline_seek_camera_readback", "status": "PASS", "time": 2, "fov": 50.0}
+{"test": "timeline_seek_camera_readback", "status": "PASS", "time": 0, "fov": 30.0}
+{"test": "timeline_seek_camera_readback", "status": "PASS", "time": 1, "fov": 40.0}
+{"test": "timeline_step_forward_backward", "status": "PASS"}
+{"test": "timeline_play_pause_advancement", "status": "PASS", "start": 0.25, "end": 0.659301758}
+{"test": "timeline_stop_camera_readback", "status": "PASS"}
+{"test": "timeline_track_enabled_interpolation_readback", "status": "PASS"}
+{"test": "timeline_keyframe_selection_navigation", "status": "PASS"}
+{"test": "timeline_keyframe_move_collision_and_interpolation", "status": "PASS"}
+{"test": "timeline_keyframe_delete_and_clear", "status": "PASS"}
+{"test": "timeline_remove_track", "status": "PASS"}
+{"test": "timeline_close_restore_scene", "status": "PASS", "zoom_before": 1.0, "zoom_after": 0.997499943}
