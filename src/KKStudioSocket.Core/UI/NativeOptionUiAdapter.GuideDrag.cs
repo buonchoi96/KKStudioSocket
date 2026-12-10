@@ -42,8 +42,8 @@ namespace KKStudioSocket.UI
         {
             var o=DragItem(cmd);var a=DragControls(o);var mgr=global::Studio.GuideObjectManager.Instance;var model=o.objectInfo.changeAmount;
             return new{objectId=o.objectInfo.dicKey,mode=mgr.mode,idle=DragIdle(o),axis=global::Studio.Studio.Instance.workInfo.visibleAxis,speed=global::Studio.Studio.optionSystem.manipuleteSpeed,
-                snap=global::Studio.Studio.optionSystem.snap,position=DragVector(model.pos),scale=DragVector(model.scale),rotation=DragVector(model.rot),world=DragVector(o.objectItem.transform.position),localScale=DragVector(o.objectItem.transform.localScale),
-                controls=a.Where(b=>DragKind(b)!="other").Select(b=>new{row=b.GetInstanceID(),kind=DragKind(b),axis=Convert.ToInt32(Field(b,"axis")),enabled=DragAvailable(b),bound=object.ReferenceEquals(Field(b,"<guideObject>k__BackingField"),o.guideObject)}).ToArray()};
+                snap=global::Studio.Studio.optionSystem.snap,scaleEnabled=o.guideObject.enableScale,position=DragVector(model.pos),scale=DragVector(model.scale),rotation=DragVector(model.rot),world=DragVector(o.objectItem.transform.position),localScale=DragVector(o.objectItem.transform.localScale),
+                controls=a.Where(b=>DragKind(b)!="other").Select(b=>new{row=b.GetInstanceID(),kind=DragKind(b),axis=Convert.ToInt32(Field(b,"axis")),enabled=DragAvailable(b),name=b.name,componentEnabled=b.enabled,hierarchyActive=b.gameObject.activeInHierarchy,colliderPresent=Field(b,"collider") is Collider,colliderEnabled=(Field(b,"collider") as Collider)!=null&&((Collider)Field(b,"collider")).enabled,bound=object.ReferenceEquals(Field(b,"<guideObject>k__BackingField"),o.guideObject)}).ToArray()};
         }
         private static object DragPatchReport(MethodBase m)
         {
@@ -64,19 +64,109 @@ namespace KKStudioSocket.UI
                 {var m=t.GetMethod(n,flags,null,new[]{typeof(PointerEventData)},null);if(m!=null&&!ms.Contains(m))ms.Add(m);}
                 if(t!=typeof(global::Studio.GuideBase))ms.Add(t.GetMethod("AxisMove",flags,null,t==typeof(global::Studio.GuideMove)?new[]{typeof(Vector2),typeof(bool).MakeByRefType()}:new[]{typeof(Vector2)},null));
             }
-            return new{objectId=o.objectInfo.dicKey,methods=ms.Select(DragPatchReport).ToArray(),moveCallbacks=a.OfType<global::Studio.GuideMove>().Select(b=>new{row=b.GetInstanceID(),drag=DragDelegate(Field(b,"onDragAction") as Delegate),end=DragDelegate(Field(b,"onEndDragAction") as Delegate)}).ToArray()};
+            var catalog=global::Studio.Info.Instance.dicItemLoadInfo;
+            // Catalog metadata only; no asset is instantiated or declared stock by this diagnostic.
+            var scaleCandidates=catalog.Where(g=>g.Key>=0&&g.Key<100).OrderBy(g=>g.Key)
+                .SelectMany(g=>g.Value.OrderBy(c=>c.Key).SelectMany(c=>c.Value.OrderBy(i=>i.Key)
+                .Where(i=>i.Key>=0&&i.Key<10000&&i.Value.isScale).Select(i=>new{group=g.Key,category=c.Key,itemId=i.Key,
+                    name=i.Value.name,manifest=i.Value.manifest,bundlePath=i.Value.bundlePath,fileName=i.Value.fileName}))).Take(24).ToArray();
+            return new{objectId=o.objectInfo.dicKey,methods=ms.Select(DragPatchReport).ToArray(),scaleCandidates,moveCallbacks=a.OfType<global::Studio.GuideMove>().Select(b=>new{row=b.GetInstanceID(),drag=DragDelegate(Field(b,"onDragAction") as Delegate),end=DragDelegate(Field(b,"onEndDragAction") as Delegate)}).ToArray()};
         }
         private static string[] DragDelegate(Delegate d){return d==null?new string[0]:d.GetInvocationList().Select(x=>x.Method.DeclaringType.FullName+"::"+x.Method.Name).ToArray();}
+        // Installed KK ABI audited in single-agent-rev67-guide-installed-il.txt.
+        // Keep all patches active; accept only the enumerated callbacks and exact modules.
+        private const string DragExtraType="StudioExtraMoveAxis.StudioExtraMoveAxisPlugin";
+        private const string DragExtraMvid="aa527322-0531-4bd7-921f-6956eb24a82f";
+        private const string DragKeyType="StudioKeybinds.StudioKeybinds";
+        private const string DragKeyMvid="85138efa-518c-41f9-85d7-c439ebdfa0c8";
+        private const string DragKkusMvid="ff124b89-f861-41f6-977d-21d281cab80d";
+        private const BindingFlags DragStatic=BindingFlags.Static|BindingFlags.Public|BindingFlags.NonPublic;
+
+        private static Type DragPluginType(string name,string mvid)
+        {
+            var matches=AppDomain.CurrentDomain.GetAssemblies().Select(a=>a.GetType(name,false)).Where(t=>t!=null).ToArray();
+            if(matches.Length==0)return null;
+            if(matches.Length!=1||matches[0].Module.ModuleVersionId!=new Guid(mvid))
+                throw new UiCommandException("unsupported_layout","Unreviewed guide plugin module: "+name);
+            return matches[0];
+        }
+        private static object DragStaticField(Type t,string name)
+        {
+            var f=t==null?null:t.GetField(name,DragStatic);
+            if(f==null)throw new UiCommandException("unsupported_layout","Missing guide plugin state: "+name);
+            return f.GetValue(null);
+        }
+        private static bool DragExtraIdle(global::Studio.GuideBase control)
+        {
+            var t=DragPluginType(DragExtraType,DragExtraMvid);
+            if(t==null)return true;
+            var hooks=t.GetNestedType("Hooks",BindingFlags.Public|BindingFlags.NonPublic);
+            foreach(var name in new[]{"_customDragActive","_extraGizmoDragActive","_rightDragActive","_extraGizmoShiftRollMode"})
+                if(!object.Equals(DragStaticField(t,name),false))return false;
+            if(!object.Equals(DragStaticField(hooks,"_locked"),false)||DragStaticField(t,"_rotationUndoSource")!=null)return false;
+            if(control==null)return true;
+            var root=DragStaticField(t,"_gizmoRoot") as GameObject;
+            if(root!=null&&(control.transform.IsChildOf(root.transform)))return false;
+            // Installed hook skips its constrained-rotation branch for native x/y/z handles.
+            return new[]{"x","y","z"}.Contains(control.name.ToLowerInvariant());
+        }
+        private static bool DragSnapInactive()
+        {
+            var t=DragPluginType(DragKeyType,DragKeyMvid);
+            if(t==null)return !Input.GetKey(KeyCode.V);
+            var m=t.GetMethod("IsSnap",DragStatic,null,new[]{typeof(int)},null);
+            if(m==null||m.ReturnType!=typeof(bool)||HasPatches(m))return false;
+            return !(bool)m.Invoke(null,new object[]{118});
+        }
+        private static bool DragPatchMatches(HarmonyLib.Patch p,string owner,string type,string name,string mvid)
+        {
+            var m=p.PatchMethod;
+            return p.owner==owner&&m!=null&&m.DeclaringType!=null&&m.DeclaringType.FullName==type&&
+                m.Name==name&&m.Module.ModuleVersionId==new Guid(mvid);
+        }
+        private static bool KnownGuidePatches(MethodBase m)
+        {
+            if(m==null)return false;
+            if(m.Module.ModuleVersionId!=new Guid("24b68f41-fe8c-4fca-8a8e-43730a27bc25"))return false;
+            var p=HarmonyLib.Harmony.GetPatchInfo(m);
+            if(p==null||p.Prefixes.Count+p.Postfixes.Count+p.Transpilers.Count+p.Finalizers.Count==0)return true;
+            if(p.Finalizers.Count!=0)return false;
+            string key=m.DeclaringType.FullName+"::"+m.Name;
+            if(key=="Studio.GuideObjectManager::set_mode"||key=="Studio.GuideBase::OnBeginDrag"||
+                key=="Studio.GuideBase::OnDrag"||key=="Studio.GuideBase::OnEndDrag")
+            {
+                string prefix=key.EndsWith("set_mode")?"SetModeHook":key.EndsWith("OnBeginDrag")?"OnBeginDragHook":
+                    key.EndsWith("OnEndDrag")?"OnEndDragHook":"OnDragBaseHook";
+                bool end=prefix=="OnEndDragHook";
+                return p.Transpilers.Count==0&&p.Prefixes.Count==1&&p.Postfixes.Count==(end?1:0)&&
+                    DragPatchMatches(p.Prefixes[0],"StudioExtraMoveAxis",DragExtraType+"+Hooks",prefix,DragExtraMvid)&&
+                    (!end||DragPatchMatches(p.Postfixes[0],"StudioExtraMoveAxis",DragExtraType+"+Hooks","ConstrainedDragEnd",DragExtraMvid));
+            }
+            if(p.Prefixes.Count!=0||p.Postfixes.Count!=0||p.Transpilers.Count!=1)return false;
+            var transpiler=p.Transpilers[0];
+            if(key=="Studio.GuideScale::OnDrag")
+                return DragPatchMatches(transpiler,"com.joan6694.illusionplugins.kkus","HSUS.Features.ImprovedTransformOperations+GuideScale_OnDrag_Patches","Transpiler",DragKkusMvid);
+            if(key=="Studio.GuideMove::AxisMove")
+            {
+                // The installed Harmony compatibility shim wraps this exact transpiler.
+                var pm=transpiler.PatchMethod;
+                return DragPluginType(DragKeyType,DragKeyMvid)!=null&&transpiler.owner=="org.njaecha.plugins.studiokeybinds"&&
+                    pm!=null&&pm.DeclaringType!=null&&pm.DeclaringType.FullName.StartsWith("DMD<>?",StringComparison.Ordinal)&&
+                    pm.Name=="TranspilerWrapper<StudioKeybinds.GuideMovePatch::Transpiler>";
+            }
+            return false;
+        }
+
         private static object SetGuideMode(UiCommand cmd)
         {
             var o=DragItem(cmd);var mgr=global::Studio.GuideObjectManager.Instance;
             if(!cmd.number.HasValue||cmd.number.Value!=Math.Floor(cmd.number.Value)||cmd.number.Value<0||cmd.number.Value>2||cmd.row!=mgr.mode)
                 throw new UiCommandException("selection_mismatch","Confirm current native mode and desired 0/1/2");
-            Demand(DragIdle(o)&&!ModalBusy()&&!Palette().visible);
+            Demand(DragIdle(o)&&!ModalBusy()&&!Palette().visible&&!Input.GetMouseButton(0)&&!Input.GetMouseButton(1)&&!Input.GetMouseButton(2)&&DragExtraIdle(null));
             if(mgr.mode==(int)cmd.number.Value)return DragContext(cmd);
             var scene=AxisScene();var m=typeof(StudioScene).GetMethod("OnClickMode",BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic,null,new[]{typeof(int)},null);
             var setter=typeof(global::Studio.GuideObjectManager).GetProperty("mode").GetSetMethod();
-            if(m==null||setter==null||HasPatches(m)||HasPatches(setter))throw new UiCommandException("unsupported_layout","Known native mode callback required");
+            if(!KnownGuidePatches(m)||!KnownGuidePatches(setter))throw new UiCommandException("unsupported_layout","Known native mode callback required");
             if(mgr.mode!=(int)cmd.number.Value)m.Invoke(scene,new object[]{(int)cmd.number.Value});
             if(mgr.mode!=(int)cmd.number.Value)throw new UiCommandException("unexpected_readback","Native mode mismatch");return DragContext(cmd);
         }
@@ -88,14 +178,14 @@ namespace KKStudioSocket.UI
             var matches=DragControls(o).Where(b=>b.GetInstanceID()==cmd.row&&DragKind(b)==cmd.option).ToArray();
             if(matches.Length!=1)throw new UiCommandException("selection_mismatch","Use exact discovered guide row");
             var b0=matches[0];var axis=Convert.ToInt32(Field(b0,"axis"));
-            Demand(axis>=0&&axis<=2&&mgr.mode==(cmd.option=="move"?0:2)&&DragIdle(o)&&DragAvailable(b0)&&object.ReferenceEquals(Field(b0,"<guideObject>k__BackingField"),o.guideObject)&&global::Studio.Studio.Instance.workInfo.visibleAxis&&!ModalBusy()&&!Palette().visible&&!Input.GetKey(KeyCode.V)&&!Input.GetMouseButton(0));
+            Demand(axis>=0&&axis<=2&&mgr.mode==(cmd.option=="move"?0:2)&&DragIdle(o)&&DragAvailable(b0)&&object.ReferenceEquals(Field(b0,"<guideObject>k__BackingField"),o.guideObject)&&global::Studio.Studio.Instance.workInfo.visibleAxis&&!ModalBusy()&&!Palette().visible&&!Input.GetMouseButton(0)&&!Input.GetMouseButton(1)&&!Input.GetMouseButton(2)&&DragExtraIdle(b0)&&DragSnapInactive());
             var t=b0.GetType();if(t!=typeof(global::Studio.GuideMove)&&t!=typeof(global::Studio.GuideScale))throw new UiCommandException("unsupported_layout","Exact native guide type required");
             var flags=BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;var names=new[]{"OnInitializePotentialDrag","OnBeginDrag","OnDrag","OnEndDrag"};
             var methods=names.Select(n=>t.GetMethod(n,flags,null,new[]{typeof(PointerEventData)},null)).ToArray();
             var axisMethod=t.GetMethod("AxisMove",flags,null,cmd.option=="move"?new[]{typeof(Vector2),typeof(bool).MakeByRefType()}:new[]{typeof(Vector2)},null);
             var baseMethods=new[]{"OnBeginDrag","OnDrag","OnEndDrag"}.Select(n=>typeof(global::Studio.GuideBase).GetMethod(n,flags,null,new[]{typeof(PointerEventData)},null)).ToArray();
-            if(axisMethod==null||HasPatches(axisMethod)||methods.Concat(baseMethods).Any(m=>m==null||HasPatches(m)))throw new UiCommandException("unsupported_layout","Exact unpatched native drag callbacks required");
-            if(EventSystem.current==null)throw new UiCommandException("unsupported_state","Native EventSystem unavailable");
+            if(!KnownGuidePatches(axisMethod)||methods.Concat(baseMethods).Any(m=>!KnownGuidePatches(m)))throw new UiCommandException("unsupported_layout","Exact audited native drag callback ABI required");
+            if(b0 is global::Studio.GuideMove&&(DragDelegate(Field(b0,"onDragAction") as Delegate).Length!=0||DragDelegate(Field(b0,"onEndDragAction") as Delegate).Length!=0))throw new UiCommandException("unsupported_layout","Unexpected guide move delegates"); new UiCommandException("unsupported_state","Native EventSystem unavailable");
             var pos=model.pos;var scale=model.scale;var rot=model.rot;
             var data=new PointerEventData(EventSystem.current){button=PointerEventData.InputButton.Left,pressPosition=Vector2.zero,position=new Vector2(cmd.vector[0],cmd.vector[1]),delta=new Vector2(cmd.vector[0],cmd.vector[1]),pointerDrag=b0.gameObject};
             bool began=false;
@@ -106,7 +196,7 @@ namespace KKStudioSocket.UI
                 methods[2].Invoke(b0,new object[]{data});
             }
             finally{if(began)methods[3].Invoke(b0,new object[]{data});}
-            if(!DragIdle(o)||model.rot!=rot||(cmd.option=="move"?model.scale!=scale:model.pos!=pos))throw new UiCommandException("unexpected_readback","Native drag changed unrelated state or retained ownership");
+            if(!DragIdle(o)||!DragExtraIdle(b0)||model.rot!=rot||(cmd.option=="move"?model.scale!=scale:model.pos!=pos))throw new UiCommandException("unexpected_readback","Native drag changed unrelated state or retained ownership");
             return new{state=DragContext(cmd),positionDelta=DragVector(model.pos-pos),scaleDelta=DragVector(model.scale-scale)};
         }
 #endif

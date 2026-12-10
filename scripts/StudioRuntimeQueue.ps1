@@ -2,6 +2,9 @@
 # The exclusive file handle serializes state transitions; the durable owner survives crashes.
 function Invoke-StudioQueueTransaction {
     param([string]$Directory,[scriptblock]$Action)
+    # Resolve through PowerShell's filesystem provider before using .NET I/O.
+    # Set-Location does not necessarily change the .NET process working directory.
+    $Directory=$ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Directory)
     [void][IO.Directory]::CreateDirectory($Directory)
     $gatePath=Join-Path $Directory 'gate.lock'
     $statePath=Join-Path $Directory 'state.json'
@@ -75,5 +78,22 @@ function Exit-StudioRuntimeQueue {
         if($null -eq $state.owner -or $state.owner.ticket -cne $Identity.ticket -or $state.owner.pid -ne $PID -or $state.owner.processStartTicks -cne $currentTicks){throw 'Studio queue owner identity mismatch; lock preserved'}
         $state.history=@($state.history|Where-Object {$null -ne $_})+@([pscustomobject]@{ticket=$Identity.ticket;session=$Identity.session;outcome=$Outcome;evidence=$Evidence;utc=[DateTime]::UtcNow.ToString('o')})
         $state.owner=$null
+    }
+}
+
+# The runner's own Windows console host remains alive until the runner exits.
+# Ignore only its exact system executable, with no descendants or test ownership.
+function Get-StudioRuntimeProcessBlockers {
+    param([object[]]$Inventory,[int]$RunnerId,[int[]]$OwnedIds,[string]$ConsoleHostPath)
+    $tracked=@($RunnerId)+@($OwnedIds)
+    do {
+        $previous=$tracked.Count
+        $tracked=@($tracked+@($Inventory|Where-Object {$_.ParentProcessId -in $tracked}|ForEach-Object {[int]$_.ProcessId})|Sort-Object -Unique)
+    } while($tracked.Count -ne $previous)
+    foreach($entry in @($Inventory|Where-Object {$_.ProcessId -in $tracked -and $_.ProcessId -ne $RunnerId})){
+        $runnerConsole=$entry.ProcessId -notin $OwnedIds -and $entry.ParentProcessId -eq $RunnerId -and
+            $entry.Name -ieq 'conhost.exe' -and $entry.ExecutablePath -and $entry.ExecutablePath -ieq $ConsoleHostPath -and
+            -not @($Inventory|Where-Object {$_.ParentProcessId -eq $entry.ProcessId}).Count
+        if(-not $runnerConsole){$entry}
     }
 }

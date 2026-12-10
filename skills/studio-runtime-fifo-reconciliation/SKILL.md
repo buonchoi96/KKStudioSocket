@@ -1,0 +1,28 @@
+---
+name: studio-runtime-fifo-reconciliation
+description: Reconcile a terminated KKStudioSocket regression runner with a retained FIFO owner, or diagnose a clean assertion failure that cannot release the queue.
+---
+
+# Studio runtime FIFO reconciliation
+
+## When to Use
+
+A focused or full runner has terminated but the durable owner in docs/agent-reports/runtime-queue/state.json remains. Do not use this to interrupt a live runner, acquire a second runtime, or override a permission or safety rejection.
+
+## Procedure
+
+1. Run git status --short; read the latest checkpoint, runner output/error, restoration CSV and runtime diagnostics for the exact owner session. Preserve evidence and backup manifests.
+2. Compare the recorded owner ticket, session, PID and process-start ticks. Inventory live processes, runner children, recorded test/Studio PIDs and the port 8765 listener. Fail closed on any live or ambiguous runtime or incomplete evidence.
+3. Independently rehash each restored preference/cache path using the CSV's original-presence and SHA256 columns. Verify fixture cleanup, scene/media manifests and zero matched runtime/Unity errors. A failed assertion remains a failed test.
+4. Only with explicit operator authorization to reconcile that terminated runner, use the existing Invoke-StudioQueueTransaction with an absolute filesystem path. Revalidate exact ownership and process absence inside the transaction, preserve pending tickets, write a reconciliation evidence record, append a terminal-failure history entry and release only that stale owner. Never reset or delete queue state. If ownership changes or any check fails, stop.
+5. Verify owner/pending state, run scripts/Test-StudioRuntimeQueue.ps1, and retain the checkpoint before the next sequential E2E run.
+
+## Pitfalls
+
+- PowerShell's Set-Location and .NET filesystem current directory may differ. Resolve the filesystem path before .NET I/O; a relative path previously created a separate apparent empty queue. The helper now normalizes it.
+- The live runner can retain its own Windows console host even after test and Studio processes terminate. The process-tree classifier excludes only a direct untracked system-path console host with no descendants. Rev66 guide-drag-release confirmed automatic terminal-failure release in actual Studio runtime.
+- Do not count partial PASS groups in a failed focused run as new matrix coverage. Never infer successful restoration from process exit alone.
+
+## Verification
+
+Expected: exact rehash, no matching live runner/children or listener, zero matched diagnostics, durable history entry, no stale owner, and queue regression assertions passing. Evidence: docs/evidence/single-agent-rev65-guide-drag-focus2-reconciliation.json, docs/evidence/single-agent-rev66-guide-drag-recovery-reconciliation.json, and docs/evidence/single-agent-rev66-queue-regression.json (15 assertions), plus docs/evidence/single-agent-rev66-guide-drag-release-terminal-test-failure.json (runtime-verified automatic release). See scripts/StudioRuntimeQueue.ps1 and scripts/Invoke-UiRegression.ps1 for the implementation.

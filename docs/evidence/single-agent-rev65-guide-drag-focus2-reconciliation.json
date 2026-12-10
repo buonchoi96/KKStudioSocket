@@ -1,0 +1,16 @@
+﻿{
+    "session":  "single-agent-rev65-guide-drag-focus2",
+    "runnerPid":  17456,
+    "startTicks":  "639324688649878019",
+    "ticket":  "309e74af5a9b4895961c4b97e1036266",
+    "matchingLiveProcesses":  0,
+    "listenerCount":  0,
+    "exactRestorationRows":  24,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "runtimeMatchedErrors":  0,
+    "unityMatchedExceptions":  0,
+    "outcome":  "reconciled-terminal-failure",
+    "authorization":  "Explicit operator objective to repair failed runners; exact stale owner",
+    "utc":  "2026-12-10T05:31:53.7657913Z"
+}

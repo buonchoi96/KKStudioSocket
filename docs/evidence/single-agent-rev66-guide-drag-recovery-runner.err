@@ -1,0 +1,7 @@
+Owned process/child still visible after test failure; preserve FIFO owner
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:513 char:13
++             throw 'Owned process/child still visible after test failu ...
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Owned process/c...erve FIFO owner:String) [], RuntimeException
+    + FullyQualifiedErrorId : Owned process/child still visible after test failure; preserve FIFO owner
+ 

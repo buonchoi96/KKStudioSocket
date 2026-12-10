@@ -413,4 +413,4 @@ Authoritative revision 27 final continuous regression: rev27-final-full, 54 scri
 
 - Rev64 default native-route-playback baseline 14 groups, including linked spline interpolation. Verify both segment count/path points and actual childRoot movement, not just link toggle.
 
-- Rev65 guide drag trial opt-in KKSTUDIOSOCKET_VERIFY_GUIDE_DRAG=1. Capture guideDragAbi before approving exact installed patch set. Do not disable plugins or skip base lifecycle guard. Native snap key may be configurable via StudioKeybinds; do not claim snap from ordinary drag. Default Option nested 28 groups retained.
+- Rev67 guide drag trial opt-in KKSTUDIOSOCKET_VERIFY_GUIDE_DRAG=1. Capture guideDragAbi and installed IL/module IDs before accepting a patch set. Preserve plugins and the base lifecycle guard. Read the installed StudioKeybinds snap state rather than assuming V. Poll native handle readiness without mutating controls; verify movement/scale speed only when actual world/local transform deltas and reversal pass. Disabled handles must fail closed; a disabled-guard pass is not positive scale coverage. Default Option nested groups retained.

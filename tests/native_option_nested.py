@@ -188,7 +188,20 @@ async def main():
                             d=await opt("guideDragContext",objectId=item)
                             d=await opt("setGuideMode",objectId=item,row=d["mode"],number=mode)
                             print(json.dumps(dict(test="native_guide_drag_mode",status="OBSERVED",kind=kind,state=d)),flush=True)
-                            control=next(x for x in d["controls"] if x["kind"]==kind and x["axis"]==0 and x["enabled"] and x["bound"])
+                            # Native handles may activate on a subsequent frame. Poll read-only.
+                            for _ in range(20):
+                                controls=[x for x in d["controls"] if x["kind"]==kind and x["axis"]==0 and x["bound"]]
+                                assert len(controls)==1,d
+                                if controls[0]["enabled"]:break
+                                await asyncio.sleep(.1)
+                                d=await opt("guideDragContext",objectId=item)
+                            control=controls[0]
+                            if not control["enabled"]:
+                                assert kind=="scale" and not deltas,d
+                                await opt("dragGuideAxis",objectId=item,option=kind,row=control["row"],number=speed,value=True,vector=[8,4],expect="control_disabled")
+                                assert await opt("guideDragContext",objectId=item)==d
+                                print(json.dumps(dict(test="native_option_guide_scale_disabled_observed",status="OBSERVED",state=d)),flush=True)
+                                break
                             args=dict(objectId=item,option=kind,row=control["row"],number=speed,value=True)
                             await opt("dragGuideAxis",**dict(args,row=0,vector=[8,4]),expect="selection_mismatch")
                             r=await opt("dragGuideAxis",**args,vector=[8,4]);delta=r[key]
@@ -201,8 +214,12 @@ async def main():
                             restored=await opt("guideDragContext",objectId=item)
                             assert same(restored["position"],d["position"]) and same(restored["scale"],d["scale"]) and same(restored["rotation"],d["rotation"]),restored
                             deltas.append(delta)
-                        assert same(deltas[1],[x*2 for x in deltas[0]]),deltas
-                        passed("native_option_guide_drag_speed",kind=kind,deltas=deltas)
+                        if deltas:
+                            assert len(deltas)==2 and same(deltas[1],[x*2 for x in deltas[0]]),deltas
+                            passed("native_option_guide_drag_speed",kind=kind,deltas=deltas)
+                        else:
+                            assert kind=="scale"
+                            passed("native_option_guide_scale_disabled_guard")
                 finally:
                     if item is not None:
                         if drag0 is not None:

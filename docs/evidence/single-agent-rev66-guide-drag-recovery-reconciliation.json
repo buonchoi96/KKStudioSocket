@@ -1,0 +1,17 @@
+﻿{
+    "session":  "single-agent-rev66-guide-drag-recovery",
+    "runnerPid":  1892,
+    "consoleHostPid":  20464,
+    "startTicks":  "639324782261582378",
+    "ticket":  "c6a791cc676c46ca8dabab053b428cba",
+    "matchingLiveProcesses":  0,
+    "listenerCount":  0,
+    "exactRestorationRows":  24,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "runtimeMatchedErrors":  0,
+    "unityMatchedExceptions":  0,
+    "outcome":  "reconciled-terminal-failure",
+    "authorization":  "Explicit operator objective to repair failed runners; exact stale owner",
+    "utc":  "2026-12-10T05:53:34.3154300Z"
+}

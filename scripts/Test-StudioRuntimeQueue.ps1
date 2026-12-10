@@ -22,6 +22,11 @@ function Wait-Pending([string]$session){
 try{
     $owner=Enter-StudioRuntimeQueue $dir 'A' 2
     Assert-Queue ((Read-State).owner.ticket -ceq $owner.ticket) 'persistent-owner'
+    Push-Location (Split-Path -Parent $dir)
+    try {
+        $relative=Invoke-StudioQueueTransaction (Split-Path -Leaf $dir) {param($state) return $state.owner.ticket}
+        Assert-Queue ($relative -ceq $owner.ticket) 'relative-path-resolves-same-owner'
+    } finally {Pop-Location}
     foreach($name in @('B','C')){
         $jobs+=Start-Job -ArgumentList $helper,$dir,$name -ScriptBlock {
             param($helper,$dir,$name)
@@ -64,6 +69,17 @@ try{
     $timedOut=$false
     try{Enter-StudioRuntimeQueue $dir 'after-abandonment' 1|Out-Null}catch{$timedOut=$_.Exception.Message -match 'wait expired'}
     Assert-Queue ($timedOut -and (Read-State).owner.ticket -ceq $abandoned.ticket) 'abandoned-owner-fails-closed'
+    $consolePath=Join-Path $env:SystemRoot 'System32\conhost.exe'
+    $console=[pscustomobject]@{ProcessId=20;ParentProcessId=10;Name='conhost.exe';ExecutablePath=$consolePath}
+    $owned=[pscustomobject]@{ProcessId=30;ParentProcessId=10;Name='python.exe';ExecutablePath='python.exe'}
+    $descendant=[pscustomobject]@{ProcessId=40;ParentProcessId=30;Name='worker.exe';ExecutablePath='worker.exe'}
+    Assert-Queue (@(Get-StudioRuntimeProcessBlockers @($console) 10 @(30) $consolePath).Count -eq 0) 'runner-system-console-not-test-child'
+    Assert-Queue ((@(Get-StudioRuntimeProcessBlockers @($console,$owned,$descendant) 10 @(30) $consolePath).ProcessId -join ',') -ceq '30,40') 'owned-test-and-descendant-block'
+    $fake=[pscustomobject]@{ProcessId=20;ParentProcessId=10;Name='conhost.exe';ExecutablePath='C:\other\conhost.exe'}
+    Assert-Queue (@(Get-StudioRuntimeProcessBlockers @($fake) 10 @(30) $consolePath).Count -eq 1) 'unverified-console-path-blocks'
+    $consoleChild=[pscustomobject]@{ProcessId=21;ParentProcessId=20;Name='worker.exe';ExecutablePath='worker.exe'}
+    Assert-Queue (@(Get-StudioRuntimeProcessBlockers @($console,$consoleChild) 10 @(30) $consolePath).Count -eq 2) 'console-with-descendant-blocks'
+    Assert-Queue (@(Get-StudioRuntimeProcessBlockers @($console) 10 @(20) $consolePath).Count -eq 1) 'tracked-console-blocks'
     if($EvidencePath){$events|ConvertTo-Json -Depth 4|Set-Content -LiteralPath $EvidencePath -Encoding UTF8}
 }finally{
     foreach($j in $jobs){Remove-Job $j -Force -ErrorAction SilentlyContinue}

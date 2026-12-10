@@ -162,6 +162,7 @@ function Run-Test([string]$name,[string[]]$testArgs,[Diagnostics.Process]$studio
     } finally {$env:KKSTUDIOSOCKET_SMOKE_TIMEOUT=$priorSmokeTimeout}
     $null=$proc.Handle
     $script:runnerTestIds+=@($proc.Id)
+    $startTicks=$proc.StartTime.ToUniversalTime().Ticks.ToString()
     $timeout=if($name -eq 'config'){[Math]::Max(150,$TestTimeoutSeconds)*1000}elseif($name -match '^(restart-)?smoke$'){($StartupTimeoutSeconds+30)*1000}else{$TestTimeoutSeconds*1000}
     if($name -match '^(restart-)?smoke$' -and $null -ne $studioProcess){
         $watch=[Diagnostics.Stopwatch]::StartNew()
@@ -184,13 +185,15 @@ function Run-Test([string]$name,[string[]]$testArgs,[Diagnostics.Process]$studio
     if($proc.ExitCode -ne 0){
         Get-Content $out;Get-Content $err
         $message="$name failed ($($proc.ExitCode))"
-        # Only the dedicated, known stock-fixture Status regression can use clean
+        # Only explicitly scoped disposable stock-fixture regressions can use clean
         # assertion-failure release. Timeouts, unexpected errors, and other paths
         # remain fail-closed. A failed test is never recorded as a PASS.
-        if($FocusNativeCharacterStatus -and $name -ceq 'native-character-status' -and
+        $eligible=($FocusNativeCharacterStatus -and $name -ceq 'native-character-status') -or
+            ($FocusNativeOptionNested -and $name -ceq 'native-option-nested' -and $env:KKSTUDIOSOCKET_VERIFY_GUIDE_DRAG -ceq '1')
+        if($eligible -and
             $proc.HasExited -and $proc.ExitCode -eq 1 -and
             (Get-Content -LiteralPath $err -Raw) -match '(?m)^AssertionError:'){
-            $script:knownTestFailure=[pscustomobject]@{test=$name;pid=$proc.Id;startTicks=$proc.StartTime.ToUniversalTime().Ticks.ToString();exitCode=$proc.ExitCode;message=$message}
+            $script:knownTestFailure=[pscustomobject]@{test=$name;pid=$proc.Id;startTicks=$startTicks;exitCode=$proc.ExitCode;message=$message}
         }
         throw $message
     }
@@ -493,14 +496,12 @@ if($studioRunning -or $portListening -or $matchedErrors -ne 0 -or $unityErrors -
         # manifest restoration above succeeded. Independently fail closed if
         # any owned runtime process or direct descendant is still visible.
         $owned=@($script:runnerTestIds)+@($script:runnerStudioIds)
-        $parents=@($PID)+$owned
         # Windows can retain process records briefly after WaitForExit. Allow a
         # bounded drain, but never discard a still-live or ambiguous identity.
         $drain=[Diagnostics.Stopwatch]::StartNew()
         do {
-            $live=@(Get-CimInstance Win32_Process -ErrorAction Stop | Where-Object {
-                $_.ProcessId -in $owned -or $_.ParentProcessId -in $parents
-            })
+            $inventory=@(Get-CimInstance Win32_Process -ErrorAction Stop)
+            $live=@(Get-StudioRuntimeProcessBlockers -Inventory $inventory -RunnerId $PID -OwnedIds $owned -ConsoleHostPath (Join-Path $env:SystemRoot 'System32\conhost.exe'))
             if(!$live.Count){break}
             if($drain.Elapsed.TotalSeconds -ge 10){break}
             Start-Sleep -Milliseconds 250
@@ -515,7 +516,7 @@ if($studioRunning -or $portListening -or $matchedErrors -ne 0 -or $unityErrors -
             session=$EvidencePrefix;outcome='verified-terminal-test-failure';test=$script:knownTestFailure
             ownedTestCount=$script:runnerTestIds.Count;ownedStudioCount=$script:runnerStudioIds.Count
             matchingLiveProcesses=$live.Count;portListening=$portListening;restorationRows=$restored.Count
-            cardHashes=$cardAfter.Count;mediaHashes=$mediaAfter.Count;sceneHashes=$sceneAfter.Count
+            cardHashes=$(if($cardEnabled){$cardAfter.Count}else{$null});mediaHashes=$mediaAfter.Count;sceneHashes=$sceneAfter.Count
             matchedErrors=$matchedErrors;unityErrors=$unityErrors
         }|ConvertTo-Json -Depth 5|Set-Content -LiteralPath $failureFile -Encoding UTF8
         Exit-StudioRuntimeQueue $queueDirectory $queueOwner ('docs/evidence/'+$EvidencePrefix+'-terminal-test-failure.json; exact cleanup and diagnostics verified') -Outcome verified-terminal-test-failure
