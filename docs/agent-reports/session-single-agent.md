@@ -93,3 +93,6 @@
 
 ## Revision 20 / Rev65
 - Entry 453779c clean/pushed. Native guide drag bounded cube API implemented, focus1 discovered 14 bound controls but mode patch ABI blocked before mutation. Terminal reconciled, 17/130 hashes unchanged, 24 exact states rehashed, zero matched diagnostics, gate free. Final ABI inventory build staged not deployed, trial opt-in. Two speed rows implemented-unverified, no new PASS. 1007/1340 native 385/440. FK metadata candidate [MakotoYuki90]Wall street exact archive/bundle hashes verified, no load. Next live patch inventory and exact compatible guide callbacks, FK renderer. Staged E47C204C56110E7A744CA80161AAF22694CFC6A696140A09980ADE60F73ABAB3 installed C7CF268BB1D45DC33BD5D98968C71435A85F3185A4B71D6C4962A72AC3B69616 F free 1723559936 bytes.
+
+## Revision 23 / Rev65 Focus2 review
+- Entry 1cf62f1. Exact Harmony ABI inventory preserved; fail-closed drag rejection before mutation. Independent read-only review: 24/24 restoration hashes, zero matched diagnostics, runner PID/Studio/listener absent. Child process inventory not independently verified. Original FIFO owner retained; no manual gate modification, normal release requires owning PID/start time. Evidence committed; no coverage change or new runtime. Operator gate review required. No new reusable skill warranted.

@@ -1,0 +1,15 @@
+﻿{
+    "session":  "single-agent-rev65-guide-drag-focus2",
+    "runnerPid":  17456,
+    "runnerPidPresent":  false,
+    "studioPresent":  false,
+    "portListening":  false,
+    "exactRestorationRows":  24,
+    "runtimeMatchedErrors":  0,
+    "unityMatchedExceptions":  0,
+    "gateOwnerRetained":  true,
+    "gateChanged":  false,
+    "childProcessInventoryVerified":  false,
+    "outcome":  "read-only-operator-review",
+    "utc":  "2026-12-10T04:18:54.5170628Z"
+}
