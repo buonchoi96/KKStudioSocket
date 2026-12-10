@@ -418,3 +418,9 @@ Authoritative revision 27 final continuous regression: rev27-final-full, 54 scri
 Rev68: see docs/native-ui-upstream-reuse.md for pinned reuse assessment. FK item trial is opt-in KKSTUDIOSOCKET_VERIFY_FK_ITEM=1 with KKSTUDIOSOCKET_FK_ITEM_GAME_PATH set to the target game; exact reviewed environment zipmod hashes, original slot, and live GUID required. Use native renderer and restoration assertions, not just model changes. Native System AOE/shadow compatibility is based on audited installed IL and guarded native refresh; no source imported from AGPL projects.
 
 Rev69: KKSTUDIOSOCKET_VERIFY_EXTERNAL_AUDIO=1 opts in to a hash-owned silent WAV fixture in the sequential regression runner. Verify actual native manager AudioSource, not only m_Play. The runner creates the fixture before Studio startup and removes it after shutdown, checks user WAV manifest and existing restoration guards. Expanded full baseline 73/1062 predates external audio adapter; repeat expanded full with guide/FK/audio opt-ins.
+
+Rev70: FocusNativeTimestampSave verifies two native timestamped saves, palette closure, notification, hook removal, native reload and restoration on an owned stock cube. Rev70 expanded full baseline 73/1065 precedes the timestamp adapter. Do not mark unenumerated scene/plugin compatibility variants as covered; scope split adds one explicit row.
+
+Rev70 FocusNativeStartupLoad verifies native startup browser behavior across three launches from initial startupLoad=False, using native option/exit callbacks and exact preference restoration. Does not load a scene file. Keep this multi-restart test focused; no concurrent runtime.
+
+Set KKSTUDIOSOCKET_VERIFY_TIMESTAMP_SAVE=1 to include the verified timestamped Save test in expanded full regression. Startup restart smoke names now share the runner startup timeout/dialog-handling path; parser and name classification verified, subsequent integrated runtime test pending.

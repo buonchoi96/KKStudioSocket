@@ -1,0 +1,257 @@
+﻿ASSEMBLY KK_Fix_StudioOptimizations.dll MVID c1a13c5c-42cd-4c3e-b570-507859b212ee SHA256 9000A62C3015966332D75D6904B7F62959AD1BAB22CE9743AAF028832A9F8EA0
+METHOD System.Boolean IllusionFixes.StudioOptimizations::FixSaveButtonSpam()
+Mono.Cecil.CustomAttribute
+Mono.Cecil.CustomAttribute
+IL_0000: ldsfld !0 Singleton`1<Manager.Scene>::instance
+IL_0005: ldstr "StudioNotification"
+IL_000a: callvirt System.Boolean Manager.Scene::IsFind(System.String)
+IL_000f: brfalse.s IL_0013
+IL_0011: ldc.i4.0
+IL_0012: ret
+IL_0013: ldc.i4.1
+IL_0014: ret
+ASSEMBLY KK_StudioCustomMasking.dll MVID e15bee72-c724-4370-8ca0-b98b8bc4d764 SHA256 F5049345C81F746097AE140842DF00B41BE277F959582506C6482A026CABCCC8
+METHOD System.Void KK_Plugins.StudioCustomMasking.Hooks::OnClickSave()
+Mono.Cecil.CustomAttribute
+Mono.Cecil.CustomAttribute
+IL_0000: ldc.i4.1
+IL_0001: stsfld System.Boolean KK_Plugins.StudioCustomMasking.StudioCustomMasking::HideLines
+IL_0006: ldsfld KK_Plugins.StudioCustomMasking.StudioCustomMasking KK_Plugins.StudioCustomMasking.StudioCustomMasking::Instance
+IL_000b: call System.Collections.IEnumerator KK_Plugins.StudioCustomMasking.Hooks::<OnClickSave>g__Reset|4_0()
+IL_0010: callvirt UnityEngine.Coroutine UnityEngine.MonoBehaviour::StartCoroutine(System.Collections.IEnumerator)
+IL_0015: pop
+IL_0016: ret
+ASSEMBLY KK_StudioSceneInitialCamera.dll MVID caf8630c-01ab-412c-80af-e5d808050703 SHA256 BA80FD240CE2B110B07498E58AB58408B109D1F37A3FE69E456D4017FDE5D432
+METHOD System.Void StudioSceneInitialCameraPlugin.StudioSceneInitialCamera/Hooks::Studio_SceneInfo_Save_Prefix(Studio.SceneInfo,System.Boolean&)
+Mono.Cecil.CustomAttribute
+Mono.Cecil.CustomAttribute
+IL_0000: newobj System.Void StudioSceneInitialCameraPlugin.StudioSceneInitialCamera/Hooks/<>c__DisplayClass7_0::.ctor()
+IL_0005: stloc.0
+IL_0006: ldloc.0
+IL_0007: ldarg.0
+IL_0008: stfld Studio.SceneInfo StudioSceneInitialCameraPlugin.StudioSceneInitialCamera/Hooks/<>c__DisplayClass7_0::__instance
+IL_000d: ldarg.1
+IL_000e: ldc.i4.0
+IL_000f: stind.i1
+IL_0010: call System.Boolean StudioSceneInitialCameraPlugin.StudioSceneInitialCamera::get_PreserveCameraDuringAutosave()
+IL_0015: brfalse.s IL_001e
+IL_0017: call System.Boolean StudioSceneInitialCameraPlugin.StudioSceneInitialCamera::get_IsAutosaving()
+IL_001c: brtrue.s IL_0020
+IL_001e: leave.s IL_005e
+IL_0020: ldsfld BepInEx.Logging.ManualLogSource StudioSceneInitialCameraPlugin.StudioSceneInitialCamera::Logger
+IL_0025: ldstr "Studio_SceneInfo_Save_Prefix: Autosave detected, preserving initial camera"
+IL_002a: callvirt System.Void BepInEx.Logging.ManualLogSource::LogInfo(System.Object)
+IL_002f: call StudioSceneInitialCameraPlugin.StudioSceneInitialCameraController StudioSceneInitialCameraPlugin.StudioSceneInitialCamera::GetController()
+IL_0034: ldloc.0
+IL_0035: ldftn System.Void StudioSceneInitialCameraPlugin.StudioSceneInitialCamera/Hooks/<>c__DisplayClass7_0::<Studio_SceneInfo_Save_Prefix>b__0(StudioSceneInitialCameraPlugin.StudioSceneInitialCameraController)
+IL_003b: newobj System.Void System.Action`1<StudioSceneInitialCameraPlugin.StudioSceneInitialCameraController>::.ctor(System.Object,System.IntPtr)
+IL_0040: call System.Boolean NullCheck::SafeProc<StudioSceneInitialCameraPlugin.StudioSceneInitialCameraController>(!!0,System.Action`1<!!0>)
+IL_0045: pop
+IL_0046: ldarg.1
+IL_0047: ldc.i4.1
+IL_0048: stind.i1
+IL_0049: leave.s IL_005e
+IL_004b: stloc.1
+IL_004c: ldsfld BepInEx.Logging.ManualLogSource StudioSceneInitialCameraPlugin.StudioSceneInitialCamera::Logger
+IL_0051: ldloc.1
+IL_0052: ldstr "Studio_ChangeCamera_Postfix"
+IL_0057: call System.Void GeBoCommon.Utilities.OtherExtensions::LogException(BepInEx.Logging.ManualLogSource,System.Exception,System.String)
+IL_005c: leave.s IL_005e
+IL_005e: ret
+METHOD System.Void StudioSceneInitialCameraPlugin.StudioSceneInitialCamera/Hooks::Studio_SceneInfo_Save_Postfix(Studio.SceneInfo,System.Boolean)
+Mono.Cecil.CustomAttribute
+Mono.Cecil.CustomAttribute
+IL_0000: call BepInEx.Configuration.ConfigEntry`1<System.Boolean> StudioSceneInitialCameraPlugin.StudioSceneInitialCamera::get_Enabled()
+IL_0005: callvirt !0 BepInEx.Configuration.ConfigEntry`1<System.Boolean>::get_Value()
+IL_000a: brtrue.s IL_000e
+IL_000c: leave.s IL_004e
+IL_000e: call StudioSceneInitialCameraPlugin.StudioSceneInitialCameraController StudioSceneInitialCameraPlugin.StudioSceneInitialCamera::GetController()
+IL_0013: stloc.0
+IL_0014: ldloc.0
+IL_0015: ldnull
+IL_0016: call System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object,UnityEngine.Object)
+IL_001b: brfalse.s IL_001f
+IL_001d: leave.s IL_004e
+IL_001f: ldarg.1
+IL_0020: brfalse.s IL_002c
+IL_0022: ldloc.0
+IL_0023: ldarg.0
+IL_0024: callvirt System.Boolean StudioSceneInitialCameraPlugin.StudioSceneInitialCameraController::TryRestoreInitialCameraData(Studio.SceneInfo)
+IL_0029: pop
+IL_002a: br.s IL_0039
+IL_002c: ldloc.0
+IL_002d: ldloc.0
+IL_002e: callvirt System.Collections.IEnumerator StudioSceneInitialCameraPlugin.StudioSceneInitialCameraController::UpdateBackupInitialCameraData()
+IL_0033: callvirt UnityEngine.Coroutine UnityEngine.MonoBehaviour::StartCoroutine(System.Collections.IEnumerator)
+IL_0038: pop
+IL_0039: leave.s IL_004e
+IL_003b: stloc.1
+IL_003c: ldsfld BepInEx.Logging.ManualLogSource StudioSceneInitialCameraPlugin.StudioSceneInitialCamera::Logger
+IL_0041: ldloc.1
+IL_0042: ldstr "Studio_ChangeCamera_Postfix"
+IL_0047: call System.Void GeBoCommon.Utilities.OtherExtensions::LogException(BepInEx.Logging.ManualLogSource,System.Exception,System.String)
+IL_004c: leave.s IL_004e
+IL_004e: ret
+METHOD System.Void StudioSceneInitialCameraPlugin.StudioSceneInitialCamera/Hooks/<>c__DisplayClass7_0::<Studio_SceneInfo_Save_Prefix>b__0(StudioSceneInitialCameraPlugin.StudioSceneInitialCameraController)
+IL_0000: ldarg.1
+IL_0001: ldarg.0
+IL_0002: ldfld Studio.SceneInfo StudioSceneInitialCameraPlugin.StudioSceneInitialCamera/Hooks/<>c__DisplayClass7_0::__instance
+IL_0007: callvirt System.Boolean StudioSceneInitialCameraPlugin.StudioSceneInitialCameraController::TryRestoreInitialCameraData(Studio.SceneInfo)
+IL_000c: pop
+IL_000d: ret
+ASSEMBLY KK_Autosave.dll MVID eeaf9d55-fe3c-4735-a2e5-87241a4222fc SHA256 0D1CFE601A3C7AE47B0719177310D530EA490B9B47985F1C7F9C13AD624270AC
+METHOD System.Void KK_Plugins.Autosave::MakeSave()
+IL_0000: ldsfld System.Boolean KK_Plugins.Autosave::InStudio
+IL_0005: brfalse IL_010b
+IL_000a: call !0 Singleton`1<Studio.Studio>::get_Instance()
+IL_000f: ldfld System.Collections.Generic.Dictionary`2<System.Int32,Studio.ObjectCtrlInfo> Studio.Studio::dicObjectCtrl
+IL_0014: callvirt System.Collections.Generic.Dictionary`2/Enumerator<!0,!1> System.Collections.Generic.Dictionary`2<System.Int32,Studio.ObjectCtrlInfo>::GetEnumerator()
+IL_0019: stloc.3
+IL_001a: br.s IL_0031
+IL_001c: ldloca.s V_3
+IL_001e: call System.Collections.Generic.KeyValuePair`2<!0,!1> System.Collections.Generic.Dictionary`2/Enumerator<System.Int32,Studio.ObjectCtrlInfo>::get_Current()
+IL_0023: stloc.s V_4
+IL_0025: ldloca.s V_4
+IL_0027: call !1 System.Collections.Generic.KeyValuePair`2<System.Int32,Studio.ObjectCtrlInfo>::get_Value()
+IL_002c: callvirt System.Void Studio.ObjectCtrlInfo::OnSavePreprocessing()
+IL_0031: ldloca.s V_3
+IL_0033: call System.Boolean System.Collections.Generic.Dictionary`2/Enumerator<System.Int32,Studio.ObjectCtrlInfo>::MoveNext()
+IL_0038: brtrue.s IL_001c
+IL_003a: leave.s IL_004a
+IL_003c: ldloca.s V_3
+IL_003e: constrained. System.Collections.Generic.Dictionary`2/Enumerator<System.Int32,Studio.ObjectCtrlInfo>
+IL_0044: callvirt System.Void System.IDisposable::Dispose()
+IL_0049: endfinally
+IL_004a: call !0 Singleton`1<Studio.Studio>::get_Instance()
+IL_004f: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_0054: call !0 Singleton`1<Studio.Studio>::get_Instance()
+IL_0059: callvirt Studio.CameraControl Studio.Studio::get_cameraCtrl()
+IL_005e: callvirt Studio.CameraControl/CameraData Studio.CameraControl::Export()
+IL_0063: stfld Studio.CameraControl/CameraData Studio.SceneInfo::cameraSaveData
+IL_0068: call System.DateTime System.DateTime::get_Now()
+IL_006d: stloc.0
+IL_006e: ldstr "autosave_{0}_{1:00}{2:00}_{3:00}{4:00}_{5:00}_{6:000}.png"
+IL_0073: ldc.i4.7
+IL_0074: newarr System.Object
+IL_0079: dup
+IL_007a: ldc.i4.0
+IL_007b: ldloca.s V_0
+IL_007d: call System.Int32 System.DateTime::get_Year()
+IL_0082: box System.Int32
+IL_0087: stelem.ref
+IL_0088: dup
+IL_0089: ldc.i4.1
+IL_008a: ldloca.s V_0
+IL_008c: call System.Int32 System.DateTime::get_Month()
+IL_0091: box System.Int32
+IL_0096: stelem.ref
+IL_0097: dup
+IL_0098: ldc.i4.2
+IL_0099: ldloca.s V_0
+IL_009b: call System.Int32 System.DateTime::get_Day()
+IL_00a0: box System.Int32
+IL_00a5: stelem.ref
+IL_00a6: dup
+IL_00a7: ldc.i4.3
+IL_00a8: ldloca.s V_0
+IL_00aa: call System.Int32 System.DateTime::get_Hour()
+IL_00af: box System.Int32
+IL_00b4: stelem.ref
+IL_00b5: dup
+IL_00b6: ldc.i4.4
+IL_00b7: ldloca.s V_0
+IL_00b9: call System.Int32 System.DateTime::get_Minute()
+IL_00be: box System.Int32
+IL_00c3: stelem.ref
+IL_00c4: dup
+IL_00c5: ldc.i4.5
+IL_00c6: ldloca.s V_0
+IL_00c8: call System.Int32 System.DateTime::get_Second()
+IL_00cd: box System.Int32
+IL_00d2: stelem.ref
+IL_00d3: dup
+IL_00d4: ldc.i4.6
+IL_00d5: ldloca.s V_0
+IL_00d7: call System.Int32 System.DateTime::get_Millisecond()
+IL_00dc: box System.Int32
+IL_00e1: stelem.ref
+IL_00e2: call System.String System.String::Format(System.String,System.Object[])
+IL_00e7: stloc.1
+IL_00e8: ldstr "studio/scene/_autosave"
+IL_00ed: call System.String UserData::Create(System.String)
+IL_00f2: ldloc.1
+IL_00f3: call System.String System.String::Concat(System.String,System.String)
+IL_00f8: stloc.2
+IL_00f9: call !0 Singleton`1<Studio.Studio>::get_Instance()
+IL_00fe: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()
+IL_0103: ldloc.2
+IL_0104: callvirt System.Boolean Studio.SceneInfo::Save(System.String)
+IL_0109: pop
+IL_010a: ret
+IL_010b: call System.DateTime System.DateTime::get_Now()
+IL_0110: stloc.s V_5
+IL_0112: ldstr "autosave_{0}_{1:00}{2:00}_{3:00}{4:00}_{5:00}_{6:000}.png"
+IL_0117: ldc.i4.7
+IL_0118: newarr System.Object
+IL_011d: dup
+IL_011e: ldc.i4.0
+IL_011f: ldloca.s V_5
+IL_0121: call System.Int32 System.DateTime::get_Year()
+IL_0126: box System.Int32
+IL_012b: stelem.ref
+IL_012c: dup
+IL_012d: ldc.i4.1
+IL_012e: ldloca.s V_5
+IL_0130: call System.Int32 System.DateTime::get_Month()
+IL_0135: box System.Int32
+IL_013a: stelem.ref
+IL_013b: dup
+IL_013c: ldc.i4.2
+IL_013d: ldloca.s V_5
+IL_013f: call System.Int32 System.DateTime::get_Day()
+IL_0144: box System.Int32
+IL_0149: stelem.ref
+IL_014a: dup
+IL_014b: ldc.i4.3
+IL_014c: ldloca.s V_5
+IL_014e: call System.Int32 System.DateTime::get_Hour()
+IL_0153: box System.Int32
+IL_0158: stelem.ref
+IL_0159: dup
+IL_015a: ldc.i4.4
+IL_015b: ldloca.s V_5
+IL_015d: call System.Int32 System.DateTime::get_Minute()
+IL_0162: box System.Int32
+IL_0167: stelem.ref
+IL_0168: dup
+IL_0169: ldc.i4.5
+IL_016a: ldloca.s V_5
+IL_016c: call System.Int32 System.DateTime::get_Second()
+IL_0171: box System.Int32
+IL_0176: stelem.ref
+IL_0177: dup
+IL_0178: ldc.i4.6
+IL_0179: ldloca.s V_5
+IL_017b: call System.Int32 System.DateTime::get_Millisecond()
+IL_0180: box System.Int32
+IL_0185: stelem.ref
+IL_0186: call System.String System.String::Format(System.String,System.Object[])
+IL_018b: stloc.s V_6
+IL_018d: call ChaControl KKAPI.Maker.MakerAPI::GetCharacterControl()
+IL_0192: callvirt System.Byte ChaInfo::get_sex()
+IL_0197: brfalse.s IL_01a0
+IL_0199: ldstr "chara/female/_autosave"
+IL_019e: br.s IL_01a5
+IL_01a0: ldstr "chara/male/_autosave"
+IL_01a5: stloc.s V_7
+IL_01a7: ldloc.s V_7
+IL_01a9: call System.String UserData::Create(System.String)
+IL_01ae: ldloc.s V_6
+IL_01b0: call System.String System.String::Concat(System.String,System.String)
+IL_01b5: stloc.s V_8
+IL_01b7: call ChaControl KKAPI.Maker.MakerAPI::GetCharacterControl()
+IL_01bc: callvirt ChaFileControl ChaInfo::get_chaFile()
+IL_01c1: ldloc.s V_8
+IL_01c3: callvirt System.Boolean ChaFile::SaveFile(System.String)
+IL_01c8: pop
+IL_01c9: ret

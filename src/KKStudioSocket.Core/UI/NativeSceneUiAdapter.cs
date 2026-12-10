@@ -17,7 +17,7 @@ using Studio;
 namespace KKStudioSocket.UI
 {
     // Native scene browser and non-overwriting native serialization.
-    internal sealed class NativeSceneUiAdapter : IUiAdapter
+    internal sealed partial class NativeSceneUiAdapter : IUiAdapter
     {
         public string Id { get { return "nativeScene"; } }
 #if KK
@@ -472,7 +472,7 @@ namespace KKStudioSocket.UI
         public object Describe()
         {
 #if KK
-            return new{id=Id,available=global::Studio.Studio.Instance!=null,actions=new[]{"state","folders","saveNew","saveNotificationState","openBrowser","closeBrowser","setPage","pageItems","preview","selectThumbnail","cancelThumbnail","executePreview","operation","openDelete","deleteState","resolveDelete"}};
+            return new{id=Id,available=global::Studio.Studio.Instance!=null,actions=new[]{"state","folders","saveNew","timestampSaveState","timestampSave","saveNotificationState","openBrowser","closeBrowser","setPage","pageItems","preview","selectThumbnail","cancelThumbnail","executePreview","operation","openDelete","deleteState","resolveDelete"}};
 #else
             return new{id=Id,available=false,code="unsupported_game"};
 #endif
@@ -496,6 +496,8 @@ namespace KKStudioSocket.UI
                 return new{rootKey="root",total=f.Length,items,nextOffset=(long)cmd.offset+items.Length<f.Length?(int?)(cmd.offset+items.Length):null};
             }
             if(cmd.action=="saveNew")return SaveNew(cmd);
+            if(cmd.action=="timestampSaveState")return TimestampSaveState();
+            if(cmd.action=="timestampSave")return TimestampSave(cmd);
             var b=Browser();
             if(Busy())throw new UiCommandException("control_disabled","Native scene operation or modal active");
             if(cmd.action=="openBrowser")

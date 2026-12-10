@@ -42,6 +42,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeCharacterStatusUiAdapter.FK.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeCharacterStatusUiAdapter.Animation.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeSceneUiAdapter.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\NativeSceneUiAdapter.TimestampSave.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeSystemUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeSoundUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeSoundUiAdapter.External.cs" />

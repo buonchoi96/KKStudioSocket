@@ -15,6 +15,8 @@ param(
     [switch]$FocusPostMaterial,
     [switch]$FocusConfig,
     [switch]$FocusNative,
+    [switch]$FocusNativeTimestampSave,
+    [switch]$FocusNativeStartupLoad,
     [switch]$FocusNativeIntegration,
     [switch]$FocusNativeToolbar,
     [switch]$FocusNativeSystem,
@@ -157,14 +159,14 @@ function Run-Test([string]$name,[string[]]$testArgs,[Diagnostics.Process]$studio
     $argline=@($testArgs[0])+@($testArgs|Select-Object -Skip 1|ForEach-Object {'"'+$_+'"'})
     $priorSmokeTimeout=$env:KKSTUDIOSOCKET_SMOKE_TIMEOUT
     try {
-        if($name -match '^(restart-)?smoke$'){$env:KKSTUDIOSOCKET_SMOKE_TIMEOUT=[string]$StartupTimeoutSeconds}
+        if($name -match '^(?:smoke|restart-smoke(?:-set-on|-observe-on)?)$'){$env:KKSTUDIOSOCKET_SMOKE_TIMEOUT=[string]$StartupTimeoutSeconds}
         $proc=Start-Process -FilePath $python -ArgumentList $argline -NoNewWindow -PassThru -RedirectStandardOutput $out -RedirectStandardError $err
     } finally {$env:KKSTUDIOSOCKET_SMOKE_TIMEOUT=$priorSmokeTimeout}
     $null=$proc.Handle
     $script:runnerTestIds+=@($proc.Id)
     $startTicks=$proc.StartTime.ToUniversalTime().Ticks.ToString()
-    $timeout=if($name -eq 'config'){[Math]::Max(150,$TestTimeoutSeconds)*1000}elseif($name -match '^(restart-)?smoke$'){($StartupTimeoutSeconds+30)*1000}else{$TestTimeoutSeconds*1000}
-    if($name -match '^(restart-)?smoke$' -and $null -ne $studioProcess){
+    $timeout=if($name -eq 'config'){[Math]::Max(150,$TestTimeoutSeconds)*1000}elseif($name -match '^(?:smoke|restart-smoke(?:-set-on|-observe-on)?)$'){($StartupTimeoutSeconds+30)*1000}else{$TestTimeoutSeconds*1000}
+    if($name -match '^(?:smoke|restart-smoke(?:-set-on|-observe-on)?)$' -and $null -ne $studioProcess){
         $watch=[Diagnostics.Stopwatch]::StartNew()
         $confirmed=$false
         try{
@@ -190,7 +192,8 @@ function Run-Test([string]$name,[string[]]$testArgs,[Diagnostics.Process]$studio
         # remain fail-closed. A failed test is never recorded as a PASS.
         $eligible=($FocusNativeCharacterStatus -and $name -ceq 'native-character-status') -or
             ($FocusNativeOptionNested -and $name -ceq 'native-option-nested' -and ($env:KKSTUDIOSOCKET_VERIFY_GUIDE_DRAG -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_FK_ITEM -ceq '1')) -or
-            ($FocusNativeSound -and $name -ceq 'native-sound' -and $env:KKSTUDIOSOCKET_VERIFY_EXTERNAL_AUDIO -ceq '1')
+            ($FocusNativeSound -and $name -ceq 'native-sound' -and $env:KKSTUDIOSOCKET_VERIFY_EXTERNAL_AUDIO -ceq '1') -or
+            ($FocusNativeTimestampSave -and $name -ceq 'native-scene-timestamped-save')
         if($eligible -and
             $proc.HasExited -and $proc.ExitCode -eq 1 -and
             (Get-Content -LiteralPath $err -Raw) -match '(?m)^AssertionError:'){
@@ -324,6 +327,34 @@ try{
         Run-Test 'native-scene-init' @('tests\native_scene_init.py')
         Run-Test 'native-scene-delete' @('tests\native_scene_delete.py',$nativeFixtureDir);Run-Test 'native-scene-browser' @('tests\native_scene_browser.py',$nativeFixtureDir)
         Run-Test 'gebo-camera-navigation' @('tests\gebo_camera_navigation.py')
+    }elseif($FocusNativeStartupLoad){
+        $optionPath=Join-Path $game 'UserData\studio\option.xml'
+        # Require the known baseline, never overwrite an unexpected option at entry.
+        if(([xml](Get-Content -LiteralPath $optionPath -Raw)).SelectSingleNode('//startupLoad').InnerText -ne 'False'){throw 'Startup-load focused test requires initial False'}
+        foreach($phase in @('set-on','observe-on','observe-off')){
+            Run-Test ('native-startup-load-'+$phase) @('tests\native_startup_load.py',$phase)
+            if($phase -eq 'observe-off'){break}
+            if(!$p.WaitForExit(30000) -or $p.ExitCode -ne 0){throw 'Native startup-load exit did not complete cleanly'}
+            Close-OwnedStudio $p;$p=$null
+            if(Get-NetTCPConnection -LocalPort 8765 -State Listen -ErrorAction SilentlyContinue){throw 'Listener remained after native exit'}
+            $expected=if($phase -eq 'set-on'){'True'}else{'False'}
+            if(([xml](Get-Content -LiteralPath $optionPath -Raw)).SelectSingleNode('//startupLoad').InnerText -ne $expected){throw 'Native option serialization mismatch'}
+            $firstLog=Join-Path $game 'BepInEx\LogOutput.log'
+            $firstUnity=Join-Path $game 'CharaStudio_Data\output_log.txt'
+            $firstErrors=@(Get-Content $firstLog|Where-Object {$_ -match '\[Error|\[Fatal|MissingMethodException|TypeLoadException|Could not load'})
+            $firstUnityErrors=@(Get-Content $firstUnity|Where-Object {$_ -match '(^|\s)(NullReferenceException|MissingReferenceException|IndexOutOfRangeException|ArgumentException|InvalidOperationException|TypeLoadException|MissingMethodException)(:|\s|$)'})
+            Get-Content $firstLog|Where-Object {$_ -match 'Loading \[|Chainloader startup complete|KKStudioSocket|\[Error|\[Fatal|MissingMethodException|TypeLoadException|Could not load'}|Set-Content (Join-Path $evidence "$EvidencePrefix-$phase-runtime.log") -Encoding UTF8
+            $firstUnityErrors|Set-Content (Join-Path $evidence "$EvidencePrefix-$phase-unity-exceptions.log") -Encoding UTF8
+            if($firstErrors.Count -or $firstUnityErrors.Count){throw 'Intermediate restart runtime diagnostics'}
+            Write-Host "Native exit persisted startupLoad=$expected; matched errors 0/0"
+            $env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$navFixtureDir
+            $env:KKSTUDIOSOCKET_FIXTURE_DIR=$fixtureDir
+            try{$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -WorkingDirectory $game -PassThru}finally{$env:KKSTUDIOSOCKET_FIXTURE_DIR=$previousFixtureDir;$env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$previousNavFixtureDir}
+            $script:runnerStudioIds+=@($p.Id)
+            $p.Id|Set-Content bin\agent-studio.pid
+            Run-Test ('restart-smoke-'+$phase) @('tests\smoke.py') $p
+        }
+    }elseif($FocusNativeTimestampSave){Run-Test 'native-scene-timestamped-save' @('tests\native_scene_timestamped_save.py',$nativeFixtureDir)
     }elseif($FocusNative){Run-Test 'native-scene-init' @('tests\native_scene_init.py');Run-Test 'native-scene-delete' @('tests\native_scene_delete.py',$nativeFixtureDir);Run-Test 'native-scene-browser' @('tests\native_scene_browser.py',$nativeFixtureDir)}else{
     if((-not $FocusGeBo -or $FocusSceneSettings) -and -not $FocusAddonLite -and -not $FocusTimeline -and -not $FocusRenderer -and -not $FocusLifetime -and -not $FocusProjectorCatalog -and -not $FocusNodes -and -not $FocusQuickAccess -and -not $FocusPostMaterial -and -not $FocusConfig){Run-Test 'scene-settings-category' @('tests\scene_settings_category.py')}
     if($FocusAddonLite){Run-Test 'studio-addon-multi' @('tests\studio_addon_lite_multi.py')}
@@ -344,6 +375,7 @@ try{
     Run-Test 'native-workspace' @('tests\native_workspace_ui.py')
     Run-Test 'native-scene-init' @('tests\native_scene_init.py')
     Run-Test 'native-scene-delete' @('tests\native_scene_delete.py',$nativeFixtureDir);Run-Test 'native-scene-browser' @('tests\native_scene_browser.py',$nativeFixtureDir)
+    if($env:KKSTUDIOSOCKET_VERIFY_TIMESTAMP_SAVE -ceq '1'){Run-Test 'native-scene-timestamped-save' @('tests\native_scene_timestamped_save.py',$nativeFixtureDir)}
     Run-Test 'native-system' @('tests\native_system_ui.py')
     Run-Test 'native-system-advanced' @('tests\native_system_advanced.py')
     Run-Test 'native-sound' @('tests\native_sound_ui.py')

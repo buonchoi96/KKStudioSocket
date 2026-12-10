@@ -1,0 +1,144 @@
+﻿{
+    "scanned":  231,
+    "eligible":  63,
+    "skipped":  1,
+    "matches":  [
+                    {
+                        "assembly":  "KK_BrowserFolders.dll",
+                        "mvid":  "963401c4-065c-425a-a4d2-ecddb5510313",
+                        "rows":  [
+                                     {
+                                         "method":  "System.Void BrowserFolders.Studio.SceneFolders/Hooks::SavePrefix(System.String\u0026)",
+                                         "hits":  [
+
+                                                  ],
+                                         "attributes":  [
+                                                            "Studio.SceneInfo",
+                                                            "Save",
+                                                            "Mono.Cecil.CustomAttributeArgument"
+                                                        ]
+                                     }
+                                 ]
+                    },
+                    {
+                        "assembly":  "KK_StudioSceneInitialCamera.dll",
+                        "mvid":  "caf8630c-01ab-412c-80af-e5d808050703",
+                        "rows":  [
+                                     {
+                                         "method":  "System.Void StudioSceneInitialCameraPlugin.StudioSceneInitialCamera/Hooks::Studio_SceneInfo_Save_Prefix(Studio.SceneInfo,System.Boolean\u0026)",
+                                         "hits":  [
+
+                                                  ],
+                                         "attributes":  [
+                                                            "Studio.SceneInfo",
+                                                            "Save",
+                                                            "Mono.Cecil.CustomAttributeArgument"
+                                                        ]
+                                     },
+                                     {
+                                         "method":  "System.Void StudioSceneInitialCameraPlugin.StudioSceneInitialCamera/Hooks::Studio_SceneInfo_Save_Postfix(Studio.SceneInfo,System.Boolean)",
+                                         "hits":  [
+
+                                                  ],
+                                         "attributes":  [
+                                                            "Studio.SceneInfo",
+                                                            "Save",
+                                                            "Mono.Cecil.CustomAttributeArgument"
+                                                        ]
+                                     }
+                                 ]
+                    },
+                    {
+                        "assembly":  "KK_Fix_StudioOptimizations.dll",
+                        "mvid":  "c1a13c5c-42cd-4c3e-b570-507859b212ee",
+                        "rows":  [
+                                     {
+                                         "method":  "System.Boolean IllusionFixes.StudioOptimizations::FixSaveButtonSpam()",
+                                         "hits":  [
+
+                                                  ],
+                                         "attributes":  [
+                                                            "Studio.SystemButtonCtrl",
+                                                            "OnClickSave"
+                                                        ]
+                                     }
+                                 ]
+                    },
+                    {
+                        "assembly":  "ExtensibleSaveFormat.dll",
+                        "mvid":  "b3d37f9d-9f5c-463a-a3bd-f55db044488d",
+                        "rows":  [
+                                     {
+                                         "method":  "System.Collections.Generic.IEnumerable`1\u003cHarmonyLib.CodeInstruction\u003e ExtensibleSaveFormat.ExtendedSave/Hooks::SceneInfoSaveTranspiler(System.Collections.Generic.IEnumerable`1\u003cHarmonyLib.CodeInstruction\u003e)",
+                                         "hits":  [
+
+                                                  ],
+                                         "attributes":  [
+                                                            "Studio.SceneInfo",
+                                                            "Save",
+                                                            "Mono.Cecil.CustomAttributeArgument"
+                                                        ]
+                                     }
+                                 ]
+                    },
+                    {
+                        "assembly":  "Sideloader.dll",
+                        "mvid":  "5de8995b-8cfb-4285-b4b6-0f8b86e665fa",
+                        "rows":  [
+                                     {
+                                         "method":  "System.Void Sideloader.AutoResolver.UniversalAutoResolver/Hooks::SavePrefix()",
+                                         "hits":  [
+
+                                                  ],
+                                         "attributes":  [
+                                                            "Studio.SceneInfo",
+                                                            "Save",
+                                                            "Mono.Cecil.CustomAttributeArgument"
+                                                        ]
+                                     },
+                                     {
+                                         "method":  "System.Void Sideloader.AutoResolver.UniversalAutoResolver/Hooks::SavePostfix()",
+                                         "hits":  [
+
+                                                  ],
+                                         "attributes":  [
+                                                            "Studio.SceneInfo",
+                                                            "Save",
+                                                            "Mono.Cecil.CustomAttributeArgument"
+                                                        ]
+                                     }
+                                 ]
+                    },
+                    {
+                        "assembly":  "KK_Autosave.dll",
+                        "mvid":  "eeaf9d55-fe3c-4735-a2e5-87241a4222fc",
+                        "rows":  [
+                                     {
+                                         "method":  "System.Void KK_Plugins.Autosave::MakeSave()",
+                                         "hits":  [
+                                                      "IL_0104: callvirt System.Boolean Studio.SceneInfo::Save(System.String)"
+                                                  ],
+                                         "attributes":  [
+
+                                                        ]
+                                     }
+                                 ]
+                    },
+                    {
+                        "assembly":  "KK_StudioCustomMasking.dll",
+                        "mvid":  "e15bee72-c724-4370-8ca0-b98b8bc4d764",
+                        "rows":  [
+                                     {
+                                         "method":  "System.Void KK_Plugins.StudioCustomMasking.Hooks::OnClickSave()",
+                                         "hits":  [
+
+                                                  ],
+                                         "attributes":  [
+                                                            "Studio.SystemButtonCtrl",
+                                                            "OnClickSave"
+                                                        ]
+                                     }
+                                 ]
+                    }
+                ]
+}

@@ -1,0 +1,329 @@
+﻿ASSEMBLY KK_BrowserFolders.dll MVID 963401c4-065c-425a-a4d2-ecddb5510313 SHA256 3DC6A1CCF874BC38A72A289F31E5F79AB04DA36CA6C87B1E13B46FD998BBD604
+METHOD System.Void BrowserFolders.Studio.BaseListEntry`1::SaveCurrentFolderList()
+IL_0000: ldarg.0
+IL_0001: ldfld System.Collections.Generic.Dictionary`2<System.String,System.Collections.Generic.List`1<Studio.CharaFileInfo>> BrowserFolders.Studio.BaseListEntry`1<TList>::_backupFileInfos
+IL_0006: ldarg.0
+IL_0007: call System.String BrowserFolders.Studio.BaseListEntry`1<TList>::get_CurrentFolder()
+IL_000c: ldarg.0
+IL_000d: callvirt System.Collections.Generic.List`1<Studio.CharaFileInfo> BrowserFolders.Studio.BaseListEntry`1<TList>::GetCharaFileInfos()
+IL_0012: call System.Collections.Generic.List`1<!!0> System.Linq.Enumerable::ToList<Studio.CharaFileInfo>(System.Collections.Generic.IEnumerable`1<!!0>)
+IL_0017: callvirt System.Void System.Collections.Generic.Dictionary`2<System.String,System.Collections.Generic.List`1<Studio.CharaFileInfo>>::set_Item(!0,!1)
+IL_001c: ret
+METHOD System.Void BrowserFolders.Studio.SceneFolders/Hooks::StudioInitInfoPost(Studio.SceneLoadScene)
+IL_0000: ldarg.0
+IL_0001: stsfld Studio.SceneLoadScene BrowserFolders.Studio.SceneFolders::_studioInitObject
+IL_0006: ldsfld BrowserFolders.FolderTreeView BrowserFolders.Studio.SceneFolders::_folderTreeView
+IL_000b: callvirt System.String BrowserFolders.FolderTreeView::get_CurrentFolder()
+IL_0010: brtrue.s IL_0026
+IL_0012: ldsfld BrowserFolders.FolderTreeView BrowserFolders.Studio.SceneFolders::_folderTreeView
+IL_0017: ldsfld BrowserFolders.FolderTreeView BrowserFolders.Studio.SceneFolders::_folderTreeView
+IL_001c: callvirt System.String BrowserFolders.FolderTreeView::get_DefaultPath()
+IL_0021: callvirt System.Void BrowserFolders.FolderTreeView::set_CurrentFolder(System.String)
+IL_0026: ldsfld BrowserFolders.FolderTreeView BrowserFolders.Studio.SceneFolders::_folderTreeView
+IL_002b: callvirt System.Void BrowserFolders.FolderTreeView::ScrollListToSelected()
+IL_0030: ret
+METHOD System.Void BrowserFolders.Studio.SceneFolders/Hooks::SavePrefix(System.String&)
+IL_0000: ldsfld BepInEx.Configuration.ConfigEntry`1<System.Boolean> BrowserFolders.Studio.SceneFolders::_studioSaveOverride
+IL_0005: callvirt !0 BepInEx.Configuration.ConfigEntry`1<System.Boolean>::get_Value()
+IL_000a: brfalse.s IL_001d
+IL_000c: ldsfld BrowserFolders.FolderTreeView BrowserFolders.Studio.SceneFolders::_folderTreeView
+IL_0011: callvirt System.String BrowserFolders.FolderTreeView::get_CurrentFolder()
+IL_0016: call System.Boolean System.String::IsNullOrEmpty(System.String)
+IL_001b: brfalse.s IL_001e
+IL_001d: ret
+IL_001e: nop
+IL_001f: ldarg.0
+IL_0020: ldind.ref
+IL_0021: ldstr "/_autosave"
+IL_0026: callvirt System.Boolean System.String::Contains(System.String)
+IL_002b: brfalse.s IL_002f
+IL_002d: leave.s IL_0078
+IL_002f: ldarg.0
+IL_0030: ldind.ref
+IL_0031: call System.String System.IO.Path::GetFileName(System.String)
+IL_0036: stloc.0
+IL_0037: ldloc.0
+IL_0038: call System.Boolean System.String::IsNullOrEmpty(System.String)
+IL_003d: brtrue.s IL_006d
+IL_003f: ldarg.0
+IL_0040: ldind.ref
+IL_0041: callvirt System.String System.String::ToLowerInvariant()
+IL_0046: ldc.i4.s 92
+IL_0048: ldc.i4.s 47
+IL_004a: callvirt System.String System.String::Replace(System.Char,System.Char)
+IL_004f: ldstr "userdata/studio/scene"
+IL_0054: callvirt System.Boolean System.String::Contains(System.String)
+IL_0059: brfalse.s IL_006d
+IL_005b: ldarg.0
+IL_005c: ldsfld BrowserFolders.FolderTreeView BrowserFolders.Studio.SceneFolders::_folderTreeView
+IL_0061: callvirt System.String BrowserFolders.FolderTreeView::get_CurrentFolder()
+IL_0066: ldloc.0
+IL_0067: call System.String System.IO.Path::Combine(System.String,System.String)
+IL_006c: stind.ref
+IL_006d: leave.s IL_0078
+IL_006f: stloc.1
+IL_0070: ldloc.1
+IL_0071: call System.Void UnityEngine.Debug::LogError(System.Object)
+IL_0076: leave.s IL_0078
+IL_0078: ret
+METHOD System.Void BrowserFolders.MainGame.ClassroomFolders/Hooks::InitHook(ActionGame.ClassRoomCharaFile)
+IL_0000: ldsfld BrowserFolders.FolderTreeView BrowserFolders.MainGame.ClassroomFolders::_folderTreeView
+IL_0005: ldsfld BrowserFolders.FolderTreeView BrowserFolders.MainGame.ClassroomFolders::_folderTreeView
+IL_000a: callvirt System.String BrowserFolders.FolderTreeView::get_DefaultPath()
+IL_000f: callvirt System.Void BrowserFolders.FolderTreeView::set_CurrentFolder(System.String)
+IL_0014: ldarg.0
+IL_0015: stsfld ActionGame.ClassRoomCharaFile BrowserFolders.MainGame.ClassroomFolders::_customCharaFile
+IL_001a: ldarg.0
+IL_001b: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+IL_0020: callvirt !!0 UnityEngine.Component::GetComponentInParent<UnityEngine.Canvas>()
+IL_0025: stsfld UnityEngine.Canvas BrowserFolders.MainGame.ClassroomFolders::_canvas
+IL_002a: call !0 Singleton`1<Manager.Scene>::get_Instance()
+IL_002f: callvirt System.String Manager.Scene::get_AddSceneName()
+IL_0034: stsfld System.String BrowserFolders.MainGame.ClassroomFolders::_targetScene
+IL_0039: ret
+METHOD System.Void BrowserFolders.MainGame.FreeHFolders/Hooks::InitHook(FreeH.FreeHClassRoomCharaFile)
+IL_0000: ldsfld System.Boolean BrowserFolders.MainGame.FreeHFolders::_refreshing
+IL_0005: brfalse.s IL_0008
+IL_0007: ret
+IL_0008: ldsfld BrowserFolders.FolderTreeView BrowserFolders.MainGame.FreeHFolders::_folderTreeView
+IL_000d: call System.String BrowserFolders.BrowserFoldersPlugin::get_UserDataPath()
+IL_0012: ldarg.0
+IL_0013: ldfld System.Int32 FreeH.FreeHClassRoomCharaFile::sex
+IL_0018: brtrue.s IL_0021
+IL_001a: ldstr "chara/male"
+IL_001f: br.s IL_0026
+IL_0021: ldstr "chara/female"
+IL_0026: call System.String System.IO.Path::Combine(System.String,System.String)
+IL_002b: callvirt System.Void BrowserFolders.FolderTreeView::set_DefaultPath(System.String)
+IL_0030: ldsfld BrowserFolders.FolderTreeView BrowserFolders.MainGame.FreeHFolders::_folderTreeView
+IL_0035: ldsfld BrowserFolders.FolderTreeView BrowserFolders.MainGame.FreeHFolders::_folderTreeView
+IL_003a: callvirt System.String BrowserFolders.FolderTreeView::get_DefaultPath()
+IL_003f: callvirt System.Void BrowserFolders.FolderTreeView::set_CurrentFolder(System.String)
+IL_0044: ldarg.0
+IL_0045: stsfld FreeH.FreeHClassRoomCharaFile BrowserFolders.MainGame.FreeHFolders::_freeHFile
+IL_004a: ldstr "LiveStage"
+IL_004f: call UnityEngine.GameObject UnityEngine.GameObject::Find(System.String)
+IL_0054: ldnull
+IL_0055: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+IL_005a: stsfld System.Boolean BrowserFolders.MainGame.FreeHFolders::_isLive
+IL_005f: call !0 Singleton`1<Manager.Scene>::get_Instance()
+IL_0064: callvirt System.String Manager.Scene::get_AddSceneName()
+IL_0069: stsfld System.String BrowserFolders.MainGame.FreeHFolders::_targetScene
+IL_006e: ret
+METHOD System.Void BrowserFolders.MainGame.HOutfitFolders/Hooks::InitHook(ChaCustom.clothesFileControl)
+IL_0000: ldsfld BrowserFolders.FolderTreeView BrowserFolders.MainGame.HOutfitFolders::_folderTreeView
+IL_0005: call System.String UserData::get_Path()
+IL_000a: ldstr "coordinate/"
+IL_000f: call System.String System.IO.Path::Combine(System.String,System.String)
+IL_0014: callvirt System.Void BrowserFolders.FolderTreeView::set_DefaultPath(System.String)
+IL_0019: ldsfld BrowserFolders.FolderTreeView BrowserFolders.MainGame.HOutfitFolders::_folderTreeView
+IL_001e: ldsfld BrowserFolders.FolderTreeView BrowserFolders.MainGame.HOutfitFolders::_folderTreeView
+IL_0023: callvirt System.String BrowserFolders.FolderTreeView::get_DefaultPath()
+IL_0028: callvirt System.Void BrowserFolders.FolderTreeView::set_CurrentFolder(System.String)
+IL_002d: ldarg.0
+IL_002e: stsfld ChaCustom.clothesFileControl BrowserFolders.MainGame.HOutfitFolders::_customCoordinateFile
+IL_0033: ldarg.0
+IL_0034: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+IL_0039: stsfld UnityEngine.GameObject BrowserFolders.MainGame.HOutfitFolders::_uiObject
+IL_003e: call !0 Singleton`1<Manager.Scene>::get_Instance()
+IL_0043: callvirt System.String Manager.Scene::get_AddSceneName()
+IL_0048: stsfld System.String BrowserFolders.MainGame.HOutfitFolders::_sceneName
+IL_004d: ret
+METHOD System.Void BrowserFolders.MainGame.MakerFolders/Hooks::InitHook(ChaCustom.CustomCharaFile)
+IL_0000: call !0 Singleton`1<ChaCustom.CustomBase>::get_Instance()
+IL_0005: stloc.0
+IL_0006: ldsfld BrowserFolders.FolderTreeView BrowserFolders.MainGame.MakerFolders::_folderTreeView
+IL_000b: call System.String BrowserFolders.BrowserFoldersPlugin::get_UserDataPath()
+IL_0010: ldloc.0
+IL_0011: ldfld System.Int32 ChaCustom.CustomBase::modeSex
+IL_0016: brtrue.s IL_001f
+IL_0018: ldstr "chara/male"
+IL_001d: br.s IL_0024
+IL_001f: ldstr "chara/female"
+IL_0024: call System.String System.IO.Path::Combine(System.String,System.String)
+IL_0029: callvirt System.Void BrowserFolders.FolderTreeView::set_DefaultPath(System.String)
+IL_002e: ldsfld BrowserFolders.FolderTreeView BrowserFolders.MainGame.MakerFolders::_folderTreeView
+IL_0033: ldsfld BrowserFolders.FolderTreeView BrowserFolders.MainGame.MakerFolders::_folderTreeView
+IL_0038: callvirt System.String BrowserFolders.FolderTreeView::get_DefaultPath()
+IL_003d: callvirt System.Void BrowserFolders.FolderTreeView::set_CurrentFolder(System.String)
+IL_0042: ldarg.0
+IL_0043: stsfld ChaCustom.CustomCharaFile BrowserFolders.MainGame.MakerFolders::_customCharaFile
+IL_0048: ldstr "CustomScene/CustomRoot/FrontUIGroup/CustomUIGroup/CvsMenuTree/06_SystemTop"
+IL_004d: call UnityEngine.GameObject UnityEngine.GameObject::Find(System.String)
+IL_0052: stloc.1
+IL_0053: ldloc.1
+IL_0054: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+IL_0059: ldstr "tglLoadChara"
+IL_005e: callvirt UnityEngine.Transform UnityEngine.Transform::Find(System.String)
+IL_0063: callvirt !!0 UnityEngine.Component::GetComponent<UnityEngine.UI.Toggle>()
+IL_0068: stsfld UnityEngine.UI.Toggle BrowserFolders.MainGame.MakerFolders::_loadCharaToggle
+IL_006d: ldloc.1
+IL_006e: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+IL_0073: ldstr "tglSaveChara"
+IL_0078: callvirt UnityEngine.Transform UnityEngine.Transform::Find(System.String)
+IL_007d: callvirt !!0 UnityEngine.Component::GetComponent<UnityEngine.UI.Toggle>()
+IL_0082: stsfld UnityEngine.UI.Toggle BrowserFolders.MainGame.MakerFolders::_saveCharaToggle
+IL_0087: ldstr "CustomScene/CustomRoot/FrontUIGroup/CustomUIGroup/CvsMainMenu/BaseTop/tglSystem"
+IL_008c: call UnityEngine.GameObject UnityEngine.GameObject::Find(System.String)
+IL_0091: stloc.2
+IL_0092: ldloc.2
+IL_0093: callvirt !!0 UnityEngine.GameObject::GetComponent<UnityEngine.UI.Toggle>()
+IL_0098: stsfld UnityEngine.UI.Toggle BrowserFolders.MainGame.MakerFolders::_catToggle
+IL_009d: ldstr "CustomScene/CustomRoot/FrontUIGroup/CvsCaptureFront"
+IL_00a2: call UnityEngine.GameObject UnityEngine.GameObject::Find(System.String)
+IL_00a7: stsfld UnityEngine.GameObject BrowserFolders.MainGame.MakerFolders::_saveFront
+IL_00ac: call !0 Singleton`1<Manager.Scene>::get_Instance()
+IL_00b1: callvirt System.String Manager.Scene::get_AddSceneName()
+IL_00b6: stsfld System.String BrowserFolders.MainGame.MakerFolders::_targetScene
+IL_00bb: ret
+METHOD System.Void BrowserFolders.MainGame.MakerOutfitFolders/Hooks::InitHook(ChaCustom.CustomCoordinateFile)
+IL_0000: ldsfld BrowserFolders.FolderTreeView BrowserFolders.MainGame.MakerOutfitFolders::_folderTreeView
+IL_0005: call System.String UserData::get_Path()
+IL_000a: ldstr "coordinate/"
+IL_000f: call System.String System.IO.Path::Combine(System.String,System.String)
+IL_0014: callvirt System.Void BrowserFolders.FolderTreeView::set_DefaultPath(System.String)
+IL_0019: ldsfld BrowserFolders.FolderTreeView BrowserFolders.MainGame.MakerOutfitFolders::_folderTreeView
+IL_001e: ldsfld BrowserFolders.FolderTreeView BrowserFolders.MainGame.MakerOutfitFolders::_folderTreeView
+IL_0023: callvirt System.String BrowserFolders.FolderTreeView::get_DefaultPath()
+IL_0028: callvirt System.Void BrowserFolders.FolderTreeView::set_CurrentFolder(System.String)
+IL_002d: ldarg.0
+IL_002e: stsfld ChaCustom.CustomCoordinateFile BrowserFolders.MainGame.MakerOutfitFolders::_customCoordinateFile
+IL_0033: ldstr "CustomScene/CustomRoot/FrontUIGroup/CustomUIGroup/CvsMenuTree/06_SystemTop"
+IL_0038: call UnityEngine.GameObject UnityEngine.GameObject::Find(System.String)
+IL_003d: stloc.0
+IL_003e: ldloc.0
+IL_003f: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+IL_0044: ldstr "tglLoadCos"
+IL_0049: callvirt UnityEngine.Transform UnityEngine.Transform::Find(System.String)
+IL_004e: callvirt !!0 UnityEngine.Component::GetComponent<UnityEngine.UI.Toggle>()
+IL_0053: stsfld UnityEngine.UI.Toggle BrowserFolders.MainGame.MakerOutfitFolders::_loadOutfitToggle
+IL_0058: ldloc.0
+IL_0059: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+IL_005e: ldstr "tglSaveCos"
+IL_0063: callvirt UnityEngine.Transform UnityEngine.Transform::Find(System.String)
+IL_0068: callvirt !!0 UnityEngine.Component::GetComponent<UnityEngine.UI.Toggle>()
+IL_006d: stsfld UnityEngine.UI.Toggle BrowserFolders.MainGame.MakerOutfitFolders::_saveOutfitToggle
+IL_0072: ldstr "CustomScene/CustomRoot/FrontUIGroup/CustomUIGroup/CvsMainMenu/BaseTop/tglSystem"
+IL_0077: call UnityEngine.GameObject UnityEngine.GameObject::Find(System.String)
+IL_007c: stloc.1
+IL_007d: ldloc.1
+IL_007e: callvirt !!0 UnityEngine.GameObject::GetComponent<UnityEngine.UI.Toggle>()
+IL_0083: stsfld UnityEngine.UI.Toggle BrowserFolders.MainGame.MakerOutfitFolders::_catToggle
+IL_0088: ldstr "CustomScene/CustomRoot/FrontUIGroup/CvsCaptureFront"
+IL_008d: call UnityEngine.GameObject UnityEngine.GameObject::Find(System.String)
+IL_0092: stsfld UnityEngine.GameObject BrowserFolders.MainGame.MakerOutfitFolders::_saveFront
+IL_0097: call !0 Singleton`1<Manager.Scene>::get_Instance()
+IL_009c: callvirt System.String Manager.Scene::get_AddSceneName()
+IL_00a1: stsfld System.String BrowserFolders.MainGame.MakerOutfitFolders::_targetScene
+IL_00a6: ret
+METHOD System.Void BrowserFolders.MainGame.NewGameFolders/Hooks::InitHook(EntryPlayer)
+IL_0000: ldsfld BrowserFolders.FolderTreeView BrowserFolders.MainGame.NewGameFolders::_folderTreeView
+IL_0005: ldsfld BrowserFolders.FolderTreeView BrowserFolders.MainGame.NewGameFolders::_folderTreeView
+IL_000a: callvirt System.String BrowserFolders.FolderTreeView::get_DefaultPath()
+IL_000f: callvirt System.Void BrowserFolders.FolderTreeView::set_CurrentFolder(System.String)
+IL_0014: ldarg.0
+IL_0015: stsfld EntryPlayer BrowserFolders.MainGame.NewGameFolders::_customCharaFile
+IL_001a: call !0 Singleton`1<Manager.Scene>::get_Instance()
+IL_001f: callvirt System.String Manager.Scene::get_AddSceneName()
+IL_0024: stsfld System.String BrowserFolders.MainGame.NewGameFolders::_targetScene
+IL_0029: ret
+ASSEMBLY KK_BrowserFolders_Party.dll MVID 0e6a4e23-7b96-440c-bacb-3833fe44fe86 SHA256 D79086BF12B55BAF996C538AA303ACB9C8D135BD169CEB5916793F41F90A0AA7
+METHOD System.Void BrowserFolders.MainGame.HOutfitFolders/Hooks::InitHook(ChaCustom.clothesFileControl)
+IL_0000: ldsfld BrowserFolders.FolderTreeView BrowserFolders.MainGame.HOutfitFolders::_folderTreeView
+IL_0005: call System.String UserData::get_Path()
+IL_000a: ldstr "coordinate/"
+IL_000f: call System.String System.IO.Path::Combine(System.String,System.String)
+IL_0014: callvirt System.Void BrowserFolders.FolderTreeView::set_DefaultPath(System.String)
+IL_0019: ldsfld BrowserFolders.FolderTreeView BrowserFolders.MainGame.HOutfitFolders::_folderTreeView
+IL_001e: ldsfld BrowserFolders.FolderTreeView BrowserFolders.MainGame.HOutfitFolders::_folderTreeView
+IL_0023: callvirt System.String BrowserFolders.FolderTreeView::get_DefaultPath()
+IL_0028: callvirt System.Void BrowserFolders.FolderTreeView::set_CurrentFolder(System.String)
+IL_002d: ldarg.0
+IL_002e: stsfld ChaCustom.clothesFileControl BrowserFolders.MainGame.HOutfitFolders::_customCoordinateFile
+IL_0033: ldarg.0
+IL_0034: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+IL_0039: stsfld UnityEngine.GameObject BrowserFolders.MainGame.HOutfitFolders::_uiObject
+IL_003e: call !0 Singleton`1<Manager.Scene>::get_Instance()
+IL_0043: callvirt System.String Manager.Scene::get_AddSceneName()
+IL_0048: stsfld System.String BrowserFolders.MainGame.HOutfitFolders::_sceneName
+IL_004d: ret
+METHOD System.Void BrowserFolders.MainGame.MakerFolders/Hooks::InitHook(ChaCustom.CustomCharaFile)
+IL_0000: ldsfld BrowserFolders.FolderTreeView BrowserFolders.MainGame.MakerFolders::_folderTreeView
+IL_0005: call !0 Singleton`1<ChaCustom.CustomBase>::get_Instance()
+IL_000a: ldfld System.Int32 ChaCustom.CustomBase::modeSex
+IL_000f: call System.String BrowserFolders.MainGame.Overlord::GetDefaultPath(System.Int32)
+IL_0014: callvirt System.Void BrowserFolders.FolderTreeView::set_DefaultPath(System.String)
+IL_0019: ldsfld BrowserFolders.FolderTreeView BrowserFolders.MainGame.MakerFolders::_folderTreeView
+IL_001e: ldsfld BrowserFolders.FolderTreeView BrowserFolders.MainGame.MakerFolders::_folderTreeView
+IL_0023: callvirt System.String BrowserFolders.FolderTreeView::get_DefaultPath()
+IL_0028: callvirt System.Void BrowserFolders.FolderTreeView::set_CurrentFolder(System.String)
+IL_002d: ldarg.0
+IL_002e: stsfld ChaCustom.CustomCharaFile BrowserFolders.MainGame.MakerFolders::_customCharaFile
+IL_0033: ldstr "CustomScene/CustomRoot/FrontUIGroup/CustomUIGroup/CvsMenuTree/06_SystemTop"
+IL_0038: call UnityEngine.GameObject UnityEngine.GameObject::Find(System.String)
+IL_003d: stloc.0
+IL_003e: ldloc.0
+IL_003f: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+IL_0044: ldstr "tglLoadChara"
+IL_0049: callvirt UnityEngine.Transform UnityEngine.Transform::Find(System.String)
+IL_004e: callvirt !!0 UnityEngine.Component::GetComponent<UnityEngine.UI.Toggle>()
+IL_0053: stsfld UnityEngine.UI.Toggle BrowserFolders.MainGame.MakerFolders::_loadCharaToggle
+IL_0058: ldloc.0
+IL_0059: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+IL_005e: ldstr "tglSaveChara"
+IL_0063: callvirt UnityEngine.Transform UnityEngine.Transform::Find(System.String)
+IL_0068: callvirt !!0 UnityEngine.Component::GetComponent<UnityEngine.UI.Toggle>()
+IL_006d: stsfld UnityEngine.UI.Toggle BrowserFolders.MainGame.MakerFolders::_saveCharaToggle
+IL_0072: ldstr "CustomScene/CustomRoot/FrontUIGroup/CustomUIGroup/CvsMainMenu/BaseTop/tglSystem"
+IL_0077: call UnityEngine.GameObject UnityEngine.GameObject::Find(System.String)
+IL_007c: stloc.1
+IL_007d: ldloc.1
+IL_007e: callvirt !!0 UnityEngine.GameObject::GetComponent<UnityEngine.UI.Toggle>()
+IL_0083: stsfld UnityEngine.UI.Toggle BrowserFolders.MainGame.MakerFolders::_catToggle
+IL_0088: ldstr "CustomScene/CustomRoot/FrontUIGroup/CvsCaptureFront"
+IL_008d: call UnityEngine.GameObject UnityEngine.GameObject::Find(System.String)
+IL_0092: stsfld UnityEngine.GameObject BrowserFolders.MainGame.MakerFolders::_saveFront
+IL_0097: call !0 Singleton`1<Manager.Scene>::get_Instance()
+IL_009c: callvirt System.String Manager.Scene::get_AddSceneName()
+IL_00a1: stsfld System.String BrowserFolders.MainGame.MakerFolders::_targetScene
+IL_00a6: ret
+METHOD System.Void BrowserFolders.MainGame.MakerOutfitFolders/Hooks::InitHook(ChaCustom.CustomCoordinateFile)
+IL_0000: ldsfld BrowserFolders.FolderTreeView BrowserFolders.MainGame.MakerOutfitFolders::_folderTreeView
+IL_0005: call System.String UserData::get_Path()
+IL_000a: ldstr "coordinate/"
+IL_000f: call System.String System.IO.Path::Combine(System.String,System.String)
+IL_0014: callvirt System.Void BrowserFolders.FolderTreeView::set_DefaultPath(System.String)
+IL_0019: ldsfld BrowserFolders.FolderTreeView BrowserFolders.MainGame.MakerOutfitFolders::_folderTreeView
+IL_001e: ldsfld BrowserFolders.FolderTreeView BrowserFolders.MainGame.MakerOutfitFolders::_folderTreeView
+IL_0023: callvirt System.String BrowserFolders.FolderTreeView::get_DefaultPath()
+IL_0028: callvirt System.Void BrowserFolders.FolderTreeView::set_CurrentFolder(System.String)
+IL_002d: ldarg.0
+IL_002e: stsfld ChaCustom.CustomCoordinateFile BrowserFolders.MainGame.MakerOutfitFolders::_customCoordinateFile
+IL_0033: ldstr "CustomScene/CustomRoot/FrontUIGroup/CustomUIGroup/CvsMenuTree/06_SystemTop"
+IL_0038: call UnityEngine.GameObject UnityEngine.GameObject::Find(System.String)
+IL_003d: stloc.0
+IL_003e: ldloc.0
+IL_003f: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+IL_0044: ldstr "tglLoadCos"
+IL_0049: callvirt UnityEngine.Transform UnityEngine.Transform::Find(System.String)
+IL_004e: callvirt !!0 UnityEngine.Component::GetComponent<UnityEngine.UI.Toggle>()
+IL_0053: stsfld UnityEngine.UI.Toggle BrowserFolders.MainGame.MakerOutfitFolders::_loadOutfitToggle
+IL_0058: ldloc.0
+IL_0059: callvirt UnityEngine.Transform UnityEngine.GameObject::get_transform()
+IL_005e: ldstr "tglSaveCos"
+IL_0063: callvirt UnityEngine.Transform UnityEngine.Transform::Find(System.String)
+IL_0068: callvirt !!0 UnityEngine.Component::GetComponent<UnityEngine.UI.Toggle>()
+IL_006d: stsfld UnityEngine.UI.Toggle BrowserFolders.MainGame.MakerOutfitFolders::_saveOutfitToggle
+IL_0072: ldstr "CustomScene/CustomRoot/FrontUIGroup/CustomUIGroup/CvsMainMenu/BaseTop/tglSystem"
+IL_0077: call UnityEngine.GameObject UnityEngine.GameObject::Find(System.String)
+IL_007c: stloc.1
+IL_007d: ldloc.1
+IL_007e: callvirt !!0 UnityEngine.GameObject::GetComponent<UnityEngine.UI.Toggle>()
+IL_0083: stsfld UnityEngine.UI.Toggle BrowserFolders.MainGame.MakerOutfitFolders::_catToggle
+IL_0088: ldstr "CustomScene/CustomRoot/FrontUIGroup/CvsCaptureFront"
+IL_008d: call UnityEngine.GameObject UnityEngine.GameObject::Find(System.String)
+IL_0092: stsfld UnityEngine.GameObject BrowserFolders.MainGame.MakerOutfitFolders::_saveFront
+IL_0097: call !0 Singleton`1<Manager.Scene>::get_Instance()
+IL_009c: callvirt System.String Manager.Scene::get_AddSceneName()
+IL_00a1: stsfld System.String BrowserFolders.MainGame.MakerOutfitFolders::_targetScene
+IL_00a6: ret

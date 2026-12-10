@@ -1,0 +1,346 @@
+﻿MVID 24b68f41-fe8c-4fca-8a8e-43730a27bc25
+METHOD System.Void Studio.OptionSystem::Init()
+IL_0000: ldarg.0
+IL_0001: ldc.r4 1
+IL_0006: stfld System.Single Studio.OptionSystem::cameraSpeedX
+IL_000b: ldarg.0
+IL_000c: ldc.r4 1
+IL_0011: stfld System.Single Studio.OptionSystem::cameraSpeedY
+IL_0016: ldarg.0
+IL_0017: ldc.r4 1
+IL_001c: stfld System.Single Studio.OptionSystem::cameraSpeed
+IL_0021: ldarg.0
+IL_0022: ldc.r4 1
+IL_0027: stfld System.Single Studio.OptionSystem::manipulateSize
+IL_002c: ldarg.0
+IL_002d: ldc.r4 1
+IL_0032: stfld System.Single Studio.OptionSystem::manipuleteSpeed
+IL_0037: ldarg.0
+IL_0038: ldc.i4.0
+IL_0039: stfld System.Int32 Studio.OptionSystem::initialPosition
+IL_003e: ldarg.0
+IL_003f: ldc.i4.0
+IL_0040: stfld System.Int32 Studio.OptionSystem::selectedState
+IL_0045: ldarg.0
+IL_0046: ldc.i4.1
+IL_0047: stfld System.Boolean Studio.OptionSystem::autoHide
+IL_004c: ldarg.0
+IL_004d: ldc.i4.0
+IL_004e: stfld System.Boolean Studio.OptionSystem::autoSelect
+IL_0053: ldarg.0
+IL_0054: ldc.i4.0
+IL_0055: stfld System.Int32 Studio.OptionSystem::snap
+IL_005a: ldarg.0
+IL_005b: call UnityEngine.Color UnityEngine.Color::get_white()
+IL_0060: stfld UnityEngine.Color Studio.OptionSystem::colorFKHair
+IL_0065: ldarg.0
+IL_0066: call UnityEngine.Color UnityEngine.Color::get_white()
+IL_006b: stfld UnityEngine.Color Studio.OptionSystem::colorFKNeck
+IL_0070: ldarg.0
+IL_0071: call UnityEngine.Color UnityEngine.Color::get_white()
+IL_0076: stfld UnityEngine.Color Studio.OptionSystem::colorFKBreast
+IL_007b: ldarg.0
+IL_007c: call UnityEngine.Color UnityEngine.Color::get_white()
+IL_0081: stfld UnityEngine.Color Studio.OptionSystem::colorFKBody
+IL_0086: ldarg.0
+IL_0087: call UnityEngine.Color UnityEngine.Color::get_white()
+IL_008c: stfld UnityEngine.Color Studio.OptionSystem::colorFKRightHand
+IL_0091: ldarg.0
+IL_0092: call UnityEngine.Color UnityEngine.Color::get_white()
+IL_0097: stfld UnityEngine.Color Studio.OptionSystem::colorFKLeftHand
+IL_009c: ldarg.0
+IL_009d: call UnityEngine.Color UnityEngine.Color::get_white()
+IL_00a2: stfld UnityEngine.Color Studio.OptionSystem::colorFKSkirt
+IL_00a7: ldarg.0
+IL_00a8: ldc.i4.1
+IL_00a9: stfld System.Boolean Studio.OptionSystem::lineFK
+IL_00ae: ldarg.0
+IL_00af: call UnityEngine.Color UnityEngine.Color::get_white()
+IL_00b4: stfld UnityEngine.Color Studio.OptionSystem::colorFKItem
+IL_00b9: ldarg.0
+IL_00ba: ldc.i4.0
+IL_00bb: stfld System.Int32 Studio.OptionSystem::_logo
+IL_00c0: ldarg.0
+IL_00c1: ldc.r4 1
+IL_00c6: stfld System.Single Studio.OptionSystem::_routeLineWidth
+IL_00cb: ldarg.0
+IL_00cc: ldc.i4.1
+IL_00cd: stfld System.Boolean Studio.OptionSystem::routePointLimit
+IL_00d2: ldarg.0
+IL_00d3: ldc.i4.0
+IL_00d4: stfld System.Boolean Studio.OptionSystem::startupLoad
+IL_00d9: ret
+METHOD System.Void Studio.OptionCtrl/Etc::UpdateInfo()
+IL_0000: ldarg.0
+IL_0001: ldc.i4.1
+IL_0002: call System.Void Studio.OptionCtrl/CommonInfo::set_isUpdateInfo(System.Boolean)
+IL_0007: ldarg.0
+IL_0008: ldfld UnityEngine.UI.Toggle[] Studio.OptionCtrl/Etc::toggleStartup
+IL_000d: call Studio.OptionSystem Studio.Studio::get_optionSystem()
+IL_0012: ldfld System.Boolean Studio.OptionSystem::startupLoad
+IL_0017: brfalse IL_0022
+IL_001c: ldc.i4.0
+IL_001d: br IL_0023
+IL_0022: ldc.i4.1
+IL_0023: ldelem.ref
+IL_0024: ldc.i4.1
+IL_0025: callvirt System.Void UnityEngine.UI.Toggle::set_isOn(System.Boolean)
+IL_002a: ldarg.0
+IL_002b: ldc.i4.0
+IL_002c: call System.Void Studio.OptionCtrl/CommonInfo::set_isUpdateInfo(System.Boolean)
+IL_0031: ret
+METHOD System.Void Studio.OptionCtrl/Etc::<Init>m__0(System.Boolean)
+IL_0000: ldarg.0
+IL_0001: brfalse IL_0011
+IL_0006: call Studio.OptionSystem Studio.Studio::get_optionSystem()
+IL_000b: ldc.i4.1
+IL_000c: stfld System.Boolean Studio.OptionSystem::startupLoad
+IL_0011: ret
+METHOD System.Void Studio.OptionCtrl/Etc::<Init>m__1(System.Boolean)
+IL_0000: ldarg.0
+IL_0001: brfalse IL_0011
+IL_0006: call Studio.OptionSystem Studio.Studio::get_optionSystem()
+IL_000b: ldc.i4.0
+IL_000c: stfld System.Boolean Studio.OptionSystem::startupLoad
+IL_0011: ret
+MODULE Assembly-CSharp MVID 24b68f41-fe8c-4fca-8a8e-43730a27bc25 methods=30688
+System.Void Studio.OptionSystem::Init() :: IL_00d4: stfld System.Boolean Studio.OptionSystem::startupLoad
+System.Boolean StudioScene/<Start>c__Iterator0::MoveNext() :: IL_0347: ldfld System.Boolean Studio.OptionSystem::startupLoad
+System.Void Studio.OptionCtrl/Etc::UpdateInfo() :: IL_0012: ldfld System.Boolean Studio.OptionSystem::startupLoad
+System.Void Studio.OptionCtrl/Etc::<Init>m__0(System.Boolean) :: IL_000c: stfld System.Boolean Studio.OptionSystem::startupLoad
+System.Void Studio.OptionCtrl/Etc::<Init>m__1(System.Boolean) :: IL_000c: stfld System.Boolean Studio.OptionSystem::startupLoad
+Plugin direct type-reference scan: 231 assemblies, 6 eligible, 1 unreadable; reflection-only consumers not excluded.
+METHOD System.Boolean StudioScene/<Start>c__Iterator0::MoveNext()
+IL_0000: ldarg.0
+IL_0001: ldfld System.Int32 StudioScene/<Start>c__Iterator0::$PC
+IL_0006: stloc.0
+IL_0007: ldarg.0
+IL_0008: ldc.i4.m1
+IL_0009: stfld System.Int32 StudioScene/<Start>c__Iterator0::$PC
+IL_000e: ldloc.0
+IL_000f: switch IL_0025,IL_00b2,IL_00ee
+IL_0020: br IL_037c
+IL_0025: ldarg.0
+IL_0026: ldfld StudioScene StudioScene/<Start>c__Iterator0::$this
+IL_002b: ldfld UnityEngine.UI.Text StudioScene::textAdjustment
+IL_0030: ldnull
+IL_0031: call System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object,UnityEngine.Object)
+IL_0036: brfalse IL_005b
+IL_003b: ldarg.0
+IL_003c: ldfld StudioScene StudioScene/<Start>c__Iterator0::$this
+IL_0041: ldfld UnityEngine.UI.Text StudioScene::textAdjustment
+IL_0046: callvirt UnityEngine.Font UnityEngine.UI.Text::get_font()
+IL_004b: callvirt UnityEngine.Material UnityEngine.Font::get_material()
+IL_0050: callvirt UnityEngine.Texture UnityEngine.Material::get_mainTexture()
+IL_0055: ldc.i4.0
+IL_0056: callvirt System.Void UnityEngine.Texture::set_filterMode(UnityEngine.FilterMode)
+IL_005b: call T Singleton`1<Studio.Info>::get_Instance()
+IL_0060: callvirt System.Boolean Studio.Info::get_isLoadList()
+IL_0065: brtrue IL_00f9
+IL_006a: call T Singleton`1<Manager.Scene>::get_Instance()
+IL_006f: newobj System.Void Manager.Scene/Data::.ctor()
+IL_0074: stloc.1
+IL_0075: ldloc.1
+IL_0076: ldstr "StudioWait"
+IL_007b: stfld System.String Manager.Scene/Data::levelName
+IL_0080: ldloc.1
+IL_0081: ldc.i4.1
+IL_0082: stfld System.Boolean Manager.Scene/Data::isAdd
+IL_0087: ldloc.1
+IL_0088: ldc.i4.0
+IL_0089: callvirt System.Void Manager.Scene::LoadReserve(Manager.Scene/Data,System.Boolean)
+IL_008e: ldarg.0
+IL_008f: call T Singleton`1<Studio.Info>::get_Instance()
+IL_0094: callvirt System.Collections.IEnumerator Studio.Info::LoadExcelDataCoroutine()
+IL_0099: stfld System.Object StudioScene/<Start>c__Iterator0::$current
+IL_009e: ldarg.0
+IL_009f: ldfld System.Boolean StudioScene/<Start>c__Iterator0::$disposing
+IL_00a4: brtrue.s IL_00ad
+IL_00a6: ldarg.0
+IL_00a7: ldc.i4.1
+IL_00a8: stfld System.Int32 StudioScene/<Start>c__Iterator0::$PC
+IL_00ad: br IL_037e
+IL_00b2: ldarg.0
+IL_00b3: ldsfld System.Func`1<System.Boolean> StudioScene/<Start>c__Iterator0::<>f__am$cache0
+IL_00b8: brtrue.s IL_00cb
+IL_00ba: ldnull
+IL_00bb: ldftn System.Boolean StudioScene/<Start>c__Iterator0::<>m__0()
+IL_00c1: newobj System.Void System.Func`1<System.Boolean>::.ctor(System.Object,System.IntPtr)
+IL_00c6: stsfld System.Func`1<System.Boolean> StudioScene/<Start>c__Iterator0::<>f__am$cache0
+IL_00cb: ldsfld System.Func`1<System.Boolean> StudioScene/<Start>c__Iterator0::<>f__am$cache0
+IL_00d0: newobj System.Void UnityEngine.WaitWhile::.ctor(System.Func`1<System.Boolean>)
+IL_00d5: stfld System.Object StudioScene/<Start>c__Iterator0::$current
+IL_00da: ldarg.0
+IL_00db: ldfld System.Boolean StudioScene/<Start>c__Iterator0::$disposing
+IL_00e0: brtrue.s IL_00e9
+IL_00e2: ldarg.0
+IL_00e3: ldc.i4.2
+IL_00e4: stfld System.Int32 StudioScene/<Start>c__Iterator0::$PC
+IL_00e9: br IL_037e
+IL_00ee: call T Singleton`1<Manager.Scene>::get_Instance()
+IL_00f3: callvirt System.Boolean Manager.Scene::UnLoad()
+IL_00f8: pop
+IL_00f9: ldarg.0
+IL_00fa: ldfld StudioScene StudioScene/<Start>c__Iterator0::$this
+IL_00ff: ldfld StudioScene/CameraInfo StudioScene::cameraInfo
+IL_0104: callvirt System.Void StudioScene/CameraInfo::Init()
+IL_0109: ldarg.0
+IL_010a: ldfld StudioScene StudioScene/<Start>c__Iterator0::$this
+IL_010f: ldfld StudioScene/CameraInfo StudioScene::cameraInfo
+IL_0114: ldfld Studio.CameraControl StudioScene/CameraInfo::cameraCtrl
+IL_0119: dup
+IL_011a: ldfld Studio.CameraControl/NoCtrlFunc Studio.CameraControl::noCtrlCondition
+IL_011f: ldarg.0
+IL_0120: ldfld StudioScene StudioScene/<Start>c__Iterator0::$this
+IL_0125: ldftn System.Boolean StudioScene::NoCtrlCondition()
+IL_012b: newobj System.Void Studio.CameraControl/NoCtrlFunc::.ctor(System.Object,System.IntPtr)
+IL_0130: call System.Delegate System.Delegate::Combine(System.Delegate,System.Delegate)
+IL_0135: castclass Studio.CameraControl/NoCtrlFunc
+IL_013a: stfld Studio.CameraControl/NoCtrlFunc Studio.CameraControl::noCtrlCondition
+IL_013f: ldarg.0
+IL_0140: ldfld StudioScene StudioScene/<Start>c__Iterator0::$this
+IL_0145: ldfld StudioScene/CameraInfo StudioScene::cameraInfo
+IL_014a: ldfld Studio.CameraControl StudioScene/CameraInfo::cameraCtrl
+IL_014f: dup
+IL_0150: ldfld Studio.CameraControl/NoCtrlFunc Studio.CameraControl::keyCondition
+IL_0155: ldarg.0
+IL_0156: ldfld StudioScene StudioScene/<Start>c__Iterator0::$this
+IL_015b: ldftn System.Boolean StudioScene::KeyCondition()
+IL_0161: newobj System.Void Studio.CameraControl/NoCtrlFunc::.ctor(System.Object,System.IntPtr)
+IL_0166: call System.Delegate System.Delegate::Combine(System.Delegate,System.Delegate)
+IL_016b: castclass Studio.CameraControl/NoCtrlFunc
+IL_0170: stfld Studio.CameraControl/NoCtrlFunc Studio.CameraControl::keyCondition
+IL_0175: call T Singleton`1<Studio.GuideObjectManager>::get_Instance()
+IL_017a: ldarg.0
+IL_017b: ldfld StudioScene StudioScene/<Start>c__Iterator0::$this
+IL_0180: ldftn System.Void StudioScene::Instance_ModeChangeEvent(System.Object,System.EventArgs)
+IL_0186: newobj System.Void System.EventHandler::.ctor(System.Object,System.IntPtr)
+IL_018b: callvirt System.Void Studio.GuideObjectManager::add_ModeChangeEvent(System.EventHandler)
+IL_0190: ldarg.0
+IL_0191: ldfld StudioScene StudioScene/<Start>c__Iterator0::$this
+IL_0196: ldnull
+IL_0197: ldnull
+IL_0198: call System.Void StudioScene::Instance_ModeChangeEvent(System.Object,System.EventArgs)
+IL_019d: call T Singleton`1<Studio.UndoRedoManager>::get_Instance()
+IL_01a2: ldarg.0
+IL_01a3: ldfld StudioScene StudioScene/<Start>c__Iterator0::$this
+IL_01a8: ldftn System.Void StudioScene::Instance_CanRedoChange(System.Object,System.EventArgs)
+IL_01ae: newobj System.Void System.EventHandler::.ctor(System.Object,System.IntPtr)
+IL_01b3: callvirt System.Void Studio.UndoRedoManager::add_CanRedoChange(System.EventHandler)
+IL_01b8: call T Singleton`1<Studio.UndoRedoManager>::get_Instance()
+IL_01bd: ldarg.0
+IL_01be: ldfld StudioScene StudioScene/<Start>c__Iterator0::$this
+IL_01c3: ldftn System.Void StudioScene::Instance_CanUndoChange(System.Object,System.EventArgs)
+IL_01c9: newobj System.Void System.EventHandler::.ctor(System.Object,System.IntPtr)
+IL_01ce: callvirt System.Void Studio.UndoRedoManager::add_CanUndoChange(System.EventHandler)
+IL_01d3: ldarg.0
+IL_01d4: ldfld StudioScene StudioScene/<Start>c__Iterator0::$this
+IL_01d9: ldfld UnityEngine.UI.Button StudioScene::buttonUndo
+IL_01de: ldc.i4.0
+IL_01df: callvirt System.Void UnityEngine.UI.Selectable::set_interactable(System.Boolean)
+IL_01e4: ldarg.0
+IL_01e5: ldfld StudioScene StudioScene/<Start>c__Iterator0::$this
+IL_01ea: ldfld UnityEngine.UI.Button StudioScene::buttonRedo
+IL_01ef: ldc.i4.0
+IL_01f0: callvirt System.Void UnityEngine.UI.Selectable::set_interactable(System.Boolean)
+IL_01f5: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_01fa: dup
+IL_01fb: ldfld System.Action Studio.Studio::onChangeMap
+IL_0200: ldarg.0
+IL_0201: ldfld StudioScene StudioScene/<Start>c__Iterator0::$this
+IL_0206: ldfld StudioScene/MapInfo StudioScene::mapInfo
+IL_020b: ldftn System.Void StudioScene/MapInfo::OnChangeMap()
+IL_0211: newobj System.Void System.Action::.ctor(System.Object,System.IntPtr)
+IL_0216: call System.Delegate System.Delegate::Combine(System.Delegate,System.Delegate)
+IL_021b: castclass System.Action
+IL_0220: stfld System.Action Studio.Studio::onChangeMap
+IL_0225: ldarg.0
+IL_0226: ldfld StudioScene StudioScene/<Start>c__Iterator0::$this
+IL_022b: call System.Void StudioScene::CreatePatternList()
+IL_0230: ldarg.0
+IL_0231: ldfld StudioScene StudioScene/<Start>c__Iterator0::$this
+IL_0236: ldfld StudioScene/InputInfo StudioScene::inputInfo
+IL_023b: callvirt System.Void StudioScene/InputInfo::Init()
+IL_0240: call T Singleton`1<Studio.GuideObjectManager>::get_Instance()
+IL_0245: callvirt Studio.GuideInput Studio.GuideObjectManager::get_guideInput()
+IL_024a: dup
+IL_024b: ldfld Studio.GuideInput/OnVisible Studio.GuideInput::onVisible
+IL_0250: ldarg.0
+IL_0251: ldfld StudioScene StudioScene/<Start>c__Iterator0::$this
+IL_0256: ldfld StudioScene/InputInfo StudioScene::inputInfo
+IL_025b: ldftn System.Void StudioScene/InputInfo::OnVisible(System.Boolean)
+IL_0261: newobj System.Void Studio.GuideInput/OnVisible::.ctor(System.Object,System.IntPtr)
+IL_0266: call System.Delegate System.Delegate::Combine(System.Delegate,System.Delegate)
+IL_026b: castclass Studio.GuideInput/OnVisible
+IL_0270: stfld Studio.GuideInput/OnVisible Studio.GuideInput::onVisible
+IL_0275: ldarg.0
+IL_0276: ldfld StudioScene StudioScene/<Start>c__Iterator0::$this
+IL_027b: ldfld StudioScene/InputInfo StudioScene::inputInfo
+IL_0280: ldc.i4.0
+IL_0281: callvirt System.Void StudioScene/InputInfo::set_active(System.Boolean)
+IL_0286: call T Singleton`1<Studio.Studio>::get_Instance()
+IL_028b: callvirt System.Void Studio.Studio::Init()
+IL_0290: call UnityEngine.Camera UnityEngine.Camera::get_main()
+IL_0295: call Config.EtceteraSystem Manager.Config::get_EtcData()
+IL_029a: ldfld UnityEngine.Color Config.EtceteraSystem::BackColor
+IL_029f: callvirt System.Void UnityEngine.Camera::set_backgroundColor(UnityEngine.Color)
+IL_02a4: call T Singleton`1<Manager.Sound>::get_Instance()
+IL_02a9: callvirt UnityEngine.AudioListener Manager.Sound::get_AudioListener()
+IL_02ae: call System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+IL_02b3: brfalse IL_02c8
+IL_02b8: call T Singleton`1<Manager.Sound>::get_Instance()
+IL_02bd: callvirt UnityEngine.AudioListener Manager.Sound::get_AudioListener()
+IL_02c2: ldc.i4.1
+IL_02c3: callvirt System.Void UnityEngine.Behaviour::set_enabled(System.Boolean)
+IL_02c8: call T Singleton`1<Manager.Sound>::get_Instance()
+IL_02cd: call UnityEngine.Camera UnityEngine.Camera::get_main()
+IL_02d2: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()
+IL_02d7: callvirt System.Void Manager.Sound::set_Listener(UnityEngine.Transform)
+IL_02dc: ldarg.0
+IL_02dd: ldfld StudioScene StudioScene/<Start>c__Iterator0::$this
+IL_02e2: call System.Void StudioScene::UpdateUI()
+IL_02e7: ldarg.0
+IL_02e8: ldfld StudioScene StudioScene/<Start>c__Iterator0::$this
+IL_02ed: call UniRx.IObservable`1<UniRx.Unit> UniRx.Triggers.ObservableTriggerExtensions::UpdateAsObservable(UnityEngine.Component)
+IL_02f2: ldarg.0
+IL_02f3: ldftn System.Boolean StudioScene/<Start>c__Iterator0::<>m__1(UniRx.Unit)
+IL_02f9: newobj System.Void System.Func`2<UniRx.Unit,System.Boolean>::.ctor(System.Object,System.IntPtr)
+IL_02fe: call UniRx.IObservable`1<!!0> UniRx.Observable::Where<UniRx.Unit>(UniRx.IObservable`1<!!0>,System.Func`2<!!0,System.Boolean>)
+IL_0303: ldsfld System.Func`2<UniRx.Unit,System.Boolean> StudioScene/<Start>c__Iterator0::<>f__am$cache1
+IL_0308: brtrue.s IL_031b
+IL_030a: ldnull
+IL_030b: ldftn System.Boolean StudioScene/<Start>c__Iterator0::<>m__2(UniRx.Unit)
+IL_0311: newobj System.Void System.Func`2<UniRx.Unit,System.Boolean>::.ctor(System.Object,System.IntPtr)
+IL_0316: stsfld System.Func`2<UniRx.Unit,System.Boolean> StudioScene/<Start>c__Iterator0::<>f__am$cache1
+IL_031b: ldsfld System.Func`2<UniRx.Unit,System.Boolean> StudioScene/<Start>c__Iterator0::<>f__am$cache1
+IL_0320: call UniRx.IObservable`1<!!0> UniRx.Observable::Where<UniRx.Unit>(UniRx.IObservable`1<!!0>,System.Func`2<!!0,System.Boolean>)
+IL_0325: ldarg.0
+IL_0326: ldftn System.Void StudioScene/<Start>c__Iterator0::<>m__3(UniRx.Unit)
+IL_032c: newobj System.Void System.Action`1<UniRx.Unit>::.ctor(System.Object,System.IntPtr)
+IL_0331: call System.IDisposable UniRx.ObservableExtensions::Subscribe<UniRx.Unit>(UniRx.IObservable`1<!!0>,System.Action`1<!!0>)
+IL_0336: ldarg.0
+IL_0337: ldfld StudioScene StudioScene/<Start>c__Iterator0::$this
+IL_033c: call !!0 UniRx.DisposableExtensions::AddTo<System.IDisposable>(!!0,UnityEngine.Component)
+IL_0341: pop
+IL_0342: call Studio.OptionSystem Studio.Studio::get_optionSystem()
+IL_0347: ldfld System.Boolean Studio.OptionSystem::startupLoad
+IL_034c: brfalse IL_0375
+IL_0351: call T Singleton`1<Manager.Scene>::get_Instance()
+IL_0356: newobj System.Void Manager.Scene/Data::.ctor()
+IL_035b: stloc.1
+IL_035c: ldloc.1
+IL_035d: ldstr "StudioSceneLoad"
+IL_0362: stfld System.String Manager.Scene/Data::levelName
+IL_0367: ldloc.1
+IL_0368: ldc.i4.1
+IL_0369: stfld System.Boolean Manager.Scene/Data::isAdd
+IL_036e: ldloc.1
+IL_036f: ldc.i4.0
+IL_0370: callvirt System.Void Manager.Scene::LoadReserve(Manager.Scene/Data,System.Boolean)
+IL_0375: ldarg.0
+IL_0376: ldc.i4.m1
+IL_0377: stfld System.Int32 StudioScene/<Start>c__Iterator0::$PC
+IL_037c: ldc.i4.0
+IL_037d: ret
+IL_037e: ldc.i4.1
+IL_037f: ret
