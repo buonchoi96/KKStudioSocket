@@ -81,6 +81,31 @@ if($LASTEXITCODE -ne 0){throw 'Build/deploy failed'}
 $backup=Join-Path $root ('bin\ui-regression-pretest-'+(Get-Date -Format yyyyMMdd-HHmmssfff))
 New-Item -ItemType Directory -Path $backup -Force|Out-Null
 $paths=@('BepInEx\cache\KK_QuickAccessBox.cache','BepInEx\cache\KK_QuickAccessBox.recents','BepInEx\cache\KK_QuickAccessBox.faves','BepInEx\cache\KK_QuickAccessBox.blacklist','BepInEx\config\KK_QuickAccessBox.cfg','BepInEx\config\com.joan6694.illusionplugins.nodesconstraints.cfg','BepInEx\config\com.joan6694.illusionplugins.timeline.cfg','BepInEx\config\com.deathweasel.bepinex.materialeditor.cfg','BepInEx\config\com.gebo.BepInEx.StudioSceneInitialCamera.cfg','BepInEx\config\com.gebo.BepInEx.StudioSceneNavigation.cfg','UserData\config\system.xml','UserData\config\voice.xml','UserData\studio\option.xml','UserData\studio\work.dat','BepInEx\config\com.bepis.bepinex.configurationmanager.cfg','BepInEx\config\MarC0.FPSCounter.cfg','BepInEx\config\RendererEditor.cfg','BepInEx\config\keelhauled.studioaddonlite.cfg','BepInEx\config\com.deathweasel.bepinex.studiocustommasking.cfg','BepInEx\cache\StudioSceneNavigation.LastLoadedScene.data','BepInEx\config\com.gebo.BepInEx.StudioSceneNavigation.LastLoadedScene.data','UserData\studio\StudioSceneNavigation.LastLoadedScene.data','BepInEx\config\marco.FolderBrowser.cfg','BepInEx\config\com.bepis.bepinex.screenshotmanager.cfg')
+# Coupled release qualification must preserve both participating plugin configs and loader caches.
+if($env:KKSTUDIOSOCKET_BEPIS_EXPECTED_PAIR){
+    if($env:KKSTUDIOSOCKET_BEPIS_EXPECTED_PAIR -notin @('baseline','r21.2-compatible')){throw 'Invalid reviewed Bepis pair'}
+    $paths+=@(
+        'BepInEx\config\com.bepis.bgmloader.cfg',
+        'BepInEx\config\com.bepis.bepinex.colorcorrector.cfg',
+        'BepInEx\config\KK_com.bepis.bepinex.configurationmanager.cfg',
+        'BepInEx\config\com.bepis.bepinex.extendedsave.cfg',
+        'BepInEx\config\com.bepis.bepinex.inputunlocker.cfg',
+        'BepInEx\config\com.bepis.bepinex.sideloader.cfg',
+        'BepInEx\config\com.bepis.bepinex.sliderunlocker.cfg',
+        'BepInEx\config\com.joan6694.illusionplugins.videoexport.cfg',
+        'BepInEx\cache\chainloader_typeloader.dat',
+        'BepInEx\cache\harmony_interop_cache.dat',
+        'BepInEx\cache\sideloader_zipmod_cache.bin.0',
+        'BepInEx\cache\sideloader_zipmod_cache.bin.ver'
+    )
+    foreach($rel in $paths){
+        $target=Join-Path $game $rel
+        if(Test-Path -LiteralPath $target){
+            $f=Get-Item -LiteralPath $target -Force
+            if($f.PSIsContainer -or ($f.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw "Invalid preference/cache target: $rel"}
+        }
+    }
+}
 $kkusConfigRel='BepInEx\config\com.joan6694.illusionplugins.kkus.cfg'
 if($FocusNativeItemVanilla){
     $configItem=Get-Item -LiteralPath (Join-Path $game $kkusConfigRel)
@@ -348,6 +373,7 @@ try{
     $script:runnerStudioIds+=@($p.Id)
     $p.Id|Set-Content bin\agent-studio.pid
     Run-Test 'smoke' @('tests\smoke.py') $p
+    if($env:KKSTUDIOSOCKET_BEPIS_EXPECTED_PAIR){Run-Test 'videoexport-compatibility' @('tests\videoexport_compatibility.py')}
     if($FocusNativeExit){
         Run-Test 'native-exit' @('tests\native_exit_ui.py')
         if(-not $p.WaitForExit(30000)){throw 'Native Yes did not terminate the owned Studio process'}

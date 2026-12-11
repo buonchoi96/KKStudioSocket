@@ -1,0 +1,16 @@
+﻿[
+    {
+        "Target":  "D:\\Koikatsu.Party_LinkNeverDie.Com\\BepInEx\\cache\\sideloader_zipmod_cache.bin.0",
+        "Backup":  "F:\\Source Projects\\KKStudioSocket\\bin\\ui-regression-pretest-20261212-064148233\\sideloader_zipmod_cache.bin.0",
+        "Before":  "DDF70F34B4275AFD388864370D3ADD65527CD266250A4C12ABB8422D1A7D0E52",
+        "Source":  "F:\\Source Projects\\KKStudioSocket\\bin\\rev91-generated-sideloader-cache\\sideloader_zipmod_cache.bin.0",
+        "After":  "DDF70F34B4275AFD388864370D3ADD65527CD266250A4C12ABB8422D1A7D0E52"
+    },
+    {
+        "Target":  "D:\\Koikatsu.Party_LinkNeverDie.Com\\BepInEx\\cache\\sideloader_zipmod_cache.bin.ver",
+        "Backup":  "F:\\Source Projects\\KKStudioSocket\\bin\\ui-regression-pretest-20261212-064148233\\sideloader_zipmod_cache.bin.ver",
+        "Before":  "906DD6B4720916A87D1DDDF64FF2113747A27D5FC7A008B43AE0EE14F8EF8424",
+        "Source":  "F:\\Source Projects\\KKStudioSocket\\bin\\rev91-generated-sideloader-cache\\sideloader_zipmod_cache.bin.ver",
+        "After":  "A73EB0B28B640CC004418290253EC0A8D88AA7C923BDCD9F4A736E260B161612"
+    }
+]

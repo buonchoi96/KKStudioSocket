@@ -24,6 +24,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)UI\ItemLayerEditUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\StudioSceneSettingsUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\CameraFrameMaskUiAdapter.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\VideoExportCompatibilityUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\StudioCustomMaskingUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\LightingTweaksUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeLightingUiAdapter.cs" />

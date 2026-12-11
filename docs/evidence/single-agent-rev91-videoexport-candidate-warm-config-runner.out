@@ -1,0 +1,21 @@
+Studio FIFO acquired: single-agent-rev91-videoexport-candidate-warm-config (PID 14576)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+videoexport-compatibility PASS assertions=13
+config PASS assertions=16
+scalar PASS assertions=13
+shortcut PASS assertions=7
+flags-string PASS assertions=12
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+Restored 36 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261212-064546963
+Studio running: False
+Port listening: False
+Matched errors: 0
+Unity matched exceptions: 0
+Studio FIFO released: single-agent-rev91-videoexport-candidate-warm-config

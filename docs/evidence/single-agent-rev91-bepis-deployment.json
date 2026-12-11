@@ -1,0 +1,8 @@
+﻿{
+    "Phase":  "candidate_deployed_qualified_for_tested_studio_scope",
+    "Manifest":  "D:\\Koikatsu.Party_LinkNeverDie.Com\\_AgentBackups\\KKStudioSocket-transaction-rev91-bepis-r212-20261211-234124-064\\manifest.json",
+    "Entries":  10,
+    "BackupsVerified":  true,
+    "TargetsVerified":  true,
+    "Runtime":  "PASS_FOCUSED_STARTUP_ABI_SOUND_CONFIG_NATIVE_INTEGRATION"
+}

@@ -1,0 +1,37 @@
+﻿[
+    {
+        "Run":  "single-agent-rev91-videoexport-baseline",
+        "AssertionGroups":  39,
+        "RestorationVerifiedAtRun":  24,
+        "IntentionalLaterCacheChanges":  0,
+        "Terminal":  true
+    },
+    {
+        "Run":  "single-agent-rev91-videoexport-baseline2",
+        "AssertionGroups":  47,
+        "RestorationVerifiedAtRun":  36,
+        "IntentionalLaterCacheChanges":  1,
+        "Terminal":  true
+    },
+    {
+        "Run":  "single-agent-rev91-videoexport-candidate1",
+        "AssertionGroups":  47,
+        "RestorationVerifiedAtRun":  36,
+        "IntentionalLaterCacheChanges":  1,
+        "Terminal":  true
+    },
+    {
+        "Run":  "single-agent-rev91-videoexport-candidate-warm-config",
+        "AssertionGroups":  63,
+        "RestorationVerifiedAtRun":  36,
+        "IntentionalLaterCacheChanges":  0,
+        "Terminal":  true
+    },
+    {
+        "Run":  "single-agent-rev91-videoexport-candidate-native-integration",
+        "AssertionGroups":  78,
+        "RestorationVerifiedAtRun":  36,
+        "IntentionalLaterCacheChanges":  0,
+        "Terminal":  true
+    }
+]
