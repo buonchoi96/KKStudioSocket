@@ -8,3 +8,7 @@ SystemButtonCtrl has commonInfo/select and OnClickSelect(int), and nested effect
 
 ## Inventory planning
 native-ui-gap-audit.csv assigns all 55 root families / 244 static UI fields to seven implementation areas. No row is marked PASS; the inventory is separate from functional matrix and excludes dynamic runtime instances. Prior partial adapters remain verified only for their existing control rows.
+
+## Rev83 outstanding scope reconciliation
+
+The complete per-row disposition snapshot is `native-ui-remaining-scope.csv` (30 rows). Unlike the older static root-family audit, this joins the exact current Native non-PASS Window/Control identities from `coverage-matrix.csv`. Each row retains its original WebSocketStatus and RuntimeEvidence and adds an evidence-backed next verification condition. No-op setters, absence of a direct binding in a bounded scan, disabled controls, missing reviewed fixtures and compatibility constraints are not functional PASS and are not removed from the denominator. The 21/42 qualified map asset count is a separate asset metric; the generic remaining-map row remains unverified. Voice transport requires reviewed ordinary audio; no arbitrary voice asset playback. Existing stock accessory fixtures have no enabled slots. Reconcile this snapshot before the native-to-plugin transition; functional completion is not yet established.

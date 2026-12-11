@@ -48,6 +48,34 @@ namespace KKStudioSocket.UI
         {
             return DirectRows().Select(x=>new{row=x.button.GetInstanceID(),name=x.button.gameObject.name,method=x.method,enabled=Enabled(x.button)}).ToArray();
         }
+        private static object DirectBindingInventory()
+        {
+            var owner=Active<global::Studio.WorkspaceCtrl>();
+            if(!ReferenceEquals(Field(owner,"treeNodeCtrl"),Studio().treeNodeCtrl))
+                throw new UiCommandException("unsupported_layout","Native workspace tree controller mismatch");
+            var buttons=Resources.FindObjectsOfTypeAll<Button>().Where(b=>b!=null&&b.gameObject.scene.IsValid()&&b.gameObject.scene.isLoaded).ToArray();
+            var matches=new List<object>();
+            int lightBindings=0;
+            foreach(var b in buttons)
+            {
+                var evt=b.onClick;
+                Action<string,string> record=(method,kind)=>{
+                    if(method.IndexOf("Light",StringComparison.OrdinalIgnoreCase)>=0)lightBindings++;
+                    matches.Add(new{row=b.GetInstanceID(),name=b.gameObject.name,method,kind,active=b.gameObject.activeInHierarchy,enabled=Enabled(b)});
+                };
+                for(int i=0;i<evt.GetPersistentEventCount();i++)
+                    if(ReferenceEquals(evt.GetPersistentTarget(i),owner))record(evt.GetPersistentMethodName(i),"persistent");
+                var list=(System.Collections.IList)Field(Field(evt,"m_Calls"),"m_RuntimeCalls");
+                foreach(var inv in list)
+                {
+                    if(inv==null||inv.GetType().FullName!="UnityEngine.Events.InvokableCall")continue;
+                    var cb=Field(inv,"Delegate") as Delegate;
+                    if(cb==null)continue;
+                    foreach(var d in cb.GetInvocationList())if(ReferenceEquals(d.Target,owner))record(d.Method.Name,"runtime");
+                }
+            }
+            return new{buttonsScanned=buttons.Length,lightBindings,matches=matches.ToArray(),scope="Loaded scene Button events directly targeting exact WorkspaceCtrl"};
+        }
         private static object AddDirect(UiCommand cmd)
         {
             var before=ConfirmCreate(cmd);

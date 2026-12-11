@@ -224,6 +224,19 @@ async def main():
                     "church":({"Church","Chapel"},"6EFCD7AFB13136F017A5C6309A89B7BC17B295314476C206EF40278660EA14B3"),
                     "japanesestyleroom":({"Japanese-style Room","Japanese Style Room","Japanese Room"},"6F896F4304FBEC2DFB32331552A084EFE4D61D0773E1AA883A144DCF028488EC"),
                 })
+                print(json.dumps(dict(test="native_map_complete_provenance",status="OBSERVED",items=provenance["items"])),flush=True)
+                fixtures.update({
+                    "backyard":({"Rear Garden"},"D798DB7688C6B992C95AD3445892D87EFE3A56B7E1DD0B9356F6A93D20A9F572"),
+                    "1-1":({"Classroom 1-1"},"4CC1504A5A850EBAC35C74695100F6C2F96F665D92CDEFD171B93262F3C3FF8F"),
+                    "2-1":({"Classroom 2-1"},"D27A6571A2EA8D72A9FDA91647E2C19E59F430DA7D21991A0D68134305F71D85"),
+                    "2-2":({"Classroom 2-2"},"BE74EAC60FA0903A2A6681014EA13AB4F90BF38D06CA1A9479F69B89ED4DA3A4"),
+                    "3-1":({"Classroom 3-1"},"28D0DC519CA35822DB77E803508148677D928C2D84C312F2A4E36B004A053938"),
+                    "livestage_s":({"Live Concert Stage"},"5E6429D50045F97A10D54EEFC862964DDCD2BF51EA110A28DEAA483744F4807F"),
+                    "diningroom":({"Dining Room","Cafeteria","Dining Hall"},"E7D20817E68000C9EBA9E395B46392144959BDBCEECDAC7C152B52BD444DCFA4"),
+                    "gymnasiumwarehouse":({"Gym Storehouse"},"86B3073BFD79A85CDF0C2EBF2B591025DD100A2A56B3B88CC3C58456997A4CED"),
+                    "gymnasiumlive":({"Live Gymnasium Concert"},"2C2F77314918A25AAFFE6E42588B203C716B02C6F57F1710DE8E1A120FF1559F"),
+                    "staffcomicresearchroom":({"Manga Club","Manga Research Club","Comic Research Room","Manga Research Room"},"4D3023E3A2227965B8924A902817D098BC6B3B20D5E1A81884659F1E1785DE49"),
+                })
                 reviewed=[]
                 for stem,(labels,sha) in fixtures.items():
                     bundle="map/scene/"+stem+".unity3d"
@@ -253,6 +266,13 @@ async def main():
             rows=await add("directButtons")
             assert {r["method"] for r in rows}=={"AddFolder","AddCamera","AddRoute"} and all(r["enabled"] for r in rows),rows
             print(json.dumps(dict(test="native_add_direct_inventory",status="OBSERVED",items=rows)),flush=True)
+            bindings=await add("directBindingInventory")
+            assert bindings["buttonsScanned"]>0 and bindings["matches"],bindings
+            for r in rows:
+                assert any(x["row"]==r["row"] and x["method"]=="OnClick"+r["method"][3:] and x["kind"]=="runtime" for x in bindings["matches"]),bindings
+            assert bindings["lightBindings"]==sum("light" in x["method"].lower() for x in bindings["matches"]),bindings
+            print(json.dumps(dict(test="native_add_direct_binding_inventory",status="OBSERVED",state=bindings)),flush=True)
+            passed("native_add_direct_binding_discovery",lightBindings=bindings["lightBindings"])
             for r in rows:
                 if not r["enabled"]:continue
                 await add("addDirect",row=r["row"],name=r["name"],option=r["method"],value=True,objectIds=[999],expect="selection_mismatch")
