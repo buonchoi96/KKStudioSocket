@@ -1,0 +1,19 @@
+Studio FIFO acquired: single-agent-rev82-scene-map-focus1 (PID 19668)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+native-scene-init PASS assertions=5
+native-scene-delete PASS assertions=4
+native-scene-browser PASS assertions=11
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+Restored 24 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261212-042705032
+Studio running: False
+Port listening: False
+Matched errors: 0
+Unity matched exceptions: 0
+Studio FIFO released: single-agent-rev82-scene-map-focus1

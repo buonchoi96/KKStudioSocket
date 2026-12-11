@@ -35,6 +35,7 @@ async def main():
                 assert time.monotonic()<end,s
                 await asyncio.sleep(.15)
         def passed(test,**p):print(json.dumps(dict(test=test,status="PASS",**p)),flush=True)
+        map_cleanup=None
         original=await ui("nativeWorkspace","menu")
         assert await tree()==[]
         try:
@@ -236,6 +237,82 @@ async def main():
                 assert digest(fp)==saved["sha256"]
                 passed("native_scene_hierarchy_import",objects=len(imported_ids),groups=len(imported_groups))
 
+            if os.environ.get("KKSTUDIOSOCKET_VERIFY_SCENE_MAP")=="1":
+                assert os.environ.get("KKSTUDIOSOCKET_VERIFY_SCENE_HIERARCHY")!="1", "Run this fixture separately"
+                game=folder.parents[3].resolve(strict=True)
+                bundle=game/"abdata"/"map"/"scene"/"warehouse.unity3d"
+                assert bundle.is_file() and bundle.resolve(strict=True).is_relative_to(game)
+                assert all(not(p.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT) for p in (game/"abdata",bundle.parent.parent,bundle.parent,bundle))
+                with bundle.open("rb") as stream:
+                    sha=hashlib.file_digest(stream,"sha256").hexdigest().upper()
+                assert sha=="47B35684B7668E5A07EE342C9DB7CB291DE60CC8A68F70F73C725428556B66A9",sha
+                async def add(action,**p):return await ui("nativeAdd",action,**p)
+                async def ids():return sorted(n["objectInfo"]["id"] for n in await tree())
+                async def wait_map(target):
+                    return await until(lambda:add("mapState"),lambda m:not m["loading"] and m["map"]==m["loadedId"]==target and m["root"]==(target!=-1))
+                map0=await wait_map(-1)
+                async def set_map(target):
+                    await menu(option="add")
+                    panel=await add("panels")
+                    row=next(x for x in panel["panels"] if x["id"]=="map")
+                    assert row["enabled"] and row["bindingVerified"],row
+                    await add("setPanel",row=panel["selected"],number=row["row"])
+                    rows=await add("maps",option="provenance",limit=200)
+                    entry=next(x for x in rows["items"] if x["id"]==target)
+                    assert entry["enabled"] and (target==-1 or (entry["name"],entry["fileName"],entry["bundlePath"])==("Equipment Storehouse","Warehouse","map/scene/warehouse.unity3d")),entry
+                    current=await add("mapState")
+                    assert not current["loading"] and current["map"]==current["loadedId"],current
+                    await add("setMap",row=target,name=entry["name"],number=current["map"],value=True,objectIds=await ids())
+                    return await wait_map(target)
+                map_cleanup=set_map
+                before_ids=await ids()
+                assert len(before_ids)==2
+                before_map=await set_map(41)
+                assert before_map["active"] and before_map["rendererCount"]==24,before_map
+                await menu(option="system")
+                saved=await native("saveNew",itemKey=target["itemKey"],objectIds=before_ids,value=True)
+                fp=folder/saved["name"]
+                assert fp.is_file() and digest(fp)==saved["sha256"] and saved["objectCount"]==2,saved
+                owned[fp]=saved["sha256"]
+                assert await set_map(-1)==map0
+                async def select_map_file():
+                    await menu(option="system")
+                    await native("openBrowser")
+                    await until(lambda:native("state"),lambda s:s["browserVisible"])
+                    f=await nav("folders",limit=200)
+                    if f["atRoot"]:
+                        dst=next(x for x in f["items"] if x["name"]==folder.name)
+                        await nav("setFolder",name=f["currentKey"],itemKey=dst["itemKey"])
+                    s=await until(lambda:native("state"),lambda s:s["total"]==14)
+                    for page in range(s["pages"]):
+                        s=await native("state")
+                        await native("setPage",row=s["page"],destination=14,number=page)
+                        entries=(await native("pageItems"))["items"]
+                        hit=next((x for x in entries if x.get("itemKey")==saved["itemKey"]),None)
+                        if hit:
+                            assert hit["name"]==saved["name"]
+                            await native("selectThumbnail",row=hit["row"],itemKey=hit["itemKey"])
+                            return dict(row=hit["row"],itemKey=hit["itemKey"])
+                    raise AssertionError("Owned map fixture not found")
+                args=await select_map_file()
+                await native("executePreview",**args,option="load",objectIds=before_ids,value=True)
+                result=await until(lambda:native("operation"),lambda s:not s["pending"])
+                assert result["result"]=="completed" and result["loadedObjects"]==2,result
+                assert await wait_map(41)==before_map
+                def positions(nodes):return sorted(tuple(round(x,2) for x in position(n)) for n in nodes)
+                expected=[(1,2,3),(4,5,6)]
+                assert positions(await tree())==expected
+                passed("native_scene_map_load",mapId=41,renderers=24,objects=2,bundleSHA256=sha)
+                assert await set_map(-1)==map0
+                old_ids=set(await ids())
+                args=await select_map_file()
+                await native("executePreview",**args,option="import",objectIds=sorted(old_ids),value=True)
+                result=await until(lambda:native("operation"),lambda s:not s["pending"])
+                assert result["result"]=="completed" and result["loadedObjects"]==2,result
+                assert await wait_map(-1)==map0 and old_ids<set(await ids())
+                assert positions(await tree())==sorted(expected*2) and digest(fp)==saved["sha256"]
+                passed("native_scene_map_import_preserves_environment",mapId=-1,objects=4)
+
         finally:
             s=await native("state")
             if s["browserVisible"]:
@@ -246,6 +323,8 @@ async def main():
                 if not f["atRoot"]:await nav("setFolder",name=f["currentKey"],itemKey="root")
                 await native("closeBrowser")
                 await until(lambda:native("state"),lambda s:not s["browserVisible"] and not s["loaderSceneLoaded"])
+            if map_cleanup is not None and (await ui("nativeAdd","mapState"))["map"]!=-1:
+                assert await map_cleanup(-1)==map0
             for n in await tree():await raw(type="delete",id=n["objectInfo"]["id"])
             await menu(option=original["tab"])
             assert await tree()==[]

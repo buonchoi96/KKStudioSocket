@@ -1,0 +1,22 @@
+{"test": "native_system_panel_transition", "status": "PASS", "panel": "Config"}
+{"test": "native_system_panel_transition", "status": "PASS", "panel": "Effect"}
+{"test": "native_system_panel_transition", "status": "PASS", "panel": "Option"}
+{"test": "native_system_panel_transition", "status": "PASS", "panel": "Light"}
+{"test": "native_system_panel_disabled_guard", "status": "PASS", "panel": "Filter"}
+{"test": "native_system_panel_transition", "status": "PASS", "panel": "Logo"}
+{"test": "native_system_palette_open_observation", "status": "OBSERVED", "effect": "aoe", "control": "tint", "state": {"visible": true, "canvasOpen": true, "canvasAlpha": 1.0, "canvasInteractable": true, "outsideVisible": true, "closeEnabled": false, "owned": true, "effect": "aoe", "option": "tint", "callback": "<OnClickColor>m__0", "sample": [0.7058824, 0.7058824, 0.7058824, 1.0]}}
+{"test": "native_system_palette_color", "status": "PASS", "effect": "aoe", "control": "tint"}
+{"test": "native_system_palette_open_observation", "status": "OBSERVED", "effect": "fog", "control": "color", "state": {"visible": true, "canvasOpen": true, "canvasAlpha": 1.0, "canvasInteractable": true, "outsideVisible": true, "closeEnabled": false, "owned": true, "effect": "fog", "option": "color", "callback": "SetColor", "sample": [0.5372549, 0.75686276, 0.8666667, 1.0]}}
+{"test": "native_system_palette_color", "status": "PASS", "effect": "fog", "control": "color"}
+{"test": "native_system_palette_open_observation", "status": "OBSERVED", "effect": "sun", "control": "thresholdColor", "state": {"visible": true, "canvasOpen": true, "canvasAlpha": 1.0, "canvasInteractable": true, "outsideVisible": true, "closeEnabled": false, "owned": true, "effect": "sun", "option": "thresholdColor", "callback": "<OnClickThresholdColor>m__0", "sample": [0.5019608, 0.5019608, 0.5019608, 1.0]}}
+{"test": "native_system_palette_color", "status": "PASS", "effect": "sun", "control": "thresholdColor"}
+{"test": "native_system_palette_open_observation", "status": "OBSERVED", "effect": "sun", "control": "shaftsColor", "state": {"visible": true, "canvasOpen": true, "canvasAlpha": 1.0, "canvasInteractable": true, "outsideVisible": true, "closeEnabled": false, "owned": true, "effect": "sun", "option": "shaftsColor", "callback": "SetShaftsColor", "sample": [1.0, 1.0, 1.0, 1.0]}}
+{"test": "native_system_palette_color", "status": "PASS", "effect": "sun", "control": "shaftsColor"}
+{"test": "native_system_palette_open_observation", "status": "OBSERVED", "effect": "etc", "control": "ambientColor", "state": {"visible": true, "canvasOpen": true, "canvasAlpha": 1.0, "canvasInteractable": true, "outsideVisible": true, "closeEnabled": false, "owned": true, "effect": "etc", "option": "ambientColor", "callback": "<OnClickAmbientShadow>m__2", "sample": [0.5019608, 0.5019608, 0.5019608, 1.0]}}
+{"test": "native_system_palette_color", "status": "PASS", "effect": "etc", "control": "ambientColor"}
+{"test": "native_system_dropdown", "status": "PASS", "effect": "ace", "initial": "Lut_Amount", "changed": "Lut_TimeSunset1"}
+{"test": "native_system_dropdown", "status": "PASS", "effect": "etc", "initial": "gt_ramp_01", "changed": "gt_ramp_03"}
+{"test": "native_system_sun_caster", "status": "PASS"}
+{"test": "native_system_toggle_diagnostics", "status": "OBSERVED", "state": {"aoe": {"ui": true, "model": true, "vignetteModel": true, "render": true}, "selfShadow": {"ui": true, "model": true, "quality": 2}, "faceNormal": {"ui": true, "model": false, "active": false, "interactable": true, "enabled": false, "persistentBindings": 0, "runtimeBindings": 0, "reviewedRenderNoOp": true, "apiEnabled": false, "reason": "native_render_noop"}, "faceShadow": {"ui": true, "model": false, "active": false, "interactable": true, "enabled": false, "persistentBindings": 0, "runtimeBindings": 0, "reviewedRenderNoOp": true, "apiEnabled": false, "reason": "native_render_noop"}}}
+{"test": "native_system_face_render_noop_diagnostic", "status": "PASS"}
+{"test": "native_system_advanced_restoration", "status": "PASS"}

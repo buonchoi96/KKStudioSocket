@@ -1,0 +1,11 @@
+{"test": "native_scene_save_guards", "status": "PASS"}
+{"test": "native_scene_save_new_roundtrip_files", "status": "PASS", "sizes": [7650, 7650]}
+{"test": "native_scene_browser_open", "status": "PASS", "total": 13, "pages": 2}
+{"test": "native_scene_page_boundary", "status": "PASS", "pages": 2, "files": 13}
+{"test": "native_scene_preview_and_cancel", "status": "PASS", "pages": 2}
+{"test": "native_scene_load_identity_guards", "status": "PASS"}
+{"test": "native_scene_saved_file_reload", "status": "PASS", "objectCount": 1}
+{"test": "native_scene_preview_import", "status": "PASS", "objectCount": 2}
+{"test": "native_scene_browser_close", "status": "PASS"}
+{"test": "native_scene_map_load", "status": "PASS", "mapId": 41, "renderers": 24, "objects": 2, "bundleSHA256": "47B35684B7668E5A07EE342C9DB7CB291DE60CC8A68F70F73C725428556B66A9"}
+{"test": "native_scene_map_import_preserves_environment", "status": "PASS", "mapId": -1, "objects": 4}

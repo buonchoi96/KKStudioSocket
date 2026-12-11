@@ -1,0 +1,331 @@
+﻿{
+    "assemblySHA256":  "902B9A237337B17A64514BDB0D857B460ECE4FB6A57C658375DD32C5FA504C45",
+    "mvid":  "24b68f41-fe8c-4fca-8a8e-43730a27bc25",
+    "scope":  "Selected outstanding native callbacks; source only, no mutation or runtime credit",
+    "methods":  [
+                    {
+                        "type":  "Studio.SystemButtonCtrl/EtcInfo",
+                        "method":  "System.Void Studio.SystemButtonCtrl/EtcInfo::OnValueChangedFaceNormal(System.Boolean)",
+                        "present":  true,
+                        "body":  true,
+                        "instructionCount":  11,
+                        "emptyReturn":  false,
+                        "instructions":  [
+                                             "IL_0000: ldarg.0",
+                                             "IL_0001: call System.Boolean Studio.SystemButtonCtrl/EffectInfo::get_isUpdateInfo()",
+                                             "IL_0006: brfalse IL_000c",
+                                             "IL_000b: ret",
+                                             "IL_000c: call T Singleton`1\u003cStudio.Studio\u003e::get_Instance()",
+                                             "IL_0011: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()",
+                                             "IL_0016: ldarg.1",
+                                             "IL_0017: stfld System.Boolean Studio.SceneInfo::faceNormal",
+                                             "IL_001c: ldarg.0",
+                                             "IL_001d: call System.Void Studio.SystemButtonCtrl/EtcInfo::SetFaceNormal()",
+                                             "IL_0022: ret"
+                                         ]
+                    },
+                    {
+                        "type":  "Studio.SystemButtonCtrl/EtcInfo",
+                        "method":  "System.Void Studio.SystemButtonCtrl/EtcInfo::OnValueChangedFaceShadow(System.Boolean)",
+                        "present":  true,
+                        "body":  true,
+                        "instructionCount":  11,
+                        "emptyReturn":  false,
+                        "instructions":  [
+                                             "IL_0000: ldarg.0",
+                                             "IL_0001: call System.Boolean Studio.SystemButtonCtrl/EffectInfo::get_isUpdateInfo()",
+                                             "IL_0006: brfalse IL_000c",
+                                             "IL_000b: ret",
+                                             "IL_000c: call T Singleton`1\u003cStudio.Studio\u003e::get_Instance()",
+                                             "IL_0011: callvirt Studio.SceneInfo Studio.Studio::get_sceneInfo()",
+                                             "IL_0016: ldarg.1",
+                                             "IL_0017: stfld System.Boolean Studio.SceneInfo::faceShadow",
+                                             "IL_001c: ldarg.0",
+                                             "IL_001d: call System.Void Studio.SystemButtonCtrl/EtcInfo::SetFaceShadow()",
+                                             "IL_0022: ret"
+                                         ]
+                    },
+                    {
+                        "type":  "Studio.SystemButtonCtrl/EtcInfo",
+                        "method":  "System.Void Studio.SystemButtonCtrl/EtcInfo::SetFaceNormal()",
+                        "present":  true,
+                        "body":  true,
+                        "instructionCount":  1,
+                        "emptyReturn":  true,
+                        "instructions":  [
+                                             "IL_0000: ret"
+                                         ]
+                    },
+                    {
+                        "type":  "Studio.SystemButtonCtrl/EtcInfo",
+                        "method":  "System.Void Studio.SystemButtonCtrl/EtcInfo::SetFaceShadow()",
+                        "present":  true,
+                        "body":  true,
+                        "instructionCount":  1,
+                        "emptyReturn":  true,
+                        "instructions":  [
+                                             "IL_0000: ret"
+                                         ]
+                    },
+                    {
+                        "type":  "Studio.ENVControl",
+                        "method":  "System.Void Studio.ENVControl::OnClickPlay()",
+                        "present":  true,
+                        "body":  true,
+                        "instructionCount":  4,
+                        "emptyReturn":  false,
+                        "instructions":  [
+                                             "IL_0000: call T Singleton`1\u003cStudio.Studio\u003e::get_Instance()",
+                                             "IL_0005: callvirt Studio.ENVCtrl Studio.Studio::get_envCtrl()",
+                                             "IL_000a: callvirt System.Void Studio.ENVCtrl::Play()",
+                                             "IL_000f: ret"
+                                         ]
+                    },
+                    {
+                        "type":  "Studio.ENVControl",
+                        "method":  "System.Void Studio.ENVControl::OnClickStop()",
+                        "present":  true,
+                        "body":  true,
+                        "instructionCount":  4,
+                        "emptyReturn":  false,
+                        "instructions":  [
+                                             "IL_0000: call T Singleton`1\u003cStudio.Studio\u003e::get_Instance()",
+                                             "IL_0005: callvirt Studio.ENVCtrl Studio.Studio::get_envCtrl()",
+                                             "IL_000a: callvirt System.Void Studio.ENVCtrl::Stop()",
+                                             "IL_000f: ret"
+                                         ]
+                    },
+                    {
+                        "type":  "Studio.ENVControl",
+                        "method":  "System.Void Studio.ENVControl::OnClickPause()",
+                        "present":  true,
+                        "body":  true,
+                        "instructionCount":  1,
+                        "emptyReturn":  true,
+                        "instructions":  [
+                                             "IL_0000: ret"
+                                         ]
+                    },
+                    {
+                        "type":  "Studio.ENVControl",
+                        "method":  "System.Void Studio.ENVControl::OnClickSelect(System.Int32)",
+                        "present":  true,
+                        "body":  true,
+                        "instructionCount":  29,
+                        "emptyReturn":  false,
+                        "instructions":  [
+                                             "IL_0000: ldnull",
+                                             "IL_0001: stloc.0",
+                                             "IL_0002: ldarg.0",
+                                             "IL_0003: ldfld System.Collections.Generic.Dictionary`2\u003cSystem.Int32,Studio.StudioNode\u003e Studio.ENVControl::dicNode",
+                                             "IL_0008: call T Singleton`1\u003cStudio.Studio\u003e::get_Instance()",
+                                             "IL_000d: callvirt Studio.ENVCtrl Studio.Studio::get_envCtrl()",
+                                             "IL_0012: callvirt System.Int32 Studio.ENVCtrl::get_no()",
+                                             "IL_0017: ldloca.s V_0",
+                                             "IL_0019: callvirt System.Boolean System.Collections.Generic.Dictionary`2\u003cSystem.Int32,Studio.StudioNode\u003e::TryGetValue(!0,!1\u0026)",
+                                             "IL_001e: brfalse IL_002a",
+                                             "IL_0023: ldloc.0",
+                                             "IL_0024: ldc.i4.0",
+                                             "IL_0025: callvirt System.Void Studio.StudioNode::set_select(System.Boolean)",
+                                             "IL_002a: call T Singleton`1\u003cStudio.Studio\u003e::get_Instance()",
+                                             "IL_002f: callvirt Studio.ENVCtrl Studio.Studio::get_envCtrl()",
+                                             "IL_0034: ldarg.1",
+                                             "IL_0035: callvirt System.Void Studio.ENVCtrl::set_no(System.Int32)",
+                                             "IL_003a: ldarg.0",
+                                             "IL_003b: ldfld System.Collections.Generic.Dictionary`2\u003cSystem.Int32,Studio.StudioNode\u003e Studio.ENVControl::dicNode",
+                                             "IL_0040: call T Singleton`1\u003cStudio.Studio\u003e::get_Instance()",
+                                             "IL_0045: callvirt Studio.ENVCtrl Studio.Studio::get_envCtrl()",
+                                             "IL_004a: callvirt System.Int32 Studio.ENVCtrl::get_no()",
+                                             "IL_004f: ldloca.s V_0",
+                                             "IL_0051: callvirt System.Boolean System.Collections.Generic.Dictionary`2\u003cSystem.Int32,Studio.StudioNode\u003e::TryGetValue(!0,!1\u0026)",
+                                             "IL_0056: brfalse IL_0062",
+                                             "IL_005b: ldloc.0",
+                                             "IL_005c: ldc.i4.1",
+                                             "IL_005d: callvirt System.Void Studio.StudioNode::set_select(System.Boolean)",
+                                             "IL_0062: ret"
+                                         ]
+                    },
+                    {
+                        "type":  "Studio.OutsideSoundControl",
+                        "method":  "System.Void Studio.OutsideSoundControl::OnClickPause()",
+                        "present":  true,
+                        "body":  true,
+                        "instructionCount":  1,
+                        "emptyReturn":  true,
+                        "instructions":  [
+                                             "IL_0000: ret"
+                                         ]
+                    },
+                    {
+                        "type":  "Studio.VoiceControl",
+                        "method":  "System.Void Studio.VoiceControl::OnClickPlay()",
+                        "present":  true,
+                        "body":  true,
+                        "instructionCount":  11,
+                        "emptyReturn":  false,
+                        "instructions":  [
+                                             "IL_0000: ldarg.0",
+                                             "IL_0001: ldfld Studio.OCIChar Studio.VoiceControl::m_OCIChar",
+                                             "IL_0006: ldarg.0",
+                                             "IL_0007: ldfld System.Int32 Studio.VoiceControl::select",
+                                             "IL_000c: callvirt System.Boolean Studio.OCIChar::PlayVoice(System.Int32)",
+                                             "IL_0011: stloc.0",
+                                             "IL_0012: ldarg.0",
+                                             "IL_0013: ldfld UnityEngine.UI.Image Studio.VoiceControl::imagePlayNow",
+                                             "IL_0018: ldloc.0",
+                                             "IL_0019: callvirt System.Void UnityEngine.Behaviour::set_enabled(System.Boolean)",
+                                             "IL_001e: ret"
+                                         ]
+                    },
+                    {
+                        "type":  "Studio.VoiceControl",
+                        "method":  "System.Void Studio.VoiceControl::OnClickStop()",
+                        "present":  true,
+                        "body":  true,
+                        "instructionCount":  4,
+                        "emptyReturn":  false,
+                        "instructions":  [
+                                             "IL_0000: ldarg.0",
+                                             "IL_0001: ldfld Studio.OCIChar Studio.VoiceControl::m_OCIChar",
+                                             "IL_0006: callvirt System.Void Studio.OCIChar::StopVoice()",
+                                             "IL_000b: ret"
+                                         ]
+                    },
+                    {
+                        "type":  "Studio.VoiceControl",
+                        "method":  "System.Void Studio.VoiceControl::OnClickPlayAll()",
+                        "present":  true,
+                        "body":  true,
+                        "instructionCount":  41,
+                        "emptyReturn":  false,
+                        "instructions":  [
+                                             "IL_0000: call T Singleton`1\u003cStudio.GuideObjectManager\u003e::get_Instance()",
+                                             "IL_0005: callvirt System.Int32[] Studio.GuideObjectManager::get_selectObjectKey()",
+                                             "IL_000a: ldsfld System.Func`2\u003cSystem.Int32,Studio.OCIChar\u003e Studio.VoiceControl::\u003c\u003ef__am$cache0",
+                                             "IL_000f: brtrue.s IL_0022",
+                                             "IL_0011: ldnull",
+                                             "IL_0012: ldftn Studio.OCIChar Studio.VoiceControl::\u003cOnClickPlayAll\u003em__0(System.Int32)",
+                                             "IL_0018: newobj System.Void System.Func`2\u003cSystem.Int32,Studio.OCIChar\u003e::.ctor(System.Object,System.IntPtr)",
+                                             "IL_001d: stsfld System.Func`2\u003cSystem.Int32,Studio.OCIChar\u003e Studio.VoiceControl::\u003c\u003ef__am$cache0",
+                                             "IL_0022: ldsfld System.Func`2\u003cSystem.Int32,Studio.OCIChar\u003e Studio.VoiceControl::\u003c\u003ef__am$cache0",
+                                             "IL_0027: call System.Collections.Generic.IEnumerable`1\u003c!!1\u003e System.Linq.Enumerable::Select\u003cSystem.Int32,Studio.OCIChar\u003e(System.Collections.Generic.IEnumerable`1\u003c!!0\u003e,System.Func`2\u003c!!0,!!1\u003e)",
+                                             "IL_002c: ldsfld System.Func`2\u003cStudio.OCIChar,System.Boolean\u003e Studio.VoiceControl::\u003c\u003ef__am$cache1",
+                                             "IL_0031: brtrue.s IL_0044",
+                                             "IL_0033: ldnull",
+                                             "IL_0034: ldftn System.Boolean Studio.VoiceControl::\u003cOnClickPlayAll\u003em__1(Studio.OCIChar)",
+                                             "IL_003a: newobj System.Void System.Func`2\u003cStudio.OCIChar,System.Boolean\u003e::.ctor(System.Object,System.IntPtr)",
+                                             "IL_003f: stsfld System.Func`2\u003cStudio.OCIChar,System.Boolean\u003e Studio.VoiceControl::\u003c\u003ef__am$cache1",
+                                             "IL_0044: ldsfld System.Func`2\u003cStudio.OCIChar,System.Boolean\u003e Studio.VoiceControl::\u003c\u003ef__am$cache1",
+                                             "IL_0049: call System.Collections.Generic.IEnumerable`1\u003c!!0\u003e System.Linq.Enumerable::Where\u003cStudio.OCIChar\u003e(System.Collections.Generic.IEnumerable`1\u003c!!0\u003e,System.Func`2\u003c!!0,System.Boolean\u003e)",
+                                             "IL_004e: call !!0[] System.Linq.Enumerable::ToArray\u003cStudio.OCIChar\u003e(System.Collections.Generic.IEnumerable`1\u003c!!0\u003e)",
+                                             "IL_0053: stloc.0",
+                                             "IL_0054: ldloc.0",
+                                             "IL_0055: ldlen",
+                                             "IL_0056: conv.i4",
+                                             "IL_0057: stloc.1",
+                                             "IL_0058: ldc.i4.0",
+                                             "IL_0059: stloc.2",
+                                             "IL_005a: br IL_006d",
+                                             "IL_005f: ldloc.0",
+                                             "IL_0060: ldloc.2",
+                                             "IL_0061: ldelem.ref",
+                                             "IL_0062: ldc.i4.0",
+                                             "IL_0063: callvirt System.Boolean Studio.OCIChar::PlayVoice(System.Int32)",
+                                             "IL_0068: pop",
+                                             "IL_0069: ldloc.2",
+                                             "IL_006a: ldc.i4.1",
+                                             "IL_006b: add",
+                                             "IL_006c: stloc.2",
+                                             "IL_006d: ldloc.2",
+                                             "IL_006e: ldloc.1",
+                                             "IL_006f: blt IL_005f",
+                                             "IL_0074: ret"
+                                         ]
+                    },
+                    {
+                        "type":  "Studio.VoiceControl",
+                        "method":  "System.Void Studio.VoiceControl::OnClickStopAll()",
+                        "present":  true,
+                        "body":  true,
+                        "instructionCount":  39,
+                        "emptyReturn":  false,
+                        "instructions":  [
+                                             "IL_0000: call T Singleton`1\u003cStudio.GuideObjectManager\u003e::get_Instance()",
+                                             "IL_0005: callvirt System.Int32[] Studio.GuideObjectManager::get_selectObjectKey()",
+                                             "IL_000a: ldsfld System.Func`2\u003cSystem.Int32,Studio.OCIChar\u003e Studio.VoiceControl::\u003c\u003ef__am$cache2",
+                                             "IL_000f: brtrue.s IL_0022",
+                                             "IL_0011: ldnull",
+                                             "IL_0012: ldftn Studio.OCIChar Studio.VoiceControl::\u003cOnClickStopAll\u003em__2(System.Int32)",
+                                             "IL_0018: newobj System.Void System.Func`2\u003cSystem.Int32,Studio.OCIChar\u003e::.ctor(System.Object,System.IntPtr)",
+                                             "IL_001d: stsfld System.Func`2\u003cSystem.Int32,Studio.OCIChar\u003e Studio.VoiceControl::\u003c\u003ef__am$cache2",
+                                             "IL_0022: ldsfld System.Func`2\u003cSystem.Int32,Studio.OCIChar\u003e Studio.VoiceControl::\u003c\u003ef__am$cache2",
+                                             "IL_0027: call System.Collections.Generic.IEnumerable`1\u003c!!1\u003e System.Linq.Enumerable::Select\u003cSystem.Int32,Studio.OCIChar\u003e(System.Collections.Generic.IEnumerable`1\u003c!!0\u003e,System.Func`2\u003c!!0,!!1\u003e)",
+                                             "IL_002c: ldsfld System.Func`2\u003cStudio.OCIChar,System.Boolean\u003e Studio.VoiceControl::\u003c\u003ef__am$cache3",
+                                             "IL_0031: brtrue.s IL_0044",
+                                             "IL_0033: ldnull",
+                                             "IL_0034: ldftn System.Boolean Studio.VoiceControl::\u003cOnClickStopAll\u003em__3(Studio.OCIChar)",
+                                             "IL_003a: newobj System.Void System.Func`2\u003cStudio.OCIChar,System.Boolean\u003e::.ctor(System.Object,System.IntPtr)",
+                                             "IL_003f: stsfld System.Func`2\u003cStudio.OCIChar,System.Boolean\u003e Studio.VoiceControl::\u003c\u003ef__am$cache3",
+                                             "IL_0044: ldsfld System.Func`2\u003cStudio.OCIChar,System.Boolean\u003e Studio.VoiceControl::\u003c\u003ef__am$cache3",
+                                             "IL_0049: call System.Collections.Generic.IEnumerable`1\u003c!!0\u003e System.Linq.Enumerable::Where\u003cStudio.OCIChar\u003e(System.Collections.Generic.IEnumerable`1\u003c!!0\u003e,System.Func`2\u003c!!0,System.Boolean\u003e)",
+                                             "IL_004e: call !!0[] System.Linq.Enumerable::ToArray\u003cStudio.OCIChar\u003e(System.Collections.Generic.IEnumerable`1\u003c!!0\u003e)",
+                                             "IL_0053: stloc.0",
+                                             "IL_0054: ldloc.0",
+                                             "IL_0055: ldlen",
+                                             "IL_0056: conv.i4",
+                                             "IL_0057: stloc.1",
+                                             "IL_0058: ldc.i4.0",
+                                             "IL_0059: stloc.2",
+                                             "IL_005a: br IL_006b",
+                                             "IL_005f: ldloc.0",
+                                             "IL_0060: ldloc.2",
+                                             "IL_0061: ldelem.ref",
+                                             "IL_0062: callvirt System.Void Studio.OCIChar::StopVoice()",
+                                             "IL_0067: ldloc.2",
+                                             "IL_0068: ldc.i4.1",
+                                             "IL_0069: add",
+                                             "IL_006a: stloc.2",
+                                             "IL_006b: ldloc.2",
+                                             "IL_006c: ldloc.1",
+                                             "IL_006d: blt IL_005f",
+                                             "IL_0072: ret"
+                                         ]
+                    },
+                    {
+                        "type":  "Studio.MPRouteCtrl",
+                        "method":  "System.Void Studio.MPRouteCtrl::OnValueChangedPlay(System.Boolean)",
+                        "present":  true,
+                        "body":  true,
+                        "instructionCount":  16,
+                        "emptyReturn":  false,
+                        "instructions":  [
+                                             "IL_0000: ldarg.0",
+                                             "IL_0001: ldfld Studio.OCIRoute Studio.MPRouteCtrl::m_OCIRoute",
+                                             "IL_0006: brtrue IL_000c",
+                                             "IL_000b: ret",
+                                             "IL_000c: ldarg.1",
+                                             "IL_000d: brfalse IL_0023",
+                                             "IL_0012: ldarg.0",
+                                             "IL_0013: ldfld Studio.OCIRoute Studio.MPRouteCtrl::m_OCIRoute",
+                                             "IL_0018: callvirt System.Boolean Studio.OCIRoute::Play()",
+                                             "IL_001d: pop",
+                                             "IL_001e: br IL_002f",
+                                             "IL_0023: ldarg.0",
+                                             "IL_0024: ldfld Studio.OCIRoute Studio.MPRouteCtrl::m_OCIRoute",
+                                             "IL_0029: ldc.i4.1",
+                                             "IL_002a: callvirt System.Void Studio.OCIRoute::Stop(System.Boolean)",
+                                             "IL_002f: ret"
+                                         ]
+                    },
+                    {
+                        "type":  "Studio.WorkspaceCtrl",
+                        "method":  "OnClickLight",
+                        "present":  false
+                    },
+                    {
+                        "type":  "Studio.WorkspaceCtrl",
+                        "method":  "OnClickAddLight",
+                        "present":  false
+                    }
+                ]
+}

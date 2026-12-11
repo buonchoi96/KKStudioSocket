@@ -111,7 +111,16 @@ async def main():
             s=await req("setCaster",objectId=-1)
             assert s["model"]==-1 and s["renderMatches"] and s["renderInstance"]==0,s
             passed("native_system_sun_caster")
-            print(json.dumps(dict(test="native_system_toggle_diagnostics",status="OBSERVED",state=await req("diagnosticToggles"))),flush=True)
+            diagnostics=await req("diagnosticToggles")
+            for name in ("faceNormal","faceShadow"):
+                state=diagnostics[name]
+                assert state["reviewedRenderNoOp"] and not state["apiEnabled"] and state["reason"]=="native_render_noop",state
+                assert state["persistentBindings"]>=0 and state["runtimeBindings"]>=0,state
+            await req("setToggle",name="etc",option="faceNormal",value=not diagnostics["faceNormal"]["model"],expect="unknown_control")
+            await req("setToggle",name="etc",option="faceShadow",value=not diagnostics["faceShadow"]["model"],expect="unknown_control")
+            assert await req("diagnosticToggles")==diagnostics
+            print(json.dumps(dict(test="native_system_toggle_diagnostics",status="OBSERVED",state=diagnostics)),flush=True)
+            passed("native_system_face_render_noop_diagnostic")
         finally:
             p=await req("paletteState")
             if p["owned"]:

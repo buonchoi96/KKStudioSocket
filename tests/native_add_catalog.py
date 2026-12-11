@@ -211,6 +211,19 @@ async def main():
                     "libraryroom":({"Library","Library Room"},"541BAF2E14B2B80D88076BDB219CA355C627931A8EB3FA1AF716850C2CC426FB"),
                     "warehouse":({"Equipment Storehouse"},"47B35684B7668E5A07EE342C9DB7CB291DE60CC8A68F70F73C725428556B66A9"),
                 }
+                # Keep the full compact inventory stable while checking bounded provenance pages.
+                page=await add("maps",option="provenance",offset=4,limit=3)
+                assert page["total"]==provenance["total"] and page["items"]==provenance["items"][4:7],page
+                filtered=await add("maps",option="provenance",search="library",limit=5)
+                assert filtered["items"]==[x for x in provenance["items"] if "library" in x["name"].lower()],filtered
+                assert filtered["total"]==len(filtered["items"]) and await add("mapState")==map0
+                passed("native_map_provenance_pagination")
+                fixtures.update({
+                    "park":({"Park"},"4E14E0DF4FCAD68330601B4A965EBD255235469052C5DF5C786BDE649D66B3E2"),
+                    "karaoke":({"Karaoke","Karaoke Room"},"2197834521233CF2662A78B9A50734212AA1FF6A94CEDA865C05A454134810D8"),
+                    "church":({"Church","Chapel"},"6EFCD7AFB13136F017A5C6309A89B7BC17B295314476C206EF40278660EA14B3"),
+                    "japanesestyleroom":({"Japanese-style Room","Japanese Style Room","Japanese Room"},"6F896F4304FBEC2DFB32331552A084EFE4D61D0773E1AA883A144DCF028488EC"),
+                })
                 reviewed=[]
                 for stem,(labels,sha) in fixtures.items():
                     bundle="map/scene/"+stem+".unity3d"

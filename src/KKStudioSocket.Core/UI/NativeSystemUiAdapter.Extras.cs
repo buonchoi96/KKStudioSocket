@@ -224,14 +224,43 @@ namespace KKStudioSocket.UI
                 throw new UiCommandException("unexpected_readback","Native Sun caster model/transform mismatch");
             return CasterState(m);
         }
+        private static object FaceToggleDiagnostic(object owner,string suffix,string model)
+        {
+            var toggle=(Toggle)Field(owner,"toggleFace"+suffix);
+            string callback="OnValueChangedFace"+suffix;
+            var evt=toggle.onValueChanged;
+            int persistent=0,runtime=0;
+            for(int i=0;i<evt.GetPersistentEventCount();i++)
+                if(ReferenceEquals(evt.GetPersistentTarget(i),owner)&&evt.GetPersistentMethodName(i)==callback)persistent++;
+            var calls=(IList)Field(Field(evt,"m_Calls"),"m_RuntimeCalls");
+            foreach(var call in calls)
+            {
+                if(call==null||!call.GetType().IsGenericType||call.GetType().GetGenericTypeDefinition().FullName!="UnityEngine.Events.InvokableCall`1")continue;
+                var d=Field(call,"Delegate") as Delegate;
+                if(d!=null)runtime+=d.GetInvocationList().Count(x=>ReferenceEquals(x.Target,owner)&&x.Method.Name==callback&&
+                    x.Method.DeclaringType==owner.GetType()&&x.Method.GetParameters().Length==1&&x.Method.GetParameters()[0].ParameterType==typeof(bool));
+            }
+            bool reviewedNoOp=false;
+            try
+            {
+                var method=ReviewedToggleMethod(owner.GetType(),"SetFace"+suffix);
+                ReviewedToggleMethod(owner.GetType(),callback,typeof(bool));
+                var body=method.GetMethodBody();var il=body==null?null:body.GetILAsByteArray();
+                reviewedNoOp=il!=null&&il.Length==1&&il[0]==0x2a;
+            }
+            catch(UiCommandException){}catch(InvalidOperationException){}catch(NotSupportedException){}
+            return new{ui=toggle.isOn,model=(bool)Field(Instance().sceneInfo,model),active=toggle.gameObject.activeInHierarchy,
+                interactable=toggle.IsInteractable(),enabled=Enabled(toggle),persistentBindings=persistent,runtimeBindings=runtime,
+                reviewedRenderNoOp=reviewedNoOp,apiEnabled=false,reason=reviewedNoOp?"native_render_noop":"unqualified_render_behavior"};
+        }
         private static object DiagnosticToggles(SystemButtonCtrl m)
         {
             var aoe=Controller(m,"aoe");var self=Field(m,"selfShadowInfo");var etc=Controller(m,"etc");
             return new{
                 aoe=new{ui=((Toggle)Field(aoe,"toggleEnable")).isOn,model=(bool)Field(Instance().sceneInfo,"enableAOE"),vignetteModel=(bool)Field(Instance().sceneInfo,"enableVignette"),render=((Behaviour)Field(m,"amplifyOcclusionEffect")).enabled},
                 selfShadow=new{ui=((Toggle)Field(self,"toggleEnable")).isOn,model=(bool)Field(Instance().sceneInfo,"enableShadow"),quality=QualitySettings.GetQualityLevel()},
-                faceNormal=new{ui=((Toggle)Field(etc,"toggleFaceNormal")).isOn,model=(bool)Field(Instance().sceneInfo,"faceNormal")},
-                faceShadow=new{ui=((Toggle)Field(etc,"toggleFaceShadow")).isOn,model=(bool)Field(Instance().sceneInfo,"faceShadow")}
+                faceNormal=FaceToggleDiagnostic(etc,"Normal","faceNormal"),
+                faceShadow=FaceToggleDiagnostic(etc,"Shadow","faceShadow")
             };
         }
         private static bool IsExtraAction(string action)
