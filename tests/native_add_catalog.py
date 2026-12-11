@@ -237,9 +237,24 @@ async def main():
                     "gymnasiumlive":({"Live Gymnasium Concert"},"2C2F77314918A25AAFFE6E42588B203C716B02C6F57F1710DE8E1A120FF1559F"),
                     "staffcomicresearchroom":({"Manga Club","Manga Research Club","Comic Research Room","Manga Research Room"},"4D3023E3A2227965B8924A902817D098BC6B3B20D5E1A81884659F1E1785DE49"),
                 })
+                next_fixtures={
+                    "1f":({"1st Floor"},"44F7AC1094E15612FF49E5E9B9F9E72E32C3324D31EAAB3E234604153A64E74B"),
+                    "2f":({"2nd Floor"},"D7DCF53E05E08E5754B1796F3AB677A4395F621D179329B9B693BE2F437E62BB"),
+                    "3f":({"3rd Floor"},"31B63B9D7745ED73E98D3CAB14A1D4F9698D3E977720C77B2BDC8433820DC15A"),
+                    "staffadultroom":({"Staff Room"},"D4ECC2281B6CF3CA95353BC749B0332D99B81AD797E9EC5182AC2806CAE5C577"),
+                    "staffroom":({"Club Room"},"6AB659FED7A8CFAFF052680945A73F0F60E592787BFB18DDF5C410D731D98F23"),
+                    "ground":({"Sports Ground"},"F6B220563326187F53422A7B7ED72EB0C0ABCA12CAFFB0A03982C56EBF59B889"),
+                    "rooftop":({"Rooftop"},"541860EDBA2DC12FFAA22919A2F176B4BE9E49D3DE142003BC6E24EE81364DE3"),
+                    "studio/map/bushitu":({"Unused Clubroom"},"00F687A4C337113CF8FBB9486C3BD6F68E981BC56C5EE1AA82128CDD25566EB3"),
+                    "studio/map/akikyoushitu":({"Unused Classroom"},"D180B03FE8C0A0F4400C197920B783485A36A9EEB1742E600A7FAB32506F831C"),
+                }
+                if os.environ.get("KKSTUDIOSOCKET_STOCK_MAP_SLICE")=="rev84":
+                    fixtures=next_fixtures
+                else:
+                    fixtures.update(next_fixtures)
                 reviewed=[]
                 for stem,(labels,sha) in fixtures.items():
-                    bundle="map/scene/"+stem+".unity3d"
+                    bundle=(stem if stem.startswith("studio/map/") else "map/scene/"+stem)+".unity3d"
                     candidates=[r for r in provenance["items"] if r.get("bundlePath")==bundle]
                     print(json.dumps(dict(test="native_stock_map_candidate",status="OBSERVED",bundle=bundle,candidates=candidates)),flush=True)
                     if len(candidates)!=1:continue
@@ -252,6 +267,8 @@ async def main():
                     assert digest==sha,(bundle,digest)
                     reviewed.append((entry,digest))
                 assert len(reviewed)>=2,reviewed
+                if os.environ.get("KKSTUDIOSOCKET_STOCK_MAP_SLICE")=="rev84":
+                    assert {entry["id"] for entry,_ in reviewed}=={1,2,3,11,15,21,22,33,34},reviewed
                 for entry,digest in reviewed:
                     assert await raw(type="tree")==[]
                     m=await set_map(entry["id"])

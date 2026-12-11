@@ -52,9 +52,28 @@ async def main():
             await native("saveNew",itemKey=target["itemKey"],objectIds=[oid,oid],value=True,expect="selection_mismatch")
             assert not list(folder.iterdir())
             passed("native_scene_save_guards")
+            verify_transform=os.environ.get("KKSTUDIOSOCKET_VERIFY_SCENE_TRANSFORM")=="1"
+            transform_cases={ (1,2,3):([15,25,35],[.75,1.25,1.5]), (4,5,6):([45,10,20],[1.5,.5,2]) }
+            def near(a,b):return len(a)==len(b) and all(abs(x-y)<.03 for x,y in zip(a,b))
+            def near_angle(a,b):return len(a)==len(b) and all(abs((x-y+180)%360-180)<.1 for x,y in zip(a,b))
+            async def verify_transform_node(node_id,pos):
+                rot,scale=transform_cases[tuple(pos)]
+                state=await ui("nativeWorkspace","readTransform",objectId=node_id)
+                assert state["objectId"]==node_id and state["root"],state
+                assert near(state["modelPosition"],pos) and near(state["localPosition"],pos),state
+                assert near_angle(state["modelRotation"],rot) and near_angle(state["localEulerAngles"],rot),state
+                assert near(state["modelScale"],scale) and near(state["localScale"],scale),state
+                actual=await ui("nativeWorkspace","readNode",objectId=node_id)
+                assert actual["itemActive"] and actual["rendererCount"]>0,actual
+                return state
             async def save(pos):
-                await raw(type="update",command="transform",id=oid,pos=pos)
+                transform_args=dict(pos=pos)
+                if verify_transform:
+                    rot,scale=transform_cases[tuple(pos)]
+                    transform_args.update(rot=rot,scale=scale)
+                await raw(type="update",command="transform",id=oid,**transform_args)
                 await asyncio.sleep(.2)
+                if verify_transform:await verify_transform_node(oid,pos)
                 s=await native("saveNew",itemKey=target["itemKey"],objectIds=[oid],value=True)
                 assert s["objectCount"]==1 and s["folderKey"]==target["itemKey"]
                 assert re.fullmatch(r"KKStudioSocket_[0-9a-f]{32}\.png",s["name"]),s
@@ -146,6 +165,9 @@ async def main():
             nodes=await until(tree,lambda n:len(n)==1 and all(abs(a-b)<.01 for a,b in zip(n[0]["objectInfo"]["transform"]["pos"],[1,2,3])))
             loaded_id=nodes[0]["objectInfo"]["id"]
             passed("native_scene_saved_file_reload",objectCount=len(nodes))
+            if verify_transform:
+                state=await verify_transform_node(loaded_id,[1,2,3])
+                passed("native_scene_transform_load",rotation=state["localEulerAngles"],scale=state["localScale"])
             args=await select_file(second)
             r=await native("executePreview",**args,option="import",objectIds=[loaded_id],value=True)
             assert r["pending"] and r["operation"]=="import",r
@@ -157,6 +179,10 @@ async def main():
             imported=next(n for n in nodes if n["objectInfo"]["id"]!=loaded_id)
             assert all(abs(a-b)<.01 for a,b in zip(position(imported),[4,5,6])),imported
             passed("native_scene_preview_import",objectCount=2)
+            if verify_transform:
+                await verify_transform_node(loaded_id,[1,2,3])
+                state=await verify_transform_node(imported["objectInfo"]["id"],[4,5,6])
+                passed("native_scene_transform_import",rotation=state["localEulerAngles"],scale=state["localScale"],preservedId=loaded_id)
             await menu(option="system")
             await native("openBrowser")
             await until(lambda:native("state"),lambda s:s["browserVisible"])

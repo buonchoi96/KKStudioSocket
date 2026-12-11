@@ -190,7 +190,7 @@ namespace KKStudioSocket.UI
 
         public object Describe()
         {
-            try{StudioInstance();Entries(Root());return new{id=Id,available=true,actions=new[]{"menu","setTab","selection","select","clearSelection","readNode","setExpanded","setVisible","renameFolder","setParent","initState","openInit","resolveInit"}.Concat(ToolbarActions()).ToArray()};}
+            try{StudioInstance();Entries(Root());return new{id=Id,available=true,actions=new[]{"menu","setTab","selection","select","clearSelection","readNode","readTransform","setExpanded","setVisible","renameFolder","setParent","initState","openInit","resolveInit"}.Concat(ToolbarActions()).ToArray()};}
             catch(UiCommandException e){return new{id=Id,available=false,code=e.Code};}
         }
         private static string[] ToolbarActions()
@@ -262,6 +262,17 @@ namespace KKStudioSocket.UI
             }
             var obj=Find(cmd.objectId);var n=obj.treeNodeObject;
             if(cmd.action=="readNode")return Node(obj);
+            if(cmd.action=="readTransform")
+            {
+                var target=obj.guideObject==null?null:obj.guideObject.transformTarget;
+                if(target==null)throw new UiCommandException("unsupported_object","Native guide transform unavailable");
+                var a=obj.objectInfo.changeAmount;
+                return new{objectId=obj.objectInfo.dicKey,root=n.parent==null,
+                    modelPosition=new[]{a.pos.x,a.pos.y,a.pos.z},modelRotation=new[]{a.rot.x,a.rot.y,a.rot.z},modelScale=new[]{a.scale.x,a.scale.y,a.scale.z},
+                    localPosition=new[]{target.localPosition.x,target.localPosition.y,target.localPosition.z},
+                    localEulerAngles=new[]{target.localEulerAngles.x,target.localEulerAngles.y,target.localEulerAngles.z},
+                    localScale=new[]{target.localScale.x,target.localScale.y,target.localScale.z}};
+            }
             if(cmd.action=="setParent")
             {
                 // Initial hierarchy scope: ordinary stock leaf cube and a plain root folder.

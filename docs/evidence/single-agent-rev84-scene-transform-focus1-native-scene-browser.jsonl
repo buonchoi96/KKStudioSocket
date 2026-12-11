@@ -1,0 +1,11 @@
+{"test": "native_scene_save_guards", "status": "PASS"}
+{"test": "native_scene_save_new_roundtrip_files", "status": "PASS", "sizes": [7650, 7650]}
+{"test": "native_scene_browser_open", "status": "PASS", "total": 13, "pages": 2}
+{"test": "native_scene_page_boundary", "status": "PASS", "pages": 2, "files": 13}
+{"test": "native_scene_preview_and_cancel", "status": "PASS", "pages": 2}
+{"test": "native_scene_load_identity_guards", "status": "PASS"}
+{"test": "native_scene_saved_file_reload", "status": "PASS", "objectCount": 1}
+{"test": "native_scene_transform_load", "status": "PASS", "rotation": [15.0000019, 25.0, 34.9999962], "scale": [0.75, 1.25, 1.5]}
+{"test": "native_scene_preview_import", "status": "PASS", "objectCount": 2}
+{"test": "native_scene_transform_import", "status": "PASS", "rotation": [45.0000038, 9.999997, 20.0], "scale": [1.50000012, 0.5, 2.0], "preservedId": 0}
+{"test": "native_scene_browser_close", "status": "PASS"}
