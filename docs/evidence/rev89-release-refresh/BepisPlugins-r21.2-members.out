@@ -1,0 +1,16 @@
+Consumer/dependency pairs: 637
+
+Name               Count
+----               -----
+RESOLVED             634
+UNRESOLVED_MEMBERS     3
+
+
+
+Consumer                                                                    ConsumerScope            Dependency Status 
+--------                                                                    -------------            ---------- ------ 
+BepInEx\plugins\KK_Ahegao.dll                                               NON_STUDIO_OR_NOT_LOADED 0Harmony   UNRE...
+BepInEx\plugins\VideoExport.dll                                             LIVE_PLUGIN_ASSEMBLY     Screencap  UNRE...
+BepInEx\plugins\XUnity.AutoTranslator\XUnity.AutoTranslator.Plugin.Core.dll LIBRARY                  0Harmony   UNRE...
+
+

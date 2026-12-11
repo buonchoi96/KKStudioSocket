@@ -1,0 +1,538 @@
+﻿[
+    {
+        "File":  "BGMLoader.dll",
+        "Before":  {
+                       "Name":  "BGMLoader",
+                       "Version":  "21.1.4.1",
+                       "References":  [
+                                          "BepInEx, Version=5.4.22.0, Culture=neutral, PublicKeyToken=null",
+                                          "mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                          "System.Core, Version=3.5.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                          "UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                          "XUnity.ResourceRedirector, Version=1.1.0.0, Culture=neutral, PublicKeyToken=null"
+                                      ],
+                       "Definitions":  [
+                                           {
+                                               "Type":  "BGMLoader.BGMLoader",
+                                               "Guid":  "com.bepis.bgmloader",
+                                               "Dependencies":  [
+                                                                    ""
+                                                                ],
+                                               "Processes":  [
+                                                                 "Koikatsu Party",
+                                                                 "Koikatsu Party VR",
+                                                                 "Koikatu",
+                                                                 "KoikatuVR"
+                                                             ]
+                                           }
+                                       ]
+                   },
+        "After":  {
+                      "Name":  "BGMLoader",
+                      "Version":  "21.2.0.0",
+                      "References":  [
+                                         "BepInEx, Version=5.4.22.0, Culture=neutral, PublicKeyToken=null",
+                                         "mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                         "System.Core, Version=3.5.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                         "UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                         "XUnity.ResourceRedirector, Version=1.1.0.0, Culture=neutral, PublicKeyToken=null"
+                                     ],
+                      "Definitions":  [
+                                          {
+                                              "Type":  "BGMLoader.BGMLoader",
+                                              "Guid":  "com.bepis.bgmloader",
+                                              "Dependencies":  [
+                                                                   ""
+                                                               ],
+                                              "Processes":  [
+                                                                "Koikatsu Party",
+                                                                "Koikatsu Party VR",
+                                                                "Koikatu",
+                                                                "KoikatuVR"
+                                                            ]
+                                          }
+                                      ]
+                  },
+        "AddedReferences":  [
+
+                            ],
+        "DefinitionsChanged":  false
+    },
+    {
+        "File":  "ColorCorrector.dll",
+        "Before":  {
+                       "Name":  "ColorCorrector",
+                       "Version":  "21.1.4.1",
+                       "References":  [
+                                          "Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                          "Assembly-CSharp-firstpass, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                          "BepInEx, Version=5.4.22.0, Culture=neutral, PublicKeyToken=null",
+                                          "mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                          "System.Core, Version=3.5.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                          "UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+                                      ],
+                       "Definitions":  [
+                                           {
+                                               "Type":  "ColorCorrector.ColorCorrector",
+                                               "Guid":  "com.bepis.bepinex.colorcorrector",
+                                               "Dependencies":  [
+
+                                                                ],
+                                               "Processes":  [
+                                                                 "Koikatsu Party",
+                                                                 "Koikatsu Party VR",
+                                                                 "Koikatu",
+                                                                 "KoikatuVR"
+                                                             ]
+                                           }
+                                       ]
+                   },
+        "After":  {
+                      "Name":  "ColorCorrector",
+                      "Version":  "21.2.0.0",
+                      "References":  [
+                                         "Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                         "Assembly-CSharp-firstpass, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                         "BepInEx, Version=5.4.22.0, Culture=neutral, PublicKeyToken=null",
+                                         "mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                         "System.Core, Version=3.5.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                         "UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+                                     ],
+                      "Definitions":  [
+                                          {
+                                              "Type":  "ColorCorrector.ColorCorrector",
+                                              "Guid":  "com.bepis.bepinex.colorcorrector",
+                                              "Dependencies":  [
+
+                                                               ],
+                                              "Processes":  [
+                                                                "Koikatsu Party",
+                                                                "Koikatsu Party VR",
+                                                                "Koikatu",
+                                                                "KoikatuVR"
+                                                            ]
+                                          }
+                                      ]
+                  },
+        "AddedReferences":  [
+
+                            ],
+        "DefinitionsChanged":  false
+    },
+    {
+        "File":  "ConfigurationManagerKK.dll",
+        "Before":  {
+                       "Name":  "ConfigurationManagerKK",
+                       "Version":  "21.1.4.1",
+                       "References":  [
+                                          "0Harmony, Version=2.9.0.0, Culture=neutral, PublicKeyToken=null",
+                                          "Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                          "BepInEx, Version=5.4.22.0, Culture=neutral, PublicKeyToken=null",
+                                          "ConfigurationManager, Version=18.2.1.0, Culture=neutral, PublicKeyToken=null",
+                                          "mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                          "System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                          "System.Core, Version=3.5.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                          "TextMeshPro-1.0.55.56.0b12, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                          "UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                          "UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+                                      ],
+                       "Definitions":  [
+                                           {
+                                               "Type":  "ConfigurationManagerWrapper.ConfigurationManagerWrapper",
+                                               "Guid":  "KK_com.bepis.bepinex.configurationmanager",
+                                               "Dependencies":  [
+                                                                    ""
+                                                                ],
+                                               "Processes":  [
+                                                                 "CharaStudio",
+                                                                 "Koikatsu Party",
+                                                                 "Koikatsu Party VR",
+                                                                 "Koikatu",
+                                                                 "KoikatuVR"
+                                                             ]
+                                           }
+                                       ]
+                   },
+        "After":  {
+                      "Name":  "ConfigurationManagerKK",
+                      "Version":  "21.2.0.0",
+                      "References":  [
+                                         "0Harmony, Version=2.9.0.0, Culture=neutral, PublicKeyToken=null",
+                                         "Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                         "BepInEx, Version=5.4.22.0, Culture=neutral, PublicKeyToken=null",
+                                         "ConfigurationManager, Version=18.2.1.0, Culture=neutral, PublicKeyToken=null",
+                                         "mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                         "System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                         "System.Core, Version=3.5.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                         "TextMeshPro-1.0.55.56.0b12, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                         "UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                         "UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+                                     ],
+                      "Definitions":  [
+                                          {
+                                              "Type":  "ConfigurationManagerWrapper.ConfigurationManagerWrapper",
+                                              "Guid":  "KK_com.bepis.bepinex.configurationmanager",
+                                              "Dependencies":  [
+                                                                   ""
+                                                               ],
+                                              "Processes":  [
+                                                                "CharaStudio",
+                                                                "Koikatsu Party",
+                                                                "Koikatsu Party VR",
+                                                                "Koikatu",
+                                                                "KoikatuVR"
+                                                            ]
+                                          }
+                                      ]
+                  },
+        "AddedReferences":  [
+
+                            ],
+        "DefinitionsChanged":  false
+    },
+    {
+        "File":  "ExtensibleSaveFormat.dll",
+        "Before":  {
+                       "Name":  "ExtensibleSaveFormat",
+                       "Version":  "21.1.4.1",
+                       "References":  [
+                                          "0Harmony, Version=2.9.0.0, Culture=neutral, PublicKeyToken=null",
+                                          "Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                          "Assembly-CSharp-firstpass, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                          "BepInEx, Version=5.4.22.0, Culture=neutral, PublicKeyToken=null",
+                                          "mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                          "System.Core, Version=3.5.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                          "UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+                                      ],
+                       "Definitions":  [
+                                           {
+                                               "Type":  "ExtensibleSaveFormat.ExtendedSave",
+                                               "Guid":  "com.bepis.bepinex.extendedsave",
+                                               "Dependencies":  [
+
+                                                                ],
+                                               "Processes":  [
+                                                                 "CharaStudio",
+                                                                 "Koikatsu Party",
+                                                                 "Koikatsu Party VR",
+                                                                 "Koikatu",
+                                                                 "KoikatuVR"
+                                                             ]
+                                           }
+                                       ]
+                   },
+        "After":  {
+                      "Name":  "ExtensibleSaveFormat",
+                      "Version":  "21.2.0.0",
+                      "References":  [
+                                         "0Harmony, Version=2.9.0.0, Culture=neutral, PublicKeyToken=null",
+                                         "Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                         "Assembly-CSharp-firstpass, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                         "BepInEx, Version=5.4.22.0, Culture=neutral, PublicKeyToken=null",
+                                         "mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                         "System.Core, Version=3.5.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                         "UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+                                     ],
+                      "Definitions":  [
+                                          {
+                                              "Type":  "ExtensibleSaveFormat.ExtendedSave",
+                                              "Guid":  "com.bepis.bepinex.extendedsave",
+                                              "Dependencies":  [
+
+                                                               ],
+                                              "Processes":  [
+                                                                "CharaStudio",
+                                                                "Koikatsu Party",
+                                                                "Koikatsu Party VR",
+                                                                "Koikatu",
+                                                                "KoikatuVR"
+                                                            ]
+                                          }
+                                      ]
+                  },
+        "AddedReferences":  [
+
+                            ],
+        "DefinitionsChanged":  false
+    },
+    {
+        "File":  "InputUnlocker.dll",
+        "Before":  {
+                       "Name":  "InputUnlocker",
+                       "Version":  "21.1.4.1",
+                       "References":  [
+                                          "BepInEx, Version=5.4.22.0, Culture=neutral, PublicKeyToken=null",
+                                          "mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                          "System.Core, Version=3.5.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                          "UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                          "UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+                                      ],
+                       "Definitions":  [
+                                           {
+                                               "Type":  "InputUnlocker.InputUnlocker",
+                                               "Guid":  "com.bepis.bepinex.inputunlocker",
+                                               "Dependencies":  [
+
+                                                                ],
+                                               "Processes":  [
+                                                                 "CharaStudio",
+                                                                 "Koikatsu Party",
+                                                                 "Koikatsu Party VR",
+                                                                 "Koikatu",
+                                                                 "KoikatuVR"
+                                                             ]
+                                           }
+                                       ]
+                   },
+        "After":  {
+                      "Name":  "InputUnlocker",
+                      "Version":  "21.2.0.0",
+                      "References":  [
+                                         "BepInEx, Version=5.4.22.0, Culture=neutral, PublicKeyToken=null",
+                                         "mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                         "System.Core, Version=3.5.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                         "UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                         "UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+                                     ],
+                      "Definitions":  [
+                                          {
+                                              "Type":  "InputUnlocker.InputUnlocker",
+                                              "Guid":  "com.bepis.bepinex.inputunlocker",
+                                              "Dependencies":  [
+
+                                                               ],
+                                              "Processes":  [
+                                                                "CharaStudio",
+                                                                "Koikatsu Party",
+                                                                "Koikatsu Party VR",
+                                                                "Koikatu",
+                                                                "KoikatuVR"
+                                                            ]
+                                          }
+                                      ]
+                  },
+        "AddedReferences":  [
+
+                            ],
+        "DefinitionsChanged":  false
+    },
+    {
+        "File":  "Screencap.dll",
+        "Before":  {
+                       "Name":  "Screencap",
+                       "Version":  "21.1.4.1",
+                       "References":  [
+                                          "0Harmony, Version=2.9.0.0, Culture=neutral, PublicKeyToken=null",
+                                          "Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                          "Assembly-CSharp-firstpass, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                          "BepInEx, Version=5.4.22.0, Culture=neutral, PublicKeyToken=null",
+                                          "mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                          "PostProcessingRuntime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                          "System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                          "System.Core, Version=3.5.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                          "UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                          "UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+                                      ],
+                       "Definitions":  [
+                                           {
+                                               "Type":  "Screencap.ScreenshotManager",
+                                               "Guid":  "com.bepis.bepinex.screenshotmanager",
+                                               "Dependencies":  [
+
+                                                                ],
+                                               "Processes":  [
+                                                                 "CharaStudio",
+                                                                 "Koikatsu Party",
+                                                                 "Koikatsu Party VR",
+                                                                 "Koikatu",
+                                                                 "KoikatuVR"
+                                                             ]
+                                           }
+                                       ]
+                   },
+        "After":  {
+                      "Name":  "Screencap",
+                      "Version":  "21.2.0.0",
+                      "References":  [
+                                         "0Harmony, Version=2.9.0.0, Culture=neutral, PublicKeyToken=null",
+                                         "Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                         "Assembly-CSharp-firstpass, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                         "BepInEx, Version=5.4.22.0, Culture=neutral, PublicKeyToken=null",
+                                         "mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                         "PostProcessingRuntime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                         "System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                         "System.Core, Version=3.5.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                         "UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                         "UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+                                     ],
+                      "Definitions":  [
+                                          {
+                                              "Type":  "Screencap.ScreenshotManager",
+                                              "Guid":  "com.bepis.bepinex.screenshotmanager",
+                                              "Dependencies":  [
+
+                                                               ],
+                                              "Processes":  [
+                                                                "CharaStudio",
+                                                                "Koikatsu Party",
+                                                                "Koikatsu Party VR",
+                                                                "Koikatu",
+                                                                "KoikatuVR"
+                                                            ]
+                                          }
+                                      ]
+                  },
+        "AddedReferences":  [
+
+                            ],
+        "DefinitionsChanged":  false
+    },
+    {
+        "File":  "Sideloader.dll",
+        "Before":  {
+                       "Name":  "Sideloader",
+                       "Version":  "21.1.4.1",
+                       "References":  [
+                                          "0Harmony, Version=2.9.0.0, Culture=neutral, PublicKeyToken=null",
+                                          "Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                          "Assembly-CSharp-firstpass, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                          "BepInEx, Version=5.4.22.0, Culture=neutral, PublicKeyToken=null",
+                                          "ExtensibleSaveFormat, Version=21.1.4.1, Culture=neutral, PublicKeyToken=null",
+                                          "ICSharpCode.SharpZipLib, Version=0.86.0.518, Culture=neutral, PublicKeyToken=1b03e6acf1164f73",
+                                          "mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                          "System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                          "System.Core, Version=3.5.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                          "System.Xml, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                          "System.Xml.Linq, Version=3.5.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                          "UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                          "UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                          "XUnity.ResourceRedirector, Version=1.1.0.0, Culture=neutral, PublicKeyToken=null"
+                                      ],
+                       "Definitions":  [
+                                           {
+                                               "Type":  "Sideloader.Sideloader",
+                                               "Guid":  "com.bepis.bepinex.sideloader",
+                                               "Dependencies":  [
+                                                                    "com.bepis.bepinex.extendedsave:21.1.4.1",
+                                                                    "gravydevsupreme.xunity.resourceredirector:1.1.0"
+                                                                ],
+                                               "Processes":  [
+                                                                 "CharaStudio",
+                                                                 "Koikatsu Party",
+                                                                 "Koikatsu Party VR",
+                                                                 "Koikatu",
+                                                                 "KoikatuVR"
+                                                             ]
+                                           }
+                                       ]
+                   },
+        "After":  {
+                      "Name":  "Sideloader",
+                      "Version":  "21.2.0.0",
+                      "References":  [
+                                         "0Harmony, Version=2.9.0.0, Culture=neutral, PublicKeyToken=null",
+                                         "Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                         "Assembly-CSharp-firstpass, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                         "BepInEx, Version=5.4.22.0, Culture=neutral, PublicKeyToken=null",
+                                         "ExtensibleSaveFormat, Version=21.2.0.0, Culture=neutral, PublicKeyToken=null",
+                                         "ICSharpCode.SharpZipLib, Version=0.86.0.518, Culture=neutral, PublicKeyToken=1b03e6acf1164f73",
+                                         "mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                         "System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                         "System.Core, Version=3.5.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                         "System.Xml, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                         "System.Xml.Linq, Version=3.5.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                         "UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                         "UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                         "XUnity.ResourceRedirector, Version=1.1.0.0, Culture=neutral, PublicKeyToken=null"
+                                     ],
+                      "Definitions":  [
+                                          {
+                                              "Type":  "Sideloader.Sideloader",
+                                              "Guid":  "com.bepis.bepinex.sideloader",
+                                              "Dependencies":  [
+                                                                   "com.bepis.bepinex.extendedsave:21.2",
+                                                                   "gravydevsupreme.xunity.resourceredirector:1.1.0"
+                                                               ],
+                                              "Processes":  [
+                                                                "CharaStudio",
+                                                                "Koikatsu Party",
+                                                                "Koikatsu Party VR",
+                                                                "Koikatu",
+                                                                "KoikatuVR"
+                                                            ]
+                                          }
+                                      ]
+                  },
+        "AddedReferences":  [
+                                "ExtensibleSaveFormat, Version=21.2.0.0, Culture=neutral, PublicKeyToken=null"
+                            ],
+        "DefinitionsChanged":  true
+    },
+    {
+        "File":  "SliderUnlocker.dll",
+        "Before":  {
+                       "Name":  "SliderUnlocker",
+                       "Version":  "21.1.4.1",
+                       "References":  [
+                                          "0Harmony, Version=2.9.0.0, Culture=neutral, PublicKeyToken=null",
+                                          "Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                          "BepInEx, Version=5.4.22.0, Culture=neutral, PublicKeyToken=null",
+                                          "mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                          "System.Core, Version=3.5.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                          "TextMeshPro-1.0.55.56.0b12, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                          "UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                          "UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+                                      ],
+                       "Definitions":  [
+                                           {
+                                               "Type":  "SliderUnlocker.SliderUnlocker",
+                                               "Guid":  "com.bepis.bepinex.sliderunlocker",
+                                               "Dependencies":  [
+
+                                                                ],
+                                               "Processes":  [
+                                                                 "CharaStudio",
+                                                                 "Koikatsu Party",
+                                                                 "Koikatsu Party VR",
+                                                                 "Koikatu",
+                                                                 "KoikatuVR"
+                                                             ]
+                                           }
+                                       ]
+                   },
+        "After":  {
+                      "Name":  "SliderUnlocker",
+                      "Version":  "21.2.0.0",
+                      "References":  [
+                                         "0Harmony, Version=2.9.0.0, Culture=neutral, PublicKeyToken=null",
+                                         "Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                         "BepInEx, Version=5.4.22.0, Culture=neutral, PublicKeyToken=null",
+                                         "mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                         "System.Core, Version=3.5.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                                         "TextMeshPro-1.0.55.56.0b12, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                         "UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                                         "UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+                                     ],
+                      "Definitions":  [
+                                          {
+                                              "Type":  "SliderUnlocker.SliderUnlocker",
+                                              "Guid":  "com.bepis.bepinex.sliderunlocker",
+                                              "Dependencies":  [
+
+                                                               ],
+                                              "Processes":  [
+                                                                "CharaStudio",
+                                                                "Koikatsu Party",
+                                                                "Koikatsu Party VR",
+                                                                "Koikatu",
+                                                                "KoikatuVR"
+                                                            ]
+                                          }
+                                      ]
+                  },
+        "AddedReferences":  [
+
+                            ],
+        "DefinitionsChanged":  false
+    }
+]

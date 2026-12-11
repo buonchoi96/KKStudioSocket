@@ -1,0 +1,9 @@
+﻿IL_0076: call BepInEx.Configuration.ConfigEntry`1<Screencap.Resolution360Size> Screencap.ScreenshotManager::get_Resolution360()
+IL_007b: callvirt !0 BepInEx.Configuration.ConfigEntry`1<Screencap.Resolution360Size>::get_Value()
+IL_0080: conv.r4
+IL_0083: call BepInEx.Configuration.ConfigEntry`1<Screencap.Resolution360Size> Screencap.ScreenshotManager::get_Resolution360()
+IL_0088: callvirt !0 BepInEx.Configuration.ConfigEntry`1<Screencap.Resolution360Size>::get_Value()
+IL_008d: conv.r4
+IL_0096: call BepInEx.Configuration.ConfigEntry`1<Screencap.Resolution360Size> Screencap.ScreenshotManager::get_Resolution360()
+IL_009b: callvirt !0 BepInEx.Configuration.ConfigEntry`1<Screencap.Resolution360Size>::get_Value()
+IL_00a0: conv.r4

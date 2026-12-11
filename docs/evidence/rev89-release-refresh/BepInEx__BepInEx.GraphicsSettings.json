@@ -1,0 +1,85 @@
+﻿{
+    "Repo":  "BepInEx/BepInEx.GraphicsSettings",
+    "FetchedUtc":  "2026-12-11T22:59:56.7827340Z",
+    "Complete":  true,
+    "Releases":  [
+                     {
+                         "Tag":  "v1.5",
+                         "Published":  "2026-07-26T20:16:41Z",
+                         "Url":  "https://github.com/BepInEx/BepInEx.GraphicsSettings/releases/tag/v1.5",
+                         "Assets":  [
+                                        {
+                                            "name":  "BepInEx.GraphicsSettings_v1.5.zip",
+                                            "size":  13403,
+                                            "browser_download_url":  "https://github.com/BepInEx/BepInEx.GraphicsSettings/releases/download/v1.5/BepInEx.GraphicsSettings_v1.5.zip",
+                                            "digest":  "sha256:d771f5ddb873d3ac75173293ee7b898ac4f09bc7100d5378a301673a030d5817"
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.4",
+                         "Published":  "2025-10-11T16:52:49Z",
+                         "Url":  "https://github.com/BepInEx/BepInEx.GraphicsSettings/releases/tag/v1.4",
+                         "Assets":  [
+                                        {
+                                            "name":  "BepInEx.GraphicsSettings_v1.4.zip",
+                                            "size":  13107,
+                                            "browser_download_url":  "https://github.com/BepInEx/BepInEx.GraphicsSettings/releases/download/v1.4/BepInEx.GraphicsSettings_v1.4.zip",
+                                            "digest":  "sha256:529e010a0e1c2a6c29733b05c02554f9b8df559089a733567a66bedc9d0a64af"
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.3.1",
+                         "Published":  "2024-02-20T21:03:40Z",
+                         "Url":  "https://github.com/BepInEx/BepInEx.GraphicsSettings/releases/tag/v1.3.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "BepInEx.GraphicsSettings_v1.3.1.zip",
+                                            "size":  12987,
+                                            "browser_download_url":  "https://github.com/BepInEx/BepInEx.GraphicsSettings/releases/download/v1.3.1/BepInEx.GraphicsSettings_v1.3.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.3",
+                         "Published":  "2023-06-28T18:39:13Z",
+                         "Url":  "https://github.com/BepInEx/BepInEx.GraphicsSettings/releases/tag/v1.3",
+                         "Assets":  [
+                                        {
+                                            "name":  "BepInEx.GraphicsSettings_v1.3.zip",
+                                            "size":  11675,
+                                            "browser_download_url":  "https://github.com/BepInEx/BepInEx.GraphicsSettings/releases/download/v1.3/BepInEx.GraphicsSettings_v1.3.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.2.1",
+                         "Published":  "2020-06-27T11:43:15Z",
+                         "Url":  "https://github.com/BepInEx/BepInEx.GraphicsSettings/releases/tag/v1.2.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "GraphicsSettings.dll",
+                                            "size":  22528,
+                                            "browser_download_url":  "https://github.com/BepInEx/BepInEx.GraphicsSettings/releases/download/v1.2.1/GraphicsSettings.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.1.0",
+                         "Published":  "2019-10-19T17:18:51Z",
+                         "Url":  "https://github.com/BepInEx/BepInEx.GraphicsSettings/releases/tag/v1.1.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "GraphicsSettings.dll",
+                                            "size":  27136,
+                                            "browser_download_url":  "https://github.com/BepInEx/BepInEx.GraphicsSettings/releases/download/v1.1.0/GraphicsSettings.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     }
+                 ]
+}

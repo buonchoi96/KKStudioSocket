@@ -2,6 +2,9 @@ param(
     [string]$StatusPath,
     [string]$CacheDirectory,
     [ValidateRange(1,60)][int]$MaxRequests = 30,
+    [string[]]$Repository,
+    [switch]$IncludeKnown,
+    [ValidateRange(0,720)][int]$MaxCacheAgeHours = 24,
     [switch]$PlanOnly
 )
 $ErrorActionPreference = 'Stop'
@@ -9,7 +12,9 @@ $root = Split-Path $PSScriptRoot -Parent
 if (-not $StatusPath) { $StatusPath = Join-Path $root 'docs\plugin-family-status.csv' }
 if (-not $CacheDirectory) { $CacheDirectory = Join-Path $root 'docs\evidence\release-histories' }
 $rows = @(Import-Csv -LiteralPath $StatusPath | Where-Object {
-    $_.ReleaseStatus -match 'LOOKUP' -and $_.SourceRepo -match '^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$'
+    ($IncludeKnown -or $_.ReleaseStatus -match 'LOOKUP') -and
+    $_.SourceRepo -match '^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$' -and
+    (!$Repository -or $_.SourceRepo -in $Repository)
 })
 $queue = @(foreach ($group in $rows | Group-Object SourceRepo) {
     [pscustomobject]@{
@@ -18,6 +23,10 @@ $queue = @(foreach ($group in $rows | Group-Object SourceRepo) {
         Assemblies=$group.Count
     }
 })
+if ($Repository) {
+    $unknown = @($Repository | Where-Object { $_ -notin $queue.Repo })
+    if ($unknown.Count) { throw ('Requested repositories absent from eligible inventory: ' + ($unknown -join ', ')) }
+}
 $queue = @($queue | Sort-Object @{Expression='LiveAssemblies';Descending=$true},@{Expression='Assemblies';Descending=$true},Repo)
 $queue | Format-Table -AutoSize
 if ($PlanOnly) { Write-Host "Planned repositories: $($queue.Count); no network calls."; return }
@@ -33,7 +42,7 @@ foreach ($entry in $queue) {
     $file = Join-Path $CacheDirectory ($entry.Repo.Replace('/','__')+'.json')
     if (Test-Path -LiteralPath $file) {
         $cached = Get-Content -LiteralPath $file -Raw -Encoding UTF8 | ConvertFrom-Json
-        if ($cached.Complete -and ([DateTime]::UtcNow-[DateTime]::Parse($cached.FetchedUtc).ToUniversalTime()).TotalHours -lt 24) { continue }
+        if ($cached.Complete -and ([DateTime]::UtcNow-[DateTime]::Parse($cached.FetchedUtc).ToUniversalTime()).TotalHours -lt $MaxCacheAgeHours) { continue }
     }
     if ($budget -le 0) { Write-Host 'Bounded request budget exhausted.'; break }
     $releases = New-Object 'System.Collections.Generic.List[object]'

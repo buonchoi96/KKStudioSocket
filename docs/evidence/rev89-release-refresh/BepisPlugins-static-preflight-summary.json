@@ -1,0 +1,35 @@
+﻿{
+    "BaselinePairs":  637,
+    "BaselineResolved":  635,
+    "UnpatchedPairs":  637,
+    "UnpatchedResolved":  634,
+    "PatchedPairs":  637,
+    "PatchedResolved":  635,
+    "NewUnresolvedBefore":  [
+                                {
+                                    "Consumer":  "BepInEx\\plugins\\VideoExport.dll",
+                                    "ConsumerScope":  "LIVE_PLUGIN_ASSEMBLY",
+                                    "Dependency":  "Screencap",
+                                    "References":  "13",
+                                    "Unresolved":  "1",
+                                    "Status":  "UNRESOLVED_MEMBERS",
+                                    "Target":  "BepInEx\\plugins\\KK_BepisPlugins\\Screencap.dll",
+                                    "Evidence":  "BepInEx.Configuration.ConfigEntry`1\u003cSystem.Int32\u003e Screencap.ScreenshotManager::get_Resolution360()"
+                                }
+                            ],
+    "NewUnresolvedAfter":  [
+
+                           ],
+    "VideoExportPair":  {
+                            "Consumer":  "BepInEx\\plugins\\VideoExport.dll",
+                            "ConsumerScope":  "LIVE_PLUGIN_ASSEMBLY",
+                            "Dependency":  "Screencap",
+                            "References":  "13",
+                            "Unresolved":  "0",
+                            "Status":  "RESOLVED",
+                            "Target":  "BepInEx\\plugins\\KK_BepisPlugins\\Screencap.dll",
+                            "Evidence":  ""
+                        },
+    "GameHashesUnchanged":  true,
+    "RuntimeQualification":  "NOT_RUN"
+}

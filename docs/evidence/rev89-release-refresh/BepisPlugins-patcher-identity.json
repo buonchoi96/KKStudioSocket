@@ -1,0 +1,78 @@
+﻿[
+    {
+        "Role":  "installed",
+        "Name":  "KK_ExtensibleSaveFormat_Patcher",
+        "Version":  "21.1.4.1",
+        "SHA256":  "1D869776007A23F9736A9C3910F7E75889EC262D05603A9F81E0D12A02476560",
+        "References":  [
+                           "mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                           "System.Core, Version=3.5.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                           "Mono.Cecil, Version=0.10.4.0, Culture=neutral, PublicKeyToken=50cebf1cceb9d05e",
+                           "UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+                       ],
+        "PublicTypes":  [
+                            "ExtensibleSaveFormat.Patcher"
+                        ],
+        "Entrypoints":  [
+                            "System.Collections.Generic.IEnumerable`1\u003cSystem.String\u003e ExtensibleSaveFormat.Patcher::get_TargetDLLs()",
+                            "System.Void ExtensibleSaveFormat.Patcher::Patch(Mono.Cecil.AssemblyDefinition)",
+                            "System.Void ExtensibleSaveFormat.Patcher::PropertyInject(Mono.Cecil.AssemblyDefinition,Mono.Cecil.TypeDefinition,System.String,System.Type)",
+                            "UnityEngine.Color Shared.IMGUIUtils::get_SolidBoxColor()",
+                            "UnityEngine.Color Shared.IMGUIUtils::get_TransparentBoxColor()",
+                            "System.Void Shared.IMGUIUtils::DrawSolidBox(UnityEngine.Rect)",
+                            "System.Void Shared.IMGUIUtils::DrawTransparentBox(UnityEngine.Rect)",
+                            "System.Void Shared.IMGUIUtils::EatInputInRect(UnityEngine.Rect)",
+                            "System.Void Shared.IMGUIUtils::DrawLabelWithOutline(UnityEngine.Rect,System.String,UnityEngine.GUIStyle,UnityEngine.Color,UnityEngine.Color,System.Int32)",
+                            "System.Void Shared.IMGUIUtils::DrawLabelWithShadow(UnityEngine.Rect,UnityEngine.GUIContent,UnityEngine.GUIStyle,UnityEngine.Color,UnityEngine.Color,UnityEngine.Vector2)",
+                            "System.Void Shared.IMGUIUtils::DrawLayoutLabelWithShadow(UnityEngine.GUIContent,UnityEngine.GUIStyle,UnityEngine.Color,UnityEngine.Color,UnityEngine.Vector2,UnityEngine.GUILayoutOption[])",
+                            "System.Boolean Shared.IMGUIUtils::DrawButtonWithShadow(UnityEngine.Rect,UnityEngine.GUIContent,UnityEngine.GUIStyle,System.Single,UnityEngine.Vector2)",
+                            "System.Boolean Shared.IMGUIUtils::DrawLayoutButtonWithShadow(UnityEngine.GUIContent,UnityEngine.GUIStyle,System.Single,UnityEngine.Vector2,UnityEngine.GUILayoutOption[])",
+                            "UnityEngine.Rect Shared.IMGUIUtils::DragResizeWindow(System.Int32,UnityEngine.Rect)",
+                            "UnityEngine.Rect Shared.IMGUIUtils::DragResizeEatWindow(System.Int32,UnityEngine.Rect)",
+                            "System.Void Shared.IMGUIUtils::DrawTooltip(UnityEngine.Rect,System.Int32)",
+                            "T Shared.LazyCustom`1::op_Implicit(Shared.LazyCustom`1\u003cT\u003e)",
+                            "Shared.LazyCustom`1\u003cTClass\u003e Shared.LazyCustom`1::Create()",
+                            "Shared.LazyCustom`1\u003cTClass\u003e Shared.LazyCustom`1::Create(System.Func`1\u003cTClass\u003e)",
+                            "System.Byte[] BepisPlugins.ResourceUtils::ReadAllBytes(System.IO.Stream)",
+                            "System.Byte[] BepisPlugins.ResourceUtils::GetEmbeddedResource(System.String,System.Reflection.Assembly)"
+                        ]
+    },
+    {
+        "Role":  "candidate",
+        "Name":  "KK_ExtensibleSaveFormat_Patcher",
+        "Version":  "21.2.0.0",
+        "SHA256":  "0F96234F63800ACDC086DA648F1E3327772AFCCCD75746F46AA932B16E5D30FA",
+        "References":  [
+                           "mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                           "System.Core, Version=3.5.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                           "Mono.Cecil, Version=0.10.4.0, Culture=neutral, PublicKeyToken=50cebf1cceb9d05e",
+                           "UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+                       ],
+        "PublicTypes":  [
+                            "ExtensibleSaveFormat.Patcher"
+                        ],
+        "Entrypoints":  [
+                            "System.Collections.Generic.IEnumerable`1\u003cSystem.String\u003e ExtensibleSaveFormat.Patcher::get_TargetDLLs()",
+                            "System.Void ExtensibleSaveFormat.Patcher::Patch(Mono.Cecil.AssemblyDefinition)",
+                            "System.Void ExtensibleSaveFormat.Patcher::PropertyInject(Mono.Cecil.AssemblyDefinition,Mono.Cecil.TypeDefinition,System.String,System.Type)",
+                            "UnityEngine.Color Shared.IMGUIUtils::get_SolidBoxColor()",
+                            "UnityEngine.Color Shared.IMGUIUtils::get_TransparentBoxColor()",
+                            "System.Void Shared.IMGUIUtils::DrawSolidBox(UnityEngine.Rect)",
+                            "System.Void Shared.IMGUIUtils::DrawTransparentBox(UnityEngine.Rect)",
+                            "System.Void Shared.IMGUIUtils::EatInputInRect(UnityEngine.Rect)",
+                            "System.Void Shared.IMGUIUtils::DrawLabelWithOutline(UnityEngine.Rect,System.String,UnityEngine.GUIStyle,UnityEngine.Color,UnityEngine.Color,System.Int32)",
+                            "System.Void Shared.IMGUIUtils::DrawLabelWithShadow(UnityEngine.Rect,UnityEngine.GUIContent,UnityEngine.GUIStyle,UnityEngine.Color,UnityEngine.Color,UnityEngine.Vector2)",
+                            "System.Void Shared.IMGUIUtils::DrawLayoutLabelWithShadow(UnityEngine.GUIContent,UnityEngine.GUIStyle,UnityEngine.Color,UnityEngine.Color,UnityEngine.Vector2,UnityEngine.GUILayoutOption[])",
+                            "System.Boolean Shared.IMGUIUtils::DrawButtonWithShadow(UnityEngine.Rect,UnityEngine.GUIContent,UnityEngine.GUIStyle,System.Single,UnityEngine.Vector2)",
+                            "System.Boolean Shared.IMGUIUtils::DrawLayoutButtonWithShadow(UnityEngine.GUIContent,UnityEngine.GUIStyle,System.Single,UnityEngine.Vector2,UnityEngine.GUILayoutOption[])",
+                            "UnityEngine.Rect Shared.IMGUIUtils::DragResizeWindow(System.Int32,UnityEngine.Rect)",
+                            "UnityEngine.Rect Shared.IMGUIUtils::DragResizeEatWindow(System.Int32,UnityEngine.Rect)",
+                            "System.Void Shared.IMGUIUtils::DrawTooltip(UnityEngine.Rect,System.Int32)",
+                            "T Shared.LazyCustom`1::op_Implicit(Shared.LazyCustom`1\u003cT\u003e)",
+                            "Shared.LazyCustom`1\u003cTClass\u003e Shared.LazyCustom`1::Create()",
+                            "Shared.LazyCustom`1\u003cTClass\u003e Shared.LazyCustom`1::Create(System.Func`1\u003cTClass\u003e)",
+                            "System.Byte[] BepisPlugins.ResourceUtils::ReadAllBytes(System.IO.Stream)",
+                            "System.Byte[] BepisPlugins.ResourceUtils::GetEmbeddedResource(System.String,System.Reflection.Assembly)"
+                        ]
+    }
+]
