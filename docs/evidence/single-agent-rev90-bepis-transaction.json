@@ -1,0 +1,31 @@
+﻿{
+    "Fixture":  "F:\\Source Projects\\KKStudioSocket\\bin\\transaction-test-bepis-7c006fe1861a4553a37d7d5980603921",
+    "Passed":  6,
+    "Results":  [
+                    {
+                        "test":  "exact_fixture_and_staged_hashes",
+                        "status":  "PASS"
+                    },
+                    {
+                        "test":  "patcher_requires_explicit_opt_in",
+                        "status":  "PASS"
+                    },
+                    {
+                        "test":  "partial_bundle_rejected",
+                        "status":  "PASS"
+                    },
+                    {
+                        "test":  "unreviewed_digest_rejected",
+                        "status":  "PASS"
+                    },
+                    {
+                        "test":  "arbitrary_patcher_rejected",
+                        "status":  "PASS"
+                    },
+                    {
+                        "test":  "coupled_ten_dll_deploy",
+                        "status":  "PASS"
+                    }
+                ],
+    "ActualGameMutation":  false
+}

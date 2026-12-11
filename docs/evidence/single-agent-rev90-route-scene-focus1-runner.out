@@ -1,0 +1,47 @@
+Studio FIFO acquired: single-agent-rev90-route-scene-focus1 (PID 13180)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+native-scene-init PASS assertions=5
+native-scene-delete PASS assertions=4
+{"test": "native_scene_save_guards", "status": "PASS"}
+{"test": "native_scene_save_new_roundtrip_files", "status": "PASS", "sizes": [7650, 7650]}
+{"test": "native_scene_browser_open", "status": "PASS", "total": 13, "pages": 2}
+{"test": "native_scene_page_boundary", "status": "PASS", "pages": 2, "files": 13}
+{"test": "native_scene_preview_and_cancel", "status": "PASS", "pages": 2}
+{"test": "native_scene_load_identity_guards", "status": "PASS"}
+{"test": "native_scene_saved_file_reload", "status": "PASS", "objectCount": 1}
+{"test": "native_scene_preview_import", "status": "PASS", "objectCount": 2}
+{"test": "native_scene_browser_close", "status": "PASS"}
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\native_scene_browser.py", line 559, in <module>
+    if __name__=="__main__":asyncio.run(main())
+                            ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_scene_browser.py", line 350, in main
+    before_ids,before_points=await verify_routes(1)
+                             ^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_scene_browser.py", line 337, in verify_routes
+    assert all(near(p["position"],pos) for p,pos in zip(s["items"],positions)),s
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'objectId': 4, 'name': 'KKSS Route Persistence', 'points': 3, 'modelPoints': 3, 'items': [{'objectId': 5, 'position': [0.0, 0.0, 0.0]}, {'objectId': 7, 'position': [10.0, 1.0, 3.0]}, {'objectId': 9, 'position': [18.0, 2.0, 5.0]}], 'width': 16.0, 'expectedWidth': 16.0, 'limit': True, 'position': [0.0, 0.0, 0.0], 'loop': True, 'visibleLine': True, 'selected': False, 'manipulateOpen': True, 'addPointEnabled': True}
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+Restored 24 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261212-062053709
+Studio running: False
+Port listening: False
+Matched errors: 0
+Unity matched exceptions: 0
+Studio FIFO released after verified terminal test failure: single-agent-rev90-route-scene-focus1

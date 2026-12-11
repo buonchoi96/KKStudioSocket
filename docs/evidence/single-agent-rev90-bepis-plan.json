@@ -1,0 +1,19 @@
+﻿{
+    "Operations":  10,
+    "BeforeAndAfterHashesVerified":  true,
+    "ExistingPlanRejected":  true,
+    "ActualGameMutation":  false,
+    "Plan":  "bin/rev90-bepis-coupled-plan.csv",
+    "RelativeTargets":  [
+                            "BepInEx\\plugins\\KK_BepisPlugins\\BGMLoader.dll",
+                            "BepInEx\\plugins\\KK_BepisPlugins\\ColorCorrector.dll",
+                            "BepInEx\\plugins\\KK_BepisPlugins\\ConfigurationManagerKK.dll",
+                            "BepInEx\\plugins\\KK_BepisPlugins\\ExtensibleSaveFormat.dll",
+                            "BepInEx\\plugins\\KK_BepisPlugins\\InputUnlocker.dll",
+                            "BepInEx\\plugins\\KK_BepisPlugins\\Screencap.dll",
+                            "BepInEx\\plugins\\KK_BepisPlugins\\Sideloader.dll",
+                            "BepInEx\\plugins\\KK_BepisPlugins\\SliderUnlocker.dll",
+                            "BepInEx\\patchers\\KK_ExtensibleSaveFormat_Patcher.dll",
+                            "BepInEx\\plugins\\VideoExport.dll"
+                        ]
+}

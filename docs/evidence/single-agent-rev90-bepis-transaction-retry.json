@@ -1,0 +1,59 @@
+﻿{
+    "Fixture":  "F:\\Source Projects\\KKStudioSocket\\bin\\transaction-test-bepis-b2e7a487a53c4fcf83a1b177f1cee735",
+    "Passed":  13,
+    "Results":  [
+                    {
+                        "test":  "exact_fixture_and_staged_hashes",
+                        "status":  "PASS"
+                    },
+                    {
+                        "test":  "patcher_requires_explicit_opt_in",
+                        "status":  "PASS"
+                    },
+                    {
+                        "test":  "partial_bundle_rejected",
+                        "status":  "PASS"
+                    },
+                    {
+                        "test":  "unreviewed_digest_rejected",
+                        "status":  "PASS"
+                    },
+                    {
+                        "test":  "arbitrary_patcher_rejected",
+                        "status":  "PASS"
+                    },
+                    {
+                        "test":  "coupled_ten_dll_deploy",
+                        "status":  "PASS"
+                    },
+                    {
+                        "test":  "all_ten_backup_hashes",
+                        "status":  "PASS"
+                    },
+                    {
+                        "test":  "rollback_requires_explicit_opt_in",
+                        "status":  "PASS"
+                    },
+                    {
+                        "test":  "partial_rollback_rejected",
+                        "status":  "PASS"
+                    },
+                    {
+                        "test":  "rollback_rejects_changed_target",
+                        "status":  "PASS"
+                    },
+                    {
+                        "test":  "coupled_ten_dll_rollback",
+                        "status":  "PASS"
+                    },
+                    {
+                        "test":  "rollback_idempotence",
+                        "status":  "PASS"
+                    },
+                    {
+                        "test":  "installed_game_unchanged",
+                        "status":  "PASS"
+                    }
+                ],
+    "ActualGameMutation":  false
+}

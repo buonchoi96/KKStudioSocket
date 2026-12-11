@@ -216,7 +216,7 @@ function Run-Test([string]$name,[string[]]$testArgs,[Diagnostics.Process]$studio
             ($FocusNativeMapMob -and $name -ceq 'native-map-mob-color') -or
             ($FocusNativeMapPanel -and $name -ceq 'native-map-panel') -or
             ($FocusNativeAdd -and $name -ceq 'native-add-catalog' -and ($env:KKSTUDIOSOCKET_VERIFY_STOCK_PRIMITIVES -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_STOCK_MAPS -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_ORDINARY_ITEMS -ceq '1')) -or
-            ($FocusNative -and $name -ceq 'native-scene-browser' -and ($env:KKSTUDIOSOCKET_VERIFY_SCENE_HIERARCHY -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_SCENE_MAP -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_SCENE_TRANSFORM -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_SCENE_VISIBILITY -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_SCENE_CAMERA_LIGHT -ceq '1')) -or
+            ($FocusNative -and $name -ceq 'native-scene-browser' -and ($env:KKSTUDIOSOCKET_VERIFY_SCENE_HIERARCHY -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_SCENE_MAP -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_SCENE_TRANSFORM -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_SCENE_VISIBILITY -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_SCENE_CAMERA_LIGHT -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_SCENE_ROUTE -ceq '1')) -or
             ($FocusNativeItemVanilla -and $name -ceq 'native-item-vanilla')
         if($eligible -and
             $proc.HasExited -and $proc.ExitCode -eq 1 -and

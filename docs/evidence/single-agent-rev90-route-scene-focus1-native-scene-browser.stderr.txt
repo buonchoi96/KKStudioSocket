@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\native_scene_browser.py", line 559, in <module>
+    if __name__=="__main__":asyncio.run(main())
+                            ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_scene_browser.py", line 350, in main
+    before_ids,before_points=await verify_routes(1)
+                             ^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_scene_browser.py", line 337, in verify_routes
+    assert all(near(p["position"],pos) for p,pos in zip(s["items"],positions)),s
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'objectId': 4, 'name': 'KKSS Route Persistence', 'points': 3, 'modelPoints': 3, 'items': [{'objectId': 5, 'position': [0.0, 0.0, 0.0]}, {'objectId': 7, 'position': [10.0, 1.0, 3.0]}, {'objectId': 9, 'position': [18.0, 2.0, 5.0]}], 'width': 16.0, 'expectedWidth': 16.0, 'limit': True, 'position': [0.0, 0.0, 0.0], 'loop': True, 'visibleLine': True, 'selected': False, 'manipulateOpen': True, 'addPointEnabled': True}

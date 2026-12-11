@@ -289,6 +289,104 @@ async def main():
                 assert loaded_ids<all_ids and digest(fp)==saved["sha256"]
                 passed("native_scene_camera_light_import",objects=8,cameras=2,lights=2,preservedIds=sorted(loaded_ids))
 
+            if os.environ.get("KKSTUDIOSOCKET_VERIFY_SCENE_ROUTE")=="1":
+                assert all(os.environ.get(k)!="1" for k in ("KKSTUDIOSOCKET_VERIFY_SCENE_MAP","KKSTUDIOSOCKET_VERIFY_SCENE_HIERARCHY","KKSTUDIOSOCKET_VERIFY_SCENE_CAMERA_LIGHT")),"Run route scene fixture independently"
+                async def route(action,**p):return await ui("nativeRoute",action,**p)
+                async def workspace(action,**p):return await ui("nativeWorkspace",action,**p)
+                async def select_route(oid):
+                    await workspace("select",objectIds=[oid])
+                    await menu(option="manipulate")
+                async def root_ids():
+                    return sorted(n["objectInfo"]["id"] for n in await tree())
+                await menu(option="add")
+                initial=await route("create",value=True,objectIds=await root_ids())
+                rid=initial["objectId"]
+                for _ in range(2):
+                    await select_route(rid)
+                    initial=await route("state",objectId=rid)
+                    initial=await route("addPoint",objectId=rid,row=initial["points"],value=True)
+                assert initial["points"]==3 and initial["modelPoints"]==3,initial
+                positions=[[0,0,0],[10,1,3],[18,2,5]]
+                for p,pos in zip(initial["items"][1:],positions[1:]):
+                    await raw(type="update",command="transform",id=p["objectId"],pos=pos)
+                await asyncio.sleep(.25)
+                await select_route(rid)
+                await route("setName",objectId=rid,name="KKSS Route Persistence")
+                await route("setLoop",objectId=rid,value=True)
+                await route("setVisibleLine",objectId=rid,value=True)
+                initial=await route("state",objectId=rid)
+                pid=initial["items"][0]["objectId"]
+                await route("selectPoint",objectId=pid,parentId=rid)
+                p0=await route("pointState",objectId=pid,parentId=rid)
+                speed=round(p0["min"]+(p0["max"]-p0["min"])*.31,3)
+                if p0["wholeNumbers"]:speed=round(speed)
+                assert p0["sliderEnabled"],p0
+                point=await route("setPointSpeedSlider",objectId=pid,parentId=rid,number=speed)
+                assert abs(point["speed"]-speed)<.01,point
+                async def verify_routes(copies):
+                    roots=await tree()
+                    routes=[n for n in roots if n["objectInfo"]["type"]=="OCIRoute"]
+                    items=[n for n in roots if n["objectInfo"]["type"]=="OCIItem"]
+                    assert len(roots)==3*copies and len(routes)==copies and len(items)==2*copies,roots
+                    assert sorted(tuple(round(x,2) for x in position(n)) for n in items)==sorted([(1,2,3),(4,5,6)]*copies),items
+                    points_seen=set()
+                    for n in routes:
+                        oid=n["objectInfo"]["id"]
+                        s=await route("state",objectId=oid)
+                        assert s["name"]=="KKSS Route Persistence" and s["loop"] and s["visibleLine"] and s["points"]==s["modelPoints"]==3,s
+                        assert all(near(p["position"],pos) for p,pos in zip(s["items"],positions)),s
+                        pids={p["objectId"] for p in s["items"]}
+                        assert len(pids)==3 and not pids&points_seen,s
+                        points_seen|=pids
+                        first=s["items"][0]["objectId"]
+                        await select_route(oid)
+                        await route("selectPoint",objectId=first,parentId=oid)
+                        ps=await route("pointState",objectId=first,parentId=oid)
+                        assert abs(ps["speed"]-speed)<.01 and abs(ps["speedSlider"]-speed)<.01,ps
+                    playback=await route("playbackList")
+                    assert playback["total"]==copies and {p["objectId"] for p in playback["items"]}=={n["objectInfo"]["id"] for n in routes},playback
+                    assert all(not p["playing"] for p in playback["items"]),playback
+                    return set(n["objectInfo"]["id"] for n in roots),points_seen
+                before_ids,before_points=await verify_routes(1)
+                await menu(option="system")
+                saved=await native("saveNew",itemKey=target["itemKey"],objectIds=sorted(before_ids),value=True)
+                fp=folder/saved["name"]
+                assert fp.is_file() and digest(fp)==saved["sha256"] and saved["objectCount"]==3,saved
+                owned[fp]=saved["sha256"]
+                async def select_route_file():
+                    await menu(option="system")
+                    await native("openBrowser")
+                    await until(lambda:native("state"),lambda s:s["browserVisible"])
+                    f=await nav("folders",limit=200)
+                    if f["atRoot"]:
+                        dst=next(x for x in f["items"] if x["name"]==folder.name)
+                        await nav("setFolder",name=f["currentKey"],itemKey=dst["itemKey"])
+                    state=await until(lambda:native("state"),lambda s:s["total"]==14)
+                    for page in range(state["pages"]):
+                        state=await native("state")
+                        await native("setPage",row=state["page"],destination=14,number=page)
+                        entries=(await native("pageItems"))["items"]
+                        hit=next((x for x in entries if x.get("itemKey")==saved["itemKey"] and x.get("name")==saved["name"]),None)
+                        if hit:
+                            await native("selectThumbnail",row=hit["row"],itemKey=hit["itemKey"])
+                            return dict(row=hit["row"],itemKey=hit["itemKey"])
+                    raise AssertionError("Owned route scene missing")
+                args=await select_route_file()
+                await native("executePreview",**args,option="load",objectIds=sorted(before_ids),value=True)
+                result=await until(lambda:native("operation"),lambda s:not s["pending"])
+                assert result["result"]=="completed" and result["loadedObjects"]==3,result
+                await asyncio.sleep(.3)
+                loaded_ids,loaded_points=await verify_routes(1)
+                passed("native_scene_route_load",objects=3,points=3,speed=speed)
+                args=await select_route_file()
+                await native("executePreview",**args,option="import",objectIds=sorted(loaded_ids),value=True)
+                result=await until(lambda:native("operation"),lambda s:not s["pending"])
+                assert result["result"]=="completed" and result["loadedObjects"]==3,result
+                await asyncio.sleep(.3)
+                imported_ids,imported_points=await verify_routes(2)
+                assert loaded_ids<imported_ids and loaded_points<imported_points and digest(fp)==saved["sha256"]
+                passed("native_scene_route_import",objects=6,points=6,speed=speed,preservedIds=sorted(loaded_ids),preservedPoints=sorted(loaded_points))
+
             if os.environ.get("KKSTUDIOSOCKET_VERIFY_SCENE_HIERARCHY")=="1":
                 async def workspace(action,**p):return await ui("nativeWorkspace",action,**p)
                 def near(a,b):return len(a)==len(b) and all(abs(x-y)<.02 for x,y in zip(a,b))

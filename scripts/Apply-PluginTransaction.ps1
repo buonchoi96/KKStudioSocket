@@ -2,7 +2,8 @@ param(
     [Parameter(Mandatory=$true)][string]$GamePath,
     [Parameter(Mandatory=$true)][string]$Batch,
     [string]$PlanPath,
-    [string]$RollbackManifest
+    [string]$RollbackManifest,
+    [switch]$BepisPluginsR212
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
@@ -11,11 +12,46 @@ if (Get-Process CharaStudio,Koikatu,'Koikatsu Party',CharaStudioSunshine -ErrorA
 $gameRoot = [IO.Path]::GetFullPath($GamePath).TrimEnd('\') + '\'
 $bepRoot = Join-Path $gameRoot 'BepInEx'
 $allowedRoots = @(((Join-Path $bepRoot 'plugins')+'\'), ((Join-Path $bepRoot 'core')+'\'))
+# Only the exact reviewed coupled BepisPlugins release can touch a preloader patcher.
+$patcherTarget = Join-Path $bepRoot 'patchers\KK_ExtensibleSaveFormat_Patcher.dll'
+$pins = @()
+if ($BepisPluginsR212) {
+    $pins = @(Import-Csv -LiteralPath (Join-Path $PSScriptRoot 'BepisPlugins-r21.2-pins.csv'))
+    if ($pins.Count -ne 10 -or @($pins | Group-Object RelativeTarget | Where-Object Count -gt 1).Count) { throw 'Invalid reviewed bundle pins.' }
+}
+function Assert-NoReparse([string]$path) {
+    $p = [IO.Path]::GetFullPath($path)
+    while ($p) {
+        if (Test-Path -LiteralPath $p) {
+            $item = Get-Item -LiteralPath $p -Force
+            if (($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw "Reparse path rejected: $p" }
+        }
+        $parent = Split-Path -Path $p -Parent
+        if (!$parent -or $parent -eq $p) { break }
+        $p = $parent
+    }
+}
+function Assert-CoupledBundle($entries) {
+    if (!$BepisPluginsR212) { return }
+    if (@($entries).Count -ne $pins.Count) { throw 'Require the complete reviewed BepisPlugins r21.2 bundle.' }
+    $targets = @{}
+    foreach ($entry in $entries) {
+        $target = Assert-Target $entry.Target
+        if ($targets.ContainsKey($target)) { throw 'Duplicate canonical target in coupled bundle.' }
+        $targets[$target] = $true
+        $pin = @($pins | Where-Object { (Join-Path $gameRoot $_.RelativeTarget) -eq $target })
+        if ($pin.Count -ne 1 -or $entry.Operation -ne 'copy' -or
+            $entry.Before -ne $pin[0].Before -or $entry.After -ne $pin[0].After) {
+            throw "Unreviewed BepisPlugins bundle entry: $target"
+        }
+    }
+}
 function Assert-Target([string]$path) {
     $full = [IO.Path]::GetFullPath($path)
-    if (-not @($allowedRoots | Where-Object { $full.StartsWith($_, [StringComparison]::OrdinalIgnoreCase) }).Count) {
+    if (-not @($allowedRoots | Where-Object { $full.StartsWith($_, [StringComparison]::OrdinalIgnoreCase) }).Count -and -not ($BepisPluginsR212 -and $full -eq $patcherTarget)) {
         throw "Target outside allowed plugin/core directories: $full"
     }
+    if ($BepisPluginsR212) { Assert-NoReparse $full }
     return $full
 }
 function Get-Hash([string]$path) {
@@ -44,7 +80,24 @@ function Restore-Entries($entries) {
     }
 }
 if ($RollbackManifest) {
-    $entries = @(Get-Content -LiteralPath $RollbackManifest -Raw | ConvertFrom-Json)
+    $decoded = Get-Content -LiteralPath $RollbackManifest -Raw | ConvertFrom-Json
+    $entries = @($decoded)
+    Assert-CoupledBundle $entries
+    if ($BepisPluginsR212) {
+        $manifestFile = (Resolve-Path -LiteralPath $RollbackManifest).Path
+        $parent = Split-Path $manifestFile -Parent
+        $backupBase = (Join-Path $gameRoot '_AgentBackups')+'\'
+        if (!$parent.StartsWith($backupBase,[StringComparison]::OrdinalIgnoreCase) -or (Split-Path $manifestFile -Leaf) -ne 'manifest.json') {
+            throw 'Coupled rollback requires the original local manifest.'
+        }
+        Assert-NoReparse $manifestFile
+        foreach ($entry in $entries) {
+            $target = Assert-Target $entry.Target
+            $expectedBackup = Join-Path $parent $target.Substring($gameRoot.Length)
+            if ([IO.Path]::GetFullPath($entry.Backup) -ne $expectedBackup) { throw 'Coupled rollback backup path differs.' }
+            Assert-NoReparse $entry.Backup
+        }
+    }
     Restore-Entries $entries
     Write-Host "Rollback verified: $RollbackManifest"
     return
@@ -52,6 +105,7 @@ if ($RollbackManifest) {
 if (-not $PlanPath) { throw 'Specify PlanPath or RollbackManifest.' }
 $plan = @(Import-Csv -LiteralPath $PlanPath)
 if (-not $plan.Count) { throw 'Empty plan.' }
+Assert-CoupledBundle $plan
 if (@($plan | Group-Object Target | Where-Object Count -gt 1).Count) { throw 'Duplicate target in update plan.' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $root 'bin\updates')).TrimEnd('\') + '\'
 $backupRoot = Join-Path $gameRoot ('_AgentBackups\KKStudioSocket-transaction-' + $Batch + '-' + [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fff'))
@@ -62,11 +116,13 @@ foreach ($entry in $plan) {
     if ($entry.Operation -eq 'copy') {
         $source = [IO.Path]::GetFullPath($entry.Source)
         if (-not $source.StartsWith($stageRoot,[StringComparison]::OrdinalIgnoreCase)) { throw "Source outside staging area: $source" }
+        if ($BepisPluginsR212) { Assert-NoReparse $source }
         if (-not $entry.After -or (Get-Hash $source) -ne $entry.After) { throw "Source hash mismatch: $source" }
     } elseif ($entry.Operation -eq 'remove') {
         if (-not $entry.Before -or $entry.After) { throw "Invalid remove plan: $target" }
     } else { throw "Unknown operation: $($entry.Operation)" }
 }
+if ($BepisPluginsR212) { Assert-NoReparse $backupRoot }
 New-Item -ItemType Directory -Path $backupRoot -Force | Out-Null
 $manifest = @(foreach ($entry in $plan) {
     $target = Assert-Target $entry.Target

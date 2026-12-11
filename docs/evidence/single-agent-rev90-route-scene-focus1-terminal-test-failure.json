@@ -1,0 +1,21 @@
+﻿{
+    "session":  "single-agent-rev90-route-scene-focus1",
+    "outcome":  "verified-terminal-test-failure",
+    "test":  {
+                 "test":  "native-scene-browser",
+                 "pid":  9656,
+                 "startTicks":  "639326280971166219",
+                 "exitCode":  1,
+                 "message":  "native-scene-browser failed (1)"
+             },
+    "ownedTestCount":  4,
+    "ownedStudioCount":  1,
+    "matchingLiveProcesses":  0,
+    "portListening":  false,
+    "restorationRows":  24,
+    "cardHashes":  null,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "matchedErrors":  0,
+    "unityErrors":  0
+}
