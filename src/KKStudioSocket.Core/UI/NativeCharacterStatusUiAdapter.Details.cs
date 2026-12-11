@@ -126,7 +126,9 @@ namespace KKStudioSocket.UI
             return Convert.ToString(partValue) == part && object.ReferenceEquals(infoValue, group) &&
                 Convert.ToInt32(rowValue) == row && callback != null &&
                 object.ReferenceEquals(callback.Target, state) && callback.Method.Name == "OnClickLiquid";
-        }        private static object DetailButtonRows(Button[] buttons, Func<Button, int, bool> binding)
+        }
+
+        private static object DetailButtonRows(Button[] buttons, Func<Button, int, bool> binding)
         {
             return buttons.Select((button, row) => new
             {
@@ -195,6 +197,32 @@ namespace KKStudioSocket.UI
             button.onClick.Invoke();
             return DetailTears(state, other, character);
         }
+        private static object SetCheekRate(MPCharCtrl ctrl, UiCommand cmd)
+        {
+            var state = StateInfo(ctrl);
+            var other = Field(state, "otherInfo");
+            var character = (OCIChar)Field(ctrl, "m_OCIChar");
+            var info = MemberValue(other, "cheek");
+            var slider = MemberValue(info, "slider") as Slider;
+            Require(slider != null && slider.gameObject.activeInHierarchy && slider.interactable &&
+                EventBinding(slider.onValueChanged, state, "OnValueChangedCheek"),
+                "control_disabled", "Native cheek slider unavailable or binding differs");
+            var current = Convert.ToSingle(DetailFloatValue(character, "cheek"));
+            Require(cmd.number.HasValue && Math.Abs(cmd.number.Value - current) <= 0.00001 &&
+                Math.Abs(slider.value - current) <= 0.00001,
+                "selection_mismatch", "Use the current model and slider value");
+            Require(cmd.destination.HasValue && !double.IsNaN(cmd.destination.Value) &&
+                !double.IsInfinity(cmd.destination.Value) && cmd.destination.Value >= slider.minValue &&
+                cmd.destination.Value <= slider.maxValue,
+                "invalid_value", "Cheek rate is outside the native slider range");
+            var desired = (float)cmd.destination.Value;
+            if (Math.Abs(current - desired) > 0.00001f) slider.value = desired;
+            Require(Math.Abs(slider.value - desired) <= 0.00001f &&
+                Math.Abs(Convert.ToSingle(DetailFloatValue(character, "cheek")) - desired) <= 0.00001f,
+                "unexpected_readback", "Native cheek slider or model value differs");
+            return DetailSlider(state, other, character, "cheek", "OnValueChangedCheek");
+        }
+
         private static object DetailSlider(object state, object other, OCIChar character, string name, string callback)
         {
             var info = MemberValue(other, name);

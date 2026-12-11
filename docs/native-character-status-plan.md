@@ -21,3 +21,7 @@ The deployed game's `CharaStudio_Data/Managed/Assembly-CSharp.dll` is SHA256 `90
 - Recheck these fields and IL when the installed `Assembly-CSharp.dll` hash changes. Do not infer local ABI from an unpinned upstream source file.
 
 Static ABI evidence is not runtime coverage. Only promote the tears discovery/control coverage rows to PASS after the focused E2E test verifies the selected button and `GetTearsLv()` readback, including restoration of the prior level.
+## Rev78 runtime qualification
+
+- Focus1: 21 native groups and 2 smoke PASS, exact four-row tears bindings and model/selection round trips on both stock fixtures. Focus2: 24 native groups and 2 smoke PASS, including action discovery and native cheek slider round trips, stale/range guards and idempotence. Both runs restored all 24 preference/cache file states and preserved 82 card, 17 media and 130 scene hashes, with zero runtime diagnostics.
+- Promoted exactly the OnClickTears and OnValueChangedCheek rows. No-op skin remains unsupported. Other detail inventory observations do not grant mutation coverage. FK toggleVisible remains unavailable: native Init hides it, and existing registration tests assert the visibility control is disabled. Do not force it or count a positive mutation.

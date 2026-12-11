@@ -1,0 +1,17 @@
+﻿{
+    "oldOwner":  {
+                     "ticket":  "c7f7091d2cf847da8dc05a6863846f02",
+                     "session":  "single-agent-rev77-character-status-focus8",
+                     "pid":  15216,
+                     "processStartTicks":  "639325105791328678",
+                     "enqueuedUtc":  "2026-12-10T14:42:59.5470376Z"
+                 },
+    "outcome":  "operator-authorized-abandoned-run-rebaseline",
+    "historicalResult":  "FAILED_NOT_REQUALIFIED",
+    "configurationSHA256":  "FCAF9EB20252BD6C52E59F7F91309DC5630D05BF4EE1E751EB5BF43ECFC2DB9A",
+    "previousBackupSHA256":  "7E3E72139E8448B95062CBA12E32976EDC6207B55DDBFB593BB43C7E68623AB9",
+    "currentConfigurationPreserved":  true,
+    "liveProcesses":  0,
+    "listenerCount":  0,
+    "utc":  "2026-12-11T19:48:06.3855375Z"
+}

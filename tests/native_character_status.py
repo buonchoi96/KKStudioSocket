@@ -42,6 +42,11 @@ async def main():
         def passed(test, **p):
             print(json.dumps(dict(test=test, status="PASS", **p)), flush=True)
 
+        discovery = await raw(type="ui", action="discover")
+        adapter = next(a for a in discovery if a["id"] == "nativeCharacterStatus")
+        assert {"details", "setTearsLevel", "setCheekRate"} <= set(adapter["actions"]), adapter
+        passed("native_character_status_discovery")
+
         assert await raw(type="tree") == []
         original = await work("menu")
         await work("setTab", option="add")
@@ -184,6 +189,27 @@ async def main():
                     restored_tears = (await status("details", objectId=actor))["other"]["tears"]
                     assert restored_tears["value"] == previous_tears and [r["row"] for r in restored_tears["rows"] if r["selected"]] == [previous_tears], restored_tears
                     passed("native_character_status_tears", sex=sex, rows=len(tears["rows"]))
+                    async def cheek_state():
+                        return next(s for s in (await status("details", objectId=actor))["other"]["sliders"] if s["id"] == "cheek")
+                    cheek = await cheek_state()
+                    assert cheek["active"] and cheek["enabled"] and cheek["bound"] and cheek["writable"], cheek
+                    old = cheek["modelValue"]
+                    assert abs(cheek["value"] - old) < 1e-5, cheek
+                    desired = 0.25 if abs(old - 0.25) > 0.1 else 0.75
+                    await status("setCheekRate", objectId=actor, number=old + 2, destination=desired, expect="selection_mismatch")
+                    await status("setCheekRate", objectId=actor, number=old, destination=cheek["max"] + 1, expect="invalid_value")
+                    assert await cheek_state() == cheek
+                    try:
+                        await status("setCheekRate", objectId=actor, number=old, destination=desired)
+                        changed = await cheek_state()
+                        assert abs(changed["modelValue"] - desired) < 1e-5 and abs(changed["value"] - desired) < 1e-5, changed
+                        await status("setCheekRate", objectId=actor, number=desired, destination=desired)
+                        assert await cheek_state() == changed
+                    finally:
+                        current = await cheek_state()
+                        await status("setCheekRate", objectId=actor, number=current["modelValue"], destination=old)
+                    assert await cheek_state() == cheek
+                    passed("native_character_status_cheek", sex=sex)
                     for section in initial["sections"]:
                         if not section["enabled"]:
                             continue

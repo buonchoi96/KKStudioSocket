@@ -17,6 +17,9 @@ A focused or full runner has terminated but the durable owner in docs/agent-repo
 4. Only with explicit operator authorization to reconcile that terminated runner, use the existing Invoke-StudioQueueTransaction with an absolute filesystem path. Revalidate exact ownership and process absence inside the transaction, preserve pending tickets, write a reconciliation evidence record, append a terminal-failure history entry and release only that stale owner. Never reset or delete queue state. If ownership changes or any check fails, stop.
 5. Verify owner/pending state, run scripts/Test-StudioRuntimeQueue.ps1, and retain the checkpoint before the next sequential E2E run.
 
+## Operator-authorized rebaseline
+
+If the operator explicitly abandons a terminated failed run and requests a fresh baseline despite historical configuration drift, preserve the current file and the old backup. Under the existing queue transaction, verify the exact stale owner and absence of any matching live process, listener and pending tickets. Record the old owner, current and backup SHA256, and an explicit `FAILED_NOT_REQUALIFIED` historical result before releasing only that stale owner. The next runner must capture a new baseline from current files; require complete restoration and terminal runtime evidence against that baseline. This is not historical restoration verification or permission to release a live owner. Rev78 evidence: `docs/evidence/single-agent-rev78-operator-rebaseline.json` and both `single-agent-rev78-character-status-focus1/2` runner/restoration artifacts (24/24 each, no errors).
 ## Pitfalls
 
 - PowerShell's Set-Location and .NET filesystem current directory may differ. Resolve the filesystem path before .NET I/O; a relative path previously created a separate apparent empty queue. The helper now normalizes it.
