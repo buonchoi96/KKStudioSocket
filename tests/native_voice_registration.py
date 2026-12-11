@@ -187,7 +187,8 @@ async def main():
                             passed("native_registration_name",sex=sex,kind=option)
                         async def close(option):
                             q=await registration(option);b=button(q,"close")
-                            if not b["enabled"]:
+                            print(json.dumps(dict(test="native_registration_close_binding",status="OBSERVED",sex=sex,kind=option,button=b)),flush=True)
+                            if not b["apiEnabled"]:
                                 assert option=="pose" and b["bound"],q
                                 await reg("closeRegistration",option=option,row=b["row"],value=True,expect="control_disabled")
                                 assert (await registration(option))["active"]

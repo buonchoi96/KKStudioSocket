@@ -209,7 +209,7 @@ async def main():
                     "courtyard":({"Courtyard","School Courtyard","Schoolyard"},"D9465B1AA2B8DD5B8A0CE96D477B8A607922A55CCC7F4F2A6501E519A44DF700"),
                     "gymnasium":({"Gymnasium","Gym"},"E128384404DC4CF7F2AC4E1B441C9539384AFA136495BAC2604ECA2AECEC6D1C"),
                     "libraryroom":({"Library","Library Room"},"541BAF2E14B2B80D88076BDB219CA355C627931A8EB3FA1AF716850C2CC426FB"),
-                    "warehouse":({"Warehouse","Storage Room","Storehouse"},"47B35684B7668E5A07EE342C9DB7CB291DE60CC8A68F70F73C725428556B66A9"),
+                    "warehouse":({"Equipment Storehouse"},"47B35684B7668E5A07EE342C9DB7CB291DE60CC8A68F70F73C725428556B66A9"),
                 }
                 reviewed=[]
                 for stem,(labels,sha) in fixtures.items():

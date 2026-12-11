@@ -164,6 +164,77 @@ async def main():
             await native("closeBrowser")
             await until(lambda:native("state"),lambda s:not s["browserVisible"] and not s["loaderSceneLoaded"])
             passed("native_scene_browser_close")
+            if os.environ.get("KKSTUDIOSOCKET_VERIFY_SCENE_HIERARCHY")=="1":
+                async def workspace(action,**p):return await ui("nativeWorkspace",action,**p)
+                def near(a,b):return len(a)==len(b) and all(abs(x-y)<.02 for x,y in zip(a,b))
+                def node_id(n):return n["objectInfo"]["id"]
+                def flatten(nodes):return [x for n in nodes for x in [n]+flatten(n.get("children",[]))]
+                async def verify_hierarchy(copies):
+                    roots=await tree();all_nodes=flatten(roots)
+                    assert len(roots)==2*copies and len(all_nodes)==3*copies,roots
+                    parents=[n for n in roots if n["name"]=="KKSS Hierarchy Fixture"]
+                    assert len(parents)==copies,roots
+                    groups=[]
+                    for parent in parents:
+                        children=parent.get("children",[])
+                        assert len(children)==1,parent
+                        fid,cid=node_id(parent),node_id(children[0])
+                        fs=await workspace("readNode",objectId=fid);cs=await workspace("readNode",objectId=cid)
+                        assert fs["folderName"]=="KKSS Hierarchy Fixture" and fs["children"]==1 and near(fs["worldPosition"],[3,4,5]),fs
+                        assert cs["parentId"]==fid and cs["rendererCount"]>0 and near(cs["worldPosition"],[1,2,3]),cs
+                        groups.append((fid,cid))
+                    others=[n for n in roots if n not in parents]
+                    for n in others:
+                        st=await workspace("readNode",objectId=node_id(n))
+                        assert st.get("parentId") is None and st["rendererCount"]>0 and near(st["worldPosition"],[4,5,6]),st
+                    return set(node_id(n) for n in all_nodes),set(groups)
+                folder_result=await raw(type="add",command="folder",name="KKSS Hierarchy Fixture")
+                folder_id=folder_result["objectId"]
+                await raw(type="update",command="transform",id=folder_id,pos=[3,4,5])
+                await asyncio.sleep(.3)
+                await workspace("setParent",objectId=loaded_id,parentId=folder_id,itemKey="root")
+                await asyncio.sleep(.3)
+                initial_ids,_=await verify_hierarchy(1)
+                await menu(option="system")
+                saved=await native("saveNew",itemKey=target["itemKey"],objectIds=sorted(initial_ids),value=True)
+                fp=folder/saved["name"]
+                assert fp.is_file() and fp.stat().st_size==saved["bytes"] and digest(fp)==saved["sha256"],saved
+                owned[fp]=saved["sha256"]
+                assert saved["objectCount"]==3 and saved["folderKey"]==target["itemKey"],saved
+                async def select_hierarchy():
+                    await menu(option="system")
+                    await native("openBrowser")
+                    await until(lambda:native("state"),lambda s:s["browserVisible"])
+                    f=await nav("folders",limit=200)
+                    if f["atRoot"]:
+                        dst=next(x for x in f["items"] if x["name"]==folder.name)
+                        await nav("setFolder",name=f["currentKey"],itemKey=dst["itemKey"])
+                    state=await until(lambda:native("state"),lambda s:s["total"]==14)
+                    for page in range(state["pages"]):
+                        state=await native("state")
+                        await native("setPage",row=state["page"],destination=14,number=page)
+                        entries=(await native("pageItems"))["items"]
+                        hit=next((x for x in entries if x.get("itemKey")==saved["itemKey"] and x.get("name")==saved["name"]),None)
+                        if hit:
+                            await native("selectThumbnail",row=hit["row"],itemKey=hit["itemKey"])
+                            return dict(row=hit["row"],itemKey=hit["itemKey"])
+                    raise AssertionError("Owned hierarchy file not found")
+                args=await select_hierarchy()
+                await native("executePreview",**args,option="load",objectIds=sorted(initial_ids),value=True)
+                result=await until(lambda:native("operation"),lambda s:not s["pending"])
+                assert result["result"]=="completed" and result["loadedObjects"]==3,result
+                await asyncio.sleep(.3)
+                loaded_ids,loaded_groups=await verify_hierarchy(1)
+                passed("native_scene_hierarchy_load",objects=len(loaded_ids),groups=len(loaded_groups))
+                args=await select_hierarchy()
+                await native("executePreview",**args,option="import",objectIds=sorted(loaded_ids),value=True)
+                result=await until(lambda:native("operation"),lambda s:not s["pending"])
+                assert result["result"]=="completed" and result["loadedObjects"]==3,result
+                await asyncio.sleep(.3)
+                imported_ids,imported_groups=await verify_hierarchy(2)
+                assert loaded_ids<imported_ids and loaded_groups<imported_groups,(loaded_ids,imported_ids,loaded_groups,imported_groups)
+                assert digest(fp)==saved["sha256"]
+                passed("native_scene_hierarchy_import",objects=len(imported_ids),groups=len(imported_groups))
 
         finally:
             s=await native("state")

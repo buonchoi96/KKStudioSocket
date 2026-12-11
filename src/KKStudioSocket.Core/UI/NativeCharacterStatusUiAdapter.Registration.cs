@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Linq;
 using UnityEngine;
@@ -111,12 +111,28 @@ namespace KKStudioSocket.UI
             if(method=="Save") {Require(RegistrationOwner(ctrl,"voice",false).gameObject.activeInHierarchy==cmd.value.Value,"unexpected_readback","Voice registration visibility differs");if(cmd.value.Value)RegistrationOwner(ctrl,"voice",true);}
             return VoiceState(ctrl);
         }
+        private static bool RegistrationCloseEnabled(Button button,Component owner,string option)
+        {
+            if(button==null||owner==null||!owner.gameObject.activeInHierarchy)return false;
+            if(Enabled(button))return ExactButton(button,owner,"OnClickClose");
+            if(option!="pose"||owner.GetType()!=typeof(PauseRegistrationList)||!button.IsInteractable()||
+                button.onClick.GetPersistentEventCount()!=0)return false;
+            var calls=(IList)Field(Field(button.onClick,"m_Calls"),"m_RuntimeCalls");
+            var delegates=RuntimeDelegates(button).ToArray();
+            if(calls.Count!=1||delegates.Length!=1)return false;
+            var d=delegates[0];
+            if(!ReferenceEquals(d.Target,owner)||d.Method.DeclaringType!=typeof(PauseRegistrationList)||
+                d.Method.Name!="OnClickClose"||d.Method.GetParameters().Length!=0||
+                d.Method.Module.ModuleVersionId!=new Guid("24b68f41-fe8c-4fca-8a8e-43730a27bc25"))return false;
+            var patches=HarmonyLib.Harmony.GetPatchInfo(d.Method);
+            return patches==null||patches.Prefixes.Count+patches.Postfixes.Count+patches.Transpilers.Count+patches.Finalizers.Count==0;
+        }
         private static object RegistrationState(MPCharCtrl ctrl,string option)
         {
             var r=RegistrationOwner(ctrl,option,true);var input=(InputField)Field(r,"inputName");var paths=(IList)Field(r,"listPath");var rows=(IDictionary)Field(r,"dicNode");
             Require(input!=null && paths!=null && rows!=null,"unsupported_layout","Native registration controls unavailable");
             return new{option,objectId=((OCIChar)Field(ctrl,"m_OCIChar")).objectInfo.dicKey,active=r.gameObject.activeInHierarchy,rowCount=paths.Count,nodeCount=rows.Count,selected=(int)Field(r,"select"),name=input.text,nameRow=input.GetInstanceID(),nameBound=ExactName(input,r),nameEnabled=input.gameObject.activeInHierarchy && input.IsInteractable(),
-                buttons=(option=="voice"?new[]{"Close","Save","Load","Import","Delete"}:new[]{"Close","Save","Load","Delete"}).Select(n=>{var b=(Button)Field(r,"button"+n);return new{option=n.ToLowerInvariant(),row=b==null?0:b.GetInstanceID(),bound=ExactButton(b,r,"OnClick"+n),enabled=Enabled(b)};}).ToArray()};
+                buttons=(option=="voice"?new[]{"Close","Save","Load","Import","Delete"}:new[]{"Close","Save","Load","Delete"}).Select(n=>{var b=(Button)Field(r,"button"+n);return new{option=n.ToLowerInvariant(),row=b==null?0:b.GetInstanceID(),bound=ExactButton(b,r,"OnClick"+n),enabled=Enabled(b),active=b!=null&&b.gameObject.activeInHierarchy,interactable=b!=null&&b.IsInteractable(),apiEnabled=n=="Close"?RegistrationCloseEnabled(b,r,option):Enabled(b)};}).ToArray()};
         }
         private static object SetRegistrationName(MPCharCtrl ctrl,UiCommand cmd)
         {
@@ -130,7 +146,7 @@ namespace KKStudioSocket.UI
         {
             var r=RegistrationOwner(ctrl,cmd.option,true);var b=(Button)Field(r,"buttonClose");
             Require(b!=null && cmd.row==b.GetInstanceID() && cmd.value==true && ExactButton(b,r,"OnClickClose"),"selection_mismatch","Confirm exact native Close button");
-            Require(Enabled(b),"control_disabled","Native registration Close unavailable");b.onClick.Invoke();
+            Require(RegistrationCloseEnabled(b,r,cmd.option),"control_disabled","Native registration Close unavailable");b.onClick.Invoke();
             Require(!r.gameObject.activeSelf && !r.gameObject.activeInHierarchy,"unexpected_readback","Native registration remained open");return RegistrationRoots(ctrl);
         }
 #endif
