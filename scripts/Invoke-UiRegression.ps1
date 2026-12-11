@@ -48,6 +48,7 @@ $root=(Get-Location).Path
 $game=(Resolve-Path -LiteralPath $GamePath).Path
 if($env:KKSTUDIOSOCKET_VERIFY_STOCK_PRIMITIVES -ceq '1'){$env:KKSTUDIOSOCKET_PRIMITIVE_GAME_PATH=$game}
 if($env:KKSTUDIOSOCKET_VERIFY_STOCK_MAPS -ceq '1'){$env:KKSTUDIOSOCKET_STOCK_MAP_GAME_PATH=$game}
+if($env:KKSTUDIOSOCKET_VERIFY_ORDINARY_ITEMS -ceq '1'){$env:KKSTUDIOSOCKET_ORDINARY_ITEM_GAME_PATH=$game}
 # Derive the FK fixture root from the authoritative runner game path, not the caller environment.
 if($env:KKSTUDIOSOCKET_VERIFY_FK_ITEM -ceq '1'){
     if(!(Test-Path -LiteralPath (Join-Path $game 'CharaStudio.exe'))){throw 'FK fixture game path is not a Studio installation'}
@@ -214,7 +215,7 @@ function Run-Test([string]$name,[string[]]$testArgs,[Diagnostics.Process]$studio
             ($FocusNativeTimestampSave -and $name -ceq 'native-scene-timestamped-save') -or
             ($FocusNativeMapMob -and $name -ceq 'native-map-mob-color') -or
             ($FocusNativeMapPanel -and $name -ceq 'native-map-panel') -or
-            ($FocusNativeAdd -and $name -ceq 'native-add-catalog' -and ($env:KKSTUDIOSOCKET_VERIFY_STOCK_PRIMITIVES -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_STOCK_MAPS -ceq '1')) -or
+            ($FocusNativeAdd -and $name -ceq 'native-add-catalog' -and ($env:KKSTUDIOSOCKET_VERIFY_STOCK_PRIMITIVES -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_STOCK_MAPS -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_ORDINARY_ITEMS -ceq '1')) -or
             ($FocusNative -and $name -ceq 'native-scene-browser' -and ($env:KKSTUDIOSOCKET_VERIFY_SCENE_HIERARCHY -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_SCENE_MAP -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_SCENE_TRANSFORM -ceq '1')) -or
             ($FocusNativeItemVanilla -and $name -ceq 'native-item-vanilla')
         if($eligible -and

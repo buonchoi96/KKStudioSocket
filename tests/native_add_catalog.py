@@ -142,6 +142,77 @@ async def main():
                     assert await raw(type="tree")==[]
                     passed("native_add_stock_primitive",catalogId=item_id,asset=entry["fileName"],rendererCount=q["rendererCount"],bundleSHA256=digest)
 
+            if os.environ.get("KKSTUDIOSOCKET_VERIFY_ORDINARY_ITEMS")=="1":
+                game=pathlib.Path(os.environ["KKSTUDIOSOCKET_ORDINARY_ITEM_GAME_PATH"]).resolve(strict=True)
+                bundle=game/"abdata"/"studio"/"00.unity3d"
+                assert bundle.is_file() and bundle.resolve(strict=True).is_relative_to(game) and all(not p.is_symlink() for p in (game/"abdata",bundle.parent,bundle)),bundle
+                with bundle.open("rb") as stream:
+                    digest=hashlib.file_digest(stream,"sha256").hexdigest().upper()
+                assert digest=="0CE72A22281A46ECCDD8D50BED248C830BFE8042CE7D4CE29A5FD736E8E9CCE0",digest
+                fixtures=(
+                    (1,"Base",6,"Ground",652,"Asphalt Floor 1","o_koi_stu_asufaruto00_01"),
+                    (1,"Base",8,"Walls",670,"Block Wall 1","o_koi_stu_block00_01"),
+                    (2,"Furniture",12,"Desk",58,"Rectangular Table","p_koi_stu_table00_00"),
+                    (2,"Furniture",12,"Desk",53,"Desk 1","p_koi_stu_desk00_00"),
+                    (2,"Furniture",13,"Chair",67,"Chair 1","p_koi_stu_isu00_00"),
+                    (2,"Furniture",15,"Shelves",103,"Small Shelf 1","p_koi_stu_kodana00_00"),
+                )
+                # Review every exact live identity before any fixture creation.
+                async def ordinary_item(fixture):
+                    g,gn,c,cn,i,label,asset=fixture
+                    await panel("item")
+                    groups=await add("groups",limit=200)
+                    assert any(x["id"]==g and x["name"]==gn and x["enabled"] for x in groups["items"]),groups
+                    categories=await choose_group(g)
+                    assert any(x["id"]==c and x["name"]==cn and x["enabled"] for x in categories["page"]["items"]),categories
+                    await choose_category(g,c)
+                    page=await add("items",option="provenance",search=label,limit=30)
+                    assert page["group"]==g and page["category"]==c,page
+                    matches=[x for x in page["items"] if x["id"]==i]
+                    assert matches==[dict(id=i,name=label,enabled=True,manifest="studio00",bundlePath="studio/00.unity3d",fileName=asset)],matches
+                    return matches[0]
+                for fixture in fixtures:await ordinary_item(fixture)
+                for fixture in fixtures:
+                    g,_,c,_,i,label,asset=fixture
+                    await ordinary_item(fixture)
+                    assert not ids and await raw(type="tree")==[]
+                    await add("addItem",row=i,name=label,parentId=g,number=999,value=True,objectIds=[],expect="selection_mismatch")
+                    assert await raw(type="tree")==[]
+                    q=await add("addItem",row=i,name=label,parentId=g,number=c,value=True,objectIds=[])
+                    ids.append(q["objectId"])
+                    assert q["type"]=="OCIItem" and (q["group"],q["category"],q["catalogId"])==(g,c,i) and q["itemActive"] and q["rendererCount"]>0,q
+                    actual=await workspace("readNode",objectId=q["objectId"])
+                    assert actual["itemActive"] and actual["enabledRenderers"]>0,actual
+                    await delete(ids[0])
+                    assert await raw(type="tree")==[]
+                    passed("native_add_ordinary_stock_item",group=g,category=c,catalogId=i,name=label,asset=asset,bundleSHA256=digest,renderers=q["rendererCount"],enabledRenderers=actual["enabledRenderers"])
+                await panel("item")
+                await choose_group(0)
+                await choose_category(0,0)
+
+            if os.environ.get("KKSTUDIOSOCKET_DISCOVER_ORDINARY_ITEMS")=="1":
+                # Read-only discovery. Only exact ordinary group names and explicitly
+                # selected furniture/base categories may be inspected; no creation here.
+                for group_id,group_name in ((1,"Base"),(2,"Furniture")):
+                    await panel("item")
+                    groups=await add("groups",limit=200)
+                    group=next(x for x in groups["items"] if x["id"]==group_id)
+                    assert group["name"]==group_name and group["enabled"],group
+                    categories=await choose_group(group_id)
+                    print(json.dumps(dict(test="native_ordinary_item_categories",status="OBSERVED",group=group_id,items=categories["page"]["items"])),flush=True)
+                    for category in categories["page"]["items"]:
+                        if not category["enabled"] or category["name"].lower() not in {"general","table","tables","chair","chairs","desk","desks","shelf","shelves","floor","wall","walls","ground","base","furniture"}:continue
+                        await choose_category(group_id,category["id"])
+                        for term in ("table","chair","desk","shelf","floor","wall","cube"):
+                            page=await add("items",option="provenance",search=term,limit=30)
+                            assert page["group"]==group_id and page["category"]==category["id"],page
+                            ordinary=[r for r in page["items"] if r.get("manifest")=="studio00" and r.get("bundlePath","").startswith("studio/") and r["enabled"]]
+                            if ordinary:print(json.dumps(dict(test="native_ordinary_item_candidates",status="OBSERVED",group=group_id,category=category["id"],term=term,items=ordinary)),flush=True)
+                assert await raw(type="tree")==[]
+                await choose_group(0)
+                await choose_category(0,0)
+                passed("native_ordinary_item_discovery")
+
             await panel("light")
             lights=await add("lights",limit=200)
             print(json.dumps(dict(test="native_add_lights_inventory",status="OBSERVED",state=lights)),flush=True)
@@ -252,6 +323,30 @@ async def main():
                     fixtures=next_fixtures
                 else:
                     fixtures.update(next_fixtures)
+                additional_fixtures={
+                    "myroom":({"Bedroom"},"31D53639C5BA2B94C5EDCB3CA4318ABB9431BC5F38743C8AC444EEC8656E3FD2"),
+                    "healthroom":({"School Infirmary"},"6571EC838086AD1840E207E40F576E4DC30804AD4A11DF7B2C7746A0F715B83C"),
+                }
+                if os.environ.get("KKSTUDIOSOCKET_STOCK_MAP_SLICE")=="rev85":
+                    fixtures=additional_fixtures
+                elif os.environ.get("KKSTUDIOSOCKET_STOCK_MAP_SLICE")!="rev84":
+                    fixtures.update(additional_fixtures)
+                final_map_fixtures={
+                    "1ftoilet":({"1st Floor Girls' Bathroom"},"C855ABDEA689852B333A4D94C6B4594C0F9BF164A5796DCA645E8184E1488508"),
+                    "2ftoilet":({"2nd Floor Girls' Bathroom"},"266DA9206921447A2717FC3C8901AE16423E72BA8BA26B042738ADE5969ED760"),
+                    "3ftoilet":({"3rd Floor Girls' Bathroom"},"48552F02C73D81D4036E4DB6D20946EBBE1318182276FBF943C93FB34913B11C"),
+                    "toiletmale":({"Staff Bathroom (Males)"},"CAB61EC52A6E295BFA7E5E09AC413E30C4F36BF0B4627CDD6967A61DAB84026D"),
+                    "shawerroom":({"Shower Room"},"724E4DEEAF0205864F525C496B3D7ACDF67AEED1267A55E6834E368901DF109B"),
+                    "lockerroom":({"Locker Room"},"0736D037AC9D0918791BD0BDE95132DDFF9E385AA2F3A30599BD72825CCD541A"),
+                    "toiletpeep":({"Single Girl's Toilet"},"822AC9240B48412EB36F8DDEB3D6F031D340259AE4A8437C5CDCB18257CC6D64"),
+                    "shawerroompeep":({"Single Shower Stall"},"95163D741F777AAC7DADB94531F82BE31F5CBEA872FDC793187AE095587BD682"),
+                    "lockerroompeep":({"Single Locker Area"},"A946C1646B5B9AC6D714D39151BE718C6EDA67C756BB97C9E7FD73920AFF0798"),
+                    "lovehotel":({"Love Hotel"},"262DA2C84359F7C69AACE44EAF658FBCC4A2B9F2145DC069B17A2338D03C32AB"),
+                }
+                if os.environ.get("KKSTUDIOSOCKET_STOCK_MAP_SLICE")=="rev85-final":
+                    fixtures=final_map_fixtures
+                elif os.environ.get("KKSTUDIOSOCKET_STOCK_MAP_SLICE") not in ("rev84","rev85"):
+                    fixtures.update(final_map_fixtures)
                 reviewed=[]
                 for stem,(labels,sha) in fixtures.items():
                     bundle=(stem if stem.startswith("studio/map/") else "map/scene/"+stem)+".unity3d"
@@ -269,6 +364,10 @@ async def main():
                 assert len(reviewed)>=2,reviewed
                 if os.environ.get("KKSTUDIOSOCKET_STOCK_MAP_SLICE")=="rev84":
                     assert {entry["id"] for entry,_ in reviewed}=={1,2,3,11,15,21,22,33,34},reviewed
+                if os.environ.get("KKSTUDIOSOCKET_STOCK_MAP_SLICE")=="rev85":
+                    assert {entry["id"] for entry,_ in reviewed}=={0,13},reviewed
+                if os.environ.get("KKSTUDIOSOCKET_STOCK_MAP_SLICE")=="rev85-final":
+                    assert {entry["id"] for entry,_ in reviewed}=={8,9,10,12,25,26,30,31,32,35},reviewed
                 for entry,digest in reviewed:
                     assert await raw(type="tree")==[]
                     m=await set_map(entry["id"])
