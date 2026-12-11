@@ -9,6 +9,24 @@ namespace KKStudioSocket.UI
     internal sealed partial class NativeAddUiAdapter
     {
 #if KK
+        // Model-only count inventory: never open a group, instantiate an asset, or emit item names.
+        private static object ItemInventory(UiCommand cmd)
+        {
+            var groups=global::Studio.Info.Instance.dicItemLoadInfo;
+            if(groups==null)throw new UiCommandException("plugin_not_ready","Native item catalog not ready");
+            if(cmd.parentId.HasValue)
+            {
+                int g=cmd.parentId.Value;
+                if(!groups.ContainsKey(g)||groups[g]==null)
+                    throw new UiCommandException("target_not_found","Native item group not found");
+                var categories=groups[g];
+                return new{scope="native_model",group=g,total=categories.Count,itemCount=categories.Sum(c=>c.Value.Count),
+                    items=categories.OrderBy(c=>c.Key).Skip(cmd.offset).Take(cmd.limit).Select(c=>new{id=c.Key,itemCount=c.Value.Count}).ToArray()};
+            }
+            return new{scope="native_model",total=groups.Count,categoryCount=groups.Sum(g=>g.Value.Count),
+                itemCount=groups.Sum(g=>g.Value.Sum(c=>c.Value.Count)),items=groups.OrderBy(g=>g.Key).Skip(cmd.offset).Take(cmd.limit)
+                    .Select(g=>new{id=g.Key,categoryCount=g.Value.Count,itemCount=g.Value.Sum(c=>c.Value.Count)}).ToArray()};
+        }
         private static object Catalog(UiCommand cmd)
         {
             if(cmd.action=="groups")

@@ -67,6 +67,28 @@ namespace KKStudioSocket.UI
                 throw new UiCommandException("object_not_found","Use exact current tree objectId");
             return o;
         }
+        private static bool ReviewedVisibilityItem(OCIItem item)
+        {
+            if(item==null)return false;
+            int g=item.itemInfo.group,c=item.itemInfo.category,id=item.itemInfo.no;
+            if(g==0&&c==0&&id==1)return true;
+#if KK
+            string asset=null;
+            if(g==1&&c==6&&id==652)asset="o_koi_stu_asufaruto00_01";
+            else if(g==1&&c==8&&id==670)asset="o_koi_stu_block00_01";
+            else if(g==2&&c==12&&id==58)asset="p_koi_stu_table00_00";
+            else if(g==2&&c==12&&id==53)asset="p_koi_stu_desk00_00";
+            else if(g==2&&c==13&&id==67)asset="p_koi_stu_isu00_00";
+            else if(g==2&&c==15&&id==103)asset="p_koi_stu_kodana00_00";
+            if(asset==null)return false;
+            var catalog=global::Studio.Info.Instance.dicItemLoadInfo;
+            if(catalog==null||!catalog.ContainsKey(g)||!catalog[g].ContainsKey(c)||!catalog[g][c].ContainsKey(id))return false;
+            var info=catalog[g][c][id];
+            return info!=null&&info.manifest=="studio00"&&info.bundlePath=="studio/00.unity3d"&&info.fileName==asset;
+#else
+            return false;
+#endif
+        }
         private static object Node(ObjectCtrlInfo o)
         {
             var n=o.treeNodeObject;
@@ -306,8 +328,8 @@ namespace KKStudioSocket.UI
             else if(cmd.action=="setVisible")
             {
                 var item=obj as OCIItem;
-                if(item==null||item.itemInfo.group!=0||item.itemInfo.category!=0||item.itemInfo.no!=1||n.childCount!=0||n.parent!=null||!cmd.value.HasValue)
-                    throw new UiCommandException("unsupported_object","Visibility fixture currently requires independent stock cube leaf");
+                if(!ReviewedVisibilityItem(item)||n.childCount!=0||n.parent!=null||!cmd.value.HasValue)
+                    throw new UiCommandException("unsupported_object","Visibility requires an independent reviewed stock item leaf");
                 n.SetVisible(cmd.value.Value);
             }
             else if(cmd.action=="renameFolder")

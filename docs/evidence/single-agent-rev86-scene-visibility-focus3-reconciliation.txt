@@ -1,0 +1,6 @@
+﻿Independent terminal reconciliation after fixture KeyError: parentId
+Restored 24 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261212-051612189
+Studio running: False
+Port listening: False
+Matched errors: 0
+Unity matched exceptions: 0

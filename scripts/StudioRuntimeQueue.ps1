@@ -161,7 +161,7 @@ function Repair-StudioRuntimeQueue {
     $studioRunning=@(Get-Process -Name CharaStudio -ErrorAction SilentlyContinue).Count -gt 0
     $netstat=& (Join-Path $env:SystemRoot 'System32\netstat.exe') -ano -p tcp 2>&1
     if($LASTEXITCODE -ne 0){throw 'Unable to inspect TCP listener state; stale owner recovery refused'}
-    $portListening=@($netstat|Where-Object {-match '^\s*TCP\s+\S+:8765\s+\S+\s+LISTENING\b'}).Count -gt 0
+    $portListening=@($netstat|Where-Object {$_ -match '^\s*TCP\s+\S+:8765\s+\S+\s+LISTENING\b'}).Count -gt 0
     $inventory=@(Get-CimInstance Win32_Process -ErrorAction Stop)
     $activeRunners=@($inventory|Where-Object {
         $_.CommandLine -match '(?i)(Invoke-UiRegression\.ps1|native_character_status\.py)'

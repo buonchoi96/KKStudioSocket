@@ -218,7 +218,7 @@ namespace KKStudioSocket.UI
         public object Describe()
         {
 #if KK
-            return new{id=Id,available=Studio()!=null,actions=new[]{"panels","setPanel","groups","selectGroup","categories","selectCategory","items","addItem","lights","addLight","maps","mapState","setMap","mapPanelState","setMapPanel","setMapOption","setMapTransform","setMapSunLight","setMapDrag","directButtons","directBindingInventory","addDirect","mediaCatalog","mediaState","setMedia","characterCatalog","characterState","selectCharacter","previewCharacter","sortCharacter","refreshCharacter","loadCharacter","changeCharacter","changeCharacters","characterObjectState"}};
+            return new{id=Id,available=Studio()!=null,actions=new[]{"panels","setPanel","groups","selectGroup","categories","selectCategory","items","itemInventory","addItem","lights","addLight","maps","mapState","setMap","mapPanelState","setMapPanel","setMapOption","setMapTransform","setMapSunLight","setMapDrag","directButtons","directBindingInventory","addDirect","mediaCatalog","mediaState","setMedia","characterCatalog","characterState","selectCharacter","previewCharacter","sortCharacter","refreshCharacter","loadCharacter","changeCharacter","changeCharacters","characterObjectState"}};
 #else
             return new{id=Id,available=false,code="unsupported_game"};
 #endif
@@ -229,6 +229,7 @@ namespace KKStudioSocket.UI
             if(Studio()==null)throw new UiCommandException("plugin_not_ready","Studio not ready");
             if(cmd.action=="panels")return PanelState(Active<global::Studio.AddButtonCtrl>());
             if(cmd.action=="groups"||cmd.action=="categories"||cmd.action=="items"||cmd.action=="lights"||cmd.action=="maps")return Catalog(cmd);
+            if(cmd.action=="itemInventory")return ItemInventory(cmd);
             if(cmd.action=="mapState")return MapState();
             if(cmd.action=="mapPanelState")return MapPanelState(ReadMapPanel());
             if(cmd.action=="directButtons")return DirectButtons();

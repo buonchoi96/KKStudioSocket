@@ -52,6 +52,13 @@ async def main():
             await native("saveNew",itemKey=target["itemKey"],objectIds=[oid,oid],value=True,expect="selection_mismatch")
             assert not list(folder.iterdir())
             passed("native_scene_save_guards")
+            verify_visibility=os.environ.get("KKSTUDIOSOCKET_VERIFY_SCENE_VISIBILITY")=="1"
+            async def verify_visibility_node(node_id,visible):
+                state=await ui("nativeWorkspace","readNode",objectId=node_id)
+                assert state.get("parentId") is None and state["itemActive"] and state["rendererCount"]>0,state
+                assert state["visible"]==state["itemVisible"]==visible,state
+                assert state["enabledRenderers"]==(state["rendererCount"] if visible else 0),state
+                return state
             verify_transform=os.environ.get("KKSTUDIOSOCKET_VERIFY_SCENE_TRANSFORM")=="1"
             transform_cases={ (1,2,3):([15,25,35],[.75,1.25,1.5]), (4,5,6):([45,10,20],[1.5,.5,2]) }
             def near(a,b):return len(a)==len(b) and all(abs(x-y)<.03 for x,y in zip(a,b))
@@ -74,6 +81,10 @@ async def main():
                 await raw(type="update",command="transform",id=oid,**transform_args)
                 await asyncio.sleep(.2)
                 if verify_transform:await verify_transform_node(oid,pos)
+                if verify_visibility:
+                    visible=pos==[4,5,6]
+                    await ui("nativeWorkspace","setVisible",objectId=oid,value=visible)
+                    await verify_visibility_node(oid,visible)
                 s=await native("saveNew",itemKey=target["itemKey"],objectIds=[oid],value=True)
                 assert s["objectCount"]==1 and s["folderKey"]==target["itemKey"]
                 assert re.fullmatch(r"KKStudioSocket_[0-9a-f]{32}\.png",s["name"]),s
@@ -165,6 +176,9 @@ async def main():
             nodes=await until(tree,lambda n:len(n)==1 and all(abs(a-b)<.01 for a,b in zip(n[0]["objectInfo"]["transform"]["pos"],[1,2,3])))
             loaded_id=nodes[0]["objectInfo"]["id"]
             passed("native_scene_saved_file_reload",objectCount=len(nodes))
+            if verify_visibility:
+                state=await verify_visibility_node(loaded_id,False)
+                passed("native_scene_visibility_load",visible=state["visible"],enabledRenderers=state["enabledRenderers"])
             if verify_transform:
                 state=await verify_transform_node(loaded_id,[1,2,3])
                 passed("native_scene_transform_load",rotation=state["localEulerAngles"],scale=state["localScale"])
@@ -179,6 +193,10 @@ async def main():
             imported=next(n for n in nodes if n["objectInfo"]["id"]!=loaded_id)
             assert all(abs(a-b)<.01 for a,b in zip(position(imported),[4,5,6])),imported
             passed("native_scene_preview_import",objectCount=2)
+            if verify_visibility:
+                old=await verify_visibility_node(loaded_id,False)
+                new=await verify_visibility_node(imported["objectInfo"]["id"],True)
+                passed("native_scene_visibility_import",originalId=loaded_id,originalEnabledRenderers=old["enabledRenderers"],importedEnabledRenderers=new["enabledRenderers"])
             if verify_transform:
                 await verify_transform_node(loaded_id,[1,2,3])
                 state=await verify_transform_node(imported["objectInfo"]["id"],[4,5,6])

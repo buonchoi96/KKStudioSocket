@@ -101,6 +101,22 @@ async def main():
             q=await add("items",limit=1,offset=1)
             assert q["page"]["total"]==a["page"]["total"] and q["page"]["items"]==a["page"]["items"][1:2],q
             passed("native_add_item_discovery")
+            inventory=await add("itemInventory",limit=200)
+            assert inventory["scope"]=="native_model" and inventory["total"]==len(inventory["items"]),inventory
+            assert inventory["itemCount"]==sum(x["itemCount"] for x in inventory["items"]),inventory
+            assert inventory["categoryCount"]==sum(x["categoryCount"] for x in inventory["items"]),inventory
+            assert [x["id"] for x in inventory["items"]]==sorted({x["id"] for x in inventory["items"]}),inventory
+            small=await add("itemInventory",offset=1,limit=2)
+            assert small["items"]==inventory["items"][1:3] and small["itemCount"]==inventory["itemCount"],small
+            group0=next(x for x in inventory["items"] if x["id"]==0)
+            sub=await add("itemInventory",parentId=0,limit=200)
+            assert sub["scope"]=="native_model" and sub["group"]==0 and sub["total"]==group0["categoryCount"] and sub["itemCount"]==group0["itemCount"],sub
+            assert sum(x["itemCount"] for x in sub["items"])==sub["itemCount"],sub
+            assert next(x for x in sub["items"] if x["id"]==0)["itemCount"]==a["page"]["total"],sub
+            await add("itemInventory",parentId=2147483647,expect="target_not_found")
+            assert await add("items",limit=200)==a and await raw(type="tree")==[]
+            print(json.dumps(dict(test="native_item_model_inventory",status="OBSERVED",inventory=inventory,group0=sub,visibleGroups=g0["total"])),flush=True)
+            passed("native_item_model_inventory_counts")
             if "--vanilla" in sys.argv:
                 binding=await add("items",option="binding",limit=200)
                 print(json.dumps(dict(test="native_item_binding_inventory",status="OBSERVED",state={k:v for k,v in binding.items() if k!="page"})),flush=True)
@@ -183,6 +199,12 @@ async def main():
                     assert q["type"]=="OCIItem" and (q["group"],q["category"],q["catalogId"])==(g,c,i) and q["itemActive"] and q["rendererCount"]>0,q
                     actual=await workspace("readNode",objectId=q["objectId"])
                     assert actual["itemActive"] and actual["enabledRenderers"]>0,actual
+                    if os.environ.get("KKSTUDIOSOCKET_VERIFY_ORDINARY_VISIBILITY")=="1":
+                        for visible in (False,True):
+                            state=await workspace("setVisible",objectId=q["objectId"],value=visible)
+                            assert state["visible"]==state["itemVisible"]==visible and state["rendererCount"]>0 and state["enabledRenderers"]==(state["rendererCount"] if visible else 0),state
+                            assert await workspace("readNode",objectId=q["objectId"])==state
+                        passed("native_ordinary_stock_visibility",group=g,category=c,catalogId=i,renderers=actual["rendererCount"])
                     await delete(ids[0])
                     assert await raw(type="tree")==[]
                     passed("native_add_ordinary_stock_item",group=g,category=c,catalogId=i,name=label,asset=asset,bundleSHA256=digest,renderers=q["rendererCount"],enabledRenderers=actual["enabledRenderers"])

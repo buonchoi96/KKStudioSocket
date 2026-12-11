@@ -1,0 +1,16 @@
+﻿{
+    "scope":  "Source-only installed FK visibility initialization, no runtime mutation",
+    "assemblySHA256":  "902B9A237337B17A64514BDB0D857B460ECE4FB6A57C658375DD32C5FA504C45",
+    "mvid":  "24b68f41-fe8c-4fca-8a8e-43730a27bc25",
+    "method":  "System.Void Studio.MPCharCtrl/FKInfo::Init()",
+    "instructions":  [
+                         "IL_0139: callvirt System.Void UnityEngine.Events.UnityEvent::AddListener(UnityEngine.Events.UnityAction)",
+                         "IL_013e: ldarg.0",
+                         "IL_013f: ldfld UnityEngine.UI.Toggle Studio.MPCharCtrl/FKInfo::toggleVisible",
+                         "IL_0144: callvirt UnityEngine.GameObject UnityEngine.Component::get_gameObject()",
+                         "IL_0149: ldc.i4.0",
+                         "IL_014a: callvirt System.Void UnityEngine.GameObject::SetActive(System.Boolean)",
+                         "IL_014f: ldarg.0",
+                         "IL_0150: ldc.i4.7"
+                     ]
+}
