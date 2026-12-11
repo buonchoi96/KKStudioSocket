@@ -86,12 +86,29 @@ namespace KKStudioSocket.UI
             if(p.GetComponentInChildren<VoiceControl>(true)!=null)return "voice";
             return p.name;
         }
+        private static bool ExactSoundPanelBinding(SoundButtonCtrl owner,Button button,int row)
+        {
+            if(button==null)return false;
+            var evt=button.onClick;
+            if(evt.GetPersistentEventCount()!=1||evt.GetPersistentTarget(0)!=owner||evt.GetPersistentMethodName(0)!="OnClickButton")return false;
+            var runtime=(System.Collections.IList)Field(Field(evt,"m_Calls"),"m_RuntimeCalls");
+            var persistent=(System.Collections.IList)Field(Field(evt,"m_PersistentCalls"),"m_Calls");
+            if(runtime.Count!=0||persistent.Count!=1)return false;
+            var call=persistent[0];
+            return Field(call,"m_CallState").ToString()!="Off"&&Field(call,"m_Mode").ToString()=="Int"&&
+                (int)Field(Field(call,"m_Arguments"),"m_IntArgument")==row;
+        }
+        private static bool SoundPanelEventEnabled(SoundButtonCtrl owner,Button button,int row)
+        {
+            return Enabled(button)||(owner.gameObject.activeInHierarchy&&button!=null&&button.IsInteractable()&&ExactSoundPanelBinding(owner,button,row));
+        }
         private static object PanelState(SoundButtonCtrl m)
         {
             var a=Panels(m);
             return new{selected=Selected(m),panels=Enumerable.Range(0,a.Length).Select(i=>{
                 var p=a.GetValue(i);var go=Panel(p);var b=ButtonOf(p);
-                return new{row=i,id=PanelKind(go),name=b.gameObject.name,active=go.activeSelf,visible=go.activeInHierarchy,enabled=Enabled(b)};
+                return new{row=i,id=PanelKind(go),name=b.gameObject.name,active=go.activeSelf,visible=go.activeInHierarchy,enabled=Enabled(b),
+                    buttonActive=b.gameObject.activeInHierarchy,interactable=b.IsInteractable(),bindingVerified=ExactSoundPanelBinding(m,b,i),apiEnabled=SoundPanelEventEnabled(m,b,i)};
             }).ToArray()};
         }
         private static object SetPanel(SoundButtonCtrl m,UiCommand cmd)
@@ -103,7 +120,7 @@ namespace KKStudioSocket.UI
             int target=(int)cmd.number.Value;
             if(target!=current)
             {
-                var b=ButtonOf(a.GetValue(target==-1?current:target));Demand(Enabled(b));b.onClick.Invoke();
+                int row=target==-1?current:target;var b=ButtonOf(a.GetValue(row));Demand(SoundPanelEventEnabled(m,b,row));b.onClick.Invoke();
             }
             if(Selected(m)!=target||Enumerable.Range(0,a.Length).Any(i=>Panel(a.GetValue(i)).activeSelf!=(i==target)))
                 throw new UiCommandException("unexpected_readback","Native Sound panel state mismatch");

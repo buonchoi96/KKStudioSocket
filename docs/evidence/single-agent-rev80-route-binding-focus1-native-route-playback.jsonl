@@ -1,0 +1,18 @@
+{"test": "native_route_playback_inventory", "status": "OBSERVED", "state": {"total": 2, "items": [{"row": 0, "objectId": 0, "name": "Route", "modelName": "\u30eb\u30fc\u30c8", "points": 3, "playing": false, "ended": false, "index": 0, "position": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "sprite": 0, "indicator": [1.0, 1.0, 1.0, 1.0], "playEnabled": true, "selectEnabled": true, "selected": false}, {"row": 1, "objectId": 11, "name": "Route", "modelName": "\u30eb\u30fc\u30c8", "points": 3, "playing": false, "ended": false, "index": 0, "position": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "sprite": 0, "indicator": [1.0, 1.0, 1.0, 1.0], "playEnabled": true, "selectEnabled": true, "selected": true}], "playAllEnabled": true, "restartAllEnabled": true, "stopAllEnabled": true}}
+{"test": "native_route_list_select", "status": "PASS"}
+{"test": "native_route_list_play", "status": "PASS", "position": [0.08906189, 0.0, 0.0222654734]}
+{"test": "native_route_list_stop", "status": "PASS"}
+{"test": "native_route_play_all", "status": "PASS"}
+{"test": "native_route_restart_all", "status": "PASS"}
+{"test": "native_route_stop_all", "status": "PASS"}
+{"test": "native_route_motion_speed", "status": "PASS", "durations": [2.99999928, 1.49999964]}
+{"test": "native_route_motion_completion", "status": "PASS", "position": [4.0, 2.0, 4.0]}
+{"test": "native_route_motion_loop", "status": "PASS", "segments": [0, 1, 2]}
+{"test": "native_route_orientation_sample", "status": "OBSERVED", "orient": 1, "forward": [0.666608334, 0.333292842, 0.6667453], "rotation": [0.156213626, -0.377126843, -0.0646964, -0.9105971], "tween": {"instanceId": -75172, "running": true, "paused": false, "index": 0, "segmentCount": 2, "time": 2.99999928, "runningTime": 1.38679445, "percentage": 0.462264925, "ease": 21, "loopType": 0, "speed": 3.0, "orientToPath": true, "pathCount": 2, "pathPoints": [[0.0, 0.0, 0.0], [2.0, 1.0, 2.0]], "hasSpline": true}}
+{"test": "native_route_motion_orient", "status": "PASS", "orient": 1, "forward": [0.666608334, 0.333292842, 0.6667453]}
+{"test": "native_route_orientation_sample", "status": "OBSERVED", "orient": 2, "forward": [0.7064221, 0.0, 0.707790852], "rotation": [0.0, 0.3822363, 0.0, 0.924064636], "tween": {"instanceId": -75176, "running": true, "paused": false, "index": 0, "segmentCount": 2, "time": 2.99999928, "runningTime": 1.41018391, "percentage": 0.470061421, "ease": 21, "loopType": 0, "speed": 3.0, "orientToPath": true, "axis": "y", "pathCount": 2, "pathPoints": [[0.0, 0.0, 0.0], [2.0, 1.0, 2.0]], "hasSpline": true}}
+{"test": "native_route_motion_orient", "status": "PASS", "orient": 2, "forward": [0.7064221, 0.0, 0.707790852]}
+{"test": "native_route_ease_samples", "status": "OBSERVED", "samples": [{"ease": 21, "percentage": 0.4649823, "fraction": 0.46242809999999995, "time": 2.99999928}, {"ease": 0, "percentage": 0.464604139, "fraction": 0.21354255011111112, "time": 2.99999928}]}
+{"test": "native_route_motion_ease", "status": "PASS", "samples": [{"ease": 21, "percentage": 0.4649823, "fraction": 0.46242809999999995, "time": 2.99999928}, {"ease": 0, "percentage": 0.464604139, "fraction": 0.21354255011111112, "time": 2.99999928}]}
+{"test": "native_route_motion_link", "status": "PASS", "variants": [{"link": false, "segments": 2, "pathCount": 3, "advancedIndex": 1, "position": [2.191815, 1.09590745, 0.383630037]}, {"link": true, "segments": 1, "pathCount": 5, "advancedIndex": 0, "position": [2.25121522, 1.12560761, 0.361579418]}]}
+{"test": "native_route_playback_cleanup", "status": "PASS"}

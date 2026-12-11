@@ -37,6 +37,12 @@ async def main():
             assert s["points"]==4,s
             point_ids=[x["objectId"] for x in s["items"]]
             await select(oid)
+            bindings=await edit("routePlayBinding")
+            assert bindings["objectId"]==oid and bindings["toggles"]>0 and bindings["buttons"]>0,bindings
+            assert bindings["matches"],bindings
+            assert bindings["playBindings"]==sum(x["method"]=="OnValueChangedPlay" for x in bindings["matches"]),bindings
+            print(json.dumps(dict(test="native_route_play_binding_inventory",status="OBSERVED",state=bindings)),flush=True)
+            passed("native_route_play_binding_discovery",bindings=bindings["playBindings"])
             initial=await edit("editState")
             print(json.dumps(dict(test="native_route_edit_inventory",status="OBSERVED",state=initial)),flush=True)
             await edit("setName",name="",expect="invalid_value")

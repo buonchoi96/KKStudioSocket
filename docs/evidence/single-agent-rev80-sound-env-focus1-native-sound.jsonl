@@ -1,0 +1,25 @@
+{"test": "native_sound_panel_inventory", "status": "OBSERVED", "panels": {"selected": -1, "panels": [{"row": 0, "id": "bgm", "name": "Button BGM", "active": false, "visible": false, "enabled": true, "buttonActive": true, "interactable": true, "bindingVerified": true, "apiEnabled": true}, {"row": 1, "id": "env", "name": "Button ENV", "active": false, "visible": false, "enabled": false, "buttonActive": false, "interactable": true, "bindingVerified": true, "apiEnabled": true}, {"row": 2, "id": "outside", "name": "Button Outside", "active": false, "visible": false, "enabled": true, "buttonActive": true, "interactable": true, "bindingVerified": true, "apiEnabled": true}]}}
+{"test": "native_sound_panel_transition", "status": "PASS", "panel": "bgm"}
+{"test": "native_sound_panel_transition", "status": "PASS", "panel": "env"}
+{"test": "native_sound_panel_transition", "status": "PASS", "panel": "outside"}
+{"test": "native_sound_initial", "status": "OBSERVED", "channel": "bgm", "state": {"id": "bgm", "visible": true, "expanded": true, "row": 0, "selectedIds": [0], "total": 30, "repeat": true, "modelPlaying": false, "paused": false, "sourcePlaying": false, "hasClip": false, "clipLength": 0.0, "time": 0.0, "indicator": false, "repeatSpriteMatches": true, "expansionSpriteMatches": true, "eventControls": {"repeat": {"active": false, "interactable": true, "bound": true, "apiEnabled": true}, "pause": {"active": false, "interactable": true, "bound": true, "apiEnabled": true}}, "controls": {"expand": true, "repeat": false, "play": true, "stop": true, "pause": false}}}
+{"test": "native_sound_expansion", "status": "PASS", "channel": "bgm"}
+{"test": "native_sound_repeat", "status": "PASS", "channel": "bgm"}
+{"test": "native_sound_catalog_selection", "status": "PASS", "channel": "bgm", "rows": 30, "selected": 1}
+{"test": "native_sound_play", "status": "PASS", "channel": "bgm", "clip": "bgm_01", "seconds": 94.28573}
+{"test": "native_sound_live_repeat", "status": "PASS", "channel": "bgm"}
+{"test": "native_sound_pause_resume", "status": "PASS", "channel": "bgm"}
+{"test": "native_sound_stop", "status": "PASS", "channel": "bgm"}
+{"test": "native_sound_initial", "status": "OBSERVED", "channel": "env", "state": {"id": "env", "visible": true, "expanded": true, "row": 0, "selectedIds": [], "total": 0, "repeat": true, "modelPlaying": false, "paused": false, "sourcePlaying": false, "hasClip": false, "clipLength": 0.0, "time": 0.0, "indicator": false, "repeatSpriteMatches": true, "expansionSpriteMatches": true, "eventControls": {"repeat": {"active": false, "interactable": true, "bound": true, "apiEnabled": true}, "pause": {"active": false, "interactable": true, "bound": true, "apiEnabled": false}}, "controls": {"expand": true, "repeat": false, "play": true, "stop": true, "pause": false}}}
+{"test": "native_sound_expansion", "status": "PASS", "channel": "env"}
+{"test": "native_sound_repeat", "status": "PASS", "channel": "env"}
+{"test": "native_sound_env_catalog_limited", "status": "OBSERVED", "catalog": {"current": 0, "total": 0, "items": []}}
+{"test": "native_sound_initial", "status": "OBSERVED", "channel": "outside", "state": {"id": "outside", "visible": true, "expanded": true, "row": -1, "selectedIds": [], "total": 1, "repeat": true, "modelPlaying": false, "paused": false, "sourcePlaying": false, "externalFile": "", "hasClip": false, "clipLength": 0.0, "time": 0.0, "indicator": false, "repeatSpriteMatches": true, "expansionSpriteMatches": true, "externalManagerSources": 0, "externalActiveSources": 0, "eventControls": {"repeat": {"active": false, "interactable": true, "bound": true, "apiEnabled": true}, "pause": {"active": false, "interactable": true, "bound": true, "apiEnabled": false}}, "controls": {"expand": true, "repeat": false, "play": true, "stop": true, "pause": false}}}
+{"test": "native_sound_expansion", "status": "PASS", "channel": "outside"}
+{"test": "native_sound_repeat", "status": "PASS", "channel": "outside"}
+{"test": "native_external_audio_selection", "status": "PASS"}
+{"test": "native_external_audio_play", "status": "PASS", "duration": 5.0, "time": 0.17}
+{"test": "native_external_audio_live_repeat", "status": "PASS"}
+{"test": "native_external_audio_stop", "status": "PASS"}
+{"test": "native_external_audio_restore", "status": "PASS"}
+{"test": "native_sound_restoration", "status": "PASS"}

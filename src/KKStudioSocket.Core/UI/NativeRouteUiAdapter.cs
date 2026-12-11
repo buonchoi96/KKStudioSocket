@@ -83,7 +83,7 @@ namespace KKStudioSocket.UI
         public object Describe()
         {
 #if KK
-            return new{id=Id,available=global::Studio.Studio.Instance!=null,actions=new[]{"state","create","addPoint","editState","setName","setLoop","setVisibleLine","setOrient","paletteState","openColor","setColor","closeColor","pointState","selectPoint","playbackList","motionState","selectRow","setPlaying","playAll","restartAll","stopAll","setPointSpeedSlider","setPointSpeedInput","setPointEase","setPointConnection","setPointLink"}};
+            return new{id=Id,available=global::Studio.Studio.Instance!=null,actions=new[]{"state","create","addPoint","editState","routePlayBinding","setName","setLoop","setVisibleLine","setOrient","paletteState","openColor","setColor","closeColor","pointState","selectPoint","playbackList","motionState","selectRow","setPlaying","playAll","restartAll","stopAll","setPointSpeedSlider","setPointSpeedInput","setPointEase","setPointConnection","setPointLink"}};
 #else
             return new{id=Id,available=false,code="unsupported_game"};
 #endif
@@ -94,6 +94,7 @@ namespace KKStudioSocket.UI
             if(Studio()==null)throw new UiCommandException("plugin_not_ready","Studio not ready");
             if(cmd.action=="state")return State(Route(cmd));
             if(cmd.action=="editState")return EditState(Route(cmd));
+            if(cmd.action=="routePlayBinding")return RoutePlayBinding(Route(cmd));
             if(cmd.action=="pointState")return PointState(Point(cmd));
             if(cmd.action=="playbackList")return PlaybackList(cmd);
             if(cmd.action=="motionState")return MotionState(Route(cmd));

@@ -198,6 +198,44 @@ async def main():
             else:
                 await set_map(-1)
                 passed("native_add_map_none_guard")
+            if os.environ.get("KKSTUDIOSOCKET_VERIFY_STOCK_MAPS")=="1":
+                game=pathlib.Path(os.environ["KKSTUDIOSOCKET_STOCK_MAP_GAME_PATH"]).resolve(strict=True)
+                await panel("map")
+                provenance=await add("maps",option="provenance",limit=200)
+                assert provenance["selected"]==-1 and provenance["total"]==maps["total"],provenance
+                assert [(r["id"],r["name"],r["enabled"]) for r in provenance["items"]]==[(r["id"],r["name"],r["enabled"]) for r in maprows]
+                assert await add("mapState")==map0
+                fixtures={
+                    "courtyard":({"Courtyard","School Courtyard","Schoolyard"},"D9465B1AA2B8DD5B8A0CE96D477B8A607922A55CCC7F4F2A6501E519A44DF700"),
+                    "gymnasium":({"Gymnasium","Gym"},"E128384404DC4CF7F2AC4E1B441C9539384AFA136495BAC2604ECA2AECEC6D1C"),
+                    "libraryroom":({"Library","Library Room"},"541BAF2E14B2B80D88076BDB219CA355C627931A8EB3FA1AF716850C2CC426FB"),
+                    "warehouse":({"Warehouse","Storage Room","Storehouse"},"47B35684B7668E5A07EE342C9DB7CB291DE60CC8A68F70F73C725428556B66A9"),
+                }
+                reviewed=[]
+                for stem,(labels,sha) in fixtures.items():
+                    bundle="map/scene/"+stem+".unity3d"
+                    candidates=[r for r in provenance["items"] if r.get("bundlePath")==bundle]
+                    print(json.dumps(dict(test="native_stock_map_candidate",status="OBSERVED",bundle=bundle,candidates=candidates)),flush=True)
+                    if len(candidates)!=1:continue
+                    entry=candidates[0]
+                    if entry["name"] not in labels or not entry["enabled"] or not entry.get("fileName") or entry["id"] in (-1,19,23,38,39):continue
+                    path=game/"abdata"/bundle
+                    assert path.is_file() and path.resolve(strict=True).is_relative_to(game) and all(not p.is_symlink() for p in (game/"abdata",path.parent.parent,path.parent,path)),path
+                    with path.open("rb") as stream:
+                        digest=hashlib.file_digest(stream,"sha256").hexdigest().upper()
+                    assert digest==sha,(bundle,digest)
+                    reviewed.append((entry,digest))
+                assert len(reviewed)>=2,reviewed
+                for entry,digest in reviewed:
+                    assert await raw(type="tree")==[]
+                    m=await set_map(entry["id"])
+                    assert m["active"] and m["rendererCount"]>0,m
+                    await panel("map")
+                    assert (await add("maps",limit=200))["selected"]==entry["id"]
+                    await set_map(-1)
+                    assert await add("mapState")==map0 and await raw(type="tree")==[]
+                    passed("native_add_stock_environment",row=entry["id"],name=entry["name"],asset=entry["fileName"],bundle=entry["bundlePath"],bundleSHA256=digest,renderers=m["rendererCount"])
+
             await workspace("setTab",option="add")
             rows=await add("directButtons")
             assert {r["method"] for r in rows}=={"AddFolder","AddCamera","AddRoute"} and all(r["enabled"] for r in rows),rows

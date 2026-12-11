@@ -1,0 +1,7 @@
+native-add-catalog failed (1)
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:637 char:9
++         throw $script:knownTestFailure.message
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (native-add-catalog failed (1):String) [], RuntimeException
+    + FullyQualifiedErrorId : native-add-catalog failed (1)
+ 

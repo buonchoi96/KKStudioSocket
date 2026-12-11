@@ -87,6 +87,40 @@ namespace KKStudioSocket.UI
                 orient=(int)r.routeInfo.orient,orientation=r.routeInfo.orient.ToString(),orientChoices=ChoiceRows(Toggles(m,"toggleOrient",3)),
                 color=Rgba(r.routeInfo.color),swatch=Rgba(b.image.color),renderColor=lc.HasValue?Rgba(lc.Value):null,renderColorCount=colors.Length,renderColorMatches=colors.Length>0&&colors.All(c=>SameRgb((Color)c,r.routeInfo.color,.005f)),colorEnabled=Enabled(b),playing=r.isPlay};
         }
+        // Explicit read-only diagnostic: a source-mapped callback need not have a live UI binding.
+        private static object RoutePlayBinding(global::Studio.OCIRoute r)
+        {
+            var owner=RequireRouteMenu(r);
+            var matches=new System.Collections.Generic.List<object>();
+            int toggles=0,buttons=0,loopBindings=0,lineBindings=0,playBindings=0;
+            Action<Selectable,UnityEventBase> inspect=(control,evt)=>{
+                var calls=(System.Collections.IList)Field(Field(evt,"m_Calls"),"m_RuntimeCalls");
+                Action<string,string> record=(method,kind)=>{
+                    if(method=="OnValueChangedPlay")playBindings++;
+                    if(method=="OnValueChangedLoop")loopBindings++;
+                    if(method=="OnValueChangedLine")lineBindings++;
+                    matches.Add(new{row=control.GetInstanceID(),name=control.gameObject.name,
+                        control=control.GetType().Name,method,kind,active=control.gameObject.activeInHierarchy,enabled=Enabled(control)});
+                };
+                for(int i=0;i<evt.GetPersistentEventCount();i++)
+                    if(evt.GetPersistentTarget(i)==owner)record(evt.GetPersistentMethodName(i),"persistent");
+                foreach(var call in calls)
+                {
+                    if(call==null||call.GetType().FullName==null||!call.GetType().FullName.StartsWith("UnityEngine.Events.InvokableCall",StringComparison.Ordinal))continue;
+                    var handler=Field(call,"Delegate") as Delegate;
+                    if(handler==null)continue;
+                    foreach(var d in handler.GetInvocationList())
+                        if(ReferenceEquals(d.Target,owner))record(d.Method.Name,"runtime");
+                }
+            };
+            foreach(var t in Resources.FindObjectsOfTypeAll<Toggle>().Where(x=>x!=null&&x.gameObject.scene.IsValid()&&x.gameObject.scene.isLoaded))
+            {toggles++;inspect(t,t.onValueChanged);}
+            foreach(var b in Resources.FindObjectsOfTypeAll<Button>().Where(x=>x!=null&&x.gameObject.scene.IsValid()&&x.gameObject.scene.isLoaded))
+            {buttons++;inspect(b,b.onClick);}
+            return new{objectId=r.objectInfo.dicKey,toggles,buttons,loopBindings,lineBindings,playBindings,
+                matches=matches.ToArray(),scope="loaded scene Toggle and Button events targeting selected MPRouteCtrl"};
+        }
+
         private static object Edit(global::Studio.OCIRoute r,UiCommand cmd)
         {
             var m=RequireRouteMenu(r);Demand(!r.isPlay);
