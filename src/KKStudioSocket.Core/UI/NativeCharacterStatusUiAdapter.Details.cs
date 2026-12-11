@@ -107,6 +107,39 @@ namespace KKStudioSocket.UI
                 callback.Method.Name == "OnClickAccessories";
         }
 
+        private static object ReviewedAccessoryVisibility(MPCharCtrl ctrl,UiCommand cmd,bool change)
+        {
+            var state=StateInfo(ctrl);var character=(OCIChar)Field(ctrl,"m_OCIChar");
+            Require(cmd.row==0,"invalid_value","Use reviewed accessory slot 0");
+            var info=character.charInfo;
+            var parts=info.nowCoordinate.accessory.parts;
+            var objects=MemberValue(info,"objAccessory") as GameObject[];
+            var flags=(bool[])MemberValue(MemberValue(character,"charFileStatus"),"showAccessory");
+            Require(parts!=null&&parts.Length==20&&objects!=null&&objects.Length==20&&flags.Length==20&&
+                NativeAddUiAdapter.ReviewedSquareGlasses(parts[0])&&objects[0]!=null&&info.IsAccessory(0),
+                "unsupported_object","Exact reviewed stock eyewear required");
+            var obj=objects[0];var group=Field(state,"accessoriesInfo");var slots=Field(group,"slots") as Array;
+            Require(slots!=null&&slots.Length==20,"unsupported_layout","Native accessory slots differ");
+            var buttons=Field(slots.GetValue(0),"buttons") as Button[];
+            Require(buttons!=null&&buttons.Length==2&&buttons.All(b=>b!=null),"unsupported_layout","Native accessory buttons differ");
+            string key=character.objectInfo.dicKey+":0:123:0:"+obj.GetInstanceID();
+            var before=flags.ToArray();
+            if(change)
+            {
+                Require(cmd.itemKey==key&&cmd.value.HasValue&&cmd.number==(before[0]?1:0),"selection_mismatch","Confirm exact accessory identity and previous state");
+                int target=cmd.value.Value?0:1;
+                Require(buttons.Select((b,i)=>Enabled(b)&&b.onClick.GetPersistentEventCount()==0&&EventDelegates(b.onClick).Count()==2&&AccessoryDetailBinding(b,state,group,0,i)).All(x=>x)&&
+                    Green(buttons[before[0]?0:1])&&!Green(buttons[before[0]?1:0]),"control_disabled","Exact active native accessory binding required");
+                if(before[0]!=cmd.value.Value)buttons[target].onClick.Invoke();
+                before[0]=cmd.value.Value;
+                Require(flags.SequenceEqual(before)&&Green(buttons[target])&&!Green(buttons[1-target]),"unexpected_readback","Accessory model or selected button differs");
+            }
+            var renderers=obj.GetComponentsInChildren<Renderer>(true);
+            return new{objectId=character.objectInfo.dicKey,slot=0,category=123,assetId=0,itemKey=key,visible=flags[0],active=obj.activeInHierarchy,
+                rendererCount=renderers.Length,visibleRenderers=renderers.Count(r=>r.enabled&&r.gameObject.activeInHierarchy),
+                rows=DetailButtonRows(buttons,(b,i)=>AccessoryDetailBinding(b,state,group,0,i))};
+        }
+
         private static bool LiquidDetailBinding(Button button, object state, object group, string part, int row)
         {
             if (button == null) return false;

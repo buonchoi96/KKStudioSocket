@@ -122,6 +122,23 @@ async def main():
                     passed("native_sound_external_guard")
                     continue
                 cat=await req("catalog",name=name,limit=200)
+                availability=await req("catalogAvailability",name=name)
+                assert availability["id"]==name and availability["uiCount"]==cat["total"] and availability["current"]==cat["current"],availability
+                assert availability["identicalIds"] and availability["matchingRows"]==cat["total"]==availability["modelCount"],availability
+                assert availability["enabledRows"]==sum(x["enabled"] for x in cat["items"]),availability
+                assert availability["selectedAsset"]==any(x["id"]==cat["current"] for x in cat["items"]),availability
+                assert availability["playBinding"] and availability["stopBinding"],availability
+                assert availability["panelActive"] and availability["expanded"],availability
+                assert availability["reason"]==("catalog_present" if cat["total"] else "empty_native_catalog"),availability
+                assert await req("catalog",name=name,limit=200)==cat
+                print(json.dumps(dict(test="native_sound_catalog_availability",status="OBSERVED",channel=name,availability=availability)),flush=True)
+                passed("native_sound_catalog_availability",channel=name,modelCount=availability["modelCount"])
+                if name=="env" and not cat["total"]:
+                    before=await req("state",name=name)
+                    await req("play",name=name,row=cat["current"],expect="invalid_value")
+                    await req("select",name=name,row=cat["current"],objectId=0,itemKey="missing",expect="invalid_value")
+                    assert await req("state",name=name)==before
+                    passed("native_sound_empty_env_guards")
                 if name=="env" and cat["total"]<2:
                     print(json.dumps(dict(test="native_sound_env_catalog_limited",status="OBSERVED",catalog=cat)),flush=True)
                     continue

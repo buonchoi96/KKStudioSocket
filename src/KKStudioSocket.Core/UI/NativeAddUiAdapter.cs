@@ -235,6 +235,7 @@ namespace KKStudioSocket.UI
             if(cmd.action=="directButtons")return DirectButtons();
             if(cmd.action=="directBindingInventory")return DirectBindingInventory();
             if(cmd.action=="characterObjectState")return CharacterObjectState(FindCharacter(cmd.objectId));
+            if(cmd.action=="ordinaryAccessoryFixtureCatalog")return OrdinaryAccessoryFixtureCatalog(cmd);
             if(cmd.action=="characterCatalog")return CharacterCatalog(cmd);
             if(cmd.action=="characterState")return CharacterState(CharacterList(cmd));
             if(cmd.action=="mediaCatalog")return MediaCatalog(cmd);

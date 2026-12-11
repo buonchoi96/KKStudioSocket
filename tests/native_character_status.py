@@ -1,4 +1,5 @@
 """Native character Status verification using runner-owned stock fixtures only."""
+import os
 import asyncio
 import hashlib
 import json
@@ -52,6 +53,16 @@ async def main():
         await work("setTab", option="add")
         original_panel = (await add("panels"))["selected"]
         try:
+            if os.environ.get("KKSTUDIOSOCKET_DISCOVER_ORDINARY_ACCESSORIES")=="1":
+                inventory=await add("ordinaryAccessoryFixtureCatalog",limit=200)
+                assert inventory["category"]==123 and inventory["scope"]=="stock_eyewear_candidates_only",inventory
+                assert inventory["total"]==len(inventory["items"]),inventory
+                assert all(x["bundle"].lower().startswith("chara/ao_face") and "megane" in x["asset"].lower() for x in inventory["items"]),inventory
+                small=await add("ordinaryAccessoryFixtureCatalog",limit=1,offset=1)
+                assert small["total"]==inventory["total"] and small["items"]==inventory["items"][1:2],small
+                assert await raw(type="tree")==[]
+                print(json.dumps(dict(test="ordinary_accessory_fixture_candidates",status="OBSERVED",inventory=inventory)),flush=True)
+                passed("ordinary_accessory_fixture_discovery")
             # Publish both fixture cards before initializing either native browser.
             for sex in ("male", "female"):
                 expected = f"{fixture_id}_{sex}_0.png"
@@ -59,7 +70,7 @@ async def main():
                 if src.exists() or dest.exists():
                     assert src.is_file() and dest.is_file() and digest(src) == digest(dest)
                 else:
-                    q = await add("generateCardFixture", option=sex, row=0, filter="stock", value=True, objectIds=[])
+                    q = await add("generateCardFixture", option=sex, row=0, filter="stock-eyewear" if sex=="male" and os.environ.get("KKSTUDIOSOCKET_VERIFY_STOCK_EYEWEAR")=="1" else "stock", value=True, objectIds=[])
                     assert q["name"] == expected and digest(src) == q["sha256"]
                     with src.open("rb") as a, dest.open("xb") as b:
                         shutil.copyfileobj(a, b)
@@ -173,6 +184,33 @@ async def main():
                            clothing=len(details["clothing"]), accessories=len(details["accessories"]),
                            liquid=len(details["liquid"]), sliders=len(details["other"]["sliders"]),
                            toggles=len(details["other"]["toggles"]))
+                    if sex=="male" and os.environ.get("KKSTUDIOSOCKET_VERIFY_STOCK_EYEWEAR")=="1":
+                        section=next(s for s in initial["sections"] if s["name"]=="accessoriesInfo")
+                        await status("setSection",objectId=actor,option="accessoriesInfo",value=True)
+                        async def eyewear_state():return await status("accessoryVisibility",objectId=actor,row=0)
+                        async def wait_eyewear(visible):
+                            for _ in range(40):
+                                q=await eyewear_state()
+                                if q["visible"]==visible and q["rendererCount"]>0 and ((q["visibleRenderers"]>0)==visible):return q
+                                await asyncio.sleep(.1)
+                            raise AssertionError(q)
+                        try:
+                            q=await wait_eyewear(True)
+                            assert q["category"]==123 and q["assetId"]==0 and all(r["enabled"] and r["bound"] for r in q["rows"]),q
+                            await status("setAccessoryVisibility",objectId=actor,row=0,itemKey="stale",number=1,value=False,expect="selection_mismatch")
+                            await status("setAccessoryVisibility",objectId=actor,row=0,itemKey=q["itemKey"],number=0,value=False,expect="selection_mismatch")
+                            assert await eyewear_state()==q
+                            for visible in (False,True):
+                                await status("setAccessoryVisibility",objectId=actor,row=0,itemKey=q["itemKey"],number=int(not visible),value=visible)
+                                q=await wait_eyewear(visible)
+                                assert [r["row"] for r in q["rows"] if r["selected"]]==[0 if visible else 1],q
+                                print(json.dumps(dict(test="native_eyewear_visibility",status="PASS",visible=visible,renderers=q["rendererCount"],visibleRenderers=q["visibleRenderers"])),flush=True)
+                            passed("native_character_accessory_visibility_roundtrip",assetId=0,slot=0)
+                        finally:
+                            q=await eyewear_state()
+                            if not q["visible"]:await status("setAccessoryVisibility",objectId=actor,row=0,itemKey=q["itemKey"],number=0,value=True)
+                            await wait_eyewear(True)
+                            await status("setSection",objectId=actor,option="accessoriesInfo",value=section["open"])
                     skin = next(slider for slider in details["other"]["sliders"] if slider["id"] == "skin")
                     assert skin["bound"] and not skin["writable"] and skin.get("modelValue") is None, skin
                     tears = details["other"]["tears"]

@@ -178,6 +178,22 @@ namespace KKStudioSocket.UI
                  controls=new{expand=Enabled(c.Button("buttonExpansion")),repeat=Enabled(c.Button("buttonRepeat")),
                     play=Enabled(c.Button("buttonPlay")),stop=Enabled(c.Button("buttonStop")),pause=Enabled(c.Button("buttonPause"))}};
         }
+        // Read-only availability, separate from positive playback qualification.
+        private static object CatalogAvailability(Channel c)
+        {
+            if(c.id=="outside")throw new UiCommandException("unsupported_control","External audio uses a file-backed catalog");
+            var model=c.id=="bgm"?global::Studio.Info.Instance.dicBGMLoadInfo:global::Studio.Info.Instance.dicENVLoadInfo;
+            if(model==null||c.nodes==null)throw new UiCommandException("plugin_not_ready","Native audio catalog unavailable");
+            var modelIds=model.Keys.OrderBy(x=>x).ToArray();
+            var uiIds=c.nodes.Keys.OrderBy(x=>x).ToArray();
+            int matching=c.nodes.Count(x=>model.ContainsKey(x.Key)&&model[x.Key]!=null&&!string.IsNullOrEmpty(model[x.Key].fileName));
+            int enabled=c.nodes.Count(x=>Enabled(x.Value.buttonUI)&&model.ContainsKey(x.Key)&&model[x.Key]!=null&&!string.IsNullOrEmpty(model[x.Key].fileName));
+            bool selectedAsset=model.ContainsKey(c.Current)&&model[c.Current]!=null&&!string.IsNullOrEmpty(model[c.Current].fileName)&&c.nodes.ContainsKey(c.Current);
+            return new{id=c.id,modelCount=modelIds.Length,uiCount=uiIds.Length,matchingRows=matching,enabledRows=enabled,identicalIds=modelIds.SequenceEqual(uiIds),current=c.Current,selectedAsset,
+                reason=modelIds.Length==0&&uiIds.Length==0?"empty_native_catalog":!modelIds.SequenceEqual(uiIds)?"catalog_ui_mismatch":matching==0?"no_resolved_asset":"catalog_present",
+                playBinding=ExactSoundButton(c,"buttonPlay","OnClickPlay"),stopBinding=ExactSoundButton(c,"buttonStop","OnClickStop"),
+                panelActive=c.ui.gameObject.activeInHierarchy,expanded=c.bottom.activeInHierarchy};
+        }
         private static object Catalog(Channel c,UiCommand cmd)
         {
             return new{current=c.Current,total=c.nodes.Count,items=c.nodes.OrderBy(x=>x.Key).Skip(cmd.offset).Take(cmd.limit).Select(x=>new{
@@ -240,7 +256,7 @@ namespace KKStudioSocket.UI
         public object Describe()
         {
 #if KK
-            return new{id=Id,available=global::Studio.Studio.Instance!=null,actions=new[]{"panels","setPanel","state","catalog","setExpanded","setRepeat","select","play","pause","stop"}};
+            return new{id=Id,available=global::Studio.Studio.Instance!=null,actions=new[]{"panels","setPanel","state","catalog","catalogAvailability","setExpanded","setRepeat","select","play","pause","stop"}};
 #else
             return new{id=Id,available=false,code="unsupported_game"};
 #endif
@@ -254,6 +270,7 @@ namespace KKStudioSocket.UI
             var c=GetChannel(m,cmd.name);
             if(cmd.action=="state")return State(c);
             if(cmd.action=="catalog")return Catalog(c,cmd);
+            if(cmd.action=="catalogAvailability")return CatalogAvailability(c);
             Demand(!Busy());
             return Change(c,cmd);
 #else
