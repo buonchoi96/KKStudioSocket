@@ -211,6 +211,49 @@ async def main():
                             if not q["visible"]:await status("setAccessoryVisibility",objectId=actor,row=0,itemKey=q["itemKey"],number=0,value=True)
                             await wait_eyewear(True)
                             await status("setSection",objectId=actor,option="accessoriesInfo",value=section["open"])
+                    if os.environ.get("KKSTUDIOSOCKET_DISCOVER_STOCK_SOCKS")=="1":
+                        section=next(s for s in initial["sections"] if s["name"]=="clothingDetailsInfo")
+                        await status("setSection",objectId=actor,option="clothingDetailsInfo",value=True)
+                        try:
+                            socks=await status("stockSockState",objectId=actor)
+                            assert socks["objectId"]==actor and socks["slot"]==6 and socks["exists"] and socks["assetId"]==socks["catalogId"],socks
+                            assert socks["rendererCount"]>0 and socks["visibleRenderers"]>0 and socks["current"]==0,socks
+                            assert all(r["bound"] and r["enabled"] for r in socks["rows"]) and [r["row"] for r in socks["rows"] if r["selected"]]==[0],socks
+                            assert await status("stockSockState",objectId=actor)==socks
+                            print(json.dumps(dict(test="native_stock_sock_inventory",status="OBSERVED",sex=sex,socks=socks)),flush=True)
+                            passed("native_stock_sock_readback",sex=sex)
+                            if os.environ.get("KKSTUDIOSOCKET_VERIFY_STOCK_SOCKS")=="1":
+                                bundle=game/"abdata"/"chara"/"co_socks_00.unity3d"
+                                assert bundle.is_file() and not bundle.is_symlink() and digest(bundle)=="5F156ECD3F208CBF2FC3D3FE2895F451BF3BA85AD94C7B295ECBAC18548BFC37",bundle
+                                expected_sock=(15,"High Socks","p_o_socks_high02") if sex=="male" else (1,"Colored Cuff High Socks","p_o_socks_high01")
+                                assert (socks["assetId"],socks["name"],socks["asset"])==expected_sock and socks["manifest"]=="abdata",socks
+                                legal=socks["legalStates"]
+                                assert len(legal)==2 and legal[0]==0 and legal[1] in (1,2,3),socks
+                                async def sock_state():return await status("stockSockState",objectId=actor)
+                                async def wait_sock(row):
+                                    for _ in range(40):
+                                        q=await sock_state()
+                                        if q["current"]==legal[row] and q["rendererCount"]>0 and (q["visibleRenderers"]>0)==(row==0):return q
+                                        await asyncio.sleep(.1)
+                                    raise AssertionError(q)
+                                try:
+                                    await status("setStockSockState",objectId=actor,row=1,itemKey="stale",number=0,expect="selection_mismatch")
+                                    await status("setStockSockState",objectId=actor,row=1,itemKey=socks["itemKey"],number=1,expect="selection_mismatch")
+                                    await status("setStockSockState",objectId=actor,row=2,itemKey=socks["itemKey"],number=0,expect="invalid_value")
+                                    assert await sock_state()==socks
+                                    for row in (1,0):
+                                        await status("setStockSockState",objectId=actor,row=row,itemKey=socks["itemKey"],number=legal[1-row])
+                                        q=await wait_sock(row)
+                                        assert [x["row"] for x in q["rows"] if x["selected"]]==[row],q
+                                        print(json.dumps(dict(test="native_stock_sock_state",status="PASS",sex=sex,assetId=socks["assetId"],row=row,modelState=q["current"],renderers=q["rendererCount"],visibleRenderers=q["visibleRenderers"])),flush=True)
+                                    assert await sock_state()==socks
+                                    passed("native_stock_sock_roundtrip",sex=sex,assetId=socks["assetId"])
+                                finally:
+                                    q=await sock_state()
+                                    if q["current"]!=0:await status("setStockSockState",objectId=actor,row=0,itemKey=q["itemKey"],number=q["current"])
+                                    await wait_sock(0)
+                        finally:
+                            await status("setSection",objectId=actor,option="clothingDetailsInfo",value=section["open"])
                     skin = next(slider for slider in details["other"]["sliders"] if slider["id"] == "skin")
                     assert skin["bound"] and not skin["writable"] and skin.get("modelValue") is None, skin
                     tears = details["other"]["tears"]

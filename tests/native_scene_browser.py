@@ -209,6 +209,86 @@ async def main():
             await native("closeBrowser")
             await until(lambda:native("state"),lambda s:not s["browserVisible"] and not s["loaderSceneLoaded"])
             passed("native_scene_browser_close")
+            if os.environ.get("KKSTUDIOSOCKET_VERIFY_SCENE_CAMERA_LIGHT")=="1":
+                assert all(os.environ.get(k)!="1" for k in ("KKSTUDIOSOCKET_VERIFY_SCENE_MAP","KKSTUDIOSOCKET_VERIFY_SCENE_HIERARCHY")),"Run mixed scene fixture independently"
+                await menu(option="add")
+                rows=await ui("nativeAdd","directButtons")
+                cam=next(r for r in rows if r["method"]=="AddCamera" and r["enabled"])
+                existing=[n["objectInfo"]["id"] for n in await tree()]
+                c=await ui("nativeAdd","addDirect",row=cam["row"],name=cam["name"],option=cam["method"],value=True,objectIds=existing)
+                assert c["type"]=="OCICamera",c
+                camera_id=c["objectId"]
+                await raw(type="update",command="transform",id=camera_id,pos=[2,3,4],rot=[12,24,36])
+                l=await ui("nativeLighting","create",number=1)
+                assert l["kind"]=="Point" and l["assetId"]==1,l
+                light_id=l["objectId"]
+                await ui("nativeLighting","select",objectId=light_id)
+                for opt,payload in (("intensity",dict(number=1.21)),("range",dict(number=12.5)),("color",dict(vector=[.25,.5,.75,1])),("enabled",dict(value=False))):
+                    await ui("nativeLighting","set",objectId=light_id,option=opt,**payload)
+                await asyncio.sleep(.4)
+                def ids_of(nodes):return {n["objectInfo"]["id"] for n in nodes}
+                async def verify_mixed(copies):
+                    nodes=await tree()
+                    assert len(nodes)==4*copies and all(not n.get("children") for n in nodes),nodes
+                    cameras=[n for n in nodes if n["objectInfo"]["type"]=="OCICamera"]
+                    lights=[n for n in nodes if n["objectInfo"]["type"]=="OCILight"]
+                    items=[n for n in nodes if n["objectInfo"]["type"]=="OCIItem"]
+                    assert len(cameras)==len(lights)==copies and len(items)==2*copies,nodes
+                    for n in cameras:
+                        st=await ui("nativeWorkspace","readTransform",objectId=n["objectInfo"]["id"])
+                        assert st["root"] and near(st["modelPosition"],[2,3,4]) and near(st["localPosition"],[2,3,4]),st
+                        assert near_angle(st["modelRotation"],[12,24,36]) and near_angle(st["localEulerAngles"],[12,24,36]),st
+                    for n in lights:
+                        st=await ui("nativeLighting","read",objectId=n["objectInfo"]["id"])
+                        assert st["kind"]=="Point" and st["assetId"]==1 and not st["enabled"] and not st["saved"]["enabled"],st
+                        for v,x in (("intensity",1.21),("range",12.5)):
+                            assert abs(st[v]-x)<.01 and abs(st["saved"][v]-x)<.01,st
+                        assert near(st["color"],[.25,.5,.75,1]) and near(st["saved"]["color"],[.25,.5,.75,1]),st
+                    for n in items:
+                        st=await ui("nativeWorkspace","readNode",objectId=n["objectInfo"]["id"])
+                        assert st["itemActive"] and st["rendererCount"]>0,st
+                    assert sorted(tuple(round(x,2) for x in position(n)) for n in items)==sorted([(1,2,3),(4,5,6)]*copies),items
+                    return ids_of(nodes)
+                before_ids=await verify_mixed(1)
+                await menu(option="system")
+                saved=await native("saveNew",itemKey=target["itemKey"],objectIds=sorted(before_ids),value=True)
+                fp=folder/saved["name"]
+                assert saved["objectCount"]==4 and fp.is_file() and digest(fp)==saved["sha256"],saved
+                owned[fp]=saved["sha256"]
+                async def select_mixed():
+                    await menu(option="system")
+                    await native("openBrowser")
+                    await until(lambda:native("state"),lambda s:s["browserVisible"])
+                    f=await nav("folders",limit=200)
+                    if f["atRoot"]:
+                        dst=next(x for x in f["items"] if x["name"]==folder.name)
+                        await nav("setFolder",name=f["currentKey"],itemKey=dst["itemKey"])
+                    state=await until(lambda:native("state"),lambda s:s["total"]==14)
+                    for page in range(state["pages"]):
+                        state=await native("state")
+                        await native("setPage",row=state["page"],destination=14,number=page)
+                        entries=(await native("pageItems"))["items"]
+                        hit=next((x for x in entries if x.get("itemKey")==saved["itemKey"] and x.get("name")==saved["name"]),None)
+                        if hit:
+                            await native("selectThumbnail",row=hit["row"],itemKey=hit["itemKey"])
+                            return dict(row=hit["row"],itemKey=hit["itemKey"])
+                    raise AssertionError("Owned mixed scene missing")
+                args=await select_mixed()
+                await native("executePreview",**args,option="load",objectIds=sorted(before_ids),value=True)
+                result=await until(lambda:native("operation"),lambda s:not s["pending"])
+                assert result["result"]=="completed" and result["loadedObjects"]==4,result
+                await asyncio.sleep(.4)
+                loaded_ids=await verify_mixed(1)
+                passed("native_scene_camera_light_load",objects=4,cameras=1,lights=1)
+                args=await select_mixed()
+                await native("executePreview",**args,option="import",objectIds=sorted(loaded_ids),value=True)
+                result=await until(lambda:native("operation"),lambda s:not s["pending"])
+                assert result["result"]=="completed" and result["loadedObjects"]==4,result
+                await asyncio.sleep(.4)
+                all_ids=await verify_mixed(2)
+                assert loaded_ids<all_ids and digest(fp)==saved["sha256"]
+                passed("native_scene_camera_light_import",objects=8,cameras=2,lights=2,preservedIds=sorted(loaded_ids))
+
             if os.environ.get("KKSTUDIOSOCKET_VERIFY_SCENE_HIERARCHY")=="1":
                 async def workspace(action,**p):return await ui("nativeWorkspace",action,**p)
                 def near(a,b):return len(a)==len(b) and all(abs(x-y)<.02 for x,y in zip(a,b))

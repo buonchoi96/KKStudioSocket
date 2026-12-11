@@ -1,0 +1,6 @@
+﻿Independent terminal reconciliation after fixture variable shadowing
+Restored 24 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261212-055119440
+Studio running: False
+Port listening: False
+Matched errors: 0
+Unity matched exceptions: 0

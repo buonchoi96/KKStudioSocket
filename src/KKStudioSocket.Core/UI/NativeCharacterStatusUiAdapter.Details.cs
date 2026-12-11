@@ -140,6 +140,46 @@ namespace KKStudioSocket.UI
                 rows=DetailButtonRows(buttons,(b,i)=>AccessoryDetailBinding(b,state,group,0,i))};
         }
 
+        // Ordinary socks only; separate readback of native model, UI and actual renderers.
+        private static object StockSockState(MPCharCtrl ctrl,UiCommand cmd,bool change)
+        {
+            var state=StateInfo(ctrl);var character=(OCIChar)Field(ctrl,"m_OCIChar");var info=character.charInfo;
+            const int slot=6;
+            var parts=info.nowCoordinate.clothes.parts;
+            var objects=MemberValue(info,"objClothes") as GameObject[];
+            var catalog=MemberValue(info,"infoClothes") as ListInfoBase[];
+            var flags=MemberValue(MemberValue(character,"charFileStatus"),"clothesState") as byte[];
+            Require(parts!=null&&parts.Length>slot&&objects!=null&&objects.Length>slot&&catalog!=null&&catalog.Length>slot&&flags!=null&&flags.Length>slot,
+                "unsupported_layout","Native sock layout differs");
+            var group=Field(state,"clothingDetailsInfo");var buttons=Field(Field(group,"socks"),"buttons") as Button[];
+            Require(buttons!=null&&buttons.Length==2&&buttons.All(b=>b!=null),"unsupported_layout","Native sock buttons differ");
+            var row=catalog[slot];var obj=objects[slot];
+            string key=obj==null?null:character.objectInfo.dicKey+":6:"+parts[slot].id+":"+obj.GetInstanceID();
+            var legal=Enumerable.Range(0,4).Where(x=>info.IsClothesStateType(slot,(byte)x)).ToArray();
+            if(change)
+            {
+                Require(row!=null&&obj!=null&&info.IsClothes(slot)&&row.Id==parts[slot].id&&row.GetInfo(ChaListDefine.KeyType.MainAB)=="chara/co_socks_00.unity3d"&&
+                    row.GetInfo(ChaListDefine.KeyType.MainManifest)=="abdata"&&
+                    ((row.Id==15&&row.Name=="High Socks"&&row.GetInfo(ChaListDefine.KeyType.MainData)=="p_o_socks_high02")||
+                     (row.Id==1&&row.Name=="Colored Cuff High Socks"&&row.GetInfo(ChaListDefine.KeyType.MainData)=="p_o_socks_high01")),
+                    "unsupported_object","Exact reviewed ordinary stock socks required");
+                Require(cmd.row.HasValue&&(cmd.row.Value==0||cmd.row.Value==1)&&legal.Length==2&&legal[0]==0&&legal.Contains((int)flags[slot]),"invalid_value","Use native sock button row 0 or 1 with two legal model states");
+                Require(cmd.itemKey==key&&cmd.number==flags[slot],"selection_mismatch","Confirm exact sock identity and prior state");
+                var before=flags.ToArray();int target=cmd.row.Value,previousRow=before[slot]==0?0:1,expected=legal[target];
+                Require(buttons.Select((b,i)=>Enabled(b)&&b.onClick.GetPersistentEventCount()==0&&EventDelegates(b.onClick).Count()==2&&ClothingDetailBinding(b,state,group,slot,i)).All(x=>x)&&
+                    Green(buttons[previousRow])&&!Green(buttons[1-previousRow]),"control_disabled","Exact active native sock binding required");
+                if(before[slot]!=expected)buttons[target].onClick.Invoke();
+                before[slot]=(byte)expected;
+                Require(flags.SequenceEqual(before)&&Green(buttons[target])&&!Green(buttons[1-target]),"unexpected_readback","Native sock state or other model flags differ");
+            }
+            var renderers=obj==null?new Renderer[0]:obj.GetComponentsInChildren<Renderer>(true);
+            return new{objectId=character.objectInfo.dicKey,slot,itemKey=key,assetId=parts[slot].id,current=flags[slot],legalStates=legal,exists=obj!=null&&info.IsClothes(slot),
+                name=row==null?null:row.Name,bundle=row==null?null:row.GetInfo(ChaListDefine.KeyType.MainAB),asset=row==null?null:row.GetInfo(ChaListDefine.KeyType.MainData),
+                manifest=row==null?null:row.GetInfo(ChaListDefine.KeyType.MainManifest),catalogId=row==null?(int?)null:row.Id,
+                rendererCount=renderers.Length,visibleRenderers=renderers.Count(r=>r.enabled&&r.gameObject.activeInHierarchy),
+                rows=DetailButtonRows(buttons,(b,i)=>ClothingDetailBinding(b,state,group,slot,i))};
+        }
+
         private static bool LiquidDetailBinding(Button button, object state, object group, string part, int row)
         {
             if (button == null) return false;

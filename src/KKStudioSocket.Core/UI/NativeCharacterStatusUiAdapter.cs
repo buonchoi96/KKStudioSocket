@@ -22,7 +22,7 @@ namespace KKStudioSocket.UI
         {
 #if KK
             return new { id = Id, available = global::Studio.Studio.Instance != null,
-                actions = new[] { "roots", "openStatus", "state", "details", "accessoryVisibility", "setAccessoryVisibility", "setTearsLevel", "setCheekRate", "setSection", "setChoice", "registrationRoots", "openRegistrationRoot", "openPoseRegistration", "voiceState", "changeVoice", "registrationState", "setRegistrationName", "closeRegistration", "registrationCatalog", "selectRegistration", "saveVoiceRegistration", "voiceMetadata", "registrationSelected", "loadVoiceRegistration", "importVoiceRegistration", "beginRegistrationDelete", "registrationDeleteState", "resolveRegistrationDelete", "voiceRows", "changeVoiceRow", "poseFolders", "navigatePoseFolder", "poseModel", "savePoseRegistration", "loadPoseRegistration", "poseLoadAbi", "openIKPanel", "ikState", "setIKToggle", "openAnimationPanel", "animationSpeedState", "setAnimationSpeed", "poseLoadReadback", "openFKPanel", "fkState", "setFKToggle" } };
+                actions = new[] { "roots", "openStatus", "state", "details", "stockSockState", "setStockSockState", "accessoryVisibility", "setAccessoryVisibility", "setTearsLevel", "setCheekRate", "setSection", "setChoice", "registrationRoots", "openRegistrationRoot", "openPoseRegistration", "voiceState", "changeVoice", "registrationState", "setRegistrationName", "closeRegistration", "registrationCatalog", "selectRegistration", "saveVoiceRegistration", "voiceMetadata", "registrationSelected", "loadVoiceRegistration", "importVoiceRegistration", "beginRegistrationDelete", "registrationDeleteState", "resolveRegistrationDelete", "voiceRows", "changeVoiceRow", "poseFolders", "navigatePoseFolder", "poseModel", "savePoseRegistration", "loadPoseRegistration", "poseLoadAbi", "openIKPanel", "ikState", "setIKToggle", "openAnimationPanel", "animationSpeedState", "setAnimationSpeed", "poseLoadReadback", "openFKPanel", "fkState", "setFKToggle" } };
 #else
             return new { id = Id, available = false, code = "unsupported_game" };
 #endif
@@ -45,6 +45,8 @@ namespace KKStudioSocket.UI
                 case "openStatus": GuardMutation(); return OpenStatus(ctrl, cmd);
                 case "state": return Status(ctrl);
                 case "details": return DetailsState(ctrl);
+                case "stockSockState": return StockSockState(ctrl,cmd,false);
+                case "setStockSockState": GuardMutation(); return StockSockState(ctrl,cmd,true);
                 case "accessoryVisibility": return ReviewedAccessoryVisibility(ctrl,cmd,false);
                 case "setAccessoryVisibility": GuardMutation(); return ReviewedAccessoryVisibility(ctrl,cmd,true);
                 case "setTearsLevel": GuardMutation(); return SetTearsLevel(ctrl, cmd);
