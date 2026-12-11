@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\native_sound_ui.py", line 182, in <module>
+    if __name__=="__main__":asyncio.run(main())
+                            ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_sound_ui.py", line 99, in main
+    assert s["repeat"]==repeat and s["sourceLoop"]==repeat and s["repeatSpriteMatches"],s
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'id': 'outside', 'visible': True, 'expanded': True, 'row': 0, 'selectedIds': [0], 'total': 1, 'repeat': False, 'modelPlaying': True, 'paused': False, 'sourcePlaying': True, 'sourceLoop': True, 'clip': 'KKStudioSocket_Fixture_d2efded7b52c4c479297a1fea8dc11c9', 'externalFile': 'KKStudioSocket_Fixture_d2efded7b52c4c479297a1fea8dc11c9.wav', 'hasClip': True, 'clipLength': 5.0, 'time': 0.213000014, 'indicator': True, 'repeatSpriteMatches': True, 'expansionSpriteMatches': True, 'externalManagerSources': 1, 'externalActiveSources': 1, 'eventControls': {'repeat': {'active': False, 'interactable': True, 'bound': True, 'apiEnabled': True}, 'pause': {'active': False, 'interactable': True, 'bound': True, 'apiEnabled': False}}, 'controls': {'expand': True, 'repeat': False, 'play': True, 'stop': True, 'pause': False}}

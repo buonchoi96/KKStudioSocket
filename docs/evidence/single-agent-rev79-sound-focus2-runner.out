@@ -1,0 +1,20 @@
+Studio FIFO acquired: single-agent-rev79-sound-focus2 (PID 12216)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+Owned silent WAV fixture SHA256: 262D1F34F300560A4C82BA8127DDEA9E1D72946F187FDBD3E8F70EE096077AEC
+smoke PASS assertions=2
+native-sound PASS assertions=18
+native-config-audio PASS assertions=13
+Unchanged user WAV hashes: 0
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+Restored 24 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261212-030231061
+Studio running: False
+Port listening: False
+Matched errors: 0
+Unity matched exceptions: 0
+Studio FIFO released: single-agent-rev79-sound-focus2

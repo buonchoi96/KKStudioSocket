@@ -27,6 +27,19 @@ namespace KKStudioSocket.UI
                 var c=Active<global::Studio.ItemList>();
                 if(cmd.option=="binding")return ItemBindingState(c,cmd);
                 var g=(int)Field(c,"group");var cat=(int)Field(c,"category");
+                if(cmd.option=="provenance")
+                {
+                    var rows=DynamicRows(c,false).Where(x=>string.IsNullOrEmpty(cmd.search)||
+                        (x.name??"").IndexOf(cmd.search,StringComparison.OrdinalIgnoreCase)>=0).ToArray();
+                    var catalog=global::Studio.Info.Instance.dicItemLoadInfo[g][cat];
+                    return new{group=g,category=cat,total=rows.Length,items=rows.Skip(cmd.offset).Take(cmd.limit).Select(x=>{
+                        if(!catalog.ContainsKey(x.id)||catalog[x.id]==null)
+                            throw new UiCommandException("unexpected_readback","Native item catalog identity changed");
+                        var info=catalog[x.id];
+                        return new{id=x.id,name=x.name,enabled=Enabled(x.button),manifest=info.manifest,
+                            bundlePath=info.bundlePath,fileName=info.fileName};
+                    }).ToArray()};
+                }
                 return new{group=g,category=cat,page=Page(DynamicRows(c,false),-1,cmd)};
             }
             if(cmd.action=="lights")

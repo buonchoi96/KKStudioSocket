@@ -1,5 +1,5 @@
 """Verify actual native Add panel, catalog rows and creation on stock fixtures."""
-import asyncio,json,sys
+import asyncio,json,sys,os,hashlib,pathlib
 import websockets
 
 async def main():
@@ -117,6 +117,30 @@ async def main():
             assert q["type"]=="OCIItem" and q["group"]==q["category"]==0 and q["catalogId"]==1 and q["rendererCount"]>0,q
             passed("native_add_item_create",catalogId=1,rendererCount=q["rendererCount"])
             await delete(ids[0])
+
+            if os.environ.get("KKSTUDIOSOCKET_VERIFY_STOCK_PRIMITIVES")=="1":
+                game=pathlib.Path(os.environ["KKSTUDIOSOCKET_PRIMITIVE_GAME_PATH"]).resolve(strict=True)
+                bundle=game/"abdata"/"studio"/"00.unity3d"
+                assert bundle.is_file() and not bundle.is_symlink() and bundle.resolve(strict=True).is_relative_to(game),bundle
+                with bundle.open("rb") as stream:
+                    digest=hashlib.file_digest(stream,"sha256").hexdigest().upper()
+                assert digest=="0CE72A22281A46ECCDD8D50BED248C830BFE8042CE7D4CE29A5FD736E8E9CCE0",digest
+                provenance=await add("items",option="provenance",limit=200)
+                assert provenance["group"]==provenance["category"]==0,provenance
+                assert provenance["total"]==a["page"]["total"],provenance
+                small=await add("items",option="provenance",offset=1,limit=1)
+                assert small["items"]==provenance["items"][1:2] and small["total"]==provenance["total"],small
+                fixtures={0:("Sphere","sphere"),2:("Pyramid","pyramid"),3:("Cone","cone"),4:("Cylinder","cylinder"),5:("Diamond","octahedron"),6:("Ring","torus")}
+                for item_id,(label,asset) in fixtures.items():
+                    entry=next(x for x in provenance["items"] if x["id"]==item_id)
+                    assert entry==dict(id=item_id,name=label+" (General)",enabled=True,manifest="studio00",bundlePath="studio/00.unity3d",fileName="p_koi_stu_"+asset+"01_02"),entry
+                    assert await raw(type="tree")==[]
+                    q=await add("addItem",row=item_id,name=entry["name"],parentId=0,number=0,value=True,objectIds=[])
+                    ids.append(q["objectId"])
+                    assert q["type"]=="OCIItem" and q["group"]==q["category"]==0 and q["catalogId"]==item_id and q["itemActive"] and q["rendererCount"]>0,q
+                    await delete(ids[0])
+                    assert await raw(type="tree")==[]
+                    passed("native_add_stock_primitive",catalogId=item_id,asset=entry["fileName"],rendererCount=q["rendererCount"],bundleSHA256=digest)
 
             await panel("light")
             lights=await add("lights",limit=200)

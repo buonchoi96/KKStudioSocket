@@ -65,7 +65,7 @@ async def main():
                 s=await req("setExpanded",name=name,value=True)
                 assert s["expanded"] and s["expansionSpriteMatches"],s
                 passed("native_sound_expansion",channel=name)
-                if s["controls"]["repeat"]:
+                if s["eventControls"]["repeat"]["apiEnabled"]:
                     for v in (not initial[name]["repeat"],initial[name]["repeat"]):
                         s=await req("setRepeat",name=name,value=v)
                         assert s["repeat"]==v and s["repeatSpriteMatches"],s
@@ -87,12 +87,20 @@ async def main():
                         assert s["row"]==item["id"] and s["selectedIds"]==[item["id"]] and s["externalFile"]==fixture and not s["modelPlaying"],s
                         passed("native_external_audio_selection")
                         await req("play",name=name,row=item["id"],itemKey="stale",expect="selection_mismatch")
+                        if s["eventControls"]["repeat"]["apiEnabled"]:
+                            await req("setRepeat",name=name,value=False)
                         await req("play",**args)
                         s=await until(name,lambda x:x["modelPlaying"] and x["sourcePlaying"] and x["indicator"] and x["externalActiveSources"]==1)
-                        assert s["clip"]==fixture[:-4] and abs(s["clipLength"]-5)<.05 and s["externalManagerSources"]==1,s
+                        assert s["clip"]==fixture[:-4] and abs(s["clipLength"]-5)<.05 and s["externalManagerSources"]==1 and s["sourceLoop"]==s["repeat"],s
                         t=s["time"]
                         s=await until(name,lambda x:x["sourcePlaying"] and x["time"]>t+.05)
                         passed("native_external_audio_play",duration=s["clipLength"],time=s["time"])
+                        if s["eventControls"]["repeat"]["apiEnabled"]:
+                            await req("setRepeat",name=name,value=True,row=item["id"],itemKey="stale",expect="selection_mismatch")
+                            for repeat in (True, False, initial[name]["repeat"]):
+                                s=await req("setRepeat",**args,value=repeat)
+                                assert s["repeat"]==repeat and s["sourceLoop"]==repeat and s["repeatSpriteMatches"],s
+                            passed("native_external_audio_live_repeat")
                         await req("pause",**args,expect="unsupported_control")
                         await req("stop",**args)
                         s=await until(name,lambda x:not x["modelPlaying"] and not x["sourcePlaying"] and not x["indicator"] and x["externalManagerSources"]==0)
@@ -123,7 +131,7 @@ async def main():
                 assert s["row"]==item["id"] and s["selectedIds"]==[item["id"]] and not s["modelPlaying"],s
                 passed("native_sound_catalog_selection",channel=name,rows=cat["total"],selected=item["id"])
                 await req("play",name=name,row=-123,expect="selection_mismatch")
-                if s["controls"]["repeat"]:await req("setRepeat",name=name,value=True)
+                if s["eventControls"]["repeat"]["apiEnabled"]:await req("setRepeat",name=name,value=True)
                 await req("play",name=name,row=item["id"])
                 s=await until(name,lambda x:x["modelPlaying"] and x["sourcePlaying"] and x["hasClip"] and x["indicator"])
                 assert s["clipLength"]>0 and s["sourceLoop"]==s["repeat"] and s["clip"],s
@@ -131,13 +139,13 @@ async def main():
                 t=s["time"]
                 s=await until(name,lambda x:x["sourcePlaying"] and x["time"]>t+.05)
                 passed("native_sound_play",channel=name,clip=s["clip"],seconds=s["clipLength"])
-                if s["controls"]["repeat"]:
+                if s["eventControls"]["repeat"]["apiEnabled"]:
                     s=await req("setRepeat",name=name,value=False)
                     assert not s["repeat"] and s["sourceLoop"] is False and s["repeatSpriteMatches"],s
                     s=await req("setRepeat",name=name,value=True)
                     assert s["sourceLoop"] and s["repeatSpriteMatches"],s
                     passed("native_sound_live_repeat",channel=name)
-                if name=="bgm" and s["controls"]["pause"]:
+                if name=="bgm" and s["eventControls"]["pause"]["apiEnabled"]:
                     await req("pause",name=name,row=item["id"])
                     s=await until(name,lambda x:x["paused"] and x["modelPlaying"] and not x["sourcePlaying"])
                     await req("play",name=name,row=item["id"])

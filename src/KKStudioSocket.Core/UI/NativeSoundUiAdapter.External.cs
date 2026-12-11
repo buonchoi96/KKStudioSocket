@@ -84,6 +84,45 @@ namespace KKStudioSocket.UI
             return m;
         }
         private static bool NativeBgmPlaying(){return (bool)Field(Field(Instance().sceneInfo,"bgmCtrl"),"m_Play");}
+        private static object SetExternalRepeat(Channel c,UiCommand cmd)
+        {
+            Demand(cmd.value.HasValue&&SoundEventEnabled(c,"buttonRepeat","OnClickRepeat"));
+            if(c.ui.GetType()!=typeof(OutsideSoundControl)||c.model.GetType()!=typeof(OutsideSoundCtrl)||
+                !object.ReferenceEquals(c.model,Instance().outsideSoundCtrl))
+                throw new UiCommandException("unsupported_layout","Exact native external audio owner required");
+            ExternalMethod(c.ui.GetType(),"OnClickRepeat");
+            ExternalMethod(c.model.GetType(),"set_repeat",typeof(BGMCtrl.Repeat));
+            ExternalMethod(typeof(Manager.Sound),"GetPlayingList",typeof(Manager.Sound.Type));
+            Demand(!NativeBgmPlaying());
+            var sources=ManagerBgmSources();
+            AudioSource source=null;
+            if(c.Playing)
+            {
+                if(cmd.row!=c.Current||cmd.itemKey!=ExternalKey(c,c.Current)||ExternalFile(c,c.Current)!=ExternalModelFile(c))
+                    throw new UiCommandException("selection_mismatch","Use exact selected external WAV identity");
+                source=ExternalSource(c);
+                if(source==null||sources.Length!=1||sources[0]!=source)
+                    throw new UiCommandException("unexpected_readback","External source ownership is ambiguous");
+            }
+            else Demand(sources.Length==0);
+            if(c.Source!=null&&c.Source!=source)
+                throw new UiCommandException("unsupported_layout","Native external cached source differs from owned source");
+            if(c.Repeat!=cmd.value.Value)c.Button("buttonRepeat").onClick.Invoke();
+            if(c.Repeat!=cmd.value.Value)
+                throw new UiCommandException("unexpected_readback","External repeat model mismatch");
+            // The native Play(string) discards Manager.Sound.Play's return value;
+            // its repeat setter consequently cannot update the actual manager-owned source.
+            if(source!=null)
+            {
+                var actual=ManagerBgmSources();
+                if(!c.Playing||actual.Length!=1||actual[0]!=source||ExternalSource(c)!=source)
+                    throw new UiCommandException("unexpected_readback","External source ownership changed");
+                source.loop=c.Repeat;
+                if(source.loop!=c.Repeat)throw new UiCommandException("unexpected_readback","External source repeat mismatch");
+            }
+            return State(c);
+        }
+
         private static object ChangeExternal(Channel c,UiCommand cmd)
         {
             if(cmd.action=="pause"||!new[]{"select","play","stop"}.Contains(cmd.action))
@@ -145,6 +184,8 @@ namespace KKStudioSocket.UI
                 var actual=ManagerBgmSources();
                 if(!c.Playing||actual.Length!=1||actual[0]!=ExternalSource(c))
                     throw new UiCommandException("unexpected_readback","Native external playback source mismatch");
+                actual[0].loop=c.Repeat;
+                if(actual[0].loop!=c.Repeat)throw new UiCommandException("unexpected_readback","External initial repeat mismatch");
                 return State(c);
             }
             catch

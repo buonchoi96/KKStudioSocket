@@ -33,6 +33,33 @@ namespace KKStudioSocket.UI
             return s;
         }
         private static bool Enabled(Selectable b){return b!=null&&b.gameObject.activeInHierarchy&&b.IsInteractable();}
+        private static bool ExactSoundButton(Channel c, string field, string callback)
+        {
+            var b=c.Button(field);
+            if(b==null)return false;
+            var calls=(System.Collections.IList)Field(Field(b.onClick,"m_Calls"),"m_RuntimeCalls");
+            var count=0;
+            foreach(var call in calls)
+            {
+                if(call==null||call.GetType().FullName!="UnityEngine.Events.InvokableCall")continue;
+                var handler=Field(call,"Delegate") as Delegate;
+                if(handler==null)continue;
+                count+=handler.GetInvocationList().Count(d=>object.ReferenceEquals(d.Target,c.ui)&&
+                    d.Method.DeclaringType==c.ui.GetType()&&d.Method.Name==callback&&d.Method.GetParameters().Length==0);
+            }
+            return count==1;
+        }
+        private static bool SoundEventEnabled(Channel c,string field,string callback)
+        {
+            var b=c.Button(field);
+            return c.ui.gameObject.activeInHierarchy&&b!=null&&b.IsInteractable()&&ExactSoundButton(c,field,callback);
+        }
+        private static object SoundEventState(Channel c,string field,string callback,bool functional)
+        {
+            var b=c.Button(field);
+            return new{active=b.gameObject.activeInHierarchy,interactable=b.IsInteractable(),
+                bound=ExactSoundButton(c,field,callback),apiEnabled=functional&&SoundEventEnabled(c,field,callback)};
+        }
         private static void Demand(bool b){if(!b)throw new UiCommandException("control_disabled","Native sound control not interactable");}
         private static bool Loaded(string name){return SceneManager.GetSceneByName(name).isLoaded;}
         private static bool Busy(){return Loaded("StudioCheck")||Loaded("StudioExit")||Loaded("StudioNotification")||Loaded("StudioSceneLoad")||StudioSaveLoadApi.LoadInProgress||StudioSaveLoadApi.ImportInProgress;}
@@ -130,7 +157,8 @@ namespace KKStudioSocket.UI
                 repeatSpriteMatches=c.Button("buttonRepeat").image.sprite==repeatSprites[c.Repeat?1:0],
                 expansionSpriteMatches=c.Button("buttonExpansion").image.sprite==expandSprites[c.bottom.activeSelf?1:0],
                 externalManagerSources=c.id=="outside"?(int?)ManagerBgmSources().Length:null,externalActiveSources=c.id=="outside"?(int?)ManagerBgmSources().Count(x=>x.isPlaying):null,
-                controls=new{expand=Enabled(c.Button("buttonExpansion")),repeat=Enabled(c.Button("buttonRepeat")),
+                eventControls=new{repeat=SoundEventState(c,"buttonRepeat","OnClickRepeat",true),pause=SoundEventState(c,"buttonPause","OnClickPause",c.id=="bgm")},
+                 controls=new{expand=Enabled(c.Button("buttonExpansion")),repeat=Enabled(c.Button("buttonRepeat")),
                     play=Enabled(c.Button("buttonPlay")),stop=Enabled(c.Button("buttonStop")),pause=Enabled(c.Button("buttonPause"))}};
         }
         private static object Catalog(Channel c,UiCommand cmd)
@@ -147,8 +175,9 @@ namespace KKStudioSocket.UI
             {
                 if(!cmd.value.HasValue)throw new UiCommandException("invalid_value","Explicit boolean required");
                 bool expansion=cmd.action=="setExpanded";
+                if(!expansion&&c.id=="outside")return SetExternalRepeat(c,cmd);
                 var b=c.Button(expansion?"buttonExpansion":"buttonRepeat");
-                Demand(Enabled(b));
+                Demand(expansion?Enabled(b):SoundEventEnabled(c,"buttonRepeat","OnClickRepeat"));
                 if((expansion?c.bottom.activeSelf:c.Repeat)!=cmd.value.Value)b.onClick.Invoke();
                 if((expansion?c.bottom.activeSelf:c.Repeat)!=cmd.value.Value)
                     throw new UiCommandException("unexpected_readback","Native sound toggle mismatch");
@@ -185,7 +214,7 @@ namespace KKStudioSocket.UI
                     throw new UiCommandException("control_disabled","External playback is active");
             }
             if(cmd.action=="pause"&&!c.Playing)throw new UiCommandException("control_disabled","BGM is not playing");
-            var control=c.Button(button);Demand(Enabled(control));control.onClick.Invoke();
+            var control=c.Button(button);Demand(cmd.action=="pause"?SoundEventEnabled(c,button,"OnClickPause"):Enabled(control));control.onClick.Invoke();
             if(cmd.action=="stop"?c.Playing:cmd.action=="pause"?!c.Paused:!c.Playing||c.Paused)
                 throw new UiCommandException("unexpected_readback","Native playback flag mismatch");
             return State(c);
