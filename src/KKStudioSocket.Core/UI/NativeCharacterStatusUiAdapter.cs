@@ -22,7 +22,7 @@ namespace KKStudioSocket.UI
         {
 #if KK
             return new { id = Id, available = global::Studio.Studio.Instance != null,
-                actions = new[] { "roots", "openStatus", "state", "setSection", "setChoice", "registrationRoots", "openRegistrationRoot", "openPoseRegistration", "voiceState", "changeVoice", "registrationState", "setRegistrationName", "closeRegistration", "registrationCatalog", "selectRegistration", "saveVoiceRegistration", "voiceMetadata", "registrationSelected", "loadVoiceRegistration", "importVoiceRegistration", "beginRegistrationDelete", "registrationDeleteState", "resolveRegistrationDelete", "voiceRows", "changeVoiceRow", "poseFolders", "navigatePoseFolder", "poseModel", "savePoseRegistration", "loadPoseRegistration", "poseLoadAbi", "openIKPanel", "ikState", "setIKToggle", "openAnimationPanel", "animationSpeedState", "setAnimationSpeed", "poseLoadReadback", "openFKPanel", "fkState", "setFKToggle" } };
+                actions = new[] { "roots", "openStatus", "state", "details", "setSection", "setChoice", "registrationRoots", "openRegistrationRoot", "openPoseRegistration", "voiceState", "changeVoice", "registrationState", "setRegistrationName", "closeRegistration", "registrationCatalog", "selectRegistration", "saveVoiceRegistration", "voiceMetadata", "registrationSelected", "loadVoiceRegistration", "importVoiceRegistration", "beginRegistrationDelete", "registrationDeleteState", "resolveRegistrationDelete", "voiceRows", "changeVoiceRow", "poseFolders", "navigatePoseFolder", "poseModel", "savePoseRegistration", "loadPoseRegistration", "poseLoadAbi", "openIKPanel", "ikState", "setIKToggle", "openAnimationPanel", "animationSpeedState", "setAnimationSpeed", "poseLoadReadback", "openFKPanel", "fkState", "setFKToggle" } };
 #else
             return new { id = Id, available = false, code = "unsupported_game" };
 #endif
@@ -44,6 +44,8 @@ namespace KKStudioSocket.UI
                 case "roots": return Roots(ctrl);
                 case "openStatus": GuardMutation(); return OpenStatus(ctrl, cmd);
                 case "state": return Status(ctrl);
+                case "details": return DetailsState(ctrl);
+                case "setTearsLevel": GuardMutation(); return SetTearsLevel(ctrl, cmd);
                 case "setSection": GuardMutation(); return SetSection(ctrl, cmd);
                 case "setChoice": GuardMutation(); return SetChoice(ctrl, cmd);
                 case "registrationRoots": return RegistrationRoots(ctrl);

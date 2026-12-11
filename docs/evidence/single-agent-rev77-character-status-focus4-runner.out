@@ -1,0 +1,46 @@
+Studio FIFO acquired: single-agent-rev77-character-status-focus4 (PID 24192)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+{"test": "native_character_status_load_ready", "status": "OBSERVED", "sex": "male", "selected": 1, "delayed": false, "loadEnabled": true}
+{"test": "native_character_status_root", "status": "PASS", "sex": "male"}
+{"test": "native_character_status_inventory", "status": "OBSERVED", "sex": "male", "data": {"objectId": 0, "choices": [{"option": "coordinate", "current": 0, "rows": [{"row": 0, "enabled": false, "selected": true, "bound": true}, {"row": 1, "enabled": false, "selected": false, "bound": true}, {"row": 2, "enabled": false, "selected": false, "bound": true}, {"row": 3, "enabled": false, "selected": false, "bound": true}, {"row": 4, "enabled": false, "selected": false, "bound": true}, {"row": 5, "enabled": false, "selected": false, "bound": true}, {"row": 6, "enabled": false, "selected": false, "bound": true}]}, {"option": "shoes", "current": 0, "rows": [{"row": 0, "enabled": true, "selected": true, "bound": true}, {"row": 1, "enabled": true, "selected": false, "bound": true}]}], "sections": [{"name": "clothingDetailsInfo", "open": true, "visible": true, "activeSelf": true, "enabled": true, "spriteMatches": true, "bound": true}, {"name": "accessoriesInfo", "open": true, "visible": true, "activeSelf": true, "enabled": true, "spriteMatches": true, "bound": true}, {"name": "liquidInfo", "open": true, "visible": true, "activeSelf": true, "enabled": true, "spriteMatches": true, "bound": true}, {"name": "otherInfo", "open": true, "visible": true, "activeSelf": true, "enabled": true, "spriteMatches": true, "bound": true}]}}
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\native_character_status.py", line 238, in <module>
+    asyncio.run(main())
+    ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_character_status.py", line 159, in main
+    details = await status("details", objectId=actor)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_character_status.py", line 40, in status
+    return await ui("nativeCharacterStatus", action, **p)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_character_status.py", line 31, in ui
+    return await raw(type="ui", adapter=adapter, action=action, **p)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_character_status.py", line 27, in raw
+    assert r["type"] == "success", r
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'type': 'error', 'command': 'ui', 'adapter': 'nativeCharacterStatus', 'action': 'details', 'code': 'unsupported_layout', 'message': 'Missing character status field slider'}
+Unchanged user card hashes: 82
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+Restored 24 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261210-210324656
+Studio running: False
+Port listening: False
+Matched errors: 0
+Unity matched exceptions: 0
+Studio FIFO released after verified terminal test failure: single-agent-rev77-character-status-focus4

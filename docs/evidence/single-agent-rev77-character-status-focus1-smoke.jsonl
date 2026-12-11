@@ -1,0 +1,2 @@
+{"test": "ping", "status": "PASS", "response": {"message": "runtime-smoke", "timestamp": 1796908806482, "type": "pong"}}
+{"test": "tree", "status": "PASS", "count": 0}

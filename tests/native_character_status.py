@@ -156,6 +156,34 @@ async def main():
                     initial = await status("state", objectId=actor)
                     assert initial["objectId"] == actor
                     print(json.dumps(dict(test="native_character_status_inventory", status="OBSERVED", sex=sex, data=initial)), flush=True)
+                    details = await status("details", objectId=actor)
+                    assert details["objectId"] == actor
+                    assert len(details["cosState"]) == 3 and len(details["clothing"]) == 8, details
+                    assert len(details["accessories"]) == 20 and len(details["liquid"]) == 5, details
+                    assert len(details["other"]["sliders"]) == 4 and len(details["other"]["toggles"]) == 2, details
+                    assert len(details["other"]["tears"]["rows"]) >= 2, details
+                    print(json.dumps(dict(test="native_character_status_details_inventory", status="OBSERVED",
+                                          sex=sex, data=details)), flush=True)
+                    passed("native_character_status_details_inventory", sex=sex,
+                           clothing=len(details["clothing"]), accessories=len(details["accessories"]),
+                           liquid=len(details["liquid"]), sliders=len(details["other"]["sliders"]),
+                           toggles=len(details["other"]["toggles"]))
+                    skin = next(slider for slider in details["other"]["sliders"] if slider["id"] == "skin")
+                    assert skin["bound"] and not skin["writable"] and skin.get("modelValue") is None, skin
+                    tears = details["other"]["tears"]
+                    assert [r["row"] for r in tears["rows"] if r["selected"]] == [tears["modelValue"]] == [tears["value"]], tears
+                    assert all(row["bound"] for row in tears["rows"]), tears
+                    previous_tears = tears["value"]
+                    tear_candidates = [row["row"] for row in tears["rows"]
+                                       if row["enabled"] and row["bound"] and row["row"] != previous_tears]
+                    assert tear_candidates, tears
+                    await status("setTearsLevel", objectId=actor, row=tear_candidates[0])
+                    changed_tears = (await status("details", objectId=actor))["other"]["tears"]
+                    assert changed_tears["value"] == tear_candidates[0] and [r["row"] for r in changed_tears["rows"] if r["selected"]] == [tear_candidates[0]], changed_tears
+                    await status("setTearsLevel", objectId=actor, row=previous_tears)
+                    restored_tears = (await status("details", objectId=actor))["other"]["tears"]
+                    assert restored_tears["value"] == previous_tears and [r["row"] for r in restored_tears["rows"] if r["selected"]] == [previous_tears], restored_tears
+                    passed("native_character_status_tears", sex=sex, rows=len(tears["rows"]))
                     for section in initial["sections"]:
                         if not section["enabled"]:
                             continue

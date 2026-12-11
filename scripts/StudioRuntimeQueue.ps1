@@ -97,3 +97,87 @@ function Get-StudioRuntimeProcessBlockers {
         if(-not $runnerConsole){$entry}
     }
 }
+function Assert-StudioRuntimeRecoveryEvidence {
+    param(
+        [object]$Owner,
+        [string]$Session,
+        [int]$OwnerPid,
+        [string]$OwnerProcessStartTicks,
+        [string]$CurrentProcessStartTicks,
+        [bool]$StudioRunning,
+        [bool]$PortListening,
+        [int]$ActiveRunnerCount,
+        [string]$EvidenceText,
+        [object[]]$RestorationRows
+    )
+    if($null -eq $Owner -or $Owner.session -cne $Session -or $Owner.pid -ne $OwnerPid -or
+        $Owner.processStartTicks -cne $OwnerProcessStartTicks){throw 'Stale Studio queue owner identity mismatch'}
+    if($CurrentProcessStartTicks -ceq $OwnerProcessStartTicks){throw 'Studio queue owner process is still alive'}
+    if($StudioRunning -or $PortListening -or $ActiveRunnerCount -gt 0){throw 'Studio runtime or test runner is still active'}
+    foreach($marker in @('Studio running: False','Port listening: False','Matched errors:','Unity matched exceptions:')){
+        if($EvidenceText.IndexOf($marker,[StringComparison]::OrdinalIgnoreCase) -lt 0){
+            throw "Terminal runner evidence is missing $marker"
+        }
+    }
+    if($EvidenceText -notmatch 'Restored \d+ exact preference/cache file states; backup:'){
+        throw 'Terminal runner evidence does not confirm exact cache restoration'
+    }
+    if($null -eq $RestorationRows -or $RestorationRows.Count -lt 1){throw 'Restoration evidence is empty'}
+    foreach($row in $RestorationRows){
+        if([string]::IsNullOrWhiteSpace([string]$row.Path) -or [string]::IsNullOrWhiteSpace([string]$row.Restored) -or
+            [string]$row.Restored -cne 'True'){throw 'A restoration row is incomplete or not marked restored'}
+        $exists=Test-Path -LiteralPath $row.Path
+        $originallyPresent=[Convert]::ToBoolean($row.OriginallyPresent)
+        if($exists -ne $originallyPresent){throw "Restored file existence differs from original state: $($row.Path)"}
+        if($originallyPresent){
+            if([string]$row.OriginalSHA256 -notmatch '^[0-9a-fA-F]{64}$'){throw "Original SHA256 is invalid: $($row.Path)"}
+            $actual=(Get-FileHash -LiteralPath $row.Path -Algorithm SHA256 -ErrorAction Stop).Hash
+            if($actual -ine [string]$row.OriginalSHA256){throw "Restored file hash differs from original: $($row.Path)"}
+        }
+    }
+    return $true
+}
+
+function Repair-StudioRuntimeQueue {
+    param(
+        [string]$Directory,
+        [string]$Session,
+        [int]$OwnerPid,
+        [string]$OwnerProcessStartTicks,
+        [string]$Evidence,
+        [string]$RestorationCsv
+    )
+    foreach($path in @($Evidence,$RestorationCsv)){
+        if([string]::IsNullOrWhiteSpace($path) -or -not (Test-Path -LiteralPath $path -PathType Leaf)){
+            throw "Required terminal recovery evidence is missing: $path"
+        }
+    }
+    $evidencePath=(Resolve-Path -LiteralPath $Evidence).Path
+    $restorationPath=(Resolve-Path -LiteralPath $RestorationCsv).Path
+    $evidenceText=[IO.File]::ReadAllText($evidencePath)
+    $rows=@(Import-Csv -LiteralPath $restorationPath -ErrorAction Stop)
+    $process=Get-Process -Id $OwnerPid -ErrorAction SilentlyContinue
+    $currentTicks=if($null -ne $process){$process.StartTime.ToUniversalTime().Ticks.ToString()}else{''}
+    $studioRunning=@(Get-Process -Name CharaStudio -ErrorAction SilentlyContinue).Count -gt 0
+    $netstat=& (Join-Path $env:SystemRoot 'System32\netstat.exe') -ano -p tcp 2>&1
+    if($LASTEXITCODE -ne 0){throw 'Unable to inspect TCP listener state; stale owner recovery refused'}
+    $portListening=@($netstat|Where-Object {-match '^\s*TCP\s+\S+:8765\s+\S+\s+LISTENING\b'}).Count -gt 0
+    $inventory=@(Get-CimInstance Win32_Process -ErrorAction Stop)
+    $activeRunners=@($inventory|Where-Object {
+        $_.CommandLine -match '(?i)(Invoke-UiRegression\.ps1|native_character_status\.py)'
+    })
+    $pidReused=($currentTicks -and $currentTicks -cne $OwnerProcessStartTicks)
+    Invoke-StudioQueueTransaction $Directory {
+        param($state)
+        if(@($state.pending|Where-Object {$null -ne $_}).Count -ne 0){throw 'Pending Studio queue tickets prevent stale-owner recovery'}
+        Assert-StudioRuntimeRecoveryEvidence -Owner $state.owner -Session $Session -OwnerPid $OwnerPid -OwnerProcessStartTicks $OwnerProcessStartTicks -CurrentProcessStartTicks $currentTicks -StudioRunning $studioRunning -PortListening $portListening -ActiveRunnerCount $activeRunners.Count -EvidenceText $evidenceText -RestorationRows $rows|Out-Null
+        $state.history=@($state.history|Where-Object {$null -ne $_})+@([pscustomobject]@{
+            ticket=$state.owner.ticket;session=$Session;outcome='verified-stale-owner-recovered'
+            evidence=($evidencePath+'; '+$restorationPath)
+            ownerPid=$OwnerPid;ownerProcessStartTicks=$OwnerProcessStartTicks
+            currentPidReused=[bool]$pidReused;utc=[DateTime]::UtcNow.ToString('o')
+        })
+        $state.owner=$null
+        return [pscustomobject]@{session=$Session;ownerPid=$OwnerPid;ownerPidReused=[bool]$pidReused;restorationRows=$rows.Count}
+    }
+}

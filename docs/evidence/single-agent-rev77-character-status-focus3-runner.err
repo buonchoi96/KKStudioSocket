@@ -1,0 +1,7 @@
+Regression failed runtime diagnostics or process cleanup
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:601 char:5
++     throw 'Regression failed runtime diagnostics or process cleanup'
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Regression fail...process cleanup:String) [], RuntimeException
+    + FullyQualifiedErrorId : Regression failed runtime diagnostics or process cleanup
+ 

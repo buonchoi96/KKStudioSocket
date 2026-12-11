@@ -1,0 +1,21 @@
+﻿{
+    "session":  "single-agent-rev77-character-status-focus6",
+    "outcome":  "verified-terminal-test-failure",
+    "test":  {
+                 "test":  "native-character-status",
+                 "pid":  6252,
+                 "startTicks":  "639325101316579216",
+                 "exitCode":  1,
+                 "message":  "native-character-status failed (1)"
+             },
+    "ownedTestCount":  2,
+    "ownedStudioCount":  1,
+    "matchingLiveProcesses":  0,
+    "portListening":  false,
+    "restorationRows":  24,
+    "cardHashes":  82,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "matchedErrors":  0,
+    "unityErrors":  0
+}

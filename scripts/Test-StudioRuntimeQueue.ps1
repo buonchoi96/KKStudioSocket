@@ -20,6 +20,11 @@ function Wait-Pending([string]$session){
     foreach($j in $jobs){Write-Host "Worker $($j.Id) $($j.State)";Receive-Job $j -Keep -ErrorAction Continue}; throw "Pending ticket not observed for $session"
 }
 try{
+    $parseTokens=$null;$parseErrors=$null
+    $helperAst=[Management.Automation.Language.Parser]::ParseFile($helper,[ref]$parseTokens,[ref]$parseErrors)
+    Assert-Queue ($parseErrors.Count -eq 0) 'helper-parses'
+    $definitions=@($helperAst.FindAll({param($node) $node -is [Management.Automation.Language.FunctionDefinitionAst]},$true))
+    Assert-Queue (@($definitions|Group-Object Name|Where-Object Count -ne 1).Count -eq 0) 'helper-function-definitions-unique'
     $owner=Enter-StudioRuntimeQueue $dir 'A' 2
     Assert-Queue ((Read-State).owner.ticket -ceq $owner.ticket) 'persistent-owner'
     Push-Location (Split-Path -Parent $dir)
@@ -80,6 +85,37 @@ try{
     $consoleChild=[pscustomobject]@{ProcessId=21;ParentProcessId=20;Name='worker.exe';ExecutablePath='worker.exe'}
     Assert-Queue (@(Get-StudioRuntimeProcessBlockers @($console,$consoleChild) 10 @(30) $consolePath).Count -eq 2) 'console-with-descendant-blocks'
     Assert-Queue (@(Get-StudioRuntimeProcessBlockers @($console) 10 @(20) $consolePath).Count -eq 1) 'tracked-console-blocks'
+    $recoveryFile=Join-Path $dir 'restored-evidence.bin'
+    [IO.File]::WriteAllText($recoveryFile,'restored')
+    $recoveryHash=(Get-FileHash -LiteralPath $recoveryFile -Algorithm SHA256).Hash
+    $recoveryRows=@(
+        [pscustomobject]@{Path=$recoveryFile;OriginallyPresent='True';OriginalSHA256=$recoveryHash;Restored='True'},
+        [pscustomobject]@{Path=(Join-Path $dir 'originally-absent.bin');OriginallyPresent='False';OriginalSHA256='';Restored='True'}
+    )
+    $recoveryText='Restored 2 exact preference/cache file states; backup: synthetic'+[Environment]::NewLine+'Studio running: False'+[Environment]::NewLine+'Port listening: False'+[Environment]::NewLine+'Matched errors: 1'+[Environment]::NewLine+'Unity matched exceptions: 0'
+    $recoveryOwner=[pscustomobject]@{ticket='stale-ticket';session='stale-session';pid=2147483647;processStartTicks='100'}
+    $recoveryArgs=@{
+        Owner=$recoveryOwner;Session='stale-session';OwnerPid=2147483647;OwnerProcessStartTicks='100'
+        CurrentProcessStartTicks='';StudioRunning=$false;PortListening=$false;ActiveRunnerCount=0
+        EvidenceText=$recoveryText;RestorationRows=$recoveryRows
+    }
+    Assert-Queue ((Assert-StudioRuntimeRecoveryEvidence @recoveryArgs) -eq $true) 'stale-owner-with-verified-cleanup-recovers'
+    $reusedArgs=@{}+$recoveryArgs;$reusedArgs.CurrentProcessStartTicks='200'
+    Assert-Queue ((Assert-StudioRuntimeRecoveryEvidence @reusedArgs) -eq $true) 'reused-pid-with-different-start-time-recovers'
+    $liveArgs=@{}+$recoveryArgs;$liveArgs.CurrentProcessStartTicks='100'
+    $liveRejected=$false
+    try{Assert-StudioRuntimeRecoveryEvidence @liveArgs|Out-Null}catch{$liveRejected=$true}
+    Assert-Queue $liveRejected 'live-owner-process-rejected'
+    $activeArgs=@{}+$recoveryArgs;$activeArgs.PortListening=$true
+    $activeRejected=$false
+    try{Assert-StudioRuntimeRecoveryEvidence @activeArgs|Out-Null}catch{$activeRejected=$true}
+    Assert-Queue $activeRejected 'active-listener-rejected'
+    $badRows=@($recoveryRows|ForEach-Object {$_|Select-Object *})
+    $badRows[0].OriginalSHA256=('0'*64)
+    $badArgs=@{}+$recoveryArgs;$badArgs.RestorationRows=$badRows
+    $hashRejected=$false
+    try{Assert-StudioRuntimeRecoveryEvidence @badArgs|Out-Null}catch{$hashRejected=$true}
+    Assert-Queue $hashRejected 'restoration-hash-mismatch-rejected'
     if($EvidencePath){$events|ConvertTo-Json -Depth 4|Set-Content -LiteralPath $EvidencePath -Encoding UTF8}
 }finally{
     foreach($j in $jobs){Remove-Job $j -Force -ErrorAction SilentlyContinue}

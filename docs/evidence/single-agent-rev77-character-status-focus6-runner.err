@@ -1,0 +1,7 @@
+native-character-status failed (1)
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:634 char:9
++         throw $script:knownTestFailure.message
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (native-character-status failed (1):String) [], RuntimeException
+    + FullyQualifiedErrorId : native-character-status failed (1)
+ 

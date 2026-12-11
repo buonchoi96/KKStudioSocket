@@ -21,6 +21,9 @@ A focused or full runner has terminated but the durable owner in docs/agent-repo
 
 - PowerShell's Set-Location and .NET filesystem current directory may differ. Resolve the filesystem path before .NET I/O; a relative path previously created a separate apparent empty queue. The helper now normalizes it.
 - The live runner can retain its own Windows console host even after test and Studio processes terminate. The process-tree classifier excludes only a direct untracked system-path console host with no descendants. Rev66 guide-drag-release confirmed automatic terminal-failure release in actual Studio runtime.
+- A syntactically valid helper may still contain duplicated function declarations nested inside a script block after a malformed source splice. Parse the helper with PowerShell AST and require exactly one declaration per function name; the Rev77 helper regression verifies this.
+- Compact JSON omits null-valued properties; tests must distinguish absent optional keys from required values and use actual row selection fields. This is a test-contract check, not a reason to release a failed runtime.
+- If a current configuration differs from a recorded restoration hash, preserve both the current file and backup, retain the owner, and record the mismatch and timestamps. Later writes do not prove authorization or successful historical cleanup. Rev77 focus8 demonstrates this fail-closed case.
 - Do not count partial PASS groups in a failed focused run as new matrix coverage. Never infer successful restoration from process exit alone.
 
 ## Verification

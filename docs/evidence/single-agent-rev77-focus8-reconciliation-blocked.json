@@ -1,0 +1,20 @@
+﻿{
+    "session":  "single-agent-rev77-character-status-focus8",
+    "ownerPid":  15216,
+    "outcome":  "blocked-restoration-drift",
+    "restorationRows":  24,
+    "matchingRows":  23,
+    "configuration":  "com.joan6694.illusionplugins.timeline.cfg",
+    "currentSHA256":  "FCAF9EB20252BD6C52E59F7F91309DC5630D05BF4EE1E751EB5BF43ECFC2DB9A",
+    "backupSHA256":  "7E3E72139E8448B95062CBA12E32976EDC6207B55DDBFB593BB43C7E68623AB9",
+    "expectedSHA256":  "7E3E72139E8448B95062CBA12E32976EDC6207B55DDBFB593BB43C7E68623AB9",
+    "currentLastWriteUtc":  "2026-12-10T16:17:21.5298724Z",
+    "runnerLastWriteUtc":  "2026-12-10T14:43:54.7762895Z",
+    "runtimeMatchedErrors":  0,
+    "currentUnityMatchedErrors":  0,
+    "unityLogAttributableToOldRun":  false,
+    "matchingLiveProcesses":  0,
+    "listenerCount":  0,
+    "ownerRetained":  true,
+    "utc":  "2026-12-11T19:41:42.7935663Z"
+}

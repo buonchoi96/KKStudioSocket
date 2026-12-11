@@ -9,3 +9,15 @@ Source: installed KK Assembly-CSharp SHA256 902B9A237337B17A64514BDB0D857B460ECE
 - Separate callback families for character appearance and other state controls require exact bounds/sex-specific applicability, model and renderer readback; do not mark PASS by source alone or expose arbitrary reflection invocation. Later kinematics, clothing browser, animation and joint controllers remain separate ordered subsystems.
 - Reuse the Rev40 stock fixture generator and actual native loadCharacter; do not use personal cards. Maintain all card/media/scene hashes and restore exact preference/cache state. No visual image output needed for renderer/identity tests.
 - Before moving to this subsystem, reconcile remaining Character Browser refresh/deselect/delete variants and plugin search/folder backlog. Native selected-card load and single-target replacement are already verified; do not repeat those tests except regression. Preserve operator order in docs/OPERATOR-PRIORITIES.md.
+
+## Installed ABI findings — 2026-12-10
+
+The deployed game's `CharaStudio_Data/Managed/Assembly-CSharp.dll` is SHA256 `902B9A237337B17A64514BDB0D857B460ECE4FB6A57C658375DD32C5FA504C45` (5,385,216 bytes). Runtime discovery and Mono.Cecil inspection must use this exact local assembly; the upstream `A-Scripts` revision used during initial research is not ABI-identical.
+
+- Local `Studio.MPCharCtrl/OtherInfo` fields are `tears: StateButtonInfo`, `cheek: StateSliderInfo`, `nipple: StateSliderInfo`, `skin: StateSliderInfo`, `single: StateToggleInfo`, `color: StateButtonInfo`, `son: StateToggleInfo`, and `sonLen: StateSliderInfo`. There is no `wet` field.
+- Tears are discrete native buttons, not a slider. `OtherInfo.UpdateInfo` reads `OCIChar.GetTearsLv()` and updates `StateButtonInfo.select`. `OtherInfo.SetTearsFunc` captures each button index and registers two native listeners: one calls `StateInfo.OnClickTears(byte)`, which calls `OCIChar.SetTearsLv(byte)`; the other updates the selected button state. The WebSocket setter must validate this exact closure and invoke the native button event, not synthesize input.
+- The local `StateInfo.OnValueChangedSkin(float)` method is a no-op after its update guard. `OICharInfo` has no `SkinTuyaRate` or `WetRate` model member. Expose the skin slider as UI-only/read-only (`modelValue` omitted by compact null serialization, `writable: false`); do not claim model synchronization or offer a mutation API for it.
+- Local model-backed values include `OICharInfo.nipple`, `visibleSon`, `sonLength`, and `simpleColor`; tears, cheek and son length have native getters/setters on `OCIChar`.
+- Recheck these fields and IL when the installed `Assembly-CSharp.dll` hash changes. Do not infer local ABI from an unpinned upstream source file.
+
+Static ABI evidence is not runtime coverage. Only promote the tears discovery/control coverage rows to PASS after the focused E2E test verifies the selected button and `GetTearsLv()` readback, including restoration of the prior level.
