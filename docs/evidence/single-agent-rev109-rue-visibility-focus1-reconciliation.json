@@ -1,0 +1,15 @@
+﻿{
+    "session":  "single-agent-rev109-rue-visibility-focus1",
+    "ticket":  "de7d313919fa4b8e8afd097baed1ab65",
+    "runnerPid":  5052,
+    "startTicks":  "639326525985117669",
+    "matchingLiveProcesses":  0,
+    "listenerCount":  0,
+    "exactRestorationRows":  26,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "runtimeMatchedErrors":  0,
+    "unityMatchedExceptions":  0,
+    "outcome":  "reconciled-terminal-test-failure",
+    "utc":  "2026-12-12T06:35:08.7920923Z"
+}

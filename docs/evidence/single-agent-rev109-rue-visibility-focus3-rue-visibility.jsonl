@@ -1,0 +1,6 @@
+{"test": "rue_visibility_guards", "status": "PASS"}
+{"test": "rue_native_taskbar_open", "status": "PASS", "before": {"shown": false, "taskbarEnabled": false, "settled": true, "repaintFrame": 531, "taskbarDrawn": false, "drawFrame": -1, "observationPending": false, "hotkey": "F12"}, "after": {"shown": true, "taskbarEnabled": true, "settled": true, "repaintFrame": 537, "taskbarDrawn": true, "drawFrame": 537, "observationPending": false, "hotkey": "F12"}}
+{"test": "rue_open_idempotent", "status": "PASS"}
+{"test": "rue_bounded_observation", "status": "PASS", "state": {"shown": true, "taskbarEnabled": true, "settled": true, "repaintFrame": 537, "taskbarDrawn": true, "drawFrame": 537, "observationPending": false, "hotkey": "F12"}}
+{"test": "rue_native_taskbar_close", "status": "PASS", "state": {"shown": false, "taskbarEnabled": false, "settled": true, "repaintFrame": 542, "taskbarDrawn": false, "drawFrame": -1, "observationPending": false, "hotkey": "F12"}}
+{"test": "rue_visibility_restored", "status": "PASS", "state": {"shown": false, "taskbarEnabled": false, "settled": true, "repaintFrame": 542, "taskbarDrawn": false, "drawFrame": -1, "observationPending": false, "hotkey": "F12"}}

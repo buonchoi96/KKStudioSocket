@@ -41,6 +41,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)UI\BetterSceneLoaderUiAdapter.Header.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\StudioCustomMaskingUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\LightingTweaksUiAdapter.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\RuntimeUnityEditorUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeLightingUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\LightManagerUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeWorkspaceUiAdapter.cs" />

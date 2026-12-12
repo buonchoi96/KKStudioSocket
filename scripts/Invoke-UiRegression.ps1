@@ -85,6 +85,10 @@ if($env:KKSTUDIOSOCKET_VERIFY_ITEM_LAYER_SHORTCUT -ceq '1'){
     if(!$FocusConfig){throw 'Item Layer Edit shortcut requires FocusConfig'}
     $paths+='BepInEx\config\keelhauled.itemlayeredit.cfg'
 }
+if($env:KKSTUDIOSOCKET_VERIFY_RUE_VISIBILITY -ceq '1'){
+    if(!$FocusConfig){throw 'Runtime Unity Editor visibility requires FocusConfig'}
+    $paths+='BepInEx\config\RuntimeUnityEditor.cfg'
+}
 # Coupled release qualification must preserve both participating plugin configs and loader caches.
 if($env:KKSTUDIOSOCKET_BEPIS_EXPECTED_PAIR){
     if($env:KKSTUDIOSOCKET_BEPIS_EXPECTED_PAIR -notin @('baseline','r21.2-compatible')){throw 'Invalid reviewed Bepis pair'}
@@ -451,6 +455,7 @@ try{
     if($FocusConfig){Run-Test 'config' @('tests\configuration_manager_ui.py',(Join-Path $game 'BepInEx\config\MarC0.FPSCounter.cfg'));Run-Test 'scalar' @('tests\configuration_manager_scalar.py',(Join-Path $game 'BepInEx\config'));Run-Test 'shortcut' @('tests\configuration_manager_shortcut.py',(Join-Path $game 'BepInEx\config\MarC0.FPSCounter.cfg'));Run-Test 'flags-string' @('tests\configuration_manager_flags_string.py',(Join-Path $game 'BepInEx\config\com.bepis.bepinex.screenshotmanager.cfg'))}
     if($FocusConfig -and $env:KKSTUDIOSOCKET_VERIFY_CONFIG_SCROLL -ceq '1'){Run-Test 'config-scroll' @('tests\configuration_manager_scroll.py')}
     if($FocusConfig -and $env:KKSTUDIOSOCKET_VERIFY_CONFIG_GEOMETRY -ceq '1'){Run-Test 'config-geometry' @('tests\configuration_manager_geometry.py')}
+    if($FocusConfig -and $env:KKSTUDIOSOCKET_VERIFY_RUE_VISIBILITY -ceq '1'){Run-Test 'rue-visibility' @('tests\runtime_unity_editor_visibility.py')}
     if($FocusConfig -and $env:KKSTUDIOSOCKET_VERIFY_ITEM_LAYER_SHORTCUT -ceq '1'){Run-Test 'item-layer-shortcut' @('tests\configuration_manager_shortcut.py',(Join-Path $game 'BepInEx\config\keelhauled.itemlayeredit.cfg'),'itemLayerEdit')}
     if($FocusQuickAccess){Run-Test 'quickaccess' @('tests\quick_access_box_ui.py');Run-Test 'quickaccess-scroll' @('tests\quick_access_box_scroll.py');Run-Test 'quickaccess-grouping' @('tests\quick_access_box_mod_grouping.py')}
     if($FocusLifetime){Run-Test 'quickaccess' @('tests\quick_access_box_ui.py');Run-Test 'renderer-editor' @('tests\renderer_editor_ui.py');Run-Test 'renderer-material' @('tests\renderer_editor_material.py');Run-Test 'renderer-enum' @('tests\renderer_editor_enum.py')}

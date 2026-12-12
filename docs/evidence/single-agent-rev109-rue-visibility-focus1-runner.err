@@ -1,0 +1,6 @@
+rue-visibility failed (1)
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:264 char:9
++         throw $message
++         ~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (rue-visibility failed (1):String) [], RuntimeException
+    + FullyQualifiedErrorId : rue-visibility failed (1)

@@ -1,0 +1,5 @@
+{"test": "rue_visibility_guards", "status": "PASS"}
+{"test": "rue_native_taskbar_open", "status": "PASS", "before": {"shown": false, "taskbarEnabled": false, "settled": true, "repaintFrame": 651, "taskbarDrawn": false, "drawFrame": -1, "hotkey": "F12"}, "after": {"shown": true, "taskbarEnabled": true, "settled": true, "repaintFrame": 653, "taskbarDrawn": true, "drawFrame": 653, "hotkey": "F12"}}
+{"test": "rue_open_idempotent", "status": "PASS"}
+{"test": "rue_native_taskbar_close", "status": "PASS", "state": {"shown": false, "taskbarEnabled": false, "settled": true, "repaintFrame": 657, "taskbarDrawn": false, "drawFrame": -1, "hotkey": "F12"}}
+{"test": "rue_visibility_restored", "status": "PASS", "state": {"shown": false, "taskbarEnabled": false, "settled": true, "repaintFrame": 659, "taskbarDrawn": false, "drawFrame": -1, "hotkey": "F12"}}

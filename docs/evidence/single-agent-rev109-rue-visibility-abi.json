@@ -1,0 +1,137 @@
+﻿{
+    "source":  "https://github.com/ManlyMarco/RuntimeUnityEditor/blob/1ce168c7acfd5bccf3bbdd7a9d948418eb37eda3/RuntimeUnityEditor.Core/RuntimeUnityEditorCore.cs",
+    "assemblies":  [
+                       {
+                           "assembly":  "RuntimeUnityEditor.Bepin5.dll",
+                           "version":  "6.3.2.2",
+                           "mvid":  "664451d2-e8d6-4e84-864f-9f6825038ed9",
+                           "sha256":  "AA2F2F36ECA5FE3DF5475E4639F921135A5236186B5DB5FB32E88394A2C409D5",
+                           "types":  [
+                                         {
+                                             "type":  "RuntimeUnityEditor.Bepin5.RuntimeUnityEditor5",
+                                             "properties":  [
+                                                                {
+                                                                    "property":  "RuntimeUnityEditor.Core.RuntimeUnityEditorCore RuntimeUnityEditor.Bepin5.RuntimeUnityEditor5::Instance()",
+                                                                    "setter":  true
+                                                                }
+                                                            ],
+                                             "methods":  [
+                                                             {
+                                                                 "method":  "System.Void RuntimeUnityEditor.Bepin5.RuntimeUnityEditor5::OnGUI()",
+                                                                 "instructions":  [
+                                                                                      "IL_0005: callvirt System.Void RuntimeUnityEditor.Core.RuntimeUnityEditorCore::OnGUI()"
+                                                                                  ]
+                                                             }
+                                                         ]
+                                         }
+                                     ]
+                       },
+                       {
+                           "assembly":  "RuntimeUnityEditor.Core.dll",
+                           "version":  "6.3.2.2",
+                           "mvid":  "10e93318-d8c1-4408-8034-3d552d3c6fbe",
+                           "sha256":  "005D31392DCD0B0436ED8411CED7B2E9D478A7FAE59E285AB8325B0CFA3CCBC4",
+                           "types":  [
+                                         {
+                                             "type":  "RuntimeUnityEditor.Core.RuntimeUnityEditorCore",
+                                             "properties":  [
+                                                                {
+                                                                    "property":  "RuntimeUnityEditor.Core.RuntimeUnityEditorCore RuntimeUnityEditor.Core.RuntimeUnityEditorCore::Instance()",
+                                                                    "setter":  true
+                                                                },
+                                                                {
+                                                                    "property":  "UnityEngine.KeyCode RuntimeUnityEditor.Core.RuntimeUnityEditorCore::ShowHotkey()",
+                                                                    "setter":  true
+                                                                },
+                                                                {
+                                                                    "property":  "System.Boolean RuntimeUnityEditor.Core.RuntimeUnityEditorCore::Show()",
+                                                                    "setter":  true
+                                                                }
+                                                            ],
+                                             "methods":  [
+                                                             {
+                                                                 "method":  "System.Boolean RuntimeUnityEditor.Core.RuntimeUnityEditorCore::get_Show()",
+                                                                 "instructions":  [
+                                                                                      "IL_0000: call RuntimeUnityEditor.Core.Taskbar RuntimeUnityEditor.Core.Taskbar::get_Instance()",
+                                                                                      "IL_0005: callvirt System.Boolean RuntimeUnityEditor.Core.Taskbar::get_Enabled()"
+                                                                                  ]
+                                                             },
+                                                             {
+                                                                 "method":  "System.Void RuntimeUnityEditor.Core.RuntimeUnityEditorCore::set_Show(System.Boolean)",
+                                                                 "instructions":  [
+                                                                                      "IL_0000: call RuntimeUnityEditor.Core.Taskbar RuntimeUnityEditor.Core.Taskbar::get_Instance()",
+                                                                                      "IL_0005: callvirt System.Boolean RuntimeUnityEditor.Core.Taskbar::get_Enabled()",
+                                                                                      "IL_000b: bne.un.s IL_000e",
+                                                                                      "IL_000e: call RuntimeUnityEditor.Core.Taskbar RuntimeUnityEditor.Core.Taskbar::get_Instance()",
+                                                                                      "IL_0014: callvirt System.Void RuntimeUnityEditor.Core.Taskbar::set_Enabled(System.Boolean)",
+                                                                                      "IL_002a: callvirt System.Void RuntimeUnityEditor.Core.IFeature::OnEditorShownChanged(System.Boolean)"
+                                                                                  ]
+                                                             },
+                                                             {
+                                                                 "method":  "System.Void RuntimeUnityEditor.Core.RuntimeUnityEditorCore::OnGUI()",
+                                                                 "instructions":  [
+                                                                                      "IL_0001: call System.Boolean RuntimeUnityEditor.Core.RuntimeUnityEditorCore::get_Show()",
+                                                                                      "IL_0028: callvirt System.Void RuntimeUnityEditor.Core.IFeature::OnOnGUI()"
+                                                                                  ]
+                                                             }
+                                                         ]
+                                         },
+                                         {
+                                             "type":  "RuntimeUnityEditor.Core.Taskbar",
+                                             "properties":  [
+                                                                {
+                                                                    "property":  "RuntimeUnityEditor.Core.Taskbar RuntimeUnityEditor.Core.Taskbar::Instance()",
+                                                                    "setter":  true
+                                                                },
+                                                                {
+                                                                    "property":  "System.Boolean RuntimeUnityEditor.Core.Taskbar::Enabled()",
+                                                                    "setter":  true
+                                                                }
+                                                            ],
+                                             "methods":  [
+                                                             {
+                                                                 "method":  "System.Void RuntimeUnityEditor.Core.Taskbar::RuntimeUnityEditor.Core.IFeature.OnOnGUI()",
+                                                                 "instructions":  [
+                                                                                      "IL_0002: ldfld System.Int32 RuntimeUnityEditor.Core.Taskbar::_windowId",
+                                                                                      "IL_0008: ldfld UnityEngine.Rect RuntimeUnityEditor.Core.Taskbar::_windowRect",
+                                                                                      "IL_000e: ldftn System.Void RuntimeUnityEditor.Core.Taskbar::DrawTaskbar(System.Int32)",
+                                                                                      "IL_001a: ldfld System.String RuntimeUnityEditor.Core.Taskbar::_titleFull",
+                                                                                      "IL_0020: ldfld UnityEngine.GUILayoutOption[] RuntimeUnityEditor.Core.Taskbar::_taskbarLayoutOptions",
+                                                                                      "IL_0025: call UnityEngine.Rect UnityEngine.GUILayout::Window(System.Int32,UnityEngine.Rect,UnityEngine.GUI/WindowFunction,System.String,UnityEngine.GUILayoutOption[])",
+                                                                                      "IL_002a: stfld UnityEngine.Rect RuntimeUnityEditor.Core.Taskbar::_windowRect",
+                                                                                      "IL_0030: ldfld UnityEngine.Rect RuntimeUnityEditor.Core.Taskbar::_windowRect",
+                                                                                      "IL_003b: ldflda UnityEngine.Rect RuntimeUnityEditor.Core.Taskbar::_windowRect",
+                                                                                      "IL_0047: ldflda UnityEngine.Rect RuntimeUnityEditor.Core.Taskbar::_windowRect",
+                                                                                      "IL_0060: ldflda UnityEngine.Rect RuntimeUnityEditor.Core.Taskbar::_windowRect",
+                                                                                      "IL_006c: ldflda UnityEngine.Rect RuntimeUnityEditor.Core.Taskbar::_windowRect"
+                                                                                  ]
+                                                             },
+                                                             {
+                                                                 "method":  "System.Void RuntimeUnityEditor.Core.Taskbar::DrawTaskbar(System.Int32)",
+                                                                 "instructions":  [
+                                                                                      "IL_0014: ldfld System.Collections.Generic.List`1\u003cRuntimeUnityEditor.Core.IFeature\u003e RuntimeUnityEditor.Core.Taskbar::_orderedFeatures",
+                                                                                      "IL_002d: callvirt System.Boolean RuntimeUnityEditor.Core.IFeature::get_Enabled()",
+                                                                                      "IL_005f: callvirt System.Boolean RuntimeUnityEditor.Core.IFeature::get_Enabled()",
+                                                                                      "IL_0067: callvirt System.Void RuntimeUnityEditor.Core.IFeature::set_Enabled(System.Boolean)",
+                                                                                      "IL_00b7: ldfld System.Collections.Generic.List`1\u003cRuntimeUnityEditor.Core.IFeature\u003e RuntimeUnityEditor.Core.Taskbar::_orderedFeatures",
+                                                                                      "IL_010b: ldfld System.Collections.Generic.List`1\u003cRuntimeUnityEditor.Core.IFeature\u003e RuntimeUnityEditor.Core.Taskbar::_orderedFeatures",
+                                                                                      "IL_0115: ldsfld System.Func`2\u003cRuntimeUnityEditor.Core.IWindow,System.Boolean\u003e RuntimeUnityEditor.Core.Taskbar/\u003c\u003ec::\u003c\u003e9__18_0",
+                                                                                      "IL_011e: ldsfld RuntimeUnityEditor.Core.Taskbar/\u003c\u003ec RuntimeUnityEditor.Core.Taskbar/\u003c\u003ec::\u003c\u003e9",
+                                                                                      "IL_0123: ldftn System.Boolean RuntimeUnityEditor.Core.Taskbar/\u003c\u003ec::\u003cDrawTaskbar\u003eb__18_0(RuntimeUnityEditor.Core.IWindow)",
+                                                                                      "IL_012f: stsfld System.Func`2\u003cRuntimeUnityEditor.Core.IWindow,System.Boolean\u003e RuntimeUnityEditor.Core.Taskbar/\u003c\u003ec::\u003c\u003e9__18_0",
+                                                                                      "IL_0139: ldsfld System.Func`2\u003cRuntimeUnityEditor.Core.IWindow,System.String\u003e RuntimeUnityEditor.Core.Taskbar/\u003c\u003ec::\u003c\u003e9__18_1",
+                                                                                      "IL_0142: ldsfld RuntimeUnityEditor.Core.Taskbar/\u003c\u003ec RuntimeUnityEditor.Core.Taskbar/\u003c\u003ec::\u003c\u003e9",
+                                                                                      "IL_0147: ldftn System.String RuntimeUnityEditor.Core.Taskbar/\u003c\u003ec::\u003cDrawTaskbar\u003eb__18_1(RuntimeUnityEditor.Core.IWindow)",
+                                                                                      "IL_0153: stsfld System.Func`2\u003cRuntimeUnityEditor.Core.IWindow,System.String\u003e RuntimeUnityEditor.Core.Taskbar/\u003c\u003ec::\u003c\u003e9__18_1",
+                                                                                      "IL_01b8: callvirt System.Boolean RuntimeUnityEditor.Core.IFeature::get_Enabled()",
+                                                                                      "IL_01ce: callvirt System.Void RuntimeUnityEditor.Core.IFeature::set_Enabled(System.Boolean)",
+                                                                                      "IL_01d9: ldfld System.Collections.Generic.List`1\u003cRuntimeUnityEditor.Core.IFeature\u003e RuntimeUnityEditor.Core.Taskbar::_orderedFeatures",
+                                                                                      "IL_0255: ldfld UnityEngine.GUILayoutOption[] RuntimeUnityEditor.Core.Taskbar::_timescaleTextfieldOptions"
+                                                                                  ]
+                                                             }
+                                                         ]
+                                         }
+                                     ]
+                       }
+                   ]
+}

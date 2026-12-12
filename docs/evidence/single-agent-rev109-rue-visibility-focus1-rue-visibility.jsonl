@@ -1,0 +1,2 @@
+{"test": "rue_visibility_guards", "status": "PASS"}
+{"test": "rue_visibility_restored", "status": "PASS", "state": {"shown": false, "taskbarEnabled": false, "settled": true, "repaintFrame": 2273, "taskbarDrawn": false, "hotkey": "F12"}}
