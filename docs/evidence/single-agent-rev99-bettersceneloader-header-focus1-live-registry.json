@@ -1,0 +1,2958 @@
+[
+  {
+    "guid": "Accessory_States",
+    "name": "Accessory States",
+    "version": "1.6",
+    "enabled": true,
+    "assembly": "KK_Accessory_States.dll",
+    "pluginType": "Accessory_States.Settings",
+    "dependencies": [
+      {
+        "guid": "com.joan6694.illusionplugins.moreaccessories",
+        "minimumVersion": "2.0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "2.0.21.1",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.25",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "BepInEx.EnableFullScreenToggle",
+    "name": "Enable Full Screen Toggle",
+    "version": "1.0",
+    "enabled": true,
+    "assembly": "BepInEx.EnableFullScreenToggle.dll",
+    "pluginType": "BepInEx.EnableFullScreenToggle",
+    "dependencies": []
+  },
+  {
+    "guid": "BepInEx.EnableResize",
+    "name": "Enable Resize",
+    "version": "3.0",
+    "enabled": true,
+    "assembly": "BepInEx.EnableResize.dll",
+    "pluginType": "BepInEx.EnableResize",
+    "dependencies": []
+  },
+  {
+    "guid": "BepInEx.InputHotkeyBlock",
+    "name": "Input Hotkey Block",
+    "version": "1.4",
+    "enabled": true,
+    "assembly": "BepInEx.InputHotkeyBlock.dll",
+    "pluginType": "BepInEx.InputHotkeyBlock",
+    "dependencies": []
+  },
+  {
+    "guid": "BepInEx.MuteInBackground",
+    "name": "Mute In Background",
+    "version": "1.1",
+    "enabled": true,
+    "assembly": "BepInEx.MuteInBackground.dll",
+    "pluginType": "BepInEx.MuteInBackground",
+    "dependencies": []
+  },
+  {
+    "guid": "BepInEx.OptimizeIMGUI",
+    "name": "Optimize IMGUI GC allocations",
+    "version": "1.0",
+    "enabled": true,
+    "assembly": "BepInEx.OptimizeIMGUI.dll",
+    "pluginType": "BepInEx.OptimizeIMGUI",
+    "dependencies": []
+  },
+  {
+    "guid": "Bulge",
+    "name": "Bulge in the pants, tent in the woods",
+    "version": "1.0.2",
+    "enabled": true,
+    "assembly": "KK_Bulge.dll",
+    "pluginType": "KK_Bulge.BulgePlugin",
+    "dependencies": [
+      {
+        "guid": "KKABMX.Core",
+        "minimumVersion": "4.2",
+        "hard": true,
+        "loaded": true,
+        "version": "5.4",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.12.3",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "CheatTools",
+    "name": "Cheat Tools",
+    "version": "3.6.1",
+    "enabled": true,
+    "assembly": "KK_CheatTools.dll",
+    "pluginType": "CheatTools.CheatToolsPlugin",
+    "dependencies": [
+      {
+        "guid": "RuntimeUnityEditor",
+        "minimumVersion": "5.6",
+        "hard": true,
+        "loaded": true,
+        "version": "6.3.2.2",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.42.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "ClothColliders",
+    "name": "Cloth colliders support",
+    "version": "1.1",
+    "enabled": true,
+    "assembly": "KK_ClothColliders.dll",
+    "pluginType": "ClothColliders.ClothCollidersPlugin",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.sideloader",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "ClothesToAccessories",
+    "name": "Clothes To Accessories",
+    "version": "1.1.2",
+    "enabled": true,
+    "assembly": "KK_ClothesToAccessories.dll",
+    "pluginType": "KK_Plugins.ClothesToAccessoriesPlugin",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.sideloader",
+        "minimumVersion": "21.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.45.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "Fix_DynamicBones",
+    "name": "Dynamic Bones Fix",
+    "version": "22.3",
+    "enabled": true,
+    "assembly": "KK_Fix_DynamicBones.dll",
+    "pluginType": "IllusionFixes.DynamicBonesFix",
+    "dependencies": []
+  },
+  {
+    "guid": "Fix_GuideObjects",
+    "name": "Guide Objects Fix",
+    "version": "22.3",
+    "enabled": true,
+    "assembly": "KK_Fix_GuideObjects.dll",
+    "pluginType": "IllusionFixes.GuideObjectsFix",
+    "dependencies": []
+  },
+  {
+    "guid": "Fix_HairShadows",
+    "name": "Hair Shadows Fix",
+    "version": "22.3",
+    "enabled": true,
+    "assembly": "KK_Fix_HairShadows.dll",
+    "pluginType": "IllusionFixes.HairShadowsFix",
+    "dependencies": []
+  },
+  {
+    "guid": "Fix_PoseLoad",
+    "name": "Pose Load Fix",
+    "version": "22.3",
+    "enabled": true,
+    "assembly": "KK_Fix_PoseLoad.dll",
+    "pluginType": "IllusionFixes.PoseLoad",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.extendedsave",
+        "minimumVersion": "21.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "Fix_StudioOptimizations",
+    "name": "Studio Optimizations",
+    "version": "22.3",
+    "enabled": true,
+    "assembly": "KK_Fix_StudioOptimizations.dll",
+    "pluginType": "IllusionFixes.StudioOptimizations",
+    "dependencies": []
+  },
+  {
+    "guid": "KCOX",
+    "name": "Clothes Overlay Mod",
+    "version": "7.1.3",
+    "enabled": true,
+    "assembly": "KK_OverlayMods.dll",
+    "pluginType": "KoiClothesOverlayX.KoiClothesOverlayMgr",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.extendedsave",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.45",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "KCOX_GUI",
+    "name": "Clothes Overlay Mod GUI",
+    "version": "7.1.3",
+    "enabled": false,
+    "assembly": "KK_OverlayMods.dll",
+    "pluginType": "KoiClothesOverlayX.KoiClothesOverlayGui",
+    "dependencies": [
+      {
+        "guid": "KCOX",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "7.1.3",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "KKABMX.Core",
+    "name": "KKABMX (BonemodX)",
+    "version": "5.4",
+    "enabled": true,
+    "assembly": "KKABMX.dll",
+    "pluginType": "KKABMX.Core.KKABMX_Core",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.extendedsave",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.34",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "KKStudioSocket",
+    "name": "KKStudioSocket",
+    "version": "1.0.0",
+    "enabled": true,
+    "assembly": "KK_KKStudioSocket.dll",
+    "pluginType": "KKStudioSocket.KKStudioSocketPlugin",
+    "dependencies": []
+  },
+  {
+    "guid": "KK_Fix_CameraTarget",
+    "name": "Camera Target Fix",
+    "version": "22.3",
+    "enabled": true,
+    "assembly": "KK_Fix_CameraTarget.dll",
+    "pluginType": "IllusionFixes.CameraTargetFix",
+    "dependencies": []
+  },
+  {
+    "guid": "KK_Fix_DataCorruptionFixes",
+    "name": "Game and Studio Data Corruption Fixes",
+    "version": "22.3",
+    "enabled": true,
+    "assembly": "KK_Fix_DataCorruptionFixes.dll",
+    "pluginType": "IllusionFixes.DataCorruptionFixes",
+    "dependencies": []
+  },
+  {
+    "guid": "KK_Fix_ExpandShaderDropdown",
+    "name": "Fix Shader Dropdown Menu",
+    "version": "22.3",
+    "enabled": true,
+    "assembly": "KK_Fix_ExpandShaderDropdown.dll",
+    "pluginType": "IllusionFixes.ExpandShaderDropdown",
+    "dependencies": []
+  },
+  {
+    "guid": "KK_Fix_Eyebrow",
+    "name": "Eyebrow Outline Fix",
+    "version": "22.3",
+    "enabled": true,
+    "assembly": "KK_Fix_Eyebrows.dll",
+    "pluginType": "IllusionFixes.EyebrowFix",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.screenshotmanager",
+        "minimumVersion": "19.3.3",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.36",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "KK_Fix_GarbageTruck",
+    "name": "KK_Fix_GarbageTruck",
+    "version": "22.3",
+    "enabled": true,
+    "assembly": "KK_Fix_GarbageTruck.dll",
+    "pluginType": "IllusionFixes.GarbageTruck",
+    "dependencies": []
+  },
+  {
+    "guid": "KK_Fix_InvalidSceneFileProtection",
+    "name": "Invalid Scene Protection",
+    "version": "22.3",
+    "enabled": true,
+    "assembly": "KK_Fix_InvalidSceneFileProtection.dll",
+    "pluginType": "IllusionFixes.InvalidSceneFileProtection",
+    "dependencies": []
+  },
+  {
+    "guid": "KK_Fix_ManifestCorrector",
+    "name": "Manifest Corrector",
+    "version": "22.3",
+    "enabled": true,
+    "assembly": "KK_Fix_ManifestCorrector.dll",
+    "pluginType": "IllusionFixes.ManifestCorrector",
+    "dependencies": []
+  },
+  {
+    "guid": "KK_Fix_ModdedHeadEyeliner",
+    "name": "Head Fix",
+    "version": "22.3",
+    "enabled": true,
+    "assembly": "KK_Fix_ModdedHeadEyeliner.dll",
+    "pluginType": "IllusionFixes.ModdedHeadEyelinerFix",
+    "dependencies": []
+  },
+  {
+    "guid": "KK_Fix_NullChecks",
+    "name": "Null Checks",
+    "version": "22.3",
+    "enabled": true,
+    "assembly": "KK_Fix_NullChecks.dll",
+    "pluginType": "IllusionFixes.NullChecks",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.36",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "KK_Fix_PartyCardCompatibility",
+    "name": "Party Card Compatibility",
+    "version": "22.3",
+    "enabled": true,
+    "assembly": "KK_Fix_PartyCardCompatibility.dll",
+    "pluginType": "IllusionFixes.FixPartyCardCompatibility",
+    "dependencies": []
+  },
+  {
+    "guid": "KK_Fix_ResourceUnloadOptimizations",
+    "name": "Resource Unload Optimizations",
+    "version": "22.3",
+    "enabled": true,
+    "assembly": "KK_Fix_ResourceUnloadOptimizations.dll",
+    "pluginType": "IllusionFixes.ResourceUnloadOptimizations",
+    "dependencies": []
+  },
+  {
+    "guid": "KK_Fix_SettingsVerifier",
+    "name": "Settings Fix",
+    "version": "22.3",
+    "enabled": true,
+    "assembly": "KK_Fix_SettingsVerifier.dll",
+    "pluginType": "IllusionFixes.SettingsVerifier",
+    "dependencies": []
+  },
+  {
+    "guid": "KK_Fix_UnlimitedMapLights",
+    "name": "Unlimited Map Lights",
+    "version": "22.3",
+    "enabled": true,
+    "assembly": "KK_Fix_UnlimitedMapLights.dll",
+    "pluginType": "IllusionFixes.UnlimitedMapLights",
+    "dependencies": []
+  },
+  {
+    "guid": "KK_Pregnancy",
+    "name": "KK_Pregnancy",
+    "version": "2.6",
+    "enabled": true,
+    "assembly": "KK_Pregnancy.dll",
+    "pluginType": "KK_Pregnancy.PregnancyPlugin",
+    "dependencies": [
+      {
+        "guid": "KKABMX.Core",
+        "minimumVersion": "4.4.1",
+        "hard": true,
+        "loaded": true,
+        "version": "5.4",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.30",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "KK_PregnancyPlus",
+    "name": "KK_PregnancyPlus",
+    "version": "6.3.2",
+    "enabled": true,
+    "assembly": "KK_PregnancyPlus.dll",
+    "pluginType": "KK_PregnancyPlus.PregnancyPlusPlugin",
+    "dependencies": [
+      {
+        "guid": "KKPE",
+        "minimumVersion": "0.0",
+        "hard": false,
+        "loaded": false,
+        "satisfied": true
+      },
+      {
+        "guid": "KK_Pregnancy",
+        "minimumVersion": "0.0",
+        "hard": false,
+        "loaded": true,
+        "version": "2.6",
+        "satisfied": true
+      },
+      {
+        "guid": "com.deathweasel.bepinex.uncensorselector",
+        "minimumVersion": "0.0",
+        "hard": false,
+        "loaded": true,
+        "version": "3.12.3",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.14",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "KK_QuickAccessBox",
+    "name": "QuickAccessBox",
+    "version": "3.4.1",
+    "enabled": true,
+    "assembly": "KK_QuickAccessBox.dll",
+    "pluginType": "KK_QuickAccessBox.QuickAccessBox",
+    "dependencies": [
+      {
+        "guid": "KK_OrthographicCamera",
+        "minimumVersion": "0.0",
+        "hard": false,
+        "loaded": false,
+        "satisfied": true
+      },
+      {
+        "guid": "com.bepis.bepinex.screenshotmanager",
+        "minimumVersion": "21.1.1",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "com.bepis.bepinex.sideloader",
+        "minimumVersion": "21.1.1",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "gravydevsupreme.xunity.autotranslator",
+        "minimumVersion": "0.0",
+        "hard": false,
+        "loaded": true,
+        "version": "5.6.4",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.43",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "KK_StudioAccessoryNames",
+    "name": "KK_StudioAccessoryNames",
+    "version": "1.1.0",
+    "enabled": true,
+    "assembly": "KK_StudioAccessoryNames.dll",
+    "pluginType": "KK_StudioAccessoryNames.KK_StudioAccessoryNames",
+    "dependencies": []
+  },
+  {
+    "guid": "KK_StudioMiscSearch",
+    "name": "KK_StudioMiscSearch",
+    "version": "1.2.0",
+    "enabled": true,
+    "assembly": "KK_StudioMiscSearch.dll",
+    "pluginType": "KK_StudioMiscSearch.KK_StudioMiscSearch",
+    "dependencies": []
+  },
+  {
+    "guid": "KK_StudioPOV",
+    "name": "KK_StudioPOV",
+    "version": "1.1.1",
+    "enabled": true,
+    "assembly": "KK_StudioPOV.dll",
+    "pluginType": "KK_StudioPOV.KK_StudioPOV",
+    "dependencies": []
+  },
+  {
+    "guid": "KK_VMDPlayExtSavePlugin",
+    "name": "KKVMDPlayExtSavePlugin",
+    "version": "0.3.1",
+    "enabled": true,
+    "assembly": "KKVMDPlayExtSavePlugin.dll",
+    "pluginType": "KKVMDPlayExtSavePlugin.KKVMDPlayExtSavePlugin",
+    "dependencies": [
+      {
+        "guid": "KK_VMDPlayPlugin",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "0.3.1",
+        "satisfied": true
+      },
+      {
+        "guid": "com.bepis.bepinex.extendedsave",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "KK_VMDPlayEyeTextureCachePlugin",
+    "name": "KK_VMDPlayEyeTextureCachePlugin",
+    "version": "1.3.0",
+    "enabled": true,
+    "assembly": "KKVMDPlayEyeTextureCache.dll",
+    "pluginType": "KKVMDPlayPlugin.KKVMDEyeTextureCachePlugin",
+    "dependencies": [
+      {
+        "guid": "KK_VMDPlayPlugin",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "0.3.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "KK_VMDPlayPlugin",
+    "name": "KK_VMDPlayPlugin",
+    "version": "0.3.1",
+    "enabled": true,
+    "assembly": "KKVMDPlayPlugin.dll",
+    "pluginType": "KKVMDPlayPlugin.KKVMDPlugin",
+    "dependencies": []
+  },
+  {
+    "guid": "KK_com.bepis.bepinex.configurationmanager",
+    "name": "Configuration Manager wrapper for Koikatsu",
+    "version": "21.2",
+    "enabled": true,
+    "assembly": "ConfigurationManagerKK.dll",
+    "pluginType": "ConfigurationManagerWrapper.ConfigurationManagerWrapper",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.configurationmanager",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "19.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "KSOX",
+    "name": "Skin Overlay Mod",
+    "version": "7.1.3",
+    "enabled": true,
+    "assembly": "KK_OverlayMods.dll",
+    "pluginType": "KoiSkinOverlayX.KoiSkinOverlayMgr",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.extendedsave",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.45",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "KSOX_GUI",
+    "name": "Skin Overlay Mod GUI",
+    "version": "7.1.3",
+    "enabled": false,
+    "assembly": "KK_OverlayMods.dll",
+    "pluginType": "KoiSkinOverlayX.KoiSkinOverlayGui",
+    "dependencies": [
+      {
+        "guid": "KSOX",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "7.1.3",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "Keitaro.UncensorDetails",
+    "name": "Uncensor Details",
+    "version": "1.1.0",
+    "enabled": true,
+    "assembly": "KK_UncensorDetails.dll",
+    "pluginType": "KK_UncensorDetails.UncensorDetailsPlugin",
+    "dependencies": [
+      {
+        "guid": "KSOX",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "7.1.3",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.10",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "LewdCrestX",
+    "name": "LewdCrestX",
+    "version": "1.3.3",
+    "enabled": true,
+    "assembly": "KK_LewdCrestX.dll",
+    "pluginType": "KK_LewdCrestX.LewdCrestXPlugin",
+    "dependencies": [
+      {
+        "guid": "KKABMX.Core",
+        "minimumVersion": "4.0",
+        "hard": true,
+        "loaded": true,
+        "version": "5.4",
+        "satisfied": true
+      },
+      {
+        "guid": "KK_Pregnancy",
+        "minimumVersion": "0.0",
+        "hard": false,
+        "loaded": true,
+        "version": "2.6",
+        "satisfied": true
+      },
+      {
+        "guid": "KSOX",
+        "minimumVersion": "5.2",
+        "hard": true,
+        "loaded": true,
+        "version": "7.1.3",
+        "satisfied": true
+      },
+      {
+        "guid": "Marco.SkinEffects",
+        "minimumVersion": "0.0",
+        "hard": false,
+        "loaded": true,
+        "version": "3.0.2",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.29",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "MarC0.FPSCounter",
+    "name": "FPS Counter",
+    "version": "3.3.2",
+    "enabled": true,
+    "assembly": "FPSCounter.dll",
+    "pluginType": "FPSCounter.FrameCounter",
+    "dependencies": []
+  },
+  {
+    "guid": "Marco.SkinEffects",
+    "name": "Additional Skin Effects",
+    "version": "3.0.2",
+    "enabled": true,
+    "assembly": "KK_SkinEffects.dll",
+    "pluginType": "KK_SkinEffects.SkinEffectsPlugin",
+    "dependencies": [
+      {
+        "guid": "KSOX",
+        "minimumVersion": "6.0.7",
+        "hard": true,
+        "loaded": true,
+        "version": "7.1.3",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.42.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "RuntimeUnityEditor",
+    "name": "Runtime Unity Editor",
+    "version": "6.3.2.2",
+    "enabled": true,
+    "assembly": "RuntimeUnityEditor.Bepin5.dll",
+    "pluginType": "RuntimeUnityEditor.Bepin5.RuntimeUnityEditor5",
+    "dependencies": []
+  },
+  {
+    "guid": "Sauceke.SexFaces",
+    "name": "Sex Faces",
+    "version": "1.1.1",
+    "enabled": true,
+    "assembly": "KK_SexFaces.dll",
+    "pluginType": "KK_SexFaces.SexFacesPlugin",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.28.2",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "StudioCameraTweaks",
+    "name": "Studio Camera Tweaks",
+    "version": "1.0",
+    "enabled": true,
+    "assembly": "KK_StudioCameraObjectTweaks.dll",
+    "pluginType": "StudioCameraObjectTweaks.StudioCameraObjectTweaksPlugin",
+    "dependencies": []
+  },
+  {
+    "guid": "StudioExtraMoveAxis",
+    "name": "Extra move axis in bottom right corner",
+    "version": "3.1",
+    "enabled": true,
+    "assembly": "KK_StudioExtraMoveAxis.dll",
+    "pluginType": "StudioExtraMoveAxis.StudioExtraMoveAxisPlugin",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.20.3",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "StudioWindowResize",
+    "name": "KK_StudioWindowResize",
+    "version": "1.1.1",
+    "enabled": true,
+    "assembly": "KK_StudioWindowResize.dll",
+    "pluginType": "KK_Plugins.StudioWindowResizePlugin",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.45.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.animal42069.additionalfknodes",
+    "name": "KK Additional FK Nodes",
+    "version": "1.2.1.0",
+    "enabled": true,
+    "assembly": "KK_AdditionalFKNodes.dll",
+    "pluginType": "KK_AdditionalFKNodes.KK_AdditionalFKNodes",
+    "dependencies": [
+      {
+        "guid": "com.deathweasel.bepinex.uncensorselector",
+        "minimumVersion": "3.11.1",
+        "hard": true,
+        "loaded": true,
+        "version": "3.12.3",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.animal42069.kkstudiobetterpenetration",
+    "name": "KK Studio Better Penetration",
+    "version": "4.5.5.0",
+    "enabled": true,
+    "assembly": "KK_Studio_BetterPenetration.dll",
+    "pluginType": "KK_Studio_BetterPenetration.KK_Studio_BetterPenetration",
+    "dependencies": [
+      {
+        "guid": "com.deathweasel.bepinex.uncensorselector",
+        "minimumVersion": "3.11.1",
+        "hard": true,
+        "loaded": true,
+        "version": "3.12.3",
+        "satisfied": true
+      },
+      {
+        "guid": "com.joan6694.illusionplugins.nodesconstraints",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "1.7",
+        "satisfied": true
+      },
+      {
+        "guid": "com.rclcircuit.bepinex.modboneimplantor",
+        "minimumVersion": "1.1.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.1.2",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.bepis.bepinex.configurationmanager",
+    "name": "Configuration Manager",
+    "version": "19.1",
+    "enabled": true,
+    "assembly": "ConfigurationManager.dll",
+    "pluginType": "ConfigurationManager.ConfigurationManager",
+    "dependencies": []
+  },
+  {
+    "guid": "com.bepis.bepinex.extendedsave",
+    "name": "Extended Save",
+    "version": "21.2",
+    "enabled": true,
+    "assembly": "ExtensibleSaveFormat.dll",
+    "pluginType": "ExtensibleSaveFormat.ExtendedSave",
+    "dependencies": []
+  },
+  {
+    "guid": "com.bepis.bepinex.inputunlocker",
+    "name": "Input Length Unlocker",
+    "version": "21.2",
+    "enabled": true,
+    "assembly": "InputUnlocker.dll",
+    "pluginType": "InputUnlocker.InputUnlocker",
+    "dependencies": []
+  },
+  {
+    "guid": "com.bepis.bepinex.screenshotmanager",
+    "name": "Screenshot Manager",
+    "version": "21.2",
+    "enabled": true,
+    "assembly": "Screencap.dll",
+    "pluginType": "Screencap.ScreenshotManager",
+    "dependencies": []
+  },
+  {
+    "guid": "com.bepis.bepinex.sideloader",
+    "name": "Sideloader",
+    "version": "21.2",
+    "enabled": true,
+    "assembly": "Sideloader.dll",
+    "pluginType": "Sideloader.Sideloader",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.extendedsave",
+        "minimumVersion": "21.2",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "gravydevsupreme.xunity.resourceredirector",
+        "minimumVersion": "1.1.0",
+        "hard": true,
+        "loaded": true,
+        "version": "2.1.0",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.bepis.bepinex.sliderunlocker",
+    "name": "Slider Unlocker",
+    "version": "21.2",
+    "enabled": true,
+    "assembly": "SliderUnlocker.dll",
+    "pluginType": "SliderUnlocker.SliderUnlocker",
+    "dependencies": []
+  },
+  {
+    "guid": "com.bepis.messagecenter",
+    "name": "Message Center",
+    "version": "1.1.1.1",
+    "enabled": true,
+    "assembly": "BepInEx.MessageCenter.dll",
+    "pluginType": "BepInEx.MessageCenter",
+    "dependencies": []
+  },
+  {
+    "guid": "com.cptgrey.bepinex.uniform",
+    "name": "KK Uniform Uniforms",
+    "version": "1.1",
+    "enabled": false,
+    "assembly": "KK_UniformUniforms.dll",
+    "pluginType": "KK_UniformUniforms.KK_UniformUniforms",
+    "dependencies": []
+  },
+  {
+    "guid": "com.deathweasel.bepinex.accessoryclothes",
+    "name": "Accessory Clothes",
+    "version": "1.0.4",
+    "enabled": true,
+    "assembly": "KK_AccessoryClothes.dll",
+    "pluginType": "KK_Plugins.AccessoryClothes",
+    "dependencies": []
+  },
+  {
+    "guid": "com.deathweasel.bepinex.animationcontroller",
+    "name": "Animation Controller",
+    "version": "2.3",
+    "enabled": true,
+    "assembly": "KK_AnimationController.dll",
+    "pluginType": "KK_Plugins.AnimationController",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.24",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.deathweasel.bepinex.animationoverdrive",
+    "name": "Animation Overdrive",
+    "version": "1.1",
+    "enabled": true,
+    "assembly": "KK_AnimationOverdrive.dll",
+    "pluginType": "KK_Plugins.AnimationOverdrive",
+    "dependencies": []
+  },
+  {
+    "guid": "com.deathweasel.bepinex.autosave",
+    "name": "Autosave",
+    "version": "3.0",
+    "enabled": true,
+    "assembly": "KK_Autosave.dll",
+    "pluginType": "KK_Plugins.Autosave",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.45.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.deathweasel.bepinex.characterexport",
+    "name": "Character Export",
+    "version": "1.0",
+    "enabled": true,
+    "assembly": "KK_CharacterExport.dll",
+    "pluginType": "KK_Plugins.CharacterExport",
+    "dependencies": []
+  },
+  {
+    "guid": "com.deathweasel.bepinex.clothingunlocker",
+    "name": "Clothing Unlocker",
+    "version": "2.0.2",
+    "enabled": true,
+    "assembly": "KK_ClothingUnlocker.dll",
+    "pluginType": "KK_Plugins.ClothingUnlocker",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.extendedsave",
+        "minimumVersion": "21.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.45.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.deathweasel.bepinex.colliders",
+    "name": "Colliders",
+    "version": "1.3.1",
+    "enabled": true,
+    "assembly": "KK_Colliders.dll",
+    "pluginType": "KK_Plugins.Colliders",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.45.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.deathweasel.bepinex.dynamicboneeditor",
+    "name": "Dynamic Bone Editor",
+    "version": "1.1",
+    "enabled": true,
+    "assembly": "KK_DynamicBoneEditor.dll",
+    "pluginType": "KK_Plugins.DynamicBoneEditor.Plugin",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.extendedsave",
+        "minimumVersion": "21.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.45.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.deathweasel.bepinex.eyecontrol",
+    "name": "Eye Control",
+    "version": "1.0.1",
+    "enabled": true,
+    "assembly": "KK_EyeControl.dll",
+    "pluginType": "KK_Plugins.EyeControl",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.45.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.deathweasel.bepinex.eyeshaking",
+    "name": "Eye Shaking",
+    "version": "1.3.1",
+    "enabled": true,
+    "assembly": "KK_EyeShaking.dll",
+    "pluginType": "KK_Plugins.EyeShaking",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.45.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.deathweasel.bepinex.fadeadjuster",
+    "name": "Fade Adjuster",
+    "version": "1.0.3",
+    "enabled": true,
+    "assembly": "KK_FadeAdjuster.dll",
+    "pluginType": "KK_Plugins.FadeAdjuster",
+    "dependencies": []
+  },
+  {
+    "guid": "com.deathweasel.bepinex.fkik",
+    "name": "FK and IK",
+    "version": "1.1.4",
+    "enabled": true,
+    "assembly": "KK_FKIK.dll",
+    "pluginType": "KK_Plugins.FKIK",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.45.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.deathweasel.bepinex.freehrandom",
+    "name": "Free H Random",
+    "version": "1.4",
+    "enabled": true,
+    "assembly": "KK_FreeHRandom.dll",
+    "pluginType": "KK_Plugins.FreeHRandom",
+    "dependencies": []
+  },
+  {
+    "guid": "com.deathweasel.bepinex.hairaccessorycustomizer",
+    "name": "Hair Accessory Customizer",
+    "version": "1.1.7",
+    "enabled": true,
+    "assembly": "KK_HairAccessoryCustomizer.dll",
+    "pluginType": "KK_Plugins.HairAccessoryCustomizer",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.extendedsave",
+        "minimumVersion": "21.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.45.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.deathweasel.bepinex.hcharaadjustment",
+    "name": "H Character Adjustment",
+    "version": "2.1",
+    "enabled": true,
+    "assembly": "KK_HCharaAdjustment.dll",
+    "pluginType": "KK_Plugins.HCharaAdjustment",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.45.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.deathweasel.bepinex.invisiblebody",
+    "name": "Invisible Body",
+    "version": "1.4",
+    "enabled": true,
+    "assembly": "KK_InvisibleBody.dll",
+    "pluginType": "KK_Plugins.InvisibleBody",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.extendedsave",
+        "minimumVersion": "21.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.45.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.deathweasel.bepinex.lightingtweaks",
+    "name": "Lighting Tweaks",
+    "version": "1.1",
+    "enabled": true,
+    "assembly": "KK_LightingTweaks.dll",
+    "pluginType": "KK_Plugins.LightingTweaks",
+    "dependencies": []
+  },
+  {
+    "guid": "com.deathweasel.bepinex.listoverride",
+    "name": "List Override",
+    "version": "1.0",
+    "enabled": true,
+    "assembly": "KK_ListOverride.dll",
+    "pluginType": "KK_Plugins.ListOverride",
+    "dependencies": []
+  },
+  {
+    "guid": "com.deathweasel.bepinex.makerdefaults",
+    "name": "Maker Defaults",
+    "version": "1.1",
+    "enabled": true,
+    "assembly": "KK_MakerDefaults.dll",
+    "pluginType": "KK_Plugins.MakerDefaults",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.45.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.deathweasel.bepinex.malejuice",
+    "name": "Male Juice",
+    "version": "1.3",
+    "enabled": true,
+    "assembly": "KK_MaleJuice.dll",
+    "pluginType": "KK_Plugins.MaleJuice.Plugin",
+    "dependencies": []
+  },
+  {
+    "guid": "com.deathweasel.bepinex.materialeditor",
+    "name": "Material Editor",
+    "version": "4.1",
+    "enabled": true,
+    "assembly": "KK_MaterialEditor.dll",
+    "pluginType": "KK_Plugins.MaterialEditor.MaterialEditorPlugin",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.extendedsave",
+        "minimumVersion": "21.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "com.bepis.bepinex.sideloader",
+        "minimumVersion": "21.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "gravydevsupreme.xunity.resourceredirector",
+        "minimumVersion": "1.2.0",
+        "hard": true,
+        "loaded": true,
+        "version": "2.1.0",
+        "satisfied": true
+      },
+      {
+        "guid": "gravydevsupreme.xunity.resourceredirector",
+        "minimumVersion": "1.2.0",
+        "hard": true,
+        "loaded": true,
+        "version": "2.1.0",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.45.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.deathweasel.bepinex.materialeditor.studio",
+    "name": "Material Editor Studio",
+    "version": "4.1",
+    "enabled": true,
+    "assembly": "KK_MaterialEditor.dll",
+    "pluginType": "KK_Plugins.MaterialEditor.MEStudio",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.sideloader",
+        "minimumVersion": "21.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "com.deathweasel.bepinex.materialeditor",
+        "minimumVersion": "4.1",
+        "hard": true,
+        "loaded": true,
+        "version": "4.1",
+        "satisfied": true
+      },
+      {
+        "guid": "gravydevsupreme.xunity.resourceredirector",
+        "minimumVersion": "1.2.0",
+        "hard": true,
+        "loaded": true,
+        "version": "2.1.0",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.45.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.deathweasel.bepinex.moreoutfits",
+    "name": "More Outfit Slots",
+    "version": "1.1.3",
+    "enabled": true,
+    "assembly": "KK_MoreOutfits.dll",
+    "pluginType": "KK_Plugins.MoreOutfits.Plugin",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.45.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.deathweasel.bepinex.posefolders",
+    "name": "Pose Tools",
+    "version": "1.1.3",
+    "enabled": true,
+    "assembly": "KK_PoseTools.dll",
+    "pluginType": "KK_Plugins.PoseTools.Plugin",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.extendedsave",
+        "minimumVersion": "21.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.deathweasel.bepinex.posequickload",
+    "name": "Pose Quick Load",
+    "version": "1.1",
+    "enabled": true,
+    "assembly": "KK_PoseQuickLoad.dll",
+    "pluginType": "KK_Plugins.PoseQuickLoad",
+    "dependencies": []
+  },
+  {
+    "guid": "com.deathweasel.bepinex.poseunlocker",
+    "name": "Pose Gender Restriction Unlocker",
+    "version": "1.0",
+    "enabled": true,
+    "assembly": "KK_PoseUnlocker.dll",
+    "pluginType": "KK_Plugins.PoseUnlocker",
+    "dependencies": []
+  },
+  {
+    "guid": "com.deathweasel.bepinex.pushup",
+    "name": "Pushup",
+    "version": "1.5.2",
+    "enabled": true,
+    "assembly": "KK_Pushup.dll",
+    "pluginType": "KK_Plugins.Pushup",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.extendedsave",
+        "minimumVersion": "21.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "com.deathweasel.bepinex.moreoutfits",
+        "minimumVersion": "0.0",
+        "hard": false,
+        "loaded": true,
+        "version": "1.1.3",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.45.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.deathweasel.bepinex.randomcharactergenerator",
+    "name": "Random Character Generator",
+    "version": "2.0",
+    "enabled": true,
+    "assembly": "KK_RandomCharacterGenerator.dll",
+    "pluginType": "KK_Plugins.RandomCharacterGenerator",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.45.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.deathweasel.bepinex.reloadcharalistonchange",
+    "name": "Reload Character List On Change",
+    "version": "1.5.2",
+    "enabled": true,
+    "assembly": "KK_ReloadCharaListOnChange.dll",
+    "pluginType": "KK_Plugins.ReloadCharaListOnChange",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.extendedsave",
+        "minimumVersion": "21.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.45.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.deathweasel.bepinex.shaderswapper",
+    "name": "Shader Swapper",
+    "version": "1.8.1",
+    "enabled": true,
+    "assembly": "KK_ShaderSwapper.dll",
+    "pluginType": "KK_Plugins.ShaderSwapper",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.screenshotmanager",
+        "minimumVersion": "21.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "com.deathweasel.bepinex.materialeditor",
+        "minimumVersion": "4.1",
+        "hard": true,
+        "loaded": true,
+        "version": "4.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.deathweasel.bepinex.studiocustommasking",
+    "name": "Studio Custom Masking",
+    "version": "1.2",
+    "enabled": true,
+    "assembly": "KK_StudioCustomMasking.dll",
+    "pluginType": "KK_Plugins.StudioCustomMasking.StudioCustomMasking",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.screenshotmanager",
+        "minimumVersion": "21.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "com.deathweasel.bepinex.studioscenesettings",
+        "minimumVersion": "1.3.2",
+        "hard": true,
+        "loaded": true,
+        "version": "1.3.2",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.45.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.deathweasel.bepinex.studioimageembed",
+    "name": "Image Embed",
+    "version": "1.0.3",
+    "enabled": true,
+    "assembly": "KK_StudioImageEmbed.dll",
+    "pluginType": "KK_Plugins.ImageEmbed",
+    "dependencies": [
+      {
+        "guid": "com.deathweasel.bepinex.materialeditor",
+        "minimumVersion": "4.1",
+        "hard": true,
+        "loaded": true,
+        "version": "4.1",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.45.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.deathweasel.bepinex.studioobjectmovehotkeys",
+    "name": "Studio Object Move Hotkeys",
+    "version": "1.0",
+    "enabled": true,
+    "assembly": "KK_StudioObjectMoveHotkeys.dll",
+    "pluginType": "KK_Plugins.StudioObjectMoveHotkeys",
+    "dependencies": []
+  },
+  {
+    "guid": "com.deathweasel.bepinex.studiosceneloadedsound",
+    "name": "Studio Scene Loaded Sound",
+    "version": "1.1",
+    "enabled": true,
+    "assembly": "KK_StudioSceneLoadedSound.dll",
+    "pluginType": "KK_Plugins.StudioSceneLoadedSound",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.45.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.deathweasel.bepinex.studioscenesettings",
+    "name": "StudioSceneSettings",
+    "version": "1.3.2",
+    "enabled": true,
+    "assembly": "KK_StudioSceneSettings.dll",
+    "pluginType": "KK_Plugins.StudioSceneSettings.StudioSceneSettings",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.45.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.deathweasel.bepinex.textresourceredirector",
+    "name": "Text Resource Redirector",
+    "version": "1.4.4.3",
+    "enabled": false,
+    "assembly": "KK_TextResourceRedirector.dll",
+    "pluginType": "IllusionMods.TextResourceRedirector",
+    "dependencies": [
+      {
+        "guid": "gravydevsupreme.xunity.autotranslator",
+        "minimumVersion": "4.16.0",
+        "hard": true,
+        "loaded": true,
+        "version": "5.6.4",
+        "satisfied": true
+      },
+      {
+        "guid": "gravydevsupreme.xunity.resourceredirector",
+        "minimumVersion": "1.2.0",
+        "hard": true,
+        "loaded": true,
+        "version": "2.1.0",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.deathweasel.bepinex.twolut",
+    "name": "Two Luts in Studio",
+    "version": "1.0.1",
+    "enabled": true,
+    "assembly": "KK_TwoLut.dll",
+    "pluginType": "KK_Plugins.TwoLutPlugin",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.sideloader",
+        "minimumVersion": "21.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.45.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.deathweasel.bepinex.uncensorselector",
+    "name": "Uncensor Selector",
+    "version": "3.12.3",
+    "enabled": true,
+    "assembly": "KK_UncensorSelector.dll",
+    "pluginType": "KK_Plugins.UncensorSelector",
+    "dependencies": [
+      {
+        "guid": "KSOX",
+        "minimumVersion": "5.1",
+        "hard": true,
+        "loaded": true,
+        "version": "7.1.3",
+        "satisfied": true
+      },
+      {
+        "guid": "com.bepis.bepinex.configurationmanager",
+        "minimumVersion": "18.2",
+        "hard": true,
+        "loaded": true,
+        "version": "19.1",
+        "satisfied": true
+      },
+      {
+        "guid": "com.bepis.bepinex.extendedsave",
+        "minimumVersion": "21.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "com.bepis.bepinex.sideloader",
+        "minimumVersion": "21.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.45.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.essu.stiletto",
+    "name": "Stiletto",
+    "version": "2.4.2",
+    "enabled": true,
+    "assembly": "KK_Stiletto.dll",
+    "pluginType": "Stiletto.Stiletto",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.38",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.gebo.BepInEx.GeBoAPI",
+    "name": "GeBo Modding API",
+    "version": "1.2.0.1",
+    "enabled": true,
+    "assembly": "KK_GeBoCommon.dll",
+    "pluginType": "GeBoCommon.GeBoAPI",
+    "dependencies": [
+      {
+        "guid": "gravydevsupreme.xunity.autotranslator",
+        "minimumVersion": "0.0",
+        "hard": false,
+        "loaded": true,
+        "version": "5.6.4",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.30.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.gebo.BepInEx.StudioMultiSelectChara",
+    "name": "Studio MultiSelect Chara",
+    "version": "1.0.0.3",
+    "enabled": true,
+    "assembly": "KK_StudioMultiselectChara.dll",
+    "pluginType": "StudioMultiSelectCharaPlugin.StudioMultiSelectChara",
+    "dependencies": [
+      {
+        "guid": "com.gebo.BepInEx.GeBoAPI",
+        "minimumVersion": "1.2.0.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.2.0.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.gebo.BepInEx.StudioSceneInitialCamera",
+    "name": "Studio Scene Initial Camera",
+    "version": "0.7.0.1",
+    "enabled": true,
+    "assembly": "KK_StudioSceneInitialCamera.dll",
+    "pluginType": "StudioSceneInitialCameraPlugin.StudioSceneInitialCamera",
+    "dependencies": [
+      {
+        "guid": "com.deathweasel.bepinex.autosave",
+        "minimumVersion": "0.0",
+        "hard": false,
+        "loaded": true,
+        "version": "3.0",
+        "satisfied": true
+      },
+      {
+        "guid": "com.gebo.BepInEx.GeBoAPI",
+        "minimumVersion": "1.2.0.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.2.0.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.gebo.BepInEx.StudioSceneNavigation",
+    "name": "Studio Scene Navigation",
+    "version": "1.0.3.0",
+    "enabled": true,
+    "assembly": "KK_StudioSceneNavigation.dll",
+    "pluginType": "StudioSceneNavigationPlugin.StudioSceneNavigation",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.extendedsave",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "com.gebo.BepInEx.GeBoAPI",
+        "minimumVersion": "1.2.0.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.2.0.1",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.FolderBrowser",
+        "minimumVersion": "0.0",
+        "hard": false,
+        "loaded": true,
+        "version": "4.0.2",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.30.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.gebo.BepInEx.TranslationCacheCleaner",
+    "name": "Translation Cache Cleaner",
+    "version": "0.6.0.3",
+    "enabled": true,
+    "assembly": "KK_TranslationCacheCleaner.dll",
+    "pluginType": "TranslationCacheCleanerPlugin.TranslationCacheCleaner",
+    "dependencies": [
+      {
+        "guid": "com.gebo.BepInEx.GeBoAPI",
+        "minimumVersion": "1.2.0.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.2.0.1",
+        "satisfied": true
+      },
+      {
+        "guid": "gravydevsupreme.xunity.autotranslator",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "5.6.4",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.gebo.BepInEx.TranslationHelper",
+    "name": "Translation Helper",
+    "version": "1.1.1.0",
+    "enabled": true,
+    "assembly": "KK_TranslationHelper.dll",
+    "pluginType": "TranslationHelperPlugin.TranslationHelper",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.extendedsave",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "com.gebo.BepInEx.GeBoAPI",
+        "minimumVersion": "1.2.0.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.2.0.1",
+        "satisfied": true
+      },
+      {
+        "guid": "gravydevsupreme.xunity.autotranslator",
+        "minimumVersion": "4.16.0",
+        "hard": true,
+        "loaded": true,
+        "version": "5.6.4",
+        "satisfied": true
+      },
+      {
+        "guid": "kky.kk.studiocharasort",
+        "minimumVersion": "0.0",
+        "hard": false,
+        "loaded": false,
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.30.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.illusionmods.translationtools.random_name_provider",
+    "name": "Random Name Provider",
+    "version": "2.0.1.3",
+    "enabled": true,
+    "assembly": "KK_RandomNameProvider.dll",
+    "pluginType": "IllusionMods.RandomNameProvider",
+    "dependencies": []
+  },
+  {
+    "guid": "com.jim60105.kk.coordinateloadoption",
+    "name": "Coordinate Load Option",
+    "version": "22.5.8.0",
+    "enabled": true,
+    "assembly": "KK_CoordinateLoadOption.dll",
+    "pluginType": "KK_CoordinateLoadOption.KK_CoordinateLoadOption",
+    "dependencies": [
+      {
+        "guid": "KCOX",
+        "minimumVersion": "0.0",
+        "hard": false,
+        "loaded": true,
+        "version": "7.1.3",
+        "satisfied": true
+      },
+      {
+        "guid": "KKABMX.Core",
+        "minimumVersion": "0.0",
+        "hard": false,
+        "loaded": true,
+        "version": "5.4",
+        "satisfied": true
+      },
+      {
+        "guid": "com.deathweasel.bepinex.hairaccessorycustomizer",
+        "minimumVersion": "0.0",
+        "hard": false,
+        "loaded": true,
+        "version": "1.1.7",
+        "satisfied": true
+      },
+      {
+        "guid": "com.deathweasel.bepinex.materialeditor",
+        "minimumVersion": "0.0",
+        "hard": false,
+        "loaded": true,
+        "version": "4.1",
+        "satisfied": true
+      },
+      {
+        "guid": "com.jim60105.kk.charaoverlaysbasedoncoordinate",
+        "minimumVersion": "0.0",
+        "hard": false,
+        "loaded": false,
+        "satisfied": true
+      },
+      {
+        "guid": "com.joan6694.illusionplugins.moreaccessories",
+        "minimumVersion": "0.0",
+        "hard": false,
+        "loaded": true,
+        "version": "2.0.21.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.jim60105.kk.pluginlisttool",
+    "name": "Plugin List Tool",
+    "version": "20.8.5.0",
+    "enabled": true,
+    "assembly": "KK_PluginListTool.dll",
+    "pluginType": "KK_PluginListTool.KK_PluginListTool",
+    "dependencies": []
+  },
+  {
+    "guid": "com.jim60105.kk.studioautocloseloadingscenewindow",
+    "name": "Studio Auto Close Loading Scene Window",
+    "version": "20.8.5.0",
+    "enabled": true,
+    "assembly": "KK_StudioAutoCloseLoadingSceneWindow.dll",
+    "pluginType": "KK_StudioAutoCloseLoadingSceneWindow.KK_StudioAutoCloseLoadingSceneWindow",
+    "dependencies": []
+  },
+  {
+    "guid": "com.jim60105.kk.studiocharalightlinkedtocamera",
+    "name": "Studio Chara Light Linked To Camera",
+    "version": "20.8.5.0",
+    "enabled": true,
+    "assembly": "KK_StudioCharaLightLinkedToCamera.dll",
+    "pluginType": "KK_StudioCharaLightLinkedToCamera.KK_StudioCharaLightLinkedToCamera",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.extendedsave",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.jim60105.kk.studiocharaonlyloadbody",
+    "name": "Studio Chara Only Load Body",
+    "version": "23.10.1.0",
+    "enabled": true,
+    "assembly": "KK_StudioCharaOnlyLoadBody.dll",
+    "pluginType": "KK_StudioCharaOnlyLoadBody.KK_StudioCharaOnlyLoadBody",
+    "dependencies": [
+      {
+        "guid": "com.animal42069.additionalfknodes",
+        "minimumVersion": "0.0",
+        "hard": false,
+        "loaded": true,
+        "version": "1.2.1.0",
+        "satisfied": true
+      },
+      {
+        "guid": "com.joan6694.illusionplugins.moreaccessories",
+        "minimumVersion": "0.0",
+        "hard": false,
+        "loaded": true,
+        "version": "2.0.21.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.jim60105.kk.studiomenuscrollingtext",
+    "name": "Studio Menu Scrolling Text",
+    "version": "20.9.10.0",
+    "enabled": true,
+    "assembly": "KK_StudioMenuScrollingText.dll",
+    "pluginType": "KK_StudioMenuScrollingText.KK_StudioMenuScrollingText",
+    "dependencies": []
+  },
+  {
+    "guid": "com.jim60105.kk.studioreflectfkfix",
+    "name": "Studio Reflect FK Fix",
+    "version": "20.8.5.0",
+    "enabled": true,
+    "assembly": "KK_StudioReflectFKFix.dll",
+    "pluginType": "KK_StudioReflectFKFix.KK_StudioReflectFKFix",
+    "dependencies": []
+  },
+  {
+    "guid": "com.jim60105.kk.studiosimplecolorongirls",
+    "name": "Studio Simple Color On Girls",
+    "version": "20.8.5.0",
+    "enabled": true,
+    "assembly": "KK_StudioSimpleColorOnGirls.dll",
+    "pluginType": "KK_StudioSimpleColorOnGirls.KK_StudioSimpleColorOnGirls",
+    "dependencies": []
+  },
+  {
+    "guid": "com.jim60105.kk.studiotextplugin",
+    "name": "Studio Text Plugin",
+    "version": "20.8.5.0",
+    "enabled": true,
+    "assembly": "KK_StudioTextPlugin.dll",
+    "pluginType": "KK_StudioTextPlugin.KK_StudioTextPlugin",
+    "dependencies": []
+  },
+  {
+    "guid": "com.joan6694.hsplugins.renderereditor",
+    "name": "RendererEditor",
+    "version": "1.6.0",
+    "enabled": true,
+    "assembly": "RendererEditor.dll",
+    "pluginType": "RendererEditor.RendererEditor",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.extendedsave",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.joan6694.illusionplugins.kkus",
+    "name": "KKUS",
+    "version": "1.15.0.1",
+    "enabled": true,
+    "assembly": "KKUS.dll",
+    "pluginType": "HSUS.HSUS",
+    "dependencies": []
+  },
+  {
+    "guid": "com.joan6694.illusionplugins.moreaccessories",
+    "name": "MoreAccessories",
+    "version": "2.0.21.1",
+    "enabled": true,
+    "assembly": "MoreAccessories.dll",
+    "pluginType": "MoreAccessoriesKOI.MoreAccessories",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.extendedsave",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "com.bepis.bepinex.sideloader",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.joan6694.illusionplugins.nodesconstraints",
+    "name": "NodesConstraints",
+    "version": "1.7",
+    "enabled": true,
+    "assembly": "NodesConstraints.dll",
+    "pluginType": "NodesConstraints.NodesConstraints",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.43",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.joan6694.illusionplugins.timeline",
+    "name": "Timeline",
+    "version": "1.6",
+    "enabled": true,
+    "assembly": "Timeline.dll",
+    "pluginType": "Timeline.Timeline",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.sideloader",
+        "minimumVersion": "21.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.43",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.joan6694.illusionplugins.videoexport",
+    "name": "VideoExport",
+    "version": "2.1.1",
+    "enabled": true,
+    "assembly": "VideoExport.dll",
+    "pluginType": "VideoExport.VideoExport",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.screenshotmanager",
+        "minimumVersion": "21.1.2",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.43",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.joan6694.kkplugins.kkpe",
+    "name": "KKPE",
+    "version": "2.22",
+    "enabled": true,
+    "assembly": "KKPE.dll",
+    "pluginType": "HSPE.HSPE",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.extendedsave",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.43",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "com.rclcircuit.bepinex.modboneimplantor",
+    "name": "Mod Bone Implantor",
+    "version": "1.1.2",
+    "enabled": true,
+    "assembly": "ModBoneImplantor.dll",
+    "pluginType": "ModBoneImplantor.ModBoneImplantor",
+    "dependencies": [
+      {
+        "guid": "com.deathweasel.bepinex.uncensorselector",
+        "minimumVersion": "0.0",
+        "hard": false,
+        "loaded": true,
+        "version": "3.12.3",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.23",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "essuhauled.animationloader",
+    "name": "Animation Loader",
+    "version": "1.1.3.4",
+    "enabled": true,
+    "assembly": "AnimationLoader.Koikatu.dll",
+    "pluginType": "AnimationLoader.SwapAnim",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.sideloader",
+        "minimumVersion": "17.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.31.2",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "gravydevsupreme.xunity.autotranslator",
+    "name": "XUnity Auto Translator",
+    "version": "5.6.4",
+    "enabled": true,
+    "assembly": "XUnity.AutoTranslator.Plugin.BepInEx.dll",
+    "pluginType": "XUnity.AutoTranslator.Plugin.BepInEx.AutoTranslatorPlugin",
+    "dependencies": []
+  },
+  {
+    "guid": "gravydevsupreme.xunity.resourceredirector",
+    "name": "XUnity Resource Redirector",
+    "version": "2.1.0",
+    "enabled": true,
+    "assembly": "XUnity.ResourceRedirector.BepInEx.dll",
+    "pluginType": "XUnity.ResourceRedirector.BepInEx.ResourceRedirectorPlugin",
+    "dependencies": []
+  },
+  {
+    "guid": "keelhauled.bettersceneloader",
+    "name": "BetterSceneLoader",
+    "version": "1.1.1.1",
+    "enabled": true,
+    "assembly": "BetterSceneLoader.Koikatu.dll",
+    "pluginType": "BetterSceneLoader.BetterSceneLoader",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "keelhauled.cameraframemask",
+    "name": "CameraFrameMask",
+    "version": "1.1.1.1",
+    "enabled": true,
+    "assembly": "CameraFrameMask.Koikatu.dll",
+    "pluginType": "CameraFrameMask.Koikatu.CameraFrameMask",
+    "dependencies": []
+  },
+  {
+    "guid": "keelhauled.charastatex",
+    "name": "CharaStateX",
+    "version": "1.1.2.1",
+    "enabled": true,
+    "assembly": "CharaStateX.Koikatu.dll",
+    "pluginType": "CharaStateX.Koikatu.CharaStateX",
+    "dependencies": []
+  },
+  {
+    "guid": "keelhauled.defaultparameditor",
+    "name": "DefaultParamEditor",
+    "version": "1.4.2.1",
+    "enabled": true,
+    "assembly": "DefaultParamEditor.Koikatu.dll",
+    "pluginType": "DefaultParamEditor.Koikatu.DefaultParamEditor",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.sideloader",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.37",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "keelhauled.defaultstudioscene",
+    "name": "DefaultStudioScene",
+    "version": "1.0.4.1",
+    "enabled": true,
+    "assembly": "DefaultStudioScene.Koikatu.dll",
+    "pluginType": "DefaultStudioScene.Koikatu.DefaultStudioScene",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "keelhauled.draganddrop",
+    "name": "Drag & Drop",
+    "version": "1.3.1",
+    "enabled": true,
+    "assembly": "DragAndDrop.Koikatu.dll",
+    "pluginType": "DragAndDrop.DragAndDrop",
+    "dependencies": []
+  },
+  {
+    "guid": "keelhauled.graphicssettings",
+    "name": "Graphics Settings",
+    "version": "1.5",
+    "enabled": true,
+    "assembly": "GraphicsSettings.dll",
+    "pluginType": "GraphicsSettings.GraphicsSettings",
+    "dependencies": []
+  },
+  {
+    "guid": "keelhauled.hideallui",
+    "name": "HideAllUI",
+    "version": "2.3.2",
+    "enabled": true,
+    "assembly": "HideAllUI.Koikatu.dll",
+    "pluginType": "HideAllUI.HideAllUI",
+    "dependencies": []
+  },
+  {
+    "guid": "keelhauled.itemlayeredit",
+    "name": "Item Layer Edit",
+    "version": "1.1.3.1",
+    "enabled": true,
+    "assembly": "ItemLayerEdit.Koikatu.dll",
+    "pluginType": "ItemLayerEdit.Koikatu.ItemLayerEdit",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "keelhauled.lightmanager",
+    "name": "Light Manager",
+    "version": "1.0.2.1",
+    "enabled": true,
+    "assembly": "LightManager.Koikatu.dll",
+    "pluginType": "LightManager.Koikatu.LightManagerPlugin",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "keelhauled.lockonplugin",
+    "name": "LockOnPlugin",
+    "version": "2.7.0.1",
+    "enabled": true,
+    "assembly": "LockOnPlugin.Koikatu.dll",
+    "pluginType": "LockOnPlugin.LockOnPluginCore",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "keelhauled.makerbridge",
+    "name": "MakerBridge",
+    "version": "1.0.5.1",
+    "enabled": true,
+    "assembly": "MakerBridge.Koikatu.dll",
+    "pluginType": "MakerBridge.MakerBridge",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "keelhauled.materiallink",
+    "name": "MaterialLink",
+    "version": "1.0.0.0",
+    "enabled": true,
+    "assembly": "MaterialLink.Koikatu.dll",
+    "pluginType": "MaterialLink.Koikatu.MaterialLinkInfo",
+    "dependencies": []
+  },
+  {
+    "guid": "keelhauled.realpov",
+    "name": "RealPOV",
+    "version": "1.4.1.1",
+    "enabled": true,
+    "assembly": "RealPOV.Koikatu.dll",
+    "pluginType": "RealPOV.Koikatu.RealPOV",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "keelhauled.studioaddonlite",
+    "name": "StudioAddonLite",
+    "version": "1.1.1.1",
+    "enabled": true,
+    "assembly": "StudioAddonLite.Koikatu.dll",
+    "pluginType": "StudioAddonLite.Koikatu.StudioAddonLite",
+    "dependencies": []
+  },
+  {
+    "guid": "koikdaisy.kkcharalightdisabler",
+    "name": "KK_CharaLightDisabler",
+    "version": "1.0.1",
+    "enabled": true,
+    "assembly": "KK_CharaLightDisabler.dll",
+    "pluginType": "KK_CharaLightDisabler.KK_CharaLightDisabler",
+    "dependencies": []
+  },
+  {
+    "guid": "kokaiinum.KKExpandMaleMaker",
+    "name": "Expand Male Maker",
+    "version": "1.3.0.0",
+    "enabled": true,
+    "assembly": "KK_ExpandMaleMaker.dll",
+    "pluginType": "ExpandMaleMaker.ExpandMaleMaker",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "marco.FolderBrowser",
+    "name": "Maker/Studio Browser Folders",
+    "version": "4.0.2",
+    "enabled": true,
+    "assembly": "KK_BrowserFolders.dll",
+    "pluginType": "BrowserFolders.BrowserFoldersPlugin",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.35",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "marco.MoreAccParents",
+    "name": "More Accessory Parents",
+    "version": "2.0.1",
+    "enabled": true,
+    "assembly": "KK_MoreAccessoryParents.dll",
+    "pluginType": "KK_MoreAccessoryParents.MoreAccParents",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.27",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "marco.RemoveToRecycleBin",
+    "name": "Remove Cards To Recycle Bin",
+    "version": "2.0",
+    "enabled": true,
+    "assembly": "KK_RemoveToRecycleBin.dll",
+    "pluginType": "RemoveToRecycleBin.RemoveToRecycleBinPlugin",
+    "dependencies": []
+  },
+  {
+    "guid": "marco.authordata",
+    "name": "Card Author Data",
+    "version": "1.48.1",
+    "enabled": true,
+    "assembly": "KKAPI.dll",
+    "pluginType": "KKAPI.CardAuthorData",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "marco.becometrap",
+    "name": "Koikatsu: Become Trap",
+    "version": "2.2.1",
+    "enabled": true,
+    "assembly": "KK_BecomeTrap.dll",
+    "pluginType": "KK_BecomeTrap.BecomeTrap",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.29.1",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "marco.better_color_picker",
+    "name": "Better Color Picker",
+    "version": "3.2",
+    "enabled": true,
+    "assembly": "KK_BetterColorPicker.dll",
+    "pluginType": "BetterColorPicker.BetterColorPicker",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.25",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "marco.kkapi",
+    "name": "Modding API",
+    "version": "1.48.1",
+    "enabled": true,
+    "assembly": "KKAPI.dll",
+    "pluginType": "KKAPI.KoikatuAPI",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.extendedsave",
+        "minimumVersion": "19.4",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "com.joan6694.illusionplugins.moreaccessories",
+        "minimumVersion": "0.0",
+        "hard": false,
+        "loaded": true,
+        "version": "2.0.21.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "mikke.MoveControllerKOI",
+    "name": "Move Controller KOI",
+    "version": "1.7.1.2",
+    "enabled": true,
+    "assembly": "MoveControllerKOI.dll",
+    "pluginType": "MoveController.MoveCtrlPlugin",
+    "dependencies": []
+  },
+  {
+    "guid": "orange.spork.advikplugin",
+    "name": "AdvIKPlugin",
+    "version": "1.7.1",
+    "enabled": true,
+    "assembly": "KK_AdvIKPlugin.dll",
+    "pluginType": "AdvIKPlugin.AdvIKPlugin",
+    "dependencies": [
+      {
+        "guid": "KKABMX.Core",
+        "minimumVersion": "4.4.1",
+        "hard": true,
+        "loaded": true,
+        "version": "5.4",
+        "satisfied": true
+      },
+      {
+        "guid": "com.bepis.bepinex.extendedsave",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.16",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "orange.spork.moarcamzplugin",
+    "name": "MoarCamz",
+    "version": "1.0.8",
+    "enabled": true,
+    "assembly": "KK_MoarCamz.dll",
+    "pluginType": "MoarCamz.MoarCamzPlugin",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.extendedsave",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.27",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "org.njaecha.plugins.VideoPlate",
+    "name": "KK_VideoPlate",
+    "version": "1.1.1",
+    "enabled": true,
+    "assembly": "KK_VideoPlate.dll",
+    "pluginType": "VideoPlate.VideoPlate",
+    "dependencies": [
+      {
+        "guid": "com.deathweasel.bepinex.materialeditor",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "4.1",
+        "satisfied": true
+      },
+      {
+        "guid": "com.joan6694.illusionplugins.timeline",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "1.6",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.21",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "org.njaecha.plugins.selectnewobjectoncopy",
+    "name": "StudioSelectNewObjectOnCopy",
+    "version": "1.0.0",
+    "enabled": true,
+    "assembly": "KK_StudioSelectNewObjectOnCopy.dll",
+    "pluginType": "StudioSelectNewObjectOnCopy.StudioSelectNewObjectOnCopy",
+    "dependencies": [
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.21",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "org.njaecha.plugins.studiokeybinds",
+    "name": "KK_StudioKeybinds",
+    "version": "1.0.1",
+    "enabled": true,
+    "assembly": "KK_StudioKeybinds.dll",
+    "pluginType": "StudioKeybinds.StudioKeybinds",
+    "dependencies": []
+  },
+  {
+    "guid": "org.njaecha.plugins.timelinevmdsync",
+    "name": "Timeline VMD Sync",
+    "version": "1.0.2",
+    "enabled": true,
+    "assembly": "TimelineVMDSync.dll",
+    "pluginType": "ExamplePlugin",
+    "dependencies": [
+      {
+        "guid": "KK_VMDPlayPlugin",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "0.3.1",
+        "satisfied": true
+      },
+      {
+        "guid": "com.joan6694.illusionplugins.timeline",
+        "minimumVersion": "0.0",
+        "hard": true,
+        "loaded": true,
+        "version": "1.6",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "org.njaecha.plugins.treenodenaming",
+    "name": "TreeNodeNaming",
+    "version": "1.2.0",
+    "enabled": true,
+    "assembly": "KK_TreeNodeNaming.dll",
+    "pluginType": "TreeNodeNaming.TreeNodeNaming",
+    "dependencies": [
+      {
+        "guid": "com.bepis.bepinex.extendedsave",
+        "minimumVersion": "16.4",
+        "hard": true,
+        "loaded": true,
+        "version": "21.2",
+        "satisfied": true
+      },
+      {
+        "guid": "marco.kkapi",
+        "minimumVersion": "1.31.2",
+        "hard": true,
+        "loaded": true,
+        "version": "1.48.1",
+        "satisfied": true
+      }
+    ]
+  },
+  {
+    "guid": "random_name_provider",
+    "name": "Random Name Provider Compat",
+    "version": "2.0.1.3",
+    "enabled": true,
+    "assembly": "KK_RandomNameProvider.dll",
+    "pluginType": "IllusionMods.RandomNameProviderCompat",
+    "dependencies": []
+  }
+]

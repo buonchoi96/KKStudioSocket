@@ -1,0 +1,7 @@
+better-scene-loader-fixture failed (1)
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:256 char:9
++         throw $message
++         ~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (better-scene-loader-fixture failed (1):String) [], RuntimeException
+    + FullyQualifiedErrorId : better-scene-loader-fixture failed (1)
+ 

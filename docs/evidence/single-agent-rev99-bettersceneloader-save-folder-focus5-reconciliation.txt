@@ -1,0 +1,9 @@
+﻿Independent post-failure recovery (not a successful E2E): native save round-trip passed; Folder callback opened the exact owned fixture but subprocess path matching failed. Shell verified exact fixture path and HWND 919194 after runner exit; closed only that test-owned window, prior zero-window state restored.
+Restored 37 exact preference/cache file states; backup: verified original CSV
+Studio running: False
+Port listening: False
+Matched errors: 0
+Unity matched exceptions: 0
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+No active matching runner; exact owner identity verified.

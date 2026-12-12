@@ -1,0 +1,16 @@
+{"fixture": {"guid": "MarC0.FPSCounter", "category": "Interface", "name": "Screen position"}, "original": {"guid": "MarC0.FPSCounter", "category": "Interface", "name": "Screen position", "kind": "enum", "value": "LowerRight", "defaultValue": "LowerRight", "options": ["UpperLeft", "UpperCenter", "UpperRight", "MiddleLeft", "MiddleCenter", "MiddleRight", "LowerLeft", "LowerCenter", "LowerRight"]}}
+{"test": "scalar_set_and_disk_readback", "status": "PASS", "key": {"guid": "MarC0.FPSCounter", "category": "Interface", "name": "Screen position"}, "value": "UpperLeft"}
+{"test": "scalar_invalid_value_rejected", "status": "PASS", "key": {"guid": "MarC0.FPSCounter", "category": "Interface", "name": "Screen position"}}
+{"test": "scalar_reset_and_disk_readback", "status": "PASS", "key": {"guid": "MarC0.FPSCounter", "category": "Interface", "name": "Screen position"}, "value": "LowerRight"}
+{"test": "scalar_restored", "status": "PASS", "key": {"guid": "MarC0.FPSCounter", "category": "Interface", "name": "Screen position"}}
+{"fixture": {"guid": "StudioWindowResize", "category": "Expand", "name": "Amount of height expansion"}, "original": {"guid": "StudioWindowResize", "category": "Expand", "name": "Amount of height expansion", "kind": "number", "value": 0.3, "defaultValue": 0.3, "min": 0.0, "max": 1.0}}
+{"test": "scalar_set_and_disk_readback", "status": "PASS", "key": {"guid": "StudioWindowResize", "category": "Expand", "name": "Amount of height expansion"}, "value": 0.4}
+{"test": "scalar_invalid_value_rejected", "status": "PASS", "key": {"guid": "StudioWindowResize", "category": "Expand", "name": "Amount of height expansion"}}
+{"test": "scalar_reset_and_disk_readback", "status": "PASS", "key": {"guid": "StudioWindowResize", "category": "Expand", "name": "Amount of height expansion"}, "value": 0.3}
+{"test": "scalar_restored", "status": "PASS", "key": {"guid": "StudioWindowResize", "category": "Expand", "name": "Amount of height expansion"}}
+{"fixture": {"guid": "keelhauled.graphicssettings", "category": "Rendering", "name": "Pixel light count"}, "original": {"guid": "keelhauled.graphicssettings", "category": "Rendering", "name": "Pixel light count", "kind": "number", "value": -1, "defaultValue": -1, "min": -1, "max": 32}}
+{"test": "scalar_set_and_disk_readback", "status": "PASS", "key": {"guid": "keelhauled.graphicssettings", "category": "Rendering", "name": "Pixel light count"}, "value": 8}
+{"test": "scalar_invalid_value_rejected", "status": "PASS", "key": {"guid": "keelhauled.graphicssettings", "category": "Rendering", "name": "Pixel light count"}}
+{"test": "scalar_reset_and_disk_readback", "status": "PASS", "key": {"guid": "keelhauled.graphicssettings", "category": "Rendering", "name": "Pixel light count"}, "value": -1}
+{"test": "scalar_restored", "status": "PASS", "key": {"guid": "keelhauled.graphicssettings", "category": "Rendering", "name": "Pixel light count"}}
+{"test": "scalar_window_restored", "status": "PASS"}

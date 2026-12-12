@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import stat
+import subprocess
 import sys
 import time
 
@@ -243,6 +244,107 @@ async def main():
             await req("setFixtureScroll",number=1)
             passed("better_scene_loader_native_scroll",contentHeight=bottom["contentHeight"],
                    viewportHeight=bottom["viewportHeight"],topY=top["contentY"],bottomY=bottom["contentY"],midY=middle["contentY"])
+            await req("openFixtureFilter")
+            f=await until("fixtureFilterState",lambda s:s["open"] and s["interactable"] and s["empty"])
+            assert f["total"]>=2 and f["active"]==f["total"] and f["fixtureActive"]==1,f
+            await req("setFixtureFilter",option="bad",expect="invalid_value")
+            await req("setFixtureFilter",option="fixture")
+            filtered=await until("fixtureFilterState",lambda s:s["open"] and s["fixtureFilter"] and s["active"]==1+s["reset"])
+            assert filtered["fixtureActive"]==1 and filtered["categorySelected"] and filtered["active"]<f["active"],filtered
+            await req("closeFixtureFilter",expect="control_disabled")
+            await req("clearFixtureFilter")
+            cleared=await until("fixtureFilterState",lambda s:s["empty"] and s["active"]==f["total"])
+            assert cleared["fixtureActive"]==1,cleared
+            await req("closeFixtureFilter")
+            await until("fixtureFilterState",lambda s:not s["open"])
+            passed("better_scene_loader_native_category_filter",allCount=f["total"],filteredCount=filtered["active"],clearedCount=cleared["active"])
+            before=await req("fixtureDragState")
+            assert not before["pointerDown"]
+            await req("dragFixtureHeader",vector=[101,0],expect="invalid_value")
+            moved=await req("dragFixtureHeader",vector=[35,-24])
+            assert abs(moved["x"]-before["x"]-35)<2 and abs(moved["y"]-before["y"]+24)<2 and not moved["pointerDown"],(before,moved)
+            restored=await req("dragFixtureHeader",vector=[-35,24])
+            assert abs(restored["x"]-before["x"])<2 and abs(restored["y"]-before["y"])<2 and not restored["pointerDown"],(before,restored)
+            assert near(restored["width"],before["width"]) and near(restored["height"],before["height"])
+            passed("better_scene_loader_native_drag_header",before=[before["x"],before["y"]],moved=[moved["x"],moved["y"]],restored=[restored["x"],restored["y"]])
+            save_state=await req("fixtureSaveState")
+            print(json.dumps(dict(test="better_scene_loader_save_patch_inventory",status="OBSERVED",state=save_state["nativeAbi"])),flush=True)
+            assert not save_state["busy"] and save_state["fileCount"]==2,save_state
+            assert all(p["allowed"] for m in save_state["nativeAbi"]["methods"] for p in m["patches"]),save_state["nativeAbi"]
+            save_args=dict(row=save_state["row"],value=True,
+                           objectIds=sorted(n["objectInfo"]["id"] for n in await tree()),
+                           option="palette-open" if save_state["paletteVisible"] else "palette-closed")
+            root_before={p.name for p in folder.parent.iterdir() if p.is_file()}
+            await req("saveFixture",**dict(save_args,value=False),expect="confirmation_required")
+            await req("saveFixture",**dict(save_args,row=-1),expect="selection_mismatch")
+            assert len(list(folder.iterdir()))==2
+            saved=await req("saveFixture",**save_args)
+            p4=folder/saved["name"]
+            assert re.fullmatch(r"KKStudioSocket_[0-9a-f]{32}\.png",p4.name)
+            assert p4.is_file() and ordinary(p4) and digest(p4)==saved["sha256"] and p4.stat().st_size==saved["bytes"],saved
+            owned[p4]=saved["sha256"]
+            assert saved["nativeSaveCalls"]==1 and saved["scopedHookRemoved"] and saved["notificationRequested"] and saved["objectCount"]==3,saved
+            assert {p.name for p in folder.parent.iterdir() if p.is_file()}==root_before
+            deadline=time.monotonic()+15
+            observed=False
+            while True:
+                notice=await native("saveNotificationState")
+                observed=observed or notice["observed"] or notice["exact"]
+                if not notice["pending"] and not notice["visible"]:break
+                assert time.monotonic()<deadline,notice
+                await asyncio.sleep(.06)
+            assert observed,notice
+            await req("refreshFixture")
+            await ready(3)
+            await req("setFixtureSort",option="SizeDescending")
+            order=sorted(owned,key=lambda p:p.stat().st_size,reverse=True)
+            await rows(order)
+            saved_index=order.index(p4)
+            await req("hoverFixtureRow",row=saved_index,itemKey=p4.name,name=owned[p4])
+            await req("loadFixture",row=saved_index,itemKey=p4.name,name=owned[p4],
+                      objectIds=sorted(n["objectInfo"]["id"] for n in await tree()),value=True)
+            await wait_scene(3,[(1,2,3),(4,5,6),(0,0,0)])
+            passed("better_scene_loader_native_save_redirect",bytes=saved["bytes"],sha256=saved["sha256"],
+                   objectCount=3,nativeSaveCalls=1,rootUnchanged=True,notificationObserved=observed)
+            # Inspect only Explorer window count and an exact fixture match. Never close a pre-existing window.
+            def explorer(close=False):
+                command=r"""
+$ErrorActionPreference='Stop'
+$shell=New-Object -ComObject Shell.Application
+$items=@($shell.Windows()|Where-Object {$_.FullName -like '*\explorer.exe'})
+$matches=@($items|Where-Object {
+    try{[string]::Equals($_.Document.Folder.Self.Path,$env:KKSTUDIOSOCKET_BETTER_SCENE_FIXTURE,[StringComparison]::OrdinalIgnoreCase)}
+    catch{$false}
+})
+if($env:KKSS_TEST_CLOSE_FIXTURE -eq '1' -and $matches.Count -eq 1 -and $items.Count -eq 1){$matches[0].Quit()}
+@{total=$items.Count;matching=$matches.Count}|ConvertTo-Json -Compress
+"""
+                env=dict(os.environ,KKSS_TEST_CLOSE_FIXTURE="1" if close else "0",KKSTUDIOSOCKET_BETTER_SCENE_FIXTURE=str(folder))
+                result=subprocess.run(["powershell.exe","-NoProfile","-NonInteractive","-Command",command],
+                                      capture_output=True,text=True,timeout=15,check=True,env=env)
+                return json.loads(result.stdout)
+            initial_explorer=await asyncio.get_event_loop().run_in_executor(None,explorer)
+            assert initial_explorer=={"total":0,"matching":0},initial_explorer
+            await req("openFixtureFolder",value=False,expect="confirmation_required")
+            try:
+                requested=await req("openFixtureFolder",value=True)
+                assert requested["requested"] and requested["fixtureSelected"],requested
+                deadline=time.monotonic()+12
+                while True:
+                    shell=await asyncio.get_event_loop().run_in_executor(None,explorer)
+                    if shell=={"total":1,"matching":1}:break
+                    assert time.monotonic()<deadline,shell
+                    await asyncio.sleep(.2)
+                passed("better_scene_loader_native_folder_shell",exactFixtureWindow=1)
+            finally:
+                await asyncio.get_event_loop().run_in_executor(None,lambda:explorer(True))
+            deadline=time.monotonic()+8
+            while True:
+                shell=await asyncio.get_event_loop().run_in_executor(None,explorer)
+                if shell==initial_explorer:break
+                assert time.monotonic()<deadline,shell
+                await asyncio.sleep(.2)
+            passed("better_scene_loader_fixture_explorer_restored")
         finally:
             try:
                 s=await req("state")

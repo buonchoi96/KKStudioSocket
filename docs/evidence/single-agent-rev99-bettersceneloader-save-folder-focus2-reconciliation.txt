@@ -1,0 +1,9 @@
+﻿Independent post-failure recovery (not a successful E2E): plugin Save rejected by native System-tab guard before any serialization; prior fixture tests passed, but this run failed.
+Restored 37 exact preference/cache file states; backup: verified original CSV
+Studio running: False
+Port listening: False
+Matched errors: 0
+Unity matched exceptions: 0
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+No active matching runner; exact owner identity verified.

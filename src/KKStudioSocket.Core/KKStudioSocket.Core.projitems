@@ -35,6 +35,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)UI\BetterSceneLoaderUiAdapter.Settings.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\BetterSceneLoaderUiAdapter.Fixture.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\BetterSceneLoaderUiAdapter.Actions.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\BetterSceneLoaderUiAdapter.Header.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\StudioCustomMaskingUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\LightingTweaksUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeLightingUiAdapter.cs" />

@@ -94,7 +94,7 @@ namespace KKStudioSocket.UI
         public object Describe()
         {
 #if KK
-            try{Resolve();return new{id=Id,guid=Guid,available=true,actions=new[]{"state","open","close","closeButton","configState","setConfig","setAutoClose","fixtureState","selectFixtureCategory","restoreFixtureCategory","setFixtureSort","refreshFixture","hoverFixtureRow","loadFixture","importFixture","requestFixtureDelete","resolveFixtureDelete","fixtureScrollState","setFixtureScroll"}};}
+            try{Resolve();return new{id=Id,guid=Guid,available=true,actions=new[]{"state","open","close","closeButton","configState","setConfig","setAutoClose","fixtureState","selectFixtureCategory","restoreFixtureCategory","setFixtureSort","refreshFixture","hoverFixtureRow","loadFixture","importFixture","requestFixtureDelete","resolveFixtureDelete","fixtureScrollState","setFixtureScroll","fixtureFilterState","openFixtureFilter","setFixtureFilter","clearFixtureFilter","closeFixtureFilter","fixtureDragState","dragFixtureHeader","fixtureSaveState","saveFixture","openFixtureFolder"}};}
             catch(UiCommandException e){return new{id=Id,guid=Guid,available=false,reason=e.Message};}
 #else
             return new{id=Id,guid=Guid,available=false,reason="KK reviewed binary only"};
@@ -107,6 +107,9 @@ namespace KKStudioSocket.UI
             if(cmd.action=="state")return State(w);
             if(cmd.action=="configState"||cmd.action=="setConfig"||cmd.action=="setAutoClose")return Config(w,cmd);
             if(cmd.action=="fixtureState"||cmd.action=="selectFixtureCategory"||cmd.action=="restoreFixtureCategory"||cmd.action=="setFixtureSort"||cmd.action=="refreshFixture"||cmd.action=="hoverFixtureRow"||cmd.action=="fixtureScrollState"||cmd.action=="setFixtureScroll")return Fixture(w,cmd);
+            if(cmd.action=="fixtureFilterState"||cmd.action=="openFixtureFilter"||cmd.action=="setFixtureFilter"||cmd.action=="clearFixtureFilter"||cmd.action=="closeFixtureFilter")return Filter(w,FixturePath(w),cmd);
+            if(cmd.action=="fixtureDragState"||cmd.action=="dragFixtureHeader")return Drag(w,FixturePath(w),cmd);
+            if(cmd.action=="fixtureSaveState"||cmd.action=="saveFixture"||cmd.action=="openFixtureFolder")return HeaderAction(w,FixturePath(w),cmd);
             if(cmd.action=="loadFixture"||cmd.action=="importFixture"||cmd.action=="requestFixtureDelete"||cmd.action=="resolveFixtureDelete")return FixtureAction(w,FixturePath(w),cmd);
             Demand(w.Open==w.Toolbar,"unexpected_readback","Toolbar and canvas disagree");
             if(cmd.action=="open"||cmd.action=="close")

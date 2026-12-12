@@ -1,0 +1,24 @@
+Studio FIFO acquired: single-agent-rev99-bettersceneloader-header-focus1 (PID 8284)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+F:\Source Projects\KKStudioSocket\src\KKStudioSocket.Core\UI\BetterSceneLoaderUiAdapter.Header.cs(111,17): warning CS0252: Possible unintended reference comparison; to get a value comparison, cast the left hand side to type 'Object' [F:\Source Projects\KKStudioSocket\src\KKStudioSocket.KK\KK.KKStudioSocket.csproj]
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+videoexport-compatibility PASS assertions=13
+better-scene-loader-window PASS assertions=6
+better-scene-loader-fixture PASS assertions=23
+config PASS assertions=16
+scalar PASS assertions=13
+shortcut PASS assertions=7
+flags-string PASS assertions=12
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+Restored 37 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261212-092435693
+Studio running: False
+Port listening: False
+Matched errors: 0
+Unity matched exceptions: 0
+Studio FIFO released: single-agent-rev99-bettersceneloader-header-focus1

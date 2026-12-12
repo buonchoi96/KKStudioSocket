@@ -59,8 +59,11 @@ namespace KKStudioSocket.UI
                 TimestampPatchShape(entry,"prefix","caf8630c-01ab-412c-80af-e5d808050703","StudioSceneInitialCameraPlugin.StudioSceneInitialCamera+Hooks","Studio_SceneInfo_Save_Prefix",typeof(void),2)||
                 TimestampPatchShape(entry,"postfix","caf8630c-01ab-412c-80af-e5d808050703","StudioSceneInitialCameraPlugin.StudioSceneInitialCamera+Hooks","Studio_SceneInfo_Save_Postfix",typeof(void),2)||
                 TimestampPatchShape(entry,"transpiler","b3d37f9d-9f5c-463a-a3bd-f55db044488d","ExtensibleSaveFormat.ExtendedSave+Hooks","SceneInfoSaveTranspiler",typeof(IEnumerable<CodeInstruction>),1)||
+                TimestampPatchShape(entry,"transpiler","10408681-455e-47c0-8e7e-3318b9738183","ExtensibleSaveFormat.ExtendedSave+Hooks","SceneInfoSaveTranspiler",typeof(IEnumerable<CodeInstruction>),1)||
                 TimestampPatchShape(entry,"prefix","5de8995b-8cfb-4285-b4b6-0f8b86e665fa","Sideloader.AutoResolver.UniversalAutoResolver+Hooks","SavePrefix",typeof(void),0)||
-                TimestampPatchShape(entry,"postfix","5de8995b-8cfb-4285-b4b6-0f8b86e665fa","Sideloader.AutoResolver.UniversalAutoResolver+Hooks","SavePostfix",typeof(void),0);
+                TimestampPatchShape(entry,"prefix","be90ecca-2146-4f28-9977-beb93d5476c1","Sideloader.AutoResolver.UniversalAutoResolver+Hooks","SavePrefix",typeof(void),0)||
+                TimestampPatchShape(entry,"postfix","5de8995b-8cfb-4285-b4b6-0f8b86e665fa","Sideloader.AutoResolver.UniversalAutoResolver+Hooks","SavePostfix",typeof(void),0)||
+                TimestampPatchShape(entry,"postfix","be90ecca-2146-4f28-9977-beb93d5476c1","Sideloader.AutoResolver.UniversalAutoResolver+Hooks","SavePostfix",typeof(void),0);
         }
         private static Button[] TimestampButtons(SystemButtonCtrl menu)
         {
@@ -68,9 +71,10 @@ namespace KKStudioSocket.UI
                 Enumerable.Range(0,b.onClick.GetPersistentEventCount()).Count(i=>b.onClick.GetPersistentTarget(i)==menu&&
                     b.onClick.GetPersistentMethodName(i)=="OnClickSave")==1).ToArray();
         }
-        private static object TimestampSaveState()
+        internal static object TimestampSaveState(bool fixture=false)
         {
-            var menu=SystemMenu();var studio=Instance();
+            var studio=Instance();var menu=fixture?studio.systemButtonCtrl:SystemMenu();
+            if(menu==null||!menu.gameObject.scene.IsValid())throw new UiCommandException("plugin_not_ready","Native SystemButtonCtrl unavailable");
             var methods=new[]{TimestampMethod(typeof(SystemButtonCtrl),"OnClickSave"),
                 TimestampMethod(typeof(global::Studio.Studio),"SaveScene"),
                 TimestampMethod(typeof(SceneInfo),"Save",typeof(string))};
@@ -113,23 +117,38 @@ namespace KKStudioSocket.UI
             t.result=scene.Save(t.temporary);
             return t.result;
         }
-        private object TimestampSave(UiCommand cmd)
+        internal object TimestampSaveFixture(UiCommand cmd,string path,Action callback)
+        {
+            if(callback==null)throw new UiCommandException("control_disabled","Native fixture callback required");
+            if(_saveNoticePending)SaveNotificationState();
+            return TimestampSave(cmd,callback,path);
+        }
+        private object TimestampSave(UiCommand cmd,Action fixtureCallback=null,string fixtureTarget=null)
         {
             if(cmd.value!=true)throw new UiCommandException("confirmation_required","Pass value:true for native timestamped save");
             if(Busy()||Loaded("StudioSceneLoad"))throw new UiCommandException("control_disabled","Close native modal/browser first");
-            var menu=SystemMenu();var studio=Instance();var palette=studio.colorPalette;
+            var studio=Instance();var menu=fixtureCallback==null?SystemMenu():studio.systemButtonCtrl;var palette=studio.colorPalette;
+            if(menu==null||!menu.gameObject.scene.IsValid())throw new UiCommandException("plugin_not_ready","Native SystemButtonCtrl unavailable");
             if(palette==null||Manager.Scene.Instance==null)throw new UiCommandException("plugin_not_ready","Native palette/notification unavailable");
             if(cmd.option!=(palette.visible?"palette-open":"palette-closed"))
                 throw new UiCommandException("selection_mismatch","Confirm observed palette-open or palette-closed");
-            var buttons=TimestampButtons(menu);
-            if(buttons.Length!=1||cmd.row!=buttons[0].GetInstanceID())
-                throw new UiCommandException("selection_mismatch","Confirm exact native Save button row");
-            if(!buttons[0].gameObject.activeInHierarchy||!buttons[0].IsInteractable())
-                throw new UiCommandException("control_disabled","Native Save button not interactable");
+            if(fixtureCallback==null)
+            {
+                var buttons=TimestampButtons(menu);
+                if(buttons.Length!=1||cmd.row!=buttons[0].GetInstanceID())
+                    throw new UiCommandException("selection_mismatch","Confirm exact native Save button row");
+                if(!buttons[0].gameObject.activeInHierarchy||!buttons[0].IsInteractable())
+                    throw new UiCommandException("control_disabled","Native Save button not interactable");
+            }
+            else if(_saveNoticePending||_operationPending||_deleteToken!=null||
+                string.IsNullOrEmpty(fixtureTarget)||!OrdinaryDirectory(fixtureTarget)||
+                !string.Equals(Path.GetDirectoryName(fixtureTarget),Root(),StringComparison.OrdinalIgnoreCase)||
+                !System.Text.RegularExpressions.Regex.IsMatch(Path.GetFileName(fixtureTarget),"^KKStudioSocket_Fixture_[0-9a-f]{32}$"))
+                throw new UiCommandException("control_disabled","Expected idle scoped scene fixture");
             var ids=studio.dicObjectCtrl.Keys.OrderBy(x=>x).ToArray();
             if(cmd.objectIds==null||!cmd.objectIds.OrderBy(x=>x).SequenceEqual(ids))
                 throw new UiCommandException("selection_mismatch","Pass complete current scene objectIds");
-            var target=cmd.itemKey=="root"?Root():Folders().FirstOrDefault(x=>FolderKey(x)==cmd.itemKey);
+            var target=fixtureCallback!=null?fixtureTarget:(cmd.itemKey=="root"?Root():Folders().FirstOrDefault(x=>FolderKey(x)==cmd.itemKey));
             if(target==null||!OrdinaryDirectory(target))throw new UiCommandException("folder_not_found","Use root or discovered direct child folder key");
             var callback=TimestampMethod(typeof(SystemButtonCtrl),"OnClickSave");
             var saveScene=TimestampMethod(typeof(global::Studio.Studio),"SaveScene");
@@ -157,7 +176,7 @@ namespace KKStudioSocket.UI
                     active[0].Value.PatchMethod!=transpiler)
                     throw new UiCommandException("unsupported_layout","Scoped timestamp save hook not installed exactly");
                 timestampTransaction=t;
-                callback.Invoke(menu,null);
+                if(fixtureCallback==null)callback.Invoke(menu,null);else fixtureCallback();
                 if(t.calls!=1||!t.result||t.temporary==null||!File.Exists(t.temporary)||palette.visible)
                     throw new UiCommandException("unexpected_readback","Native save callback, palette, or serializer readback mismatch");
                 var info=new FileInfo(t.temporary);
@@ -180,13 +199,14 @@ namespace KKStudioSocket.UI
                     Directory.Delete(stage,false);
             }
             var hash=FileHash(t.temporary);var bytes=new FileInfo(t.temporary).Length;
-            var destination=Path.Combine(target,t.name);
+            var publishedName=fixtureCallback==null?t.name:"KKStudioSocket_"+Guid.NewGuid().ToString("N")+".png";
+            var destination=Path.Combine(target,publishedName);
             if(!OrdinaryDirectory(target)||!OrdinaryPath(stage))throw new UiCommandException("unsupported_folder","Destination changed during save");
             File.Move(t.temporary,destination);
             Directory.Delete(stage,false);
             if(!File.Exists(destination)||new FileInfo(destination).Length!=bytes||FileHash(destination)!=hash)
                 throw new UiCommandException("unexpected_readback","Published timestamped scene differs from staging");
-            return new{name=t.name,folderKey=FolderKey(target),itemKey=SceneKey(destination),sha256=hash,bytes,
+            return new{name=publishedName,folderKey=FolderKey(target),itemKey=SceneKey(destination),sha256=hash,bytes,
                 objectCount=ids.Length,nativeSaveCalls=t.calls,paletteBefore,paletteVisible=palette.visible,
                 notificationRequested=true,scopedHookRemoved=true};
         }

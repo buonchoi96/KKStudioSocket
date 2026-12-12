@@ -19,6 +19,7 @@ namespace KKStudioSocket.UI
     // Native scene browser and non-overwriting native serialization.
     internal sealed partial class NativeSceneUiAdapter : IUiAdapter
     {
+        internal static readonly NativeSceneUiAdapter Shared=new NativeSceneUiAdapter();
         public string Id { get { return "nativeScene"; } }
 #if KK
         private const BindingFlags I=BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;

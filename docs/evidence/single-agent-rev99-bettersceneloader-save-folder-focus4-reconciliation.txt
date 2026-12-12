@@ -1,0 +1,9 @@
+﻿Independent post-failure recovery (not a successful E2E): plugin save created a third owned file and fixture cleanup verified it; refresh/sort raced native loading before round-trip.
+Restored 37 exact preference/cache file states; backup: verified original CSV
+Studio running: False
+Port listening: False
+Matched errors: 0
+Unity matched exceptions: 0
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+No active matching runner; exact owner identity verified.

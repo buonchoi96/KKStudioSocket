@@ -1,0 +1,6 @@
+{"test": "better_scene_loader_live_registry", "status": "PASS", "version": "1.1.1.1", "registryCount": 162}
+{"test": "better_scene_loader_native_discovery", "status": "PASS", "state": {"open": false, "toolbar": false, "active": false, "closeEnabled": false, "canvas": "BetterSceneLoaderCanvas", "panelWidth": 1160.0, "panelHeight": 600.0}}
+{"test": "better_scene_loader_toolbar_open", "status": "PASS", "state": {"open": true, "toolbar": true, "active": true, "closeEnabled": true, "canvas": "BetterSceneLoaderCanvas", "panelWidth": 1800.0, "panelHeight": 960.0}}
+{"test": "better_scene_loader_toolbar_close", "status": "PASS", "state": {"open": false, "toolbar": false, "active": false, "closeEnabled": false, "canvas": "BetterSceneLoaderCanvas", "panelWidth": 1160.0, "panelHeight": 600.0}}
+{"test": "better_scene_loader_native_close_button", "status": "PASS"}
+{"test": "better_scene_loader_original_state_restored", "status": "PASS"}

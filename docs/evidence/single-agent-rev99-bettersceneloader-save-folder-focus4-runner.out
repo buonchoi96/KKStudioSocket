@@ -1,0 +1,64 @@
+Studio FIFO acquired: single-agent-rev99-bettersceneloader-save-folder-focus4 (PID 4124)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+videoexport-compatibility PASS assertions=13
+better-scene-loader-window PASS assertions=6
+{"test": "better_scene_loader_native_category_default_sort", "status": "PASS", "rows": 2, "sort": "DateAscending"}
+{"test": "better_scene_loader_native_owned_row_hover_and_guards", "status": "PASS"}
+{"test": "better_scene_loader_native_date_sort", "status": "PASS", "rows": 2}
+{"test": "better_scene_loader_native_column_amount", "status": "PASS", "values": [3, 9]}
+{"test": "better_scene_loader_native_scroll_sensitivity", "status": "PASS", "values": [2, 8]}
+{"test": "better_scene_loader_native_left_anchor", "status": "PASS", "value": 0.12, "actual": 0.12}
+{"test": "better_scene_loader_native_bottom_anchor", "status": "PASS", "value": 0.15, "actual": 0.15}
+{"test": "better_scene_loader_native_right_anchor", "status": "PASS", "value": 0.85, "actual": 0.85}
+{"test": "better_scene_loader_native_top_anchor", "status": "PASS", "value": 0.9, "actual": 0.9}
+{"test": "better_scene_loader_native_margin", "status": "PASS", "values": [30, 90]}
+{"test": "better_scene_loader_native_auto_close_toggle", "status": "PASS", "values": [false, true]}
+{"test": "better_scene_loader_native_refresh", "status": "PASS", "before": 2, "after": 3}
+{"test": "better_scene_loader_native_size_sort", "status": "PASS", "sizes": [7650, 8725, 9799]}
+{"test": "better_scene_loader_native_load_and_auto_close", "status": "PASS", "objectCount": 1, "position": [1, 2, 3]}
+{"test": "better_scene_loader_native_import_preserves_scene", "status": "PASS", "objectCount": 3, "originalId": 0}
+{"test": "better_scene_loader_native_delete_confirmation", "status": "PASS"}
+{"test": "better_scene_loader_native_delete_cancel", "status": "PASS"}
+{"test": "better_scene_loader_native_delete_owned_file", "status": "PASS", "remaining": 2}
+{"test": "better_scene_loader_native_confirm_delete_guard", "status": "PASS"}
+{"test": "better_scene_loader_native_scroll", "status": "PASS", "contentHeight": 1368.04993, "viewportHeight": 602.5, "topY": 0.0, "bottomY": 765.550049, "midY": 382.7749}
+{"test": "better_scene_loader_native_category_filter", "status": "PASS", "allCount": 15, "filteredCount": 1, "clearedCount": 15}
+{"test": "better_scene_loader_native_drag_header", "status": "PASS", "before": [620.8, 378.0], "moved": [655.8, 354.0], "restored": [620.8, 378.0]}
+{"test": "better_scene_loader_save_patch_inventory", "status": "OBSERVED", "state": {"buttons": [{"row": 203334, "name": "Save", "visible": false, "enabled": false}], "paletteVisible": false, "methods": [{"type": "Studio.SystemButtonCtrl", "method": "OnClickSave", "patches": [{"kind": "prefix", "owner": "Fix_StudioOptimizations", "method": "IllusionFixes.StudioOptimizations.FixSaveButtonSpam", "mvid": "c1a13c5c-42cd-4c3e-b570-507859b212ee", "allowed": true}, {"kind": "prefix", "owner": "harmony-auto-81ac7745-b562-4173-98a6-1a0a7233f977", "method": "KK_Plugins.StudioCustomMasking.Hooks.OnClickSave", "mvid": "e15bee72-c724-4370-8ca0-b98b8bc4d764", "allowed": true}]}, {"type": "Studio.Studio", "method": "SaveScene", "patches": []}, {"type": "Studio.SceneInfo", "method": "Save", "patches": [{"kind": "prefix", "owner": "Sideloader.UniversalAutoResolver", "method": "Sideloader.AutoResolver.UniversalAutoResolver+Hooks.SavePrefix", "mvid": "be90ecca-2146-4f28-9977-beb93d5476c1", "allowed": true}, {"kind": "prefix", "owner": "marco.FolderBrowser", "method": "BrowserFolders.Studio.SceneFolders+Hooks.SavePrefix", "mvid": "963401c4-065c-425a-a4d2-ecddb5510313", "allowed": true}, {"kind": "prefix", "owner": "harmony-auto-3b6e7a86-bbfa-41f1-a525-0f8716695c87", "method": "StudioSceneInitialCameraPlugin.StudioSceneInitialCamera+Hooks.Studio_SceneInfo_Save_Prefix", "mvid": "caf8630c-01ab-412c-80af-e5d808050703", "allowed": true}, {"kind": "postfix", "owner": "Sideloader.UniversalAutoResolver", "method": "Sideloader.AutoResolver.UniversalAutoResolver+Hooks.SavePostfix", "mvid": "be90ecca-2146-4f28-9977-beb93d5476c1", "allowed": true}, {"kind": "postfix", "owner": "harmony-auto-3b6e7a86-bbfa-41f1-a525-0f8716695c87", "method": "StudioSceneInitialCameraPlugin.StudioSceneInitialCamera+Hooks.Studio_SceneInfo_Save_Postfix", "mvid": "caf8630c-01ab-412c-80af-e5d808050703", "allowed": true}, {"kind": "transpiler", "owner": "com.bepis.bepinex.extendedsave", "method": "ExtensibleSaveFormat.ExtendedSave+Hooks.SceneInfoSaveTranspiler", "mvid": "10408681-455e-47c0-8e7e-3318b9738183", "allowed": true}]}]}}
+{"test": "better_scene_loader_owned_files_and_scene_restored", "status": "PASS", "files": 3}
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\better_scene_loader_fixture.py", line 377, in <module>
+    if __name__=="__main__":asyncio.run(main())
+                            ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\better_scene_loader_fixture.py", line 298, in main
+    await req("setFixtureSort",option="SizeDescending")
+  File "F:\Source Projects\KKStudioSocket\tests\better_scene_loader_fixture.py", line 40, in req
+    async def req(action,**p):return await ui("betterSceneLoader",action,**p)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\better_scene_loader_fixture.py", line 39, in ui
+    async def ui(adapter,action,**p):return await raw(type="ui",adapter=adapter,action=action,**p)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\better_scene_loader_fixture.py", line 37, in raw
+    assert r["type"]=="success",r
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'type': 'error', 'command': 'ui', 'adapter': 'betterSceneLoader', 'action': 'setFixtureSort', 'code': 'plugin_not_ready', 'message': 'Native fixture grid is still loading'}
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+Restored 37 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261212-093522183
+WARNING: Studio FIFO owner retained for single-agent-rev99-bettersceneloader-save-folder-focus4; do not clear 
+automatically. Inspect runner evidence and process identity.
