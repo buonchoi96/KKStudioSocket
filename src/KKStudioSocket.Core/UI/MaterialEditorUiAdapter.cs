@@ -958,20 +958,32 @@ namespace KKStudioSocket.UI
         private static object ScrollAction(object m, UiCommand cmd)
         {
             ScrollRect scroll;
+            object panel = null;
             string category = cmd.category ?? "main";
             switch (category)
             {
                 case "main": scroll = StaticField(m, "MaterialEditorScrollableUI") as ScrollRect; break;
                 case "renderers": case "materials":
-                    scroll = Field(Panel(m, category == "renderers"), "scrollRect") as ScrollRect; break;
+                    panel = Panel(m, category == "renderers");
+                    scroll = Field(panel, "scrollRect") as ScrollRect; break;
                 case "rename":
                     if (!(bool)StaticField(m, "RenameListVisible"))
                         throw new UiCommandException("control_disabled", "Open rename panel first");
-                    scroll = Field(StaticField(m, "MaterialEditorRenameList"), "scrollRect") as ScrollRect; break;
+                    panel = StaticField(m, "MaterialEditorRenameList");
+                    scroll = Field(panel, "scrollRect") as ScrollRect; break;
                 default: throw new UiCommandException("invalid_value", "category must be main, renderers, materials or rename");
             }
             if (scroll == null || !scroll.gameObject.activeInHierarchy)
                 throw new UiCommandException("control_disabled", "Native scroll view unavailable");
+            if (panel != null)
+            {
+                var root = Field(panel, "<Panel>k__BackingField") as Image;
+                if (root == null || scroll.viewport == null || scroll.content == null ||
+                    !scroll.transform.IsChildOf(root.transform) || !scroll.content.IsChildOf(scroll.viewport) ||
+                    !scroll.vertical || scroll.movementType != ScrollRect.MovementType.Clamped ||
+                    ListItems(panel).Values.Cast<Image>().Any(x => x == null || x.transform.parent != scroll.content))
+                    throw new UiCommandException("unsupported_layout", "Unexpected native selection-list geometry");
+            }
             if (cmd.action == "scroll")
             {
                 var position = Number(cmd, 0, 1);
@@ -985,6 +997,47 @@ namespace KKStudioSocket.UI
                 first = (int)Field(list, "_lastItemsAboveViewRect");
                 int cached = ((IList)Field(list, "_cachedEntries")).Count;
                 count = Math.Max(0, Math.Min(cached, NativeRows(m).Count - first.Value));
+            }
+            if (panel != null)
+            {
+                // Measure actual clipped native rows, not just the normalized setter.
+                var viewport = scroll.viewport;
+                var content = scroll.content;
+                var root = Field(panel, "<Panel>k__BackingField") as Image;
+                if (root == null || viewport == null || content == null ||
+                    !scroll.transform.IsChildOf(root.transform) ||
+                    !content.IsChildOf(viewport) || !scroll.vertical ||
+                    scroll.movementType != ScrollRect.MovementType.Clamped)
+                    throw new UiCommandException("unsupported_layout", "Unexpected native selection-list geometry");
+                var entries = ListItems(panel);
+                var visible = new List<KeyValuePair<int, string>>();
+                int activeRows = 0;
+                var corners = new Vector3[4];
+                foreach (string name in entries.Keys)
+                {
+                    var image = entries[name] as Image;
+                    if (image == null || image.transform.parent != content)
+                        throw new UiCommandException("unsupported_layout", "Native selection-list entry owner changed");
+                    if (!image.gameObject.activeInHierarchy) continue;
+                    activeRows++;
+                    image.rectTransform.GetWorldCorners(corners);
+                    float low = float.PositiveInfinity, high = float.NegativeInfinity;
+                    foreach (var corner in corners)
+                    {
+                        float y = viewport.InverseTransformPoint(corner).y;
+                        low = Mathf.Min(low, y);
+                        high = Mathf.Max(high, y);
+                    }
+                    if (high > viewport.rect.yMin + 0.01f && low < viewport.rect.yMax - 0.01f)
+                        visible.Add(new KeyValuePair<int, string>(image.transform.GetSiblingIndex(), name));
+                }
+                visible.Sort((a, b) => a.Key.CompareTo(b.Key));
+                return new { category, position = scroll.verticalNormalizedPosition, firstRow = visible.Count == 0 ? (int?)null : visible[0].Key,
+                    renderedCount = visible.Count, activeRows, contentHeight = content.rect.height,
+                    viewportHeight = viewport.rect.height, contentY = content.anchoredPosition.y,
+                    overflow = Mathf.Max(0, content.rect.height - viewport.rect.height),
+                    firstVisible = visible.Count == 0 ? null : visible[0].Value,
+                    lastVisible = visible.Count == 0 ? null : visible[visible.Count - 1].Value };
             }
             return new { category, position = scroll.verticalNormalizedPosition, firstRow = first, renderedCount = count };
         }

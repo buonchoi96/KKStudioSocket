@@ -1,0 +1,17 @@
+﻿{
+    "session":  "single-agent-rev131-material-lists-focus1",
+    "ticket":  "32e1f3c8adda4ce9a6c424305d132e1d",
+    "runnerPid":  27412,
+    "startTicks":  "639326893855523314",
+    "matchingLiveProcesses":  0,
+    "listenerCount":  0,
+    "exactRestorationRows":  25,
+    "totalRestorationRows":  25,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "runtimeMatchedErrors":  0,
+    "unityMatchedExceptions":  0,
+    "unityLogPresent":  false,
+    "outcome":  "terminal-test-failure-reconciliation",
+    "utc":  "2026-12-12T19:01:36.1830518Z"
+}
