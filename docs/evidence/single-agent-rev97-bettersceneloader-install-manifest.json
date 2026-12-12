@@ -1,0 +1,11 @@
+﻿[
+    {
+        "Operation":  "copy",
+        "Package":  "IllusionMods/KeelPlugins 2025-10-31",
+        "Source":  "F:\\Source Projects\\KKStudioSocket\\bin\\updates\\rev4-KeelPlugins_2025-10-31\\files\\KeelPluginsKK\\BetterSceneLoader.Koikatu.dll",
+        "Target":  "D:\\Koikatsu.Party_LinkNeverDie.Com\\BepInEx\\plugins\\BetterSceneLoader.Koikatu.dll",
+        "Before":  "",
+        "After":  "6A1BF2A1540586E5E88C42BFCEE476DEE5A475697400CACE4CF11192B4717510",
+        "Backup":  "D:\\Koikatsu.Party_LinkNeverDie.Com\\_AgentBackups\\KKStudioSocket-transaction-rev97-bettersceneloader-20261212-012026-325\\BepInEx\\plugins\\BetterSceneLoader.Koikatu.dll"
+    }
+]

@@ -1,0 +1,932 @@
+﻿{
+    "Repo":  "GeBo1/GeBoPlugins",
+    "FetchedUtc":  "2026-12-12T01:11:57.3131872Z",
+    "Complete":  true,
+    "Releases":  [
+                     {
+                         "Tag":  "r37",
+                         "Published":  "2021-08-09T19:15:58Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r37",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_TranslationHelper.v1.1.0.9.zip",
+                                            "size":  104570,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r37/AI_TranslationHelper.v1.1.0.9.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_TranslationHelper.v1.1.0.9.zip",
+                                            "size":  103589,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r37/HS2_TranslationHelper.v1.1.0.9.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_TranslationHelper.v1.1.0.9.zip",
+                                            "size":  107752,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r37/KK_TranslationHelper.v1.1.0.9.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r36",
+                         "Published":  "2021-06-23T18:34:04Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r36",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_StudioSceneInitialCamera.v0.6.0.3.zip",
+                                            "size":  45183,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r36/AI_StudioSceneInitialCamera.v0.6.0.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_StudioSceneInitialCamera.v0.6.0.3.zip",
+                                            "size":  45194,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r36/HS2_StudioSceneInitialCamera.v0.6.0.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSceneInitialCamera.v0.6.0.3.zip",
+                                            "size":  45598,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r36/KK_StudioSceneInitialCamera.v0.6.0.3.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r35",
+                         "Published":  "2021-06-17T23:25:20Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r35",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_StudioSceneInitialCamera.v0.0.6.2.zip",
+                                            "size":  45124,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r35/AI_StudioSceneInitialCamera.v0.0.6.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_StudioSceneInitialCamera.v0.0.6.2.zip",
+                                            "size":  45135,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r35/HS2_StudioSceneInitialCamera.v0.0.6.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSceneInitialCamera.v0.0.6.2.zip",
+                                            "size":  45502,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r35/KK_StudioSceneInitialCamera.v0.0.6.2.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r34",
+                         "Published":  "2021-06-17T23:21:48Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r34",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_GameDressForSuccess.v1.2.0.2.zip",
+                                            "size":  11371,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r34/KK_GameDressForSuccess.v1.2.0.2.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r33",
+                         "Published":  "2021-06-17T23:20:38Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r33",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_StudioMultiselectChara.v1.0.0.2.zip",
+                                            "size":  44529,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r33/AI_StudioMultiselectChara.v1.0.0.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_StudioMultiselectChara.v1.0.0.2.zip",
+                                            "size":  44529,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r33/HS2_StudioMultiselectChara.v1.0.0.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioMultiselectChara.v1.0.0.2.zip",
+                                            "size":  44983,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r33/KK_StudioMultiselectChara.v1.0.0.2.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r32",
+                         "Published":  "2021-06-17T23:18:46Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r32",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_TranslationCacheCleaner.v0.6.0.2.zip",
+                                            "size":  44124,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r32/AI_TranslationCacheCleaner.v0.6.0.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_TranslationCacheCleaner.v0.6.0.2.zip",
+                                            "size":  44117,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r32/HS2_TranslationCacheCleaner.v0.6.0.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_TranslationCacheCleaner.v0.6.0.2.zip",
+                                            "size":  44541,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r32/KK_TranslationCacheCleaner.v0.6.0.2.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r31",
+                         "Published":  "2021-06-17T23:16:52Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r31",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_StudioSceneNavigation.v1.0.2.2.zip",
+                                            "size":  50313,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r31/AI_StudioSceneNavigation.v1.0.2.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_StudioSceneNavigation.v1.0.2.2.zip",
+                                            "size":  50348,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r31/HS2_StudioSceneNavigation.v1.0.2.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSceneNavigation.v1.0.2.2.zip",
+                                            "size":  50715,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r31/KK_StudioSceneNavigation.v1.0.2.2.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r30",
+                         "Published":  "2021-06-17T23:14:20Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r30",
+                         "Assets":  [
+                                        {
+                                            "name":  "HS2_GameWhoIsThere.v1.0.1.3.zip",
+                                            "size":  10262,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r30/HS2_GameWhoIsThere.v1.0.1.3.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r29",
+                         "Published":  "2021-06-17T23:12:14Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r29",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_GameDialogHelper.v1.0.1.2.zip",
+                                            "size":  68821,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r29/KK_GameDialogHelper.v1.0.1.2.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r28",
+                         "Published":  "2021-06-17T22:24:12Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r28",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_TranslationHelper.v1.1.0.8.zip",
+                                            "size":  104313,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r28/AI_TranslationHelper.v1.1.0.8.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_TranslationHelper.v1.1.0.8.zip",
+                                            "size":  103447,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r28/HS2_TranslationHelper.v1.1.0.8.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_TranslationHelper.v1.1.0.8.zip",
+                                            "size":  104043,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r28/KKS_TranslationHelper.v1.1.0.8.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_TranslationHelper.v1.1.0.8.zip",
+                                            "size":  107708,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r28/KK_TranslationHelper.v1.1.0.8.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r27",
+                         "Published":  "2021-06-17T22:21:26Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r27",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_GeBoCommon.v1.1.2.1.zip",
+                                            "size":  36955,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r27/AI_GeBoCommon.v1.1.2.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_GeBoCommon.v1.1.2.1.zip",
+                                            "size":  36939,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r27/HS2_GeBoCommon.v1.1.2.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_GeBoCommon.v1.1.2.1.zip",
+                                            "size":  37390,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r27/KKS_GeBoCommon.v1.1.2.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_GeBoCommon.v1.1.2.1.zip",
+                                            "size":  37553,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r27/KK_GeBoCommon.v1.1.2.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r26",
+                         "Published":  "2021-06-05T20:06:19Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r26",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_TranslationHelper.v1.1.0.6.zip",
+                                            "size":  101119,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r26/AI_TranslationHelper.v1.1.0.6.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_TranslationHelper.v1.1.0.6.zip",
+                                            "size":  100211,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r26/HS2_TranslationHelper.v1.1.0.6.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_TranslationHelper.v1.1.0.6.zip",
+                                            "size":  100825,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r26/KKS_TranslationHelper.v1.1.0.6.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_TranslationHelper.v1.1.0.6.zip",
+                                            "size":  104527,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r26/KK_TranslationHelper.v1.1.0.6.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r25",
+                         "Published":  "2021-06-05T20:02:22Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r25",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_GeBoCommon.v1.1.1.3.zip",
+                                            "size":  33389,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r25/AI_GeBoCommon.v1.1.1.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_GeBoCommon.v1.1.0.zip",
+                                            "size":  30380,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r25/HS2_GeBoCommon.v1.1.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_GeBoCommon.v1.1.1.3.zip",
+                                            "size":  33786,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r25/KKS_GeBoCommon.v1.1.1.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_GeBoCommon.v1.1.1.3.zip",
+                                            "size":  34026,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r25/KK_GeBoCommon.v1.1.1.3.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r24",
+                         "Published":  "2021-05-24T12:09:54Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r24",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_TranslationHelper.v1.1.0.1.zip",
+                                            "size":  96200,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r24/KK_TranslationHelper.v1.1.0.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r23",
+                         "Published":  "2021-03-03T22:26:41Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r23",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_GameDialogHelper.v1.0.1.zip",
+                                            "size":  61441,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r23/KK_GameDialogHelper.v1.0.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r22",
+                         "Published":  "2021-02-26T23:12:22Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r22",
+                         "Assets":  [
+                                        {
+                                            "name":  "HS2_GameWhoIsThere.v1.0.1.zip",
+                                            "size":  7610,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r22/HS2_GameWhoIsThere.v1.0.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r21",
+                         "Published":  "2021-02-26T23:10:56Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r21",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_StudioSceneNavigation.v1.0.0.zip",
+                                            "size":  42246,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r21/AI_StudioSceneNavigation.v1.0.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_StudioSceneNavigation.v1.0.0.zip",
+                                            "size":  42240,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r21/HS2_StudioSceneNavigation.v1.0.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSceneNavigation.v1.0.0.zip",
+                                            "size":  42566,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r21/KK_StudioSceneNavigation.v1.0.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r20",
+                         "Published":  "2021-02-26T23:08:17Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r20",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_StudioMultiselectChara.v1.0.0.zip",
+                                            "size":  39710,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r20/AI_StudioMultiselectChara.v1.0.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_StudioMultiselectChara.v1.0.0.zip",
+                                            "size":  39678,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r20/HS2_StudioMultiselectChara.v1.0.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioMultiselectChara.v1.0.0.zip",
+                                            "size":  40116,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r20/KK_StudioMultiselectChara.v1.0.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r19",
+                         "Published":  "2021-02-26T23:06:48Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r19",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_TranslationCacheCleaner.v0.6.0.zip",
+                                            "size":  36633,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r19/AI_TranslationCacheCleaner.v0.6.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_TranslationCacheCleaner.v0.6.0.zip",
+                                            "size":  36598,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r19/HS2_TranslationCacheCleaner.v0.6.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_TranslationCacheCleaner.v0.6.0.zip",
+                                            "size":  37016,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r19/KK_TranslationCacheCleaner.v0.6.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r18",
+                         "Published":  "2021-02-26T22:48:52Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r18",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_GameDressForSuccess.v1.2.0.zip",
+                                            "size":  9166,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r18/KK_GameDressForSuccess.v1.2.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r17",
+                         "Published":  "2021-02-26T22:46:19Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r17",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_GameDialogHelper.v1.0.0.zip",
+                                            "size":  61180,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r17/KK_GameDialogHelper.v1.0.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r16",
+                         "Published":  "2021-02-26T22:44:56Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r16",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_TranslationHelper.v1.1.0.zip",
+                                            "size":  92627,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r16/AI_TranslationHelper.v1.1.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_TranslationHelper.v1.1.0.zip",
+                                            "size":  92460,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r16/HS2_TranslationHelper.v1.1.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_TranslationHelper.v1.1.0.zip",
+                                            "size":  96576,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r16/KK_TranslationHelper.v1.1.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r15",
+                         "Published":  "2021-02-26T22:43:37Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r15",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_GeBoCommon.v1.1.0.zip",
+                                            "size":  30436,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r15/AI_GeBoCommon.v1.1.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_GeBoCommon.v1.1.0.zip",
+                                            "size":  30380,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r15/HS2_GeBoCommon.v1.1.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_GeBoCommon.v1.1.0.zip",
+                                            "size":  30985,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r15/KK_GeBoCommon.v1.1.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r14",
+                         "Published":  "2020-10-19T15:55:22Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r14",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_GeBoCommon.v1.0.2.zip",
+                                            "size":  19951,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r14/AI_GeBoCommon.v1.0.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AI_TranslationHelper.v1.0.zip",
+                                            "size":  76093,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r14/AI_TranslationHelper.v1.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_GeBoCommon.v1.0.2.zip",
+                                            "size":  19860,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r14/HS2_GeBoCommon.v1.0.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_TranslationHelper.v1.0.zip",
+                                            "size":  77089,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r14/HS2_TranslationHelper.v1.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_GeBoCommon.v1.0.2.zip",
+                                            "size":  20272,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r14/KK_GeBoCommon.v1.0.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_TranslationHelper.v1.0.zip",
+                                            "size":  80860,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r14/KK_TranslationHelper.v1.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r13",
+                         "Published":  "2020-10-13T21:41:12Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r13",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_GameDressForSuccess.v1.1.2.zip",
+                                            "size":  7918,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r13/KK_GameDressForSuccess.v1.1.2.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r12",
+                         "Published":  "2020-09-16T21:45:06Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r12",
+                         "Assets":  [
+                                        {
+                                            "name":  "HS2_GameWhoIsThere.v1.0.0.0.zip",
+                                            "size":  5416,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r12/HS2_GameWhoIsThere.v1.0.0.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r11",
+                         "Published":  "2020-08-29T04:06:59Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r11",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_TranslationHelper.v0.9.4.zip",
+                                            "size":  47401,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r11/AI_TranslationHelper.v0.9.4.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_TranslationHelper.v0.9.4.zip",
+                                            "size":  48435,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r11/HS2_TranslationHelper.v0.9.4.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_TranslationHelper.v0.9.4.zip",
+                                            "size":  50427,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r11/KK_TranslationHelper.v0.9.4.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r10",
+                         "Published":  "2020-08-05T02:00:59Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r10",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_GameDressForSuccess.v1.1.1.zip",
+                                            "size":  7734,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r10/KK_GameDressForSuccess.v1.1.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r9",
+                         "Published":  "2020-07-28T19:51:15Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r9",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_GameDressForSuccess.v1.1.0.zip",
+                                            "size":  6958,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r9/KK_GameDressForSuccess.v1.1.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r8",
+                         "Published":  "2020-07-27T21:13:30Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r8",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_GeBoCommon.v1.0.1.zip",
+                                            "size":  17708,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r8/AI_GeBoCommon.v1.0.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AI_TranslationCacheCleaner.v0.5.3.zip",
+                                            "size":  24532,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r8/AI_TranslationCacheCleaner.v0.5.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AI_TranslationHelper.v0.9.2.zip",
+                                            "size":  45410,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r8/AI_TranslationHelper.v0.9.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_GeBoCommon.v1.0.1.zip",
+                                            "size":  17612,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r8/HS2_GeBoCommon.v1.0.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_TranslationCacheCleaner.v0.5.3.zip",
+                                            "size":  24452,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r8/HS2_TranslationCacheCleaner.v0.5.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_TranslationHelper.v0.9.2.zip",
+                                            "size":  46454,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r8/HS2_TranslationHelper.v0.9.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_GameDressForSuccess.v1.0.2.zip",
+                                            "size":  5462,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r8/KK_GameDressForSuccess.v1.0.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_GeBoCommon.v1.0.1.zip",
+                                            "size":  18085,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r8/KK_GeBoCommon.v1.0.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_TranslationCacheCleaner.v0.5.3.zip",
+                                            "size":  24729,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r8/KK_TranslationCacheCleaner.v0.5.3.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_TranslationHelper.v0.9.2.zip",
+                                            "size":  48595,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r8/KK_TranslationHelper.v0.9.2.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r7",
+                         "Published":  "2020-07-09T13:53:35Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r7",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_TranslationHelper.v0.9.1.zip",
+                                            "size":  45154,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r7/AI_TranslationHelper.v0.9.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_TranslationHelper.v0.9.1.zip",
+                                            "size":  46236,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r7/HS2_TranslationHelper.v0.9.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_TranslationHelper.v0.9.1.zip",
+                                            "size":  48256,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r7/KK_TranslationHelper.v0.9.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r6",
+                         "Published":  "2020-07-08T21:04:31Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r6",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_GeBoCommon.v1.0.zip",
+                                            "size":  17659,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r6/AI_GeBoCommon.v1.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AI_StudioMultiselectChara.v0.9.1.zip",
+                                            "size":  26539,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r6/AI_StudioMultiselectChara.v0.9.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AI_StudioSceneNavigation.v0.8.6.zip",
+                                            "size":  27275,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r6/AI_StudioSceneNavigation.v0.8.6.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AI_TranslationCacheCleaner.v0.5.2.zip",
+                                            "size":  24469,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r6/AI_TranslationCacheCleaner.v0.5.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "AI_TranslationHelper.v0.9.zip",
+                                            "size":  45343,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r6/AI_TranslationHelper.v0.9.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_GeBoCommon.v1.0.0.0.zip",
+                                            "size":  17616,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r6/HS2_GeBoCommon.v1.0.0.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_StudioMultiselectChara.v0.9.1.zip",
+                                            "size":  26513,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r6/HS2_StudioMultiselectChara.v0.9.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_StudioSceneNavigation.v0.8.6.zip",
+                                            "size":  27262,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r6/HS2_StudioSceneNavigation.v0.8.6.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_TranslationCacheCleaner.v0.5.2.zip",
+                                            "size":  24437,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r6/HS2_TranslationCacheCleaner.v0.5.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_TranslationHelper.v0.9.zip",
+                                            "size":  46453,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r6/HS2_TranslationHelper.v0.9.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_GameDressForSuccess.v1.0.1.zip",
+                                            "size":  5400,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r6/KK_GameDressForSuccess.v1.0.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_GeBoCommon.v1.0.zip",
+                                            "size":  17960,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r6/KK_GeBoCommon.v1.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioMultiselectChara.v0.9.1.zip",
+                                            "size":  26694,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r6/KK_StudioMultiselectChara.v0.9.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSceneNavigation.v0.8.6.zip",
+                                            "size":  27404,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r6/KK_StudioSceneNavigation.v0.8.6.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_TranslationCacheCleaner.v0.5.2.zip",
+                                            "size":  24589,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r6/KK_TranslationCacheCleaner.v0.5.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_TranslationHelper.v0.9.zip",
+                                            "size":  48390,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r6/KK_TranslationHelper.v0.9.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r5",
+                         "Published":  "2020-05-22T14:55:35Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r5",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_GameDressForSuccess.v1.0.zip",
+                                            "size":  4083,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r5/KK_GameDressForSuccess.v1.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r4",
+                         "Published":  "2020-05-12T11:37:30Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r4",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_StudioSceneNavigation.v0.8.5.zip",
+                                            "size":  24560,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r4/KK_StudioSceneNavigation.v0.8.5.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r3",
+                         "Published":  "2020-03-13T14:53:44Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r3",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_StudioMultiselectChara.v0.9.0.zip",
+                                            "size":  23886,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r3/KK_StudioMultiselectChara.v0.9.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSceneNavigation.v0.8.1.zip",
+                                            "size":  24210,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r3/KK_StudioSceneNavigation.v0.8.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r2",
+                         "Published":  "2020-03-13T04:11:25Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r2",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_GameDialogHelper.v0.9.1.zip",
+                                            "size":  20125,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r2/KK_GameDialogHelper.v0.9.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_GeBoCommon.v0.9.1.zip",
+                                            "size":  15424,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r2/KK_GeBoCommon.v0.9.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_TranslationCacheCleaner.v0.5.1.zip",
+                                            "size":  22193,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r2/KK_TranslationCacheCleaner.v0.5.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "r1",
+                         "Published":  "2020-03-12T23:08:05Z",
+                         "Url":  "https://github.com/GeBo1/GeBoPlugins/releases/tag/r1",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_GameDialogHelper.v0.9.0.zip",
+                                            "size":  20123,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r1/KK_GameDialogHelper.v0.9.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_GeBoCommon.v0.9.0.zip",
+                                            "size":  15419,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r1/KK_GeBoCommon.v0.9.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioMultiselectChara.v0.8.0.zip",
+                                            "size":  23885,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r1/KK_StudioMultiselectChara.v0.8.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSceneNavigation.v0.8.0.zip",
+                                            "size":  24162,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r1/KK_StudioSceneNavigation.v0.8.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_TranslationCacheCleaner.v0.5.0.zip",
+                                            "size":  22195,
+                                            "browser_download_url":  "https://github.com/GeBo1/GeBoPlugins/releases/download/r1/KK_TranslationCacheCleaner.v0.5.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     }
+                 ]
+}

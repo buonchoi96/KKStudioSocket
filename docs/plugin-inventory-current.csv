@@ -113,6 +113,7 @@
 "KCOX","Clothes Overlay Mod","7.1.3","BepInEx\plugins\KK_OverlayMods.dll","KoiClothesOverlayX.KoiClothesOverlayMgr",";marco.kkapi:1.45","","OBSERVED","True","UNMAPPED"
 "KCOX_GUI","Clothes Overlay Mod GUI","7.1.3","BepInEx\plugins\KK_OverlayMods.dll","KoiClothesOverlayX.KoiClothesOverlayGui","","","OBSERVED","False","UNMAPPED"
 "keelhauled.animeassassistant","Anime Ass Assistant","1.0.1.0","BepInEx\plugins\AnimeAssAssistant.Koikatu.dll","AnimeAssAssistant.Koikatu.AAA","","Koikatu;KoikatsuVR;Koikatsu Party;Koikatsu Party VR","NOT_LOADED","","UNMAPPED"
+"keelhauled.bettersceneloader","BetterSceneLoader","1.1.1.1","BepInEx\plugins\BetterSceneLoader.Koikatu.dll","BetterSceneLoader.BetterSceneLoader","","CharaStudio","OBSERVED","True","UNMAPPED"
 "keelhauled.cameraframemask","CameraFrameMask","1.1.1.1","BepInEx\plugins\CameraFrameMask.Koikatu.dll","CameraFrameMask.Koikatu.CameraFrameMask","","","OBSERVED","True","UNMAPPED"
 "keelhauled.charastatex","CharaStateX","1.1.2.1","BepInEx\plugins\CharaStateX.Koikatu.dll","CharaStateX.Koikatu.CharaStateX","","CharaStudio","OBSERVED","True","UNMAPPED"
 "keelhauled.clothingstatemenux","ClothingStateMenuX","1.0.3.0","BepInEx\plugins\ClothingStateMenuX.Koikatu.dll","ClothingStateMenuX.Koikatu.ClothingStateMenu","","Koikatu;Koikatsu Party","NOT_LOADED","","UNMAPPED"

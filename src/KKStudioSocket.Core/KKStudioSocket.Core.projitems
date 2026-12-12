@@ -31,6 +31,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)UI\VideoExportUiAdapter.FormatSettings.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\VideoExportUiAdapter.AudioSettings.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\VideoExportUiAdapter.Recording.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\BetterSceneLoaderUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\StudioCustomMaskingUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\LightingTweaksUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeLightingUiAdapter.cs" />

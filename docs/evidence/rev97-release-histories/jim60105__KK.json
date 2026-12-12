@@ -1,0 +1,2345 @@
+﻿{
+    "Repo":  "jim60105/KK",
+    "FetchedUtc":  "2026-12-12T01:11:56.0125956Z",
+    "Complete":  true,
+    "Releases":  [
+                     {
+                         "Tag":  "v20.05.30.0",
+                         "Published":  "2020-05-30T14:44:23Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v20.05.30.0",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v20.05.23.1",
+                         "Published":  "2020-05-23T16:34:42Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v20.05.23.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_CharaOverlaysBasedOnCoordinate_1.3.4.rar",
+                                            "size":  29256,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.23.1/KK_CharaOverlaysBasedOnCoordinate_1.3.4.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_FBIOpenUp_1.1.2.rar",
+                                            "size":  4079365,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.23.1/KK_FBIOpenUp_1.1.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PluginListTool_1.0.2.rar",
+                                            "size":  25939,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.23.1/KK_PluginListTool_1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PNGCaptureSizeModifier_1.4.0.rar",
+                                            "size":  824474,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.23.1/KK_PNGCaptureSizeModifier_1.4.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "size":  20093,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.23.1/KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "size":  17803,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.23.1/KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioBodyOverwriteScript_1.0.0.rar",
+                                            "size":  495809,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.23.1/KK_StudioBodyOverwriteScript_1.0.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaLightLinkedToCamera_1.1.6.rar",
+                                            "size":  41716,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.23.1/KK_StudioCharaLightLinkedToCamera_1.1.6.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody_1.3.7.rar",
+                                            "size":  67285,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.23.1/KK_StudioCharaOnlyLoadBody_1.3.7.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioChikaReplacer_1.1.0.rar",
+                                            "size":  20450,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.23.1/KK_StudioChikaReplacer_1.1.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption_3.3.4.rar",
+                                            "size":  67692,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.23.1/KK_StudioCoordinateLoadOption_3.3.4.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioDualScreen_1.1.0.rar",
+                                            "size":  21595,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.23.1/KK_StudioDualScreen_1.1.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix_1.0.3.rar",
+                                            "size":  46298,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.23.1/KK_StudioReflectFKFix_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSaveWorkspaceOrderFix_1.0.0.rar",
+                                            "size":  19327,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.23.1/KK_StudioSaveWorkspaceOrderFix_1.0.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "size":  19801,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.23.1/KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioTextPlugin_1.1.5.rar",
+                                            "size":  56939,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.23.1/KK_StudioTextPlugin_1.1.5.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_TransparentBackground_1.0.0.rar",
+                                            "size":  33587,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.23.1/KK_TransparentBackground_1.0.0.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v20.05.16.0",
+                         "Published":  "2020-05-16T05:06:16Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v20.05.16.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_CharaOverlaysBasedOnCoordinate_1.3.4.rar",
+                                            "size":  27941,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.16.0/KK_CharaOverlaysBasedOnCoordinate_1.3.4.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_FBIOpenUp_1.1.2.rar",
+                                            "size":  4080318,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.16.0/KK_FBIOpenUp_1.1.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PluginListTool_1.0.2.rar",
+                                            "size":  24626,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.16.0/KK_PluginListTool_1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PNGCaptureSizeModifier_1.4.0.rar",
+                                            "size":  823065,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.16.0/KK_PNGCaptureSizeModifier_1.4.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "size":  18740,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.16.0/KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "size":  16502,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.16.0/KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioBodyOverwriteScript_1.0.0.rar",
+                                            "size":  486861,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.16.0/KK_StudioBodyOverwriteScript_1.0.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaLightLinkedToCamera_1.1.6.rar",
+                                            "size":  40375,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.16.0/KK_StudioCharaLightLinkedToCamera_1.1.6.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody_1.3.7.rar",
+                                            "size":  65936,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.16.0/KK_StudioCharaOnlyLoadBody_1.3.7.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioChikaReplacer_1.1.0.rar",
+                                            "size":  19099,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.16.0/KK_StudioChikaReplacer_1.1.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption_3.3.4.rar",
+                                            "size":  66339,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.16.0/KK_StudioCoordinateLoadOption_3.3.4.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioDualScreen_1.1.0.rar",
+                                            "size":  20244,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.16.0/KK_StudioDualScreen_1.1.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix_1.0.3.rar",
+                                            "size":  44957,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.16.0/KK_StudioReflectFKFix_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSaveWorkspaceOrderFix_1.0.0.rar",
+                                            "size":  17970,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.16.0/KK_StudioSaveWorkspaceOrderFix_1.0.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "size":  18498,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.16.0/KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioTextPlugin_1.1.5.rar",
+                                            "size":  55586,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.16.0/KK_StudioTextPlugin_1.1.5.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v20.05.02.0",
+                         "Published":  "2020-05-01T20:07:29Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v20.05.02.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_CharaOverlaysBasedOnCoordinate_1.3.4.rar",
+                                            "size":  25882,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.02.0/KK_CharaOverlaysBasedOnCoordinate_1.3.4.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_FBIOpenUp_1.1.2.rar",
+                                            "size":  4078205,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.02.0/KK_FBIOpenUp_1.1.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PluginListTool_1.0.2.rar",
+                                            "size":  22597,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.02.0/KK_PluginListTool_1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PNGCaptureSizeModifier_1.3.0.rar",
+                                            "size":  45699,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.02.0/KK_PNGCaptureSizeModifier_1.3.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "size":  16706,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.02.0/KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "size":  14475,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.02.0/KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaLightLinkedToCamera_1.1.6.rar",
+                                            "size":  38346,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.02.0/KK_StudioCharaLightLinkedToCamera_1.1.6.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody_1.3.7.rar",
+                                            "size":  63889,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.02.0/KK_StudioCharaOnlyLoadBody_1.3.7.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioChikaReplacer_1.1.0.rar",
+                                            "size":  17067,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.02.0/KK_StudioChikaReplacer_1.1.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption_3.3.3.rar",
+                                            "size":  63501,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.02.0/KK_StudioCoordinateLoadOption_3.3.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioDualScreen_1.1.0.rar",
+                                            "size":  18215,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.02.0/KK_StudioDualScreen_1.1.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix_1.0.3.rar",
+                                            "size":  42930,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.02.0/KK_StudioReflectFKFix_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "size":  16468,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.02.0/KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioTextPlugin_1.1.5.rar",
+                                            "size":  52063,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.05.02.0/KK_StudioTextPlugin_1.1.5.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v20.03.30.0",
+                         "Published":  "2020-03-30T06:52:36Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v20.03.30.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_CharaOverlaysBasedOnCoordinate_1.3.2.rar",
+                                            "size":  24810,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.30.0/KK_CharaOverlaysBasedOnCoordinate_1.3.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_FBIOpenUp_1.1.1.rar",
+                                            "size":  4076776,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.30.0/KK_FBIOpenUp_1.1.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PluginListTool_1.0.2.rar",
+                                            "size":  22114,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.30.0/KK_PluginListTool_1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PNGCaptureSizeModifier_1.2.2.rar",
+                                            "size":  43820,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.30.0/KK_PNGCaptureSizeModifier_1.2.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "size":  16271,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.30.0/KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "size":  13980,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.30.0/KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaLightLinkedToCamera_1.1.6.rar",
+                                            "size":  37891,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.30.0/KK_StudioCharaLightLinkedToCamera_1.1.6.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody_1.3.7.rar",
+                                            "size":  63430,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.30.0/KK_StudioCharaOnlyLoadBody_1.3.7.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioChikaReplacer_1.1.0.rar",
+                                            "size":  16576,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.30.0/KK_StudioChikaReplacer_1.1.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "size":  51631,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.30.0/KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioDualScreen_1.0.3.rar",
+                                            "size":  16282,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.30.0/KK_StudioDualScreen_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix_1.0.3.rar",
+                                            "size":  42457,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.30.0/KK_StudioReflectFKFix_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "size":  15977,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.30.0/KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioTextPlugin_1.1.4.rar",
+                                            "size":  50617,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.30.0/KK_StudioTextPlugin_1.1.4.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v20.03.24.3",
+                         "Published":  "2020-03-25T15:23:39Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v20.03.24.3",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_CharaOverlaysBasedOnCoordinate_1.3.1.rar",
+                                            "size":  24310,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.24.3/KK_CharaOverlaysBasedOnCoordinate_1.3.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_FBIOpenUp_1.1.1.rar",
+                                            "size":  4076621,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.24.3/KK_FBIOpenUp_1.1.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PluginListTool_1.0.2.rar",
+                                            "size":  21947,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.24.3/KK_PluginListTool_1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PNGCaptureSizeModifier_1.2.2.rar",
+                                            "size":  43657,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.24.3/KK_PNGCaptureSizeModifier_1.2.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "size":  16102,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.24.3/KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "size":  13807,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.24.3/KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaLightLinkedToCamera_1.1.3.rar",
+                                            "size":  37496,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.24.3/KK_StudioCharaLightLinkedToCamera_1.1.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody_1.3.7.rar",
+                                            "size":  63267,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.24.3/KK_StudioCharaOnlyLoadBody_1.3.7.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioChikaReplacer_1.1.0.rar",
+                                            "size":  16463,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.24.3/KK_StudioChikaReplacer_1.1.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "size":  51468,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.24.3/KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioDualScreen_1.0.2.rar",
+                                            "size":  16064,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.24.3/KK_StudioDualScreen_1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix_1.0.3.rar",
+                                            "size":  42310,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.24.3/KK_StudioReflectFKFix_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "size":  15808,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.24.3/KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioTextPlugin_1.1.4.rar",
+                                            "size":  50454,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.24.3/KK_StudioTextPlugin_1.1.4.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v20.03.21.0",
+                         "Published":  "2020-03-18T05:45:52Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v20.03.21.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_CharaOverlaysBasedOnCoordinate_1.3.1.rar",
+                                            "size":  24049,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.21.0/KK_CharaOverlaysBasedOnCoordinate_1.3.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_FBIOpenUp_1.1.0.rar",
+                                            "size":  4075844,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.21.0/KK_FBIOpenUp_1.1.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PluginListTool_1.0.2.rar",
+                                            "size":  21510,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.21.0/KK_PluginListTool_1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PNGCaptureSizeModifier_1.2.2.rar",
+                                            "size":  43206,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.21.0/KK_PNGCaptureSizeModifier_1.2.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "size":  15615,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.21.0/KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "size":  13386,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.21.0/KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaLightLinkedToCamera_1.1.2.rar",
+                                            "size":  36780,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.21.0/KK_StudioCharaLightLinkedToCamera_1.1.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody_1.3.7.rar",
+                                            "size":  62794,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.21.0/KK_StudioCharaOnlyLoadBody_1.3.7.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioChikaReplacer_1.1.0.rar",
+                                            "size":  15976,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.21.0/KK_StudioChikaReplacer_1.1.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "size":  51003,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.21.0/KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix_1.0.3.rar",
+                                            "size":  41843,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.21.0/KK_StudioReflectFKFix_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "size":  15379,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.21.0/KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioTextPlugin_1.1.4.rar",
+                                            "size":  49989,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.21.0/KK_StudioTextPlugin_1.1.4.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v20.03.12.0",
+                         "Published":  "2020-03-12T17:20:58Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v20.03.12.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_CharaOverlaysBasedOnCoordinate_1.3.0.rar",
+                                            "size":  23805,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.12.0/KK_CharaOverlaysBasedOnCoordinate_1.3.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_FBIOpenUp_1.1.0.rar",
+                                            "size":  4075844,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.12.0/KK_FBIOpenUp_1.1.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PluginListTool_1.0.2.rar",
+                                            "size":  21510,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.12.0/KK_PluginListTool_1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PNGCaptureSizeModifier_1.2.2.rar",
+                                            "size":  43206,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.12.0/KK_PNGCaptureSizeModifier_1.2.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "size":  15615,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.12.0/KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "size":  13386,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.12.0/KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaLightLinkedToCamera_1.1.0.rar",
+                                            "size":  35843,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.12.0/KK_StudioCharaLightLinkedToCamera_1.1.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody_1.3.7.rar",
+                                            "size":  62794,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.12.0/KK_StudioCharaOnlyLoadBody_1.3.7.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioChikaReplacer_1.1.0.rar",
+                                            "size":  15976,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.12.0/KK_StudioChikaReplacer_1.1.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "size":  51003,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.12.0/KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix_1.0.3.rar",
+                                            "size":  41843,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.12.0/KK_StudioReflectFKFix_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "size":  15379,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.12.0/KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioTextPlugin_1.1.4.rar",
+                                            "size":  49989,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.12.0/KK_StudioTextPlugin_1.1.4.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v20.03.05.2",
+                         "Published":  "2020-03-06T09:29:52Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v20.03.05.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_CharaOverlaysBasedOnCoordinate_1.3.0.rar",
+                                            "size":  23558,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.05.2/KK_CharaOverlaysBasedOnCoordinate_1.3.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_FBIOpenUp_1.1.0.rar",
+                                            "size":  4075576,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.05.2/KK_FBIOpenUp_1.1.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PluginListTool_1.0.2.rar",
+                                            "size":  21126,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.05.2/KK_PluginListTool_1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PNGCaptureSizeModifier_1.2.2.rar",
+                                            "size":  42831,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.05.2/KK_PNGCaptureSizeModifier_1.2.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "size":  15285,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.05.2/KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "size":  12992,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.05.2/KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody_1.3.7.rar",
+                                            "size":  62438,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.05.2/KK_StudioCharaOnlyLoadBody_1.3.7.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioChikaReplacer_1.1.0.rar",
+                                            "size":  15588,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.05.2/KK_StudioChikaReplacer_1.1.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "size":  50643,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.05.2/KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix_1.0.3.rar",
+                                            "size":  41469,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.05.2/KK_StudioReflectFKFix_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "size":  14989,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.05.2/KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioTextPlugin_1.1.4.rar",
+                                            "size":  49616,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.05.2/KK_StudioTextPlugin_1.1.4.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "README.md",
+                                            "size":  8425,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.03.05.2/README.md",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v20.02.24.2",
+                         "Published":  "2020-02-24T16:52:12Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v20.02.24.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_CharaOverlaysBasedOnCoordinate_1.2.4.rar",
+                                            "size":  22233,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.24.2/KK_CharaOverlaysBasedOnCoordinate_1.2.4.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_FBIOpenUp_1.1.0.rar",
+                                            "size":  4075576,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.24.2/KK_FBIOpenUp_1.1.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PluginListTool_1.0.2.rar",
+                                            "size":  21126,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.24.2/KK_PluginListTool_1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PNGCaptureSizeModifier_1.2.2.rar",
+                                            "size":  42831,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.24.2/KK_PNGCaptureSizeModifier_1.2.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "size":  15285,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.24.2/KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "size":  12992,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.24.2/KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody_1.3.7.rar",
+                                            "size":  62438,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.24.2/KK_StudioCharaOnlyLoadBody_1.3.7.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioChikaReplacer_1.1.0.rar",
+                                            "size":  15588,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.24.2/KK_StudioChikaReplacer_1.1.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "size":  50643,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.24.2/KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix_1.0.3.rar",
+                                            "size":  41469,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.24.2/KK_StudioReflectFKFix_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "size":  14989,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.24.2/KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioTextPlugin_1.1.4.rar",
+                                            "size":  49616,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.24.2/KK_StudioTextPlugin_1.1.4.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v20.02.23.1",
+                         "Published":  "2020-02-23T03:39:16Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v20.02.23.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_CharaOverlaysBasedOnCoordinate_1.2.4.rar",
+                                            "size":  22233,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.23.1/KK_CharaOverlaysBasedOnCoordinate_1.2.4.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_FBIOpenUp_1.0.1.rar",
+                                            "size":  4073798,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.23.1/KK_FBIOpenUp_1.0.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PluginListTool_1.0.2.rar",
+                                            "size":  21126,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.23.1/KK_PluginListTool_1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PNGCaptureSizeModifier_1.2.2.rar",
+                                            "size":  42831,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.23.1/KK_PNGCaptureSizeModifier_1.2.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "size":  15285,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.23.1/KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "size":  12992,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.23.1/KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody_1.3.7.rar",
+                                            "size":  62438,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.23.1/KK_StudioCharaOnlyLoadBody_1.3.7.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioChikaReplacer_1.1.0.rar",
+                                            "size":  15588,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.23.1/KK_StudioChikaReplacer_1.1.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "size":  50643,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.23.1/KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix_1.0.3.rar",
+                                            "size":  41469,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.23.1/KK_StudioReflectFKFix_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "size":  14989,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.23.1/KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioTextPlugin_1.1.4.rar",
+                                            "size":  49616,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.23.1/KK_StudioTextPlugin_1.1.4.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v20.02.18.0",
+                         "Published":  "2020-02-18T16:10:14Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v20.02.18.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_CharaOverlaysBasedOnCoordinate_1.2.4.rar",
+                                            "size":  22014,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.18.0/KK_CharaOverlaysBasedOnCoordinate_1.2.4.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_FBIOpenUp_1.0.1.rar",
+                                            "size":  4073589,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.18.0/KK_FBIOpenUp_1.0.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PluginListTool_1.0.2.rar",
+                                            "size":  20907,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.18.0/KK_PluginListTool_1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PNGCaptureSizeModifier_1.2.2.rar",
+                                            "size":  42620,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.18.0/KK_PNGCaptureSizeModifier_1.2.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "size":  15062,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.18.0/KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "size":  12765,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.18.0/KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody_1.3.7.rar",
+                                            "size":  62221,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.18.0/KK_StudioCharaOnlyLoadBody_1.3.7.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "size":  50430,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.18.0/KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix_1.0.3.rar",
+                                            "size":  41272,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.18.0/KK_StudioReflectFKFix_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "size":  14766,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.18.0/KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioTextPlugin_1.1.4.rar",
+                                            "size":  49417,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.18.0/KK_StudioTextPlugin_1.1.4.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v20.02.16.0",
+                         "Published":  "2020-02-16T15:42:25Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v20.02.16.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_CharaOverlaysBasedOnCoordinate_1.2.3.rar",
+                                            "size":  22252,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.16.0/KK_CharaOverlaysBasedOnCoordinate_1.2.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_FBIOpenUp_1.0.1.rar",
+                                            "size":  4073589,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.16.0/KK_FBIOpenUp_1.0.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PluginListTool_1.0.2.rar",
+                                            "size":  20907,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.16.0/KK_PluginListTool_1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PNGCaptureSizeModifier_1.2.2.rar",
+                                            "size":  42620,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.16.0/KK_PNGCaptureSizeModifier_1.2.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "size":  15062,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.16.0/KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "size":  12765,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.16.0/KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody_1.3.7.rar",
+                                            "size":  62221,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.16.0/KK_StudioCharaOnlyLoadBody_1.3.7.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "size":  50430,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.16.0/KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix_1.0.3.rar",
+                                            "size":  41272,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.16.0/KK_StudioReflectFKFix_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "size":  14766,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.16.0/KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioTextPlugin_1.1.3.rar",
+                                            "size":  49069,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.16.0/KK_StudioTextPlugin_1.1.3.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v20.02.05.0",
+                         "Published":  "2020-02-05T14:54:54Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v20.02.05.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_CharaOverlaysBasedOnCoordinate_1.2.2.rar",
+                                            "size":  21120,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.05.0/KK_CharaOverlaysBasedOnCoordinate_1.2.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_FBIOpenUp.1.0.1.rar",
+                                            "size":  4073351,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.05.0/KK_FBIOpenUp.1.0.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PluginListTool_1.0.2.rar",
+                                            "size":  20721,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.05.0/KK_PluginListTool_1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "size":  14828,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.05.0/KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "size":  12529,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.05.0/KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody_1.3.7.rar",
+                                            "size":  61995,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.05.0/KK_StudioCharaOnlyLoadBody_1.3.7.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "size":  50208,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.05.0/KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix_1.0.3.rar",
+                                            "size":  41050,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.05.0/KK_StudioReflectFKFix_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "size":  14532,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.05.0/KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioTextPlugin_1.1.3.rar",
+                                            "size":  48847,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.02.05.0/KK_StudioTextPlugin_1.1.3.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v20.01.24.0",
+                         "Published":  "2020-01-24T09:56:16Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v20.01.24.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_CharaOverlaysBasedOnCoordinate_1.2.1.rar",
+                                            "size":  20943,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.24.0/KK_CharaOverlaysBasedOnCoordinate_1.2.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_FBIOpenUp.1.0.1.rar",
+                                            "size":  4073059,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.24.0/KK_FBIOpenUp.1.0.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PluginListTool_1.0.2.rar",
+                                            "size":  20415,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.24.0/KK_PluginListTool_1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "size":  14514,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.24.0/KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "size":  12289,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.24.0/KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody_1.3.7.rar",
+                                            "size":  61695,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.24.0/KK_StudioCharaOnlyLoadBody_1.3.7.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "size":  49910,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.24.0/KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix_1.0.3.rar",
+                                            "size":  40750,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.24.0/KK_StudioReflectFKFix_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "size":  14282,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.24.0/KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioTextPlugin_1.1.2.rar",
+                                            "size":  48025,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.24.0/KK_StudioTextPlugin_1.1.2.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v20.01.20.1",
+                         "Published":  "2020-01-20T07:30:02Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v20.01.20.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_CharaOverlaysBasedOnCoordinate_1.1.0.rar",
+                                            "size":  18353,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.20.1/KK_CharaOverlaysBasedOnCoordinate_1.1.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_FBIOpenUp.1.0.1.rar",
+                                            "size":  4073059,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.20.1/KK_FBIOpenUp.1.0.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PluginListTool_1.0.2.rar",
+                                            "size":  20415,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.20.1/KK_PluginListTool_1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "size":  14514,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.20.1/KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "size":  12289,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.20.1/KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody_1.3.7.rar",
+                                            "size":  61695,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.20.1/KK_StudioCharaOnlyLoadBody_1.3.7.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "size":  49910,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.20.1/KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix_1.0.3.rar",
+                                            "size":  40750,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.20.1/KK_StudioReflectFKFix_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "size":  14282,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.20.1/KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioTextPlugin_1.1.2.rar",
+                                            "size":  48025,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.20.1/KK_StudioTextPlugin_1.1.2.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v20.01.14.0",
+                         "Published":  "2020-01-14T16:20:47Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v20.01.14.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_FBIOpenUp.1.0.1.rar",
+                                            "size":  4073059,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.14.0/KK_FBIOpenUp.1.0.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_IrisOverlayByCoordinate_1.0.2.rar",
+                                            "size":  15023,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.14.0/KK_IrisOverlayByCoordinate_1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PluginListTool_1.0.2.rar",
+                                            "size":  20415,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.14.0/KK_PluginListTool_1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "size":  14514,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.14.0/KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "size":  12289,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.14.0/KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody_1.3.6.rar",
+                                            "size":  60488,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.14.0/KK_StudioCharaOnlyLoadBody_1.3.6.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "size":  49910,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.14.0/KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix_1.0.3.rar",
+                                            "size":  40750,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.14.0/KK_StudioReflectFKFix_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "size":  14282,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.14.0/KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioTextPlugin_1.1.2.rar",
+                                            "size":  48025,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.14.0/KK_StudioTextPlugin_1.1.2.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v20.01.03.0",
+                         "Published":  "2020-01-05T08:52:50Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v20.01.03.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_FBIOpenUp.1.0.1.rar",
+                                            "size":  4072674,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.03.0/KK_FBIOpenUp.1.0.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_PluginListTool_1.0.2.rar",
+                                            "size":  20030,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.03.0/KK_PluginListTool_1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "size":  14187,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.03.0/KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "size":  11890,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.03.0/KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody_1.3.6.rar",
+                                            "size":  60129,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.03.0/KK_StudioCharaOnlyLoadBody_1.3.6.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "size":  49346,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.03.0/KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix_1.0.3.rar",
+                                            "size":  40375,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.03.0/KK_StudioReflectFKFix_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "size":  13889,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.03.0/KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioTextPlugin_1.1.2.rar",
+                                            "size":  47654,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v20.01.03.0/KK_StudioTextPlugin_1.1.2.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v19.12.22.2",
+                         "Published":  "2019-12-22T14:43:37Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v19.12.22.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_PluginListTool_1.0.1.rar",
+                                            "size":  19530,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.12.22.2/KK_PluginListTool_1.0.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "size":  13970,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.12.22.2/KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "size":  11581,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.12.22.2/KK_StudioAutoCloseLoadingSceneWindow_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody_1.3.6.rar",
+                                            "size":  59920,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.12.22.2/KK_StudioCharaOnlyLoadBody_1.3.6.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "size":  49346,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.12.22.2/KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix_1.0.3.rar",
+                                            "size":  40188,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.12.22.2/KK_StudioReflectFKFix_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "size":  13674,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.12.22.2/KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioTextPlugin_1.1.2.rar",
+                                            "size":  47381,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.12.22.2/KK_StudioTextPlugin_1.1.2.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v19.11.02.1",
+                         "Published":  "2019-11-02T02:32:14Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v19.11.02.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "size":  13726,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.11.02.1/KK_StudioAllGirlsPlugin_1.3.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAutoCloseLoadingSceneWindow_1.0.2.rar",
+                                            "size":  11407,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.11.02.1/KK_StudioAutoCloseLoadingSceneWindow_1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody_1.3.6.rar",
+                                            "size":  59686,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.11.02.1/KK_StudioCharaOnlyLoadBody_1.3.6.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "size":  49114,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.11.02.1/KK_StudioCoordinateLoadOption_3.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix_1.0.3.rar",
+                                            "size":  39956,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.11.02.1/KK_StudioReflectFKFix_1.0.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "size":  13498,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.11.02.1/KK_StudioSimpleColorOnGirls_1.0.5.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioTextPlugin_1.1.1.rar",
+                                            "size":  45489,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.11.02.1/KK_StudioTextPlugin_1.1.1.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v19.10.11.3",
+                         "Published":  "2019-10-12T15:36:17Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v19.10.11.3",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin1.3.1.rar",
+                                            "size":  12186,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.10.11.3/KK_StudioAllGirlsPlugin1.3.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAutoCloseLoadingSceneWindow1.0.0.rar",
+                                            "size":  7485,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.10.11.3/KK_StudioAutoCloseLoadingSceneWindow1.0.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody1.3.4.rar",
+                                            "size":  55981,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.10.11.3/KK_StudioCharaOnlyLoadBody1.3.4.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption3.0.2.rar",
+                                            "size":  44770,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.10.11.3/KK_StudioCoordinateLoadOption3.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix1.0.2.rar",
+                                            "size":  35640,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.10.11.3/KK_StudioReflectFKFix1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls1.0.4.rar",
+                                            "size":  9561,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.10.11.3/KK_StudioSimpleColorOnGirls1.0.4.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioTextPlugin1.1.0.rar",
+                                            "size":  43643,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.10.11.3/KK_StudioTextPlugin1.1.0.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v19.08.18.0",
+                         "Published":  "2019-08-17T20:55:51Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v19.08.18.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin1.3.1.rar",
+                                            "size":  13324,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.08.18.0/KK_StudioAllGirlsPlugin1.3.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAutoCloseLoadingSceneWindow1.0.0.rar",
+                                            "size":  8507,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.08.18.0/KK_StudioAutoCloseLoadingSceneWindow1.0.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody1.3.4.rar",
+                                            "size":  58991,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.08.18.0/KK_StudioCharaOnlyLoadBody1.3.4.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption3.0.1.rar",
+                                            "size":  44088,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.08.18.0/KK_StudioCoordinateLoadOption3.0.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix1.0.2.rar",
+                                            "size":  36968,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.08.18.0/KK_StudioReflectFKFix1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls1.0.4.rar",
+                                            "size":  10621,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.08.18.0/KK_StudioSimpleColorOnGirls1.0.4.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioTextPlugin1.1.0.rar",
+                                            "size":  45033,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.08.18.0/KK_StudioTextPlugin1.1.0.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v19.08.11.0",
+                         "Published":  "2019-08-11T07:21:38Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v19.08.11.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin1.3.1.rar",
+                                            "size":  13187,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.08.11.0/KK_StudioAllGirlsPlugin1.3.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAutoCloseLoadingSceneWindow1.0.0.rar",
+                                            "size":  8366,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.08.11.0/KK_StudioAutoCloseLoadingSceneWindow1.0.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody1.3.4.rar",
+                                            "size":  58864,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.08.11.0/KK_StudioCharaOnlyLoadBody1.3.4.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption3.0.0.rar",
+                                            "size":  43984,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.08.11.0/KK_StudioCoordinateLoadOption3.0.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix1.0.2.rar",
+                                            "size":  36839,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.08.11.0/KK_StudioReflectFKFix1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls1.0.4.rar",
+                                            "size":  10484,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.08.11.0/KK_StudioSimpleColorOnGirls1.0.4.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioTextPlugin1.0.3.rar",
+                                            "size":  40906,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.08.11.0/KK_StudioTextPlugin1.0.3.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v19.07.22.0",
+                         "Published":  "2019-07-22T14:46:02Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v19.07.22.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin1.3.0.rar",
+                                            "size":  10391,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.07.22.0/KK_StudioAllGirlsPlugin1.3.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAutoCloseLoadingSceneWindow1.0.0.rar",
+                                            "size":  8278,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.07.22.0/KK_StudioAutoCloseLoadingSceneWindow1.0.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody1.3.3.rar",
+                                            "size":  56945,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.07.22.0/KK_StudioCharaOnlyLoadBody1.3.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption2.0.2.rar",
+                                            "size":  33533,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.07.22.0/KK_StudioCoordinateLoadOption2.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix1.0.2.rar",
+                                            "size":  36649,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.07.22.0/KK_StudioReflectFKFix1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls1.0.4.rar",
+                                            "size":  10376,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.07.22.0/KK_StudioSimpleColorOnGirls1.0.4.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioTextPlugin1.0.2.rar",
+                                            "size":  40268,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.07.22.0/KK_StudioTextPlugin1.0.2.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v19.07.15.2",
+                         "Published":  "2019-07-15T10:29:27Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v19.07.15.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin1.3.0.rar",
+                                            "size":  8269,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.07.15.2/KK_StudioAllGirlsPlugin1.3.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioAutoCloseLoadingSceneWindow1.0.0.rar",
+                                            "size":  6176,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.07.15.2/KK_StudioAutoCloseLoadingSceneWindow1.0.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody1.3.3.rar",
+                                            "size":  54833,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.07.15.2/KK_StudioCharaOnlyLoadBody1.3.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption2.0.2.rar",
+                                            "size":  31433,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.07.15.2/KK_StudioCoordinateLoadOption2.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix1.0.2.rar",
+                                            "size":  36189,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.07.15.2/KK_StudioReflectFKFix1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls1.0.4.rar",
+                                            "size":  9856,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.07.15.2/KK_StudioSimpleColorOnGirls1.0.4.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioTextPlugin1.0.1.rar",
+                                            "size":  35932,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.07.15.2/KK_StudioTextPlugin1.0.1.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v19.07.04.0",
+                         "Published":  "2019-07-04T02:40:14Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v19.07.04.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin1.3.0.rar",
+                                            "size":  8269,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.07.04.0/KK_StudioAllGirlsPlugin1.3.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody1.3.3.rar",
+                                            "size":  54833,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.07.04.0/KK_StudioCharaOnlyLoadBody1.3.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption2.0.2.rar",
+                                            "size":  31433,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.07.04.0/KK_StudioCoordinateLoadOption2.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix1.0.2.rar",
+                                            "size":  36189,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.07.04.0/KK_StudioReflectFKFix1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls1.0.4.rar",
+                                            "size":  9856,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.07.04.0/KK_StudioSimpleColorOnGirls1.0.4.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioTextPlugin1.0.1.rar",
+                                            "size":  35932,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.07.04.0/KK_StudioTextPlugin1.0.1.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v19.07.01.0",
+                         "Published":  "2019-07-01T13:34:33Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v19.07.01.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin1.3.0.rar",
+                                            "size":  8269,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.07.01.0/KK_StudioAllGirlsPlugin1.3.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody1.3.3.rar",
+                                            "size":  54833,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.07.01.0/KK_StudioCharaOnlyLoadBody1.3.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption2.0.2.rar",
+                                            "size":  31433,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.07.01.0/KK_StudioCoordinateLoadOption2.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix1.0.2.rar",
+                                            "size":  36189,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.07.01.0/KK_StudioReflectFKFix1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls1.0.4.rar",
+                                            "size":  9856,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.07.01.0/KK_StudioSimpleColorOnGirls1.0.4.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioTextPlugin1.0.0.rar",
+                                            "size":  37285,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.07.01.0/KK_StudioTextPlugin1.0.0.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v19.06.29.3",
+                         "Published":  "2019-06-29T20:31:36Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v19.06.29.3",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin1.3.0.rar",
+                                            "size":  8269,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.06.29.3/KK_StudioAllGirlsPlugin1.3.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody1.3.2.rar",
+                                            "size":  54919,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.06.29.3/KK_StudioCharaOnlyLoadBody1.3.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption2.0.1.rar",
+                                            "size":  31138,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.06.29.3/KK_StudioCoordinateLoadOption2.0.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix1.0.2.rar",
+                                            "size":  36189,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.06.29.3/KK_StudioReflectFKFix1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls1.0.4.rar",
+                                            "size":  9856,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.06.29.3/KK_StudioSimpleColorOnGirls1.0.4.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioTextPlugin1.0.0.rar",
+                                            "size":  37285,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.06.29.3/KK_StudioTextPlugin1.0.0.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v19.06.16.0",
+                         "Published":  "2019-06-16T15:35:23Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v19.06.16.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin1.3.0.rar",
+                                            "size":  8269,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.06.16.0/KK_StudioAllGirlsPlugin1.3.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody1.3.1.rar",
+                                            "size":  54922,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.06.16.0/KK_StudioCharaOnlyLoadBody1.3.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption2.0.1.rar",
+                                            "size":  31138,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.06.16.0/KK_StudioCoordinateLoadOption2.0.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix1.0.2.rar",
+                                            "size":  36189,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.06.16.0/KK_StudioReflectFKFix1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls1.0.4.rar",
+                                            "size":  9856,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.06.16.0/KK_StudioSimpleColorOnGirls1.0.4.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v19.06.15.2",
+                         "Published":  "2019-06-15T14:26:32Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v19.06.15.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin1.3.0.rar",
+                                            "size":  8269,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.06.15.2/KK_StudioAllGirlsPlugin1.3.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody1.3.0.rar",
+                                            "size":  55295,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.06.15.2/KK_StudioCharaOnlyLoadBody1.3.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption2.0.0.rar",
+                                            "size":  33102,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.06.15.2/KK_StudioCoordinateLoadOption2.0.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix1.0.2.rar",
+                                            "size":  36189,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.06.15.2/KK_StudioReflectFKFix1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls1.0.4.rar",
+                                            "size":  9856,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.06.15.2/KK_StudioSimpleColorOnGirls1.0.4.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v19.06.07.0",
+                         "Published":  "2019-06-07T06:46:05Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v19.06.07.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin1.2.4.rar",
+                                            "size":  9885,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.06.07.0/KK_StudioAllGirlsPlugin1.2.4.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody1.2.0.rar",
+                                            "size":  56134,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.06.07.0/KK_StudioCharaOnlyLoadBody1.2.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption2.0.0.rar",
+                                            "size":  33102,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.06.07.0/KK_StudioCoordinateLoadOption2.0.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix1.0.2.rar",
+                                            "size":  36189,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.06.07.0/KK_StudioReflectFKFix1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls1.0.4.rar",
+                                            "size":  9856,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.06.07.0/KK_StudioSimpleColorOnGirls1.0.4.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v19.05.31.0",
+                         "Published":  "2019-05-29T17:59:18Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v19.05.31.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin1.2.3.rar",
+                                            "size":  9075,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.31.0/KK_StudioAllGirlsPlugin1.2.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody1.1.1.rar",
+                                            "size":  54651,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.31.0/KK_StudioCharaOnlyLoadBody1.1.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption1.2.3.rar",
+                                            "size":  31798,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.31.0/KK_StudioCoordinateLoadOption1.2.3.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix1.0.1.rar",
+                                            "size":  35418,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.31.0/KK_StudioReflectFKFix1.0.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls1.0.3.rar",
+                                            "size":  8790,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.31.0/KK_StudioSimpleColorOnGirls1.0.3.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v19.05.16.2",
+                         "Published":  "2019-05-17T09:06:30Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v19.05.16.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin1.2.2.rar",
+                                            "size":  9633,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.16.2/KK_StudioAllGirlsPlugin1.2.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody1.1.0.rar",
+                                            "size":  42151,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.16.2/KK_StudioCharaOnlyLoadBody1.1.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption1.2.1.rar",
+                                            "size":  31597,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.16.2/KK_StudioCoordinateLoadOption1.2.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioReflectFKFix1.0.0.7z",
+                                            "size":  31730,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.16.2/KK_StudioReflectFKFix1.0.0.7z",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "NEW_KK_StudioSimpleColorOnGirls1.0.2.rar",
+                                            "size":  8789,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.16.2/NEW_KK_StudioSimpleColorOnGirls1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "OLD_KK_StudioSimpleColorOnGirls1.0.1.rar",
+                                            "size":  6782,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.16.2/OLD_KK_StudioSimpleColorOnGirls1.0.1.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v19.05.15.0",
+                         "Published":  "2019-05-15T09:56:45Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v19.05.15.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin1.2.2.rar",
+                                            "size":  9633,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.15.0/KK_StudioAllGirlsPlugin1.2.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody1.1.0.rar",
+                                            "size":  42151,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.15.0/KK_StudioCharaOnlyLoadBody1.1.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption1.2.1.rar",
+                                            "size":  31597,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.15.0/KK_StudioCoordinateLoadOption1.2.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "NEW_KK_StudioSimpleColorOnGirls1.0.2.rar",
+                                            "size":  8789,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.15.0/NEW_KK_StudioSimpleColorOnGirls1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "OLD_KK_StudioSimpleColorOnGirls1.0.1.rar",
+                                            "size":  6782,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.15.0/OLD_KK_StudioSimpleColorOnGirls1.0.1.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v19.05.14.0",
+                         "Published":  "2019-05-13T18:40:29Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v19.05.14.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin1.2.2.rar",
+                                            "size":  9633,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.14.0/KK_StudioAllGirlsPlugin1.2.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCharaOnlyLoadBody1.0.0.rar",
+                                            "size":  41867,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.14.0/KK_StudioCharaOnlyLoadBody1.0.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption1.2.1.rar",
+                                            "size":  31597,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.14.0/KK_StudioCoordinateLoadOption1.2.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "NEW_KK_StudioSimpleColorOnGirls1.0.2.rar",
+                                            "size":  8789,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.14.0/NEW_KK_StudioSimpleColorOnGirls1.0.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "OLD_KK_StudioSimpleColorOnGirls1.0.1.rar",
+                                            "size":  6782,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.14.0/OLD_KK_StudioSimpleColorOnGirls1.0.1.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v19.05.04.1",
+                         "Published":  "2019-05-04T13:57:14Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v19.05.04.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin1.2.2.rar",
+                                            "size":  8924,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.04.1/KK_StudioAllGirlsPlugin1.2.2.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption1.2.0.rar",
+                                            "size":  29757,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.04.1/KK_StudioCoordinateLoadOption1.2.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "NEW_KK_StudioSimpleColorOnGirls1.0.1.rar",
+                                            "size":  6958,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.04.1/NEW_KK_StudioSimpleColorOnGirls1.0.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "OLD_KK_StudioSimpleColorOnGirls1.0.1.rar",
+                                            "size":  6782,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.04.1/OLD_KK_StudioSimpleColorOnGirls1.0.1.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v19.05.03.0",
+                         "Published":  "2019-05-03T16:10:31Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v19.05.03.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin1.2.1.rar",
+                                            "size":  8789,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.03.0/KK_StudioAllGirlsPlugin1.2.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption1.2.0.rar",
+                                            "size":  29757,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.03.0/KK_StudioCoordinateLoadOption1.2.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "NEW_KK_StudioSimpleColorOnGirls1.0.1.rar",
+                                            "size":  6958,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.03.0/NEW_KK_StudioSimpleColorOnGirls1.0.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "OLD_KK_StudioSimpleColorOnGirls1.0.1.rar",
+                                            "size":  6782,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.03.0/OLD_KK_StudioSimpleColorOnGirls1.0.1.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v19.05.01.3",
+                         "Published":  "2019-04-30T19:21:43Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v19.05.01.3",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin1.2.1.rar",
+                                            "size":  8789,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.01.3/KK_StudioAllGirlsPlugin1.2.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption.1.1.1.rar",
+                                            "size":  29159,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.01.3/KK_StudioCoordinateLoadOption.1.1.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "NEW_KK_StudioSimpleColorOnGirls1.0.1.rar",
+                                            "size":  6958,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.01.3/NEW_KK_StudioSimpleColorOnGirls1.0.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "OLD_KK_StudioSimpleColorOnGirls1.0.1.rar",
+                                            "size":  6782,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.05.01.3/OLD_KK_StudioSimpleColorOnGirls1.0.1.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v19.04.19.0",
+                         "Published":  "2019-04-19T12:30:43Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v19.04.19.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin1.2.0.rar",
+                                            "size":  8199,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.04.19.0/KK_StudioAllGirlsPlugin1.2.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption.1.1.1.rar",
+                                            "size":  29159,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.04.19.0/KK_StudioCoordinateLoadOption.1.1.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls1.0.0.rar",
+                                            "size":  6313,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.04.19.0/KK_StudioSimpleColorOnGirls1.0.0.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v19.04.18.0",
+                         "Published":  "2019-04-18T16:08:44Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v19.04.18.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_StudioAllGirlsPlugin1.1.0.rar",
+                                            "size":  7810,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.04.18.0/KK_StudioAllGirlsPlugin1.1.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption.1.1.1.rar",
+                                            "size":  29159,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.04.18.0/KK_StudioCoordinateLoadOption.1.1.1.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioSimpleColorOnGirls1.0.0.rar",
+                                            "size":  6313,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.04.18.0/KK_StudioSimpleColorOnGirls1.0.0.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v19.04.13.0",
+                         "Published":  "2019-04-13T06:57:19Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v19.04.13.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_StudioCharaLoadSexUnlocker.1.0.0.rar",
+                                            "size":  7597,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.04.13.0/KK_StudioCharaLoadSexUnlocker.1.0.0.rar",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption.1.1.1.rar",
+                                            "size":  29163,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.04.13.0/KK_StudioCoordinateLoadOption.1.1.1.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v19.04.01.0",
+                         "Published":  "2019-04-01T09:53:47Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v19.04.01.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption.1.1.1.rar",
+                                            "size":  29163,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.04.01.0/KK_StudioCoordinateLoadOption.1.1.1.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v19.03.31.0",
+                         "Published":  "2019-03-30T22:12:33Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v19.03.31.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption.1.1.0.rar",
+                                            "size":  27658,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.03.31.0/KK_StudioCoordinateLoadOption.1.1.0.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v19.03.26.0",
+                         "Published":  "2019-03-26T03:41:28Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v19.03.26.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption.1.0.1.rar",
+                                            "size":  25534,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.03.26.0/KK_StudioCoordinateLoadOption.1.0.1.rar",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v19.03.25.0",
+                         "Published":  "2019-03-24T16:14:37Z",
+                         "Url":  "https://github.com/jim60105/KK/releases/tag/v19.03.25.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "KK_StudioCoordinateLoadOption.dll",
+                                            "size":  45568,
+                                            "browser_download_url":  "https://github.com/jim60105/KK/releases/download/v19.03.25.0/KK_StudioCoordinateLoadOption.dll",
+                                            "digest":  null
+                                        }
+                                    ]
+                     }
+                 ]
+}

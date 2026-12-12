@@ -106,6 +106,11 @@ if($env:KKSTUDIOSOCKET_BEPIS_EXPECTED_PAIR){
         }
     }
 }
+# Preserve BetterSceneLoader config even in ordinary regressions when the plugin is installed.
+$betterSceneDll=Join-Path $game 'BepInEx\plugins\BetterSceneLoader.Koikatu.dll'
+if(Test-Path -LiteralPath $betterSceneDll){
+    $paths+=@('BepInEx\config\keelhauled.bettersceneloader.cfg')
+}
 $kkusConfigRel='BepInEx\config\com.joan6694.illusionplugins.kkus.cfg'
 if($FocusNativeItemVanilla){
     $configItem=Get-Item -LiteralPath (Join-Path $game $kkusConfigRel)
@@ -382,6 +387,9 @@ try{
     if($FocusConfig -and $env:KKSTUDIOSOCKET_BEPIS_EXPECTED_PAIR -ceq 'r21.2-compatible' -and $env:KKSTUDIOSOCKET_VERIFY_VIDEOEXPORT_FORMATS -ceq '1'){Run-Test 'videoexport-format-settings' @('tests\videoexport_format_settings.py')}
     if($FocusConfig -and $env:KKSTUDIOSOCKET_BEPIS_EXPECTED_PAIR -ceq 'r21.2-compatible' -and $env:KKSTUDIOSOCKET_VERIFY_VIDEOEXPORT_AUDIO -ceq '1'){Run-Test 'videoexport-audio-settings' @('tests\videoexport_audio_settings.py')}
     if($FocusConfig -and $env:KKSTUDIOSOCKET_BEPIS_EXPECTED_PAIR -ceq 'r21.2-compatible' -and $env:KKSTUDIOSOCKET_VERIFY_VIDEOEXPORT_RECORDING -ceq '1'){Run-Test 'videoexport-recording-fixture' @('tests\videoexport_recording_fixture.py')}
+    if($env:KKSTUDIOSOCKET_VERIFY_BETTER_SCENE_LOADER -ceq '1'){
+        Run-Test 'better-scene-loader-window' @('tests\better_scene_loader_window.py',(Join-Path $evidence "$EvidencePrefix-live-registry.json"))
+    }
     if($FocusConfig -and $env:KKSTUDIOSOCKET_BEPIS_EXPECTED_PAIR -ceq 'r21.2-compatible' -and $env:KKSTUDIOSOCKET_VERIFY_SCREENCAP_SETTINGS -ceq '1'){Run-Test 'screencap-resolution-config' @('tests\screencap_resolution_config.py',(Join-Path $game 'BepInEx\config\com.bepis.bepinex.screenshotmanager.cfg'))}
     if($FocusNativeExit){
         Run-Test 'native-exit' @('tests\native_exit_ui.py')
