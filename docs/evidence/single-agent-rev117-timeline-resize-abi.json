@@ -1,0 +1,101 @@
+﻿{
+    "source":  "https://github.com/IllusionMods/HSPlugins/blob/r2.26.1/Timeline.Core/Timeline.cs",
+    "sourceLines":  [
+                        "895-898",
+                        "922",
+                        "1062-1063",
+                        "3077-3085"
+                    ],
+    "handlerSource":  "https://github.com/IllusionMods/HSPlugins/blob/r2.26.1/UIUtility/EventHandlers/DragHandler.cs",
+    "sha256":  "8C1A3A08ED6717837D71F6C467799335077299D0D48861640873F3C64E2AB40F",
+    "mvid":  "78304730-e517-4c2d-897e-20a86b104fd6",
+    "fields":  [
+                   "UnityEngine.Canvas Timeline.Timeline::_ui",
+                   "UnityEngine.RectTransform Timeline.Timeline::_timelineWindow",
+                   "UnityEngine.RectTransform Timeline.Timeline::_resizeHandle"
+               ],
+    "handler":  "UILib.EventHandlers.DragHandler",
+    "handlerFields":  [
+                          "System.Action`1\u003cUnityEngine.EventSystems.PointerEventData\u003e UILib.EventHandlers.DragHandler::onBeginDrag",
+                          "System.Action`1\u003cUnityEngine.EventSystems.PointerEventData\u003e UILib.EventHandlers.DragHandler::onInitializePotentialDrag",
+                          "System.Action`1\u003cUnityEngine.EventSystems.PointerEventData\u003e UILib.EventHandlers.DragHandler::onDrag",
+                          "System.Action`1\u003cUnityEngine.EventSystems.PointerEventData\u003e UILib.EventHandlers.DragHandler::onEndDrag"
+                      ],
+    "binding":  [
+                    "IL_07c3: stfld UnityEngine.RectTransform Timeline.Timeline::_resizeHandle",
+                    "IL_0b28: stfld System.Action`1\u003cUnityEngine.EventSystems.PointerEventData\u003e UILib.EventHandlers.DragHandler::onDrag",
+                    "IL_0bdf: stfld System.Action`1\u003cUnityEngine.EventSystems.PointerEventData\u003e UILib.EventHandlers.DragHandler::onDrag",
+                    "IL_0c2f: ldfld UnityEngine.RectTransform Timeline.Timeline::_resizeHandle",
+                    "IL_0c41: ldftn System.Void Timeline.Timeline::OnResizeWindow(UnityEngine.EventSystems.PointerEventData)",
+                    "IL_0c4c: stfld System.Action`1\u003cUnityEngine.EventSystems.PointerEventData\u003e UILib.EventHandlers.DragHandler::onDrag"
+                ],
+    "methods":  [
+                    {
+                        "signature":  "System.Void Timeline.Timeline::OnResizeWindow(UnityEngine.EventSystems.PointerEventData)",
+                        "il":  [
+                                   "IL_0000: ldarg.1",
+                                   "IL_0001: callvirt UnityEngine.EventSystems.PointerEventData/InputButton UnityEngine.EventSystems.PointerEventData::get_button()",
+                                   "IL_0006: brtrue IL_00a9",
+                                   "IL_000b: ldarg.0",
+                                   "IL_000c: ldfld UnityEngine.RectTransform Timeline.Timeline::_timelineWindow",
+                                   "IL_0011: ldarg.1",
+                                   "IL_0012: callvirt UnityEngine.Vector2 UnityEngine.EventSystems.PointerEventData::get_position()",
+                                   "IL_0017: ldarg.1",
+                                   "IL_0018: callvirt UnityEngine.Camera UnityEngine.EventSystems.PointerEventData::get_pressEventCamera()",
+                                   "IL_001d: ldloca.s V_0",
+                                   "IL_001f: call System.Boolean UnityEngine.RectTransformUtility::ScreenPointToLocalPointInRectangle(UnityEngine.RectTransform,UnityEngine.Vector2,UnityEngine.Camera,UnityEngine.Vector2\u0026)",
+                                   "IL_0024: brfalse IL_00a9",
+                                   "IL_0029: ldloca.s V_0",
+                                   "IL_002b: ldloc.0",
+                                   "IL_002c: ldfld System.Single UnityEngine.Vector2::x",
+                                   "IL_0031: ldc.r4 615",
+                                   "IL_0036: ldarg.0",
+                                   "IL_0037: ldfld UnityEngine.Canvas Timeline.Timeline::_ui",
+                                   "IL_003c: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()",
+                                   "IL_0041: castclass UnityEngine.RectTransform",
+                                   "IL_0046: callvirt UnityEngine.Rect UnityEngine.RectTransform::get_rect()",
+                                   "IL_004b: stloc.1",
+                                   "IL_004c: ldloca.s V_1",
+                                   "IL_004e: call System.Single UnityEngine.Rect::get_width()",
+                                   "IL_0053: ldc.r4 0.85",
+                                   "IL_0058: mul",
+                                   "IL_0059: call System.Single UnityEngine.Mathf::Clamp(System.Single,System.Single,System.Single)",
+                                   "IL_005e: stfld System.Single UnityEngine.Vector2::x",
+                                   "IL_0063: ldloca.s V_0",
+                                   "IL_0065: ldloc.0",
+                                   "IL_0066: ldfld System.Single UnityEngine.Vector2::y",
+                                   "IL_006b: ldc.r4 330",
+                                   "IL_0070: ldarg.0",
+                                   "IL_0071: ldfld UnityEngine.Canvas Timeline.Timeline::_ui",
+                                   "IL_0076: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()",
+                                   "IL_007b: castclass UnityEngine.RectTransform",
+                                   "IL_0080: callvirt UnityEngine.Rect UnityEngine.RectTransform::get_rect()",
+                                   "IL_0085: stloc.1",
+                                   "IL_0086: ldloca.s V_1",
+                                   "IL_0088: call System.Single UnityEngine.Rect::get_height()",
+                                   "IL_008d: ldc.r4 0.85",
+                                   "IL_0092: mul",
+                                   "IL_0093: call System.Single UnityEngine.Mathf::Clamp(System.Single,System.Single,System.Single)",
+                                   "IL_0098: stfld System.Single UnityEngine.Vector2::y",
+                                   "IL_009d: ldarg.0",
+                                   "IL_009e: ldfld UnityEngine.RectTransform Timeline.Timeline::_timelineWindow",
+                                   "IL_00a3: ldloc.0",
+                                   "IL_00a4: callvirt System.Void UnityEngine.RectTransform::set_sizeDelta(UnityEngine.Vector2)",
+                                   "IL_00a9: ret"
+                               ]
+                    },
+                    {
+                        "signature":  "System.Void UILib.EventHandlers.DragHandler::OnDrag(UnityEngine.EventSystems.PointerEventData)",
+                        "il":  [
+                                   "IL_0000: ldarg.0",
+                                   "IL_0001: ldfld System.Action`1\u003cUnityEngine.EventSystems.PointerEventData\u003e UILib.EventHandlers.DragHandler::onDrag",
+                                   "IL_0006: brfalse.s IL_0014",
+                                   "IL_0008: ldarg.0",
+                                   "IL_0009: ldfld System.Action`1\u003cUnityEngine.EventSystems.PointerEventData\u003e UILib.EventHandlers.DragHandler::onDrag",
+                                   "IL_000e: ldarg.1",
+                                   "IL_000f: callvirt System.Void System.Action`1\u003cUnityEngine.EventSystems.PointerEventData\u003e::Invoke(!0)",
+                                   "IL_0014: ret"
+                               ]
+                    }
+                ]
+}

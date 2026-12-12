@@ -187,6 +187,16 @@ async def main():
                     (1,"Base",8,"Walls",894,"Stone Wall 1","o_koi_stu_wall00_01"),
                     (1,"Base",8,"Walls",899,"Wood Wall","o_koi_stu_kinokabe00_01"),
                 )
+                fixtures += (
+                    (1,"Base",6,"Ground",657,"Stone Floor 2","o_koi_stu_yuka_01_01"),
+                    (1,"Base",6,"Ground",659,"Brick Floor 2","o_koi_stu_yuka_06_01"),
+                    (1,"Base",6,"Ground",661,"Tile Floor 2","o_koi_stu_yuka_09_01"),
+                    (1,"Base",8,"Walls",893,"Block Wall 3","p_koi_stu_wallita00_01"),
+                    (1,"Base",8,"Walls",895,"Stone Wall 2","p_koi_stu_wallita01_01"),
+                    (1,"Base",8,"Walls",896,"Stone Wall 3","p_koi_stu_wallita02_01"),
+                    (2,"Furniture",12,"Desk",54,"Desk 2","p_koi_stu_desk02_00"),
+                    (2,"Furniture",13,"Chair",70,"Dining Chair 2","p_koi_stu_isu07_00"),
+                )
                 # Review every exact live identity before any fixture creation.
                 async def ordinary_item(fixture):
                     g,gn,c,cn,i,label,asset=fixture
