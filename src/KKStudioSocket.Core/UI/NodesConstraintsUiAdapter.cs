@@ -11,12 +11,12 @@ using KKStudioSocket.Models.Requests;
 namespace KKStudioSocket.UI
 {
     // NodesConstraints 1.7 native list and lifecycle, restricted to independent root guides.
-    internal sealed class NodesConstraintsUiAdapter : IUiAdapter
+    internal sealed partial class NodesConstraintsUiAdapter : IUiAdapter
     {
         private const string Guid = "com.joan6694.illusionplugins.nodesconstraints";
         private const BindingFlags I = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
         private const BindingFlags S = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static;
-        private static readonly string[] Actions = { "state", "open", "close", "search", "constraints", "addRootConstraint", "select", "setEnabled", "remove", "readRoot", "draftState", "prepareRootDraft", "setDraftOffset", "setDraftAlias", "addDraft", "updateSelectedDraft", "moveSelected", "advancedState", "setPositionAdvanced", "setChannelAdvanced", "setDraftLookAt", "setDraftResetOriginal", "setDraftSmoothing" };
+        private static readonly string[] Actions = { "state", "open", "close", "windowGeometry", "moveWindow", "search", "constraints", "addRootConstraint", "select", "setEnabled", "remove", "readRoot", "draftState", "prepareRootDraft", "setDraftOffset", "setDraftAlias", "addDraft", "updateSelectedDraft", "moveSelected", "advancedState", "setPositionAdvanced", "setChannelAdvanced", "setDraftLookAt", "setDraftResetOriginal", "setDraftSmoothing" };
         private static readonly Type[] AddTypes = { typeof(bool), typeof(Transform), typeof(Transform), typeof(bool), typeof(Vector3), typeof(bool), typeof(Quaternion), typeof(bool), typeof(Vector3), typeof(string) };
         public string Id { get { return "nodesConstraints"; } }
 
@@ -56,11 +56,13 @@ namespace KKStudioSocket.UI
             {
                 case "state": return State(m);
                 case "open": show.SetValue(m, true, null); return State(m);
-                case "close": show.SetValue(m, false, null); return State(m);
+                case "close": show.SetValue(m, false, null); StopWindowObservation(); return State(m);
             }
             if (!(bool)show.GetValue(m, null)) throw new UiCommandException("window_closed", "Open NodesConstraints first");
             switch (cmd.action)
             {
+                case "windowGeometry": return WindowGeometry(m);
+                case "moveWindow": return MoveWindow(m, cmd.vector);
                 case "search":
                     if (cmd.search == null || cmd.search.Length > 128) throw new UiCommandException("invalid_search", "Expected search of at most 128 characters");
                     Write(m, "_constraintsSearch", cmd.search);

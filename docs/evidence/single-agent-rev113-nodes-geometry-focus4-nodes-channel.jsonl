@@ -1,0 +1,11 @@
+{"test": "native_advanced_disabled_update", "status": "PASS", "channel": "rotation", "readback": [0, 30, 0]}
+{"test": "native_advanced_channel_driver", "status": "PASS", "channel": "rotation", "mode": "factor", "readback": [0.0, 15.0000019, 0.0]}
+{"test": "native_advanced_channel_driver", "status": "PASS", "channel": "rotation", "mode": "mirror", "readback": [0.0, 330.0, 0.0]}
+{"test": "native_advanced_channel_driver", "status": "PASS", "channel": "rotation", "mode": "axes", "readback": [0.0, 9.999994, 0.0]}
+{"test": "native_advanced_channel_driver", "status": "PASS", "channel": "rotation", "mode": "damping", "readback": [0.0, 29.9419556, 0.0]}
+{"test": "native_advanced_disabled_update", "status": "PASS", "channel": "scale", "readback": [2, 2, 2]}
+{"test": "native_advanced_channel_driver", "status": "PASS", "channel": "scale", "mode": "factor", "readback": [4.0, 4.0, 4.0]}
+{"test": "native_advanced_channel_driver", "status": "PASS", "channel": "scale", "mode": "mirror", "readback": [0.5, 0.5, 0.5]}
+{"test": "native_advanced_channel_driver", "status": "PASS", "channel": "scale", "mode": "axes", "readback": [2.0, 1.5, 2.0]}
+{"test": "native_advanced_channel_driver", "status": "PASS", "channel": "scale", "mode": "damping", "readback": [1.97952759, 1.98000789, 1.97952759]}
+{"test": "advanced_channel_fixture_cleanup", "status": "PASS"}

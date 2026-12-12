@@ -1,0 +1,31 @@
+﻿{
+    "source":  "https://github.com/IllusionMods/HSPlugins/blob/846be7ca3e3c7911133ebd61851befdf07d3a502/NodesConstraints.Core/NodesConstraints.cs",
+    "version":  "1.7.0.0",
+    "mvid":  "34c752d4-b953-4853-bd92-5c4c8b761842",
+    "sha256":  "BFCFE9B479A9DFFBE143B0DC82CDC57F0125354592EA20BA45BEC9BDE7EFEEE2",
+    "fields":  [
+                   "System.Boolean NodesConstraints.NodesConstraints::_showUI",
+                   "UnityEngine.RectTransform NodesConstraints.NodesConstraints::_imguiBackground",
+                   "UnityEngine.Rect NodesConstraints.NodesConstraints::_windowRect"
+               ],
+    "methods":  [
+                    {
+                        "method":  "System.Void NodesConstraints.NodesConstraints::OnGUI()",
+                        "instructions":  [
+                                             "IL_0011: call System.Boolean NodesConstraints.NodesConstraints::get_ShowUI()",
+                                             "IL_005c: ldfld UnityEngine.Rect NodesConstraints.NodesConstraints::_windowRect",
+                                             "IL_0078: call UnityEngine.Rect UnityEngine.GUILayout::Window(System.Int32,UnityEngine.Rect,UnityEngine.GUI/WindowFunction,System.String,UnityEngine.GUILayoutOption[])",
+                                             "IL_007d: stfld UnityEngine.Rect NodesConstraints.NodesConstraints::_windowRect"
+                                         ]
+                    },
+                    {
+                        "method":  "System.Void NodesConstraints.NodesConstraints::WindowFunction(System.Int32)",
+                        "instructions":  [
+                                             "IL_0018: ldflda UnityEngine.Rect NodesConstraints.NodesConstraints::_windowRect",
+                                             "IL_0047: call System.Void NodesConstraints.NodesConstraints::set_ShowUI(System.Boolean)",
+                                             "IL_133d: call System.Void UnityEngine.GUI::DragWindow()",
+                                             "IL_1343: ldfld UnityEngine.Rect NodesConstraints.NodesConstraints::_windowRect"
+                                         ]
+                    }
+                ]
+}

@@ -24,6 +24,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)UI\MaterialEditorUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\SceneFixtureUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NodesConstraintsUiAdapter.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\NodesConstraintsUiAdapter.Geometry.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\ItemLayerEditUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\StudioSceneSettingsUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\CameraFrameMaskUiAdapter.cs" />

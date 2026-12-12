@@ -1,0 +1,112 @@
+﻿{
+    "schemaVersion":  1,
+    "historicalMatrix":  {
+                             "total":  1468,
+                             "pass":  1149,
+                             "remaining":  319,
+                             "percent":  78.2698
+                         },
+    "detailedRows":  {
+                         "total":  1257,
+                         "pass":  1149,
+                         "remaining":  108,
+                         "percent":  91.4081
+                     },
+    "inventoryOnlyRows":  210,
+    "pluginWideResidualRows":  1,
+    "uniquePassEvidenceFiles":  232,
+    "inventoryGuidCount":  211,
+    "inventoryGuidsWithoutDetailedRows":  189,
+    "withoutDetailedRowsByRuntime":  [
+                                         {
+                                             "state":  "NOT_LOADED",
+                                             "count":  48
+                                         },
+                                         {
+                                             "state":  "OBSERVED",
+                                             "count":  141
+                                         }
+                                     ],
+    "scopes":  [
+                   {
+                       "scope":  "Native",
+                       "historical":  {
+                                          "total":  459,
+                                          "pass":  432,
+                                          "remaining":  27,
+                                          "percent":  94.1176
+                                      },
+                       "detailed":  {
+                                        "total":  459,
+                                        "pass":  432,
+                                        "remaining":  27,
+                                        "percent":  94.1176
+                                    }
+                   },
+                   {
+                       "scope":  "Plugin",
+                       "historical":  {
+                                          "total":  1004,
+                                          "pass":  712,
+                                          "remaining":  292,
+                                          "percent":  70.9163
+                                      },
+                       "detailed":  {
+                                        "total":  793,
+                                        "pass":  712,
+                                        "remaining":  81,
+                                        "percent":  89.7856
+                                    }
+                   },
+                   {
+                       "scope":  "Protocol",
+                       "historical":  {
+                                          "total":  5,
+                                          "pass":  5,
+                                          "remaining":  0,
+                                          "percent":  100
+                                      },
+                       "detailed":  {
+                                        "total":  5,
+                                        "pass":  5,
+                                        "remaining":  0,
+                                        "percent":  100
+                                    }
+                   }
+               ],
+    "statusCounts":  [
+                         {
+                             "state":  "Native, IMPLEMENTED_UNVERIFIED",
+                             "count":  5
+                         },
+                         {
+                             "state":  "Native, PASS",
+                             "count":  432
+                         },
+                         {
+                             "state":  "Native, UNIMPLEMENTED",
+                             "count":  22
+                         },
+                         {
+                             "state":  "Plugin, IMPLEMENTED_UNVERIFIED",
+                             "count":  10
+                         },
+                         {
+                             "state":  "Plugin, PASS",
+                             "count":  712
+                         },
+                         {
+                             "state":  "Plugin, UNIMPLEMENTED",
+                             "count":  71
+                         },
+                         {
+                             "state":  "Plugin, UNMAPPED",
+                             "count":  211
+                         },
+                         {
+                             "state":  "Protocol, PASS",
+                             "count":  5
+                         }
+                     ],
+    "note":  "Detailed rows may include residual or unimplemented functionality. Neither ratio proves exhaustive UI enumeration or fresh runtime behavior."
+}

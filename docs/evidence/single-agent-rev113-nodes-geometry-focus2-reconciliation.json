@@ -1,0 +1,15 @@
+﻿{
+    "session":  "single-agent-rev113-nodes-geometry-focus2",
+    "ticket":  "77dd67ef083c439d867954568ba0a24c",
+    "runnerPid":  4960,
+    "startTicks":  "639326582416514531",
+    "matchingLiveProcesses":  0,
+    "listenerCount":  0,
+    "exactRestorationRows":  25,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "runtimeMatchedErrors":  0,
+    "unityMatchedExceptions":  0,
+    "outcome":  "reconciled-terminal-test-failure",
+    "utc":  "2026-12-12T07:48:20.2242625Z"
+}

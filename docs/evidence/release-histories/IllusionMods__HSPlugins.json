@@ -1,8 +1,39 @@
 ﻿{
     "Repo":  "IllusionMods/HSPlugins",
-    "FetchedUtc":  "2026-12-08T19:27:31.2492851Z",
+    "FetchedUtc":  "2026-12-12T07:38:05.8653664Z",
     "Complete":  true,
     "Releases":  [
+                     {
+                         "Tag":  "r2.26.1",
+                         "Published":  "2026-12-12T01:57:05Z",
+                         "Url":  "https://github.com/IllusionMods/HSPlugins/releases/tag/r2.26.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_HSPlugins_2026-12-12.zip",
+                                            "size":  26096400,
+                                            "browser_download_url":  "https://github.com/IllusionMods/HSPlugins/releases/download/r2.26.1/AI_HSPlugins_2026-12-12.zip",
+                                            "digest":  "sha256:3e8cdfb388426abc17ac7b2aa5516f0b71374eaf9e508ef04e96439643829a4d"
+                                        },
+                                        {
+                                            "name":  "HS2_HSPlugins_2026-12-12.zip",
+                                            "size":  26096450,
+                                            "browser_download_url":  "https://github.com/IllusionMods/HSPlugins/releases/download/r2.26.1/HS2_HSPlugins_2026-12-12.zip",
+                                            "digest":  "sha256:891db8be520ef2757bdcb3fa5597d864298127acc60da34e50ff5199dfd9f815"
+                                        },
+                                        {
+                                            "name":  "KKS_HSPlugins_2026-12-12.zip",
+                                            "size":  26146985,
+                                            "browser_download_url":  "https://github.com/IllusionMods/HSPlugins/releases/download/r2.26.1/KKS_HSPlugins_2026-12-12.zip",
+                                            "digest":  "sha256:d7e1ab28c0acd65f4b124d0ed10804ac751da8e5875acd2850862f4457cb8d64"
+                                        },
+                                        {
+                                            "name":  "KK_HSPlugins_2026-12-12.zip",
+                                            "size":  26136933,
+                                            "browser_download_url":  "https://github.com/IllusionMods/HSPlugins/releases/download/r2.26.1/KK_HSPlugins_2026-12-12.zip",
+                                            "digest":  "sha256:ea541330c3236b25acf6f624c5db05c67304b34a68ae723cae349d5257ae561d"
+                                        }
+                                    ]
+                     },
                      {
                          "Tag":  "r2.26",
                          "Published":  "2026-12-02T20:45:59Z",
