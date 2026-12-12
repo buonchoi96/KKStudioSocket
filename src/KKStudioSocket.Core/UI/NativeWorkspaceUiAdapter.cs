@@ -218,7 +218,7 @@ namespace KKStudioSocket.UI
 
         public object Describe()
         {
-            try{StudioInstance();Entries(Root());return new{id=Id,available=true,actions=new[]{"menu","setTab","selection","select","clearSelection","readNode","readTransform","setExpanded","setVisible","renameFolder","setParent","initState","openInit","resolveInit"}.Concat(ToolbarActions()).ToArray()};}
+            try{StudioInstance();Entries(Root());return new{id=Id,available=true,actions=new[]{"menu","setTab","selection","select","clearSelection","readNode","readTransform","readStockIdentity","setExpanded","setVisible","renameFolder","setParent","initState","openInit","resolveInit"}.Concat(ToolbarActions()).ToArray()};}
             catch(UiCommandException e){return new{id=Id,available=false,code=e.Code};}
         }
         private static string[] ToolbarActions()
@@ -290,6 +290,19 @@ namespace KKStudioSocket.UI
             }
             var obj=Find(cmd.objectId);var n=obj.treeNodeObject;
             if(cmd.action=="readNode")return Node(obj);
+            if(cmd.action=="readStockIdentity")
+            {
+                var item=obj as OCIItem;
+                if(!ReviewedVisibilityItem(item)||item.itemInfo.group==0||item.treeNodeObject.parent!=null||item.treeNodeObject.childCount!=0)
+                    throw new UiCommandException("unsupported_object","Expected exact reviewed ordinary stock root item");
+#if KK
+                int group=item.itemInfo.group,category=item.itemInfo.category,id=item.itemInfo.no;
+                var info=global::Studio.Info.Instance.dicItemLoadInfo[group][category][id];
+                return new{objectId=item.objectInfo.dicKey,group,category,catalogId=id,manifest=info.manifest,bundlePath=info.bundlePath,fileName=info.fileName};
+#else
+                throw new UiCommandException("unsupported_object","Reviewed ordinary stock identities are KK only");
+#endif
+            }
             if(cmd.action=="readTransform")
             {
                 var target=obj.guideObject==null?null:obj.guideObject.transformTarget;
