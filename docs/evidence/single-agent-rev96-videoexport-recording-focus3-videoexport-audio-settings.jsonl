@@ -1,0 +1,13 @@
+{"test": "videoexport_audio_provider_discovery", "status": "PASS", "providerCount": 0, "enabledProviderCount": 0, "configurationEnabled": false}
+{"test": "videoexport_audio_section_geometry", "status": "PASS", "expandedHeight": 734.166565, "collapsedHeight": 652.4999}
+{"test": "videoexport_audio_include_geometry", "status": "PASS", "onHeight": 734.166565, "offHeight": 687.4999}
+{"test": "videoexport_audio_native_container_compatibility", "status": "PASS", "format": "MP4", "codecs": ["AAC", "AC3", "Opus"], "providerCount": 0}
+{"test": "videoexport_audio_native_container_compatibility", "status": "PASS", "format": "WEBM", "codecs": ["Opus", "Vorbis"], "providerCount": 0}
+{"test": "videoexport_audio_native_container_compatibility", "status": "PASS", "format": "GIF", "codecs": [], "providerCount": 0}
+{"test": "videoexport_audio_native_container_compatibility", "status": "PASS", "format": "MOV", "codecs": ["AAC", "AC3"], "providerCount": 0}
+{"test": "videoexport_audio_native_container_compatibility", "status": "PASS", "format": "WEBP", "codecs": [], "providerCount": 0}
+{"test": "videoexport_audio_native_container_compatibility", "status": "PASS", "format": "AVIF", "codecs": [], "providerCount": 0}
+{"test": "videoexport_audio_native_container_compatibility", "status": "PASS", "format": "MKV", "codecs": ["AAC", "AC3", "FLAC", "Opus", "Vorbis"], "providerCount": 0}
+{"test": "videoexport_audio_unsupported_container_toggle", "status": "PASS"}
+{"test": "videoexport_audio_hidden_and_invalid_guards", "status": "PASS"}
+{"test": "videoexport_audio_original_state_restored", "status": "PASS"}

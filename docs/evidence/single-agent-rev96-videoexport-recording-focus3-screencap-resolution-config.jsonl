@@ -1,0 +1,17 @@
+{"test": "screencap_config_discovery", "status": "PASS", "options": ["_1024", "_2048", "_4096", "_8192"], "separationRange": [0.0, 0.9]}
+{"test": "screencap_panorama_dimensions", "status": "PASS", "resolution": 1024, "is180": false, "rows": [{"mode": 1, "stereo": false, "width": 1024.0, "height": 512.0}, {"mode": 1, "stereo": true, "width": 2048.0, "height": 512.0}]}
+{"test": "screencap_panorama_dimensions", "status": "PASS", "resolution": 2048, "is180": false, "rows": [{"mode": 1, "stereo": false, "width": 2048.0, "height": 1024.0}, {"mode": 1, "stereo": true, "width": 4096.0, "height": 1024.0}]}
+{"test": "screencap_panorama_dimensions", "status": "PASS", "resolution": 4096, "is180": false, "rows": [{"mode": 1, "stereo": false, "width": 4096.0, "height": 2048.0}, {"mode": 1, "stereo": true, "width": 8192.0, "height": 2048.0}]}
+{"test": "screencap_panorama_dimensions", "status": "PASS", "resolution": 8192, "is180": false, "rows": [{"mode": 1, "stereo": false, "width": 8192.0, "height": 4096.0}, {"mode": 1, "stereo": true, "width": 16384.0, "height": 4096.0}]}
+{"test": "screencap_panorama_dimensions", "status": "PASS", "resolution": 1024, "is180": true, "rows": [{"mode": 1, "stereo": false, "width": 512.0, "height": 512.0}, {"mode": 1, "stereo": true, "width": 1024.0, "height": 512.0}]}
+{"test": "screencap_panorama_dimensions", "status": "PASS", "resolution": 2048, "is180": true, "rows": [{"mode": 1, "stereo": false, "width": 1024.0, "height": 1024.0}, {"mode": 1, "stereo": true, "width": 2048.0, "height": 1024.0}]}
+{"test": "screencap_panorama_dimensions", "status": "PASS", "resolution": 4096, "is180": true, "rows": [{"mode": 1, "stereo": false, "width": 2048.0, "height": 2048.0}, {"mode": 1, "stereo": true, "width": 4096.0, "height": 2048.0}]}
+{"test": "screencap_panorama_dimensions", "status": "PASS", "resolution": 8192, "is180": true, "rows": [{"mode": 1, "stereo": false, "width": 4096.0, "height": 4096.0}, {"mode": 1, "stereo": true, "width": 8192.0, "height": 4096.0}]}
+{"test": "screencap_panorama_invalid_guards", "status": "PASS"}
+{"test": "screencap_panorama_reset", "status": "PASS"}
+{"test": "screencap_stereo_overlap_dimensions", "status": "PASS", "offset": 0.1, "width": 3456.0}
+{"test": "screencap_stereo_overlap_dimensions", "status": "PASS", "offset": 0.4, "width": 2304.0}
+{"test": "screencap_stereo_overlap_invalid_guard", "status": "PASS"}
+{"test": "screencap_stereo_overlap_reset", "status": "PASS"}
+{"test": "screencap_original_values_restored", "status": "PASS"}
+{"test": "screencap_config_window_restored", "status": "PASS"}

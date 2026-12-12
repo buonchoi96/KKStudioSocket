@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\videoexport_recording_fixture.py", line 263, in <module>
+    asyncio.run(main())
+    ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\videoexport_recording_fixture.py", line 161, in main
+    directory,files=await read_frames(3)
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\videoexport_recording_fixture.py", line 68, in read_frames
+    assert any(v>1 for v in var),(path,var,extrema)
+           ~~~^^^^^^^^^^^^^^^^^^
+AssertionError: (WindowsPath('F:/Source Projects/KKStudioSocket/bin/kkss-videoexport-fixture-4b626d495e464c6aad87b84eb97a1ecf/frames/2026-12-12T07-58-39/0.png'), [0.0, 0.0, 0.0], ((0, 0), (0, 0), (0, 0)))

@@ -1,0 +1,7 @@
+videoexport-recording-fixture failed (1)
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:251 char:9
++         throw $message
++         ~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (videoexport-recording-fixture failed (1):String) [], RuntimeException
+    + FullyQualifiedErrorId : videoexport-recording-fixture failed (1)
+ 

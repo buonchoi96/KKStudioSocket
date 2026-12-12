@@ -1,0 +1,2 @@
+{"test": "videoexport_owned_fixture_output_configured", "status": "PASS", "catalogId": 1, "rendererCount": 1}
+{"test": "videoexport_recording_fixture_original_scene_and_runtime_restored", "status": "PASS"}
