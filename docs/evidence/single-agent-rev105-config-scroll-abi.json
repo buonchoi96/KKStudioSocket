@@ -1,0 +1,98 @@
+﻿{
+    "version":  "19.1.0.0",
+    "mvid":  "3fa6c5ce-24c4-467a-8e41-436af020c540",
+    "sha256":  "143BB25E8F03ED8728224DE0B72752DE29C0962FF69D20EC685831EC7491B323",
+    "source":  "https://github.com/BepInEx/BepInEx.ConfigurationManager/blob/8a7f282b49093c1b3d31f371b30f3ae0a2e0e6d1/ConfigurationManager.Shared/ConfigurationManager.cs",
+    "methods":  [
+                    {
+                        "method":  "System.Void ConfigurationManager.ConfigurationManager::CalculateWindowRect()",
+                        "instructions":  [
+                                             "IL_0010: call System.Int32 UnityEngine.Screen::get_height()",
+                                             "IL_001a: blt.s IL_0026",
+                                             "IL_001c: call System.Int32 UnityEngine.Screen::get_height()",
+                                             "IL_0026: call System.Int32 UnityEngine.Screen::get_height()",
+                                             "IL_0040: call System.Int32 UnityEngine.Screen::get_height()",
+                                             "IL_0062: call System.Void ConfigurationManager.ConfigurationManager::set_SettingWindowRect(UnityEngine.Rect)",
+                                             "IL_0078: call System.Int32 UnityEngine.Screen::get_height()",
+                                             "IL_008a: call UnityEngine.Rect ConfigurationManager.ConfigurationManager::get_SettingWindowRect()",
+                                             "IL_00aa: call UnityEngine.Rect ConfigurationManager.ConfigurationManager::get_SettingWindowRect()",
+                                             "IL_00ca: stfld System.Boolean ConfigurationManager.ConfigurationManager::_windowWasMoved"
+                                         ]
+                    },
+                    {
+                        "method":  "System.Void ConfigurationManager.ConfigurationManager::OnGUI()",
+                        "instructions":  [
+                                             "IL_0025: call System.Int32 UnityEngine.Screen::get_height()",
+                                             "IL_0038: ldfld System.Boolean ConfigurationManager.ConfigurationManager::_windowWasMoved",
+                                             "IL_005c: call UnityEngine.Rect ConfigurationManager.ConfigurationManager::get_SettingWindowRect()",
+                                             "IL_0082: call UnityEngine.Rect ConfigurationManager.ConfigurationManager::get_SettingWindowRect()",
+                                             "IL_00ae: call UnityEngine.Rect ConfigurationManager.ConfigurationManager::get_SettingWindowRect()",
+                                             "IL_00ca: call UnityEngine.Rect UnityEngine.GUILayout::Window(System.Int32,UnityEngine.Rect,UnityEngine.GUI/WindowFunction,System.String,UnityEngine.GUILayoutOption[])",
+                                             "IL_00d8: call UnityEngine.Rect ConfigurationManager.ConfigurationManager::get_SettingWindowRect()",
+                                             "IL_00e6: stfld System.Boolean ConfigurationManager.ConfigurationManager::_windowWasMoved",
+                                             "IL_00ed: call System.Void ConfigurationManager.ConfigurationManager::set_SettingWindowRect(UnityEngine.Rect)",
+                                             "IL_0101: ldfld System.Boolean ConfigurationManager.ConfigurationManager::_windowWasMoved",
+                                             "IL_0109: call UnityEngine.Rect ConfigurationManager.ConfigurationManager::get_SettingWindowRect()"
+                                         ]
+                    },
+                    {
+                        "method":  "System.Void ConfigurationManager.ConfigurationManager::SettingsWindow(System.Int32)",
+                        "instructions":  [
+                                             "IL_004a: ldfld UnityEngine.Vector2 ConfigurationManager.ConfigurationManager::_settingWindowScrollPos",
+                                             "IL_0057: call UnityEngine.Vector2 UnityEngine.GUILayout::BeginScrollView(UnityEngine.Vector2,System.Boolean,System.Boolean,UnityEngine.GUILayoutOption[])",
+                                             "IL_005c: stfld UnityEngine.Vector2 ConfigurationManager.ConfigurationManager::_settingWindowScrollPos",
+                                             "IL_0062: ldflda UnityEngine.Vector2 ConfigurationManager.ConfigurationManager::_settingWindowScrollPos",
+                                             "IL_006e: call UnityEngine.Rect ConfigurationManager.ConfigurationManager::get_SettingWindowRect()",
+                                             "IL_0076: call System.Single UnityEngine.Rect::get_height()",
+                                             "IL_009b: ldfld System.Int32 ConfigurationManager.ConfigurationManager::_tipsHeight",
+                                             "IL_00b8: call System.Single UnityEngine.Rect::get_height()",
+                                             "IL_00be: stfld System.Int32 ConfigurationManager.ConfigurationManager::_tipsHeight",
+                                             "IL_00c4: ldfld System.Int32 ConfigurationManager.ConfigurationManager::_tipsHeight",
+                                             "IL_00cc: ldfld System.Collections.Generic.List`1\u003cConfigurationManager.ConfigurationManager/PluginSettingsData\u003e ConfigurationManager.ConfigurationManager::_filteredSetings",
+                                             "IL_00d1: callvirt System.Collections.Generic.List`1/Enumerator\u003c!0\u003e System.Collections.Generic.List`1\u003cConfigurationManager.ConfigurationManager/PluginSettingsData\u003e::GetEnumerator()",
+                                             "IL_00df: call !0 System.Collections.Generic.List`1/Enumerator\u003cConfigurationManager.ConfigurationManager/PluginSettingsData\u003e::get_Current()",
+                                             "IL_00e8: ldfld System.Int32 ConfigurationManager.ConfigurationManager/PluginSettingsData::Height",
+                                             "IL_00f3: ldfld System.Int32 ConfigurationManager.ConfigurationManager/PluginSettingsData::Height",
+                                             "IL_0117: call System.Void ConfigurationManager.ConfigurationManager::DrawSinglePlugin(ConfigurationManager.ConfigurationManager/PluginSettingsData)",
+                                             "IL_0123: ldfld System.Int32 ConfigurationManager.ConfigurationManager/PluginSettingsData::Height",
+                                             "IL_0141: call System.Single UnityEngine.Rect::get_height()",
+                                             "IL_0147: stfld System.Int32 ConfigurationManager.ConfigurationManager/PluginSettingsData::Height",
+                                             "IL_0151: ldfld System.Int32 ConfigurationManager.ConfigurationManager/PluginSettingsData::Height",
+                                             "IL_0165: ldfld System.Int32 ConfigurationManager.ConfigurationManager/PluginSettingsData::Height",
+                                             "IL_016f: call System.Boolean System.Collections.Generic.List`1/Enumerator\u003cConfigurationManager.ConfigurationManager/PluginSettingsData\u003e::MoveNext()",
+                                             "IL_017d: constrained. System.Collections.Generic.List`1/Enumerator\u003cConfigurationManager.ConfigurationManager/PluginSettingsData\u003e",
+                                             "IL_01c7: call System.Void UnityEngine.GUILayout::EndScrollView()",
+                                             "IL_01d1: brtrue.s IL_01de",
+                                             "IL_01d4: call UnityEngine.Rect ConfigurationManager.ConfigurationManager::get_SettingWindowRect()",
+                                             "IL_01de: call System.Void UnityEngine.GUI::DragWindow()"
+                                         ]
+                    },
+                    {
+                        "method":  "System.Void ConfigurationManager.ConfigurationManager::DrawSinglePlugin(ConfigurationManager.ConfigurationManager/PluginSettingsData)",
+                        "instructions":  [
+                                             "IL_0023: ldfld BepInEx.BepInPlugin ConfigurationManager.ConfigurationManager/PluginSettingsData::Info",
+                                             "IL_003e: ldfld BepInEx.BepInPlugin ConfigurationManager.ConfigurationManager/PluginSettingsData::Info",
+                                             "IL_005a: ldfld BepInEx.BepInPlugin ConfigurationManager.ConfigurationManager/PluginSettingsData::Info",
+                                             "IL_0075: ldfld BepInEx.BepInPlugin ConfigurationManager.ConfigurationManager/PluginSettingsData::Info",
+                                             "IL_008b: ldfld BepInEx.BepInPlugin ConfigurationManager.ConfigurationManager/PluginSettingsData::Info",
+                                             "IL_00b0: ldfld System.String ConfigurationManager.ConfigurationManager/PluginSettingsData::Website",
+                                             "IL_00d3: callvirt System.Boolean ConfigurationManager.ConfigurationManager/PluginSettingsData::get_Collapsed()",
+                                             "IL_00f4: callvirt System.Boolean ConfigurationManager.ConfigurationManager/PluginSettingsData::get_Collapsed()",
+                                             "IL_00fc: callvirt System.Void ConfigurationManager.ConfigurationManager/PluginSettingsData::set_Collapsed(System.Boolean)",
+                                             "IL_011b: ldfld System.String ConfigurationManager.ConfigurationManager/PluginSettingsData::Website",
+                                             "IL_0146: ldfld System.String ConfigurationManager.ConfigurationManager/PluginSettingsData::Website",
+                                             "IL_015f: callvirt System.Boolean ConfigurationManager.ConfigurationManager/PluginSettingsData::get_Collapsed()",
+                                             "IL_016a: ldfld System.Collections.Generic.List`1\u003cConfigurationManager.ConfigurationManager/PluginSettingsData/PluginSettingsGroupData\u003e ConfigurationManager.ConfigurationManager/PluginSettingsData::Categories",
+                                             "IL_016f: callvirt System.Collections.Generic.List`1/Enumerator\u003c!0\u003e System.Collections.Generic.List`1\u003cConfigurationManager.ConfigurationManager/PluginSettingsData/PluginSettingsGroupData\u003e::GetEnumerator()",
+                                             "IL_017d: call !0 System.Collections.Generic.List`1/Enumerator\u003cConfigurationManager.ConfigurationManager/PluginSettingsData/PluginSettingsGroupData\u003e::get_Current()",
+                                             "IL_0186: ldfld System.String ConfigurationManager.ConfigurationManager/PluginSettingsData/PluginSettingsGroupData::Name",
+                                             "IL_0193: ldfld System.Collections.Generic.List`1\u003cConfigurationManager.ConfigurationManager/PluginSettingsData/PluginSettingsGroupData\u003e ConfigurationManager.ConfigurationManager/PluginSettingsData::Categories",
+                                             "IL_0198: callvirt System.Int32 System.Collections.Generic.List`1\u003cConfigurationManager.ConfigurationManager/PluginSettingsData/PluginSettingsGroupData\u003e::get_Count()",
+                                             "IL_01af: ldfld System.String ConfigurationManager.ConfigurationManager/PluginSettingsData/PluginSettingsGroupData::Name",
+                                             "IL_01bb: ldfld System.Collections.Generic.List`1\u003cConfigurationManager.SettingEntryBase\u003e ConfigurationManager.ConfigurationManager/PluginSettingsData/PluginSettingsGroupData::Settings",
+                                             "IL_01ff: call System.Boolean System.Collections.Generic.List`1/Enumerator\u003cConfigurationManager.ConfigurationManager/PluginSettingsData/PluginSettingsGroupData\u003e::MoveNext()",
+                                             "IL_020d: constrained. System.Collections.Generic.List`1/Enumerator\u003cConfigurationManager.ConfigurationManager/PluginSettingsData/PluginSettingsGroupData\u003e"
+                                         ]
+                    }
+                ]
+}

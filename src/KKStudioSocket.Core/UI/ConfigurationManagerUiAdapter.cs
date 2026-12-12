@@ -24,11 +24,11 @@ namespace KKStudioSocket.UI
     }
 
     // Fixed, version-checked reflection surface; never accept arbitrary member names from clients.
-    internal sealed class ConfigurationManagerUiAdapter : IUiAdapter
+    internal sealed partial class ConfigurationManagerUiAdapter : IUiAdapter
     {
         private const string Guid = "com.bepis.bepinex.configurationmanager";
         private const BindingFlags Flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
-        private static readonly string[] Actions = { "state", "open", "close", "search", "filter", "debug", "groups", "collapse", "collapseAll", "settings", "getBoolean", "setBoolean", "resetBoolean", "getScalar", "setScalar", "resetScalar", "getShortcut", "setShortcut", "clearShortcut", "resetShortcut", "getFlags", "setFlags", "resetFlags", "getString", "setString", "resetString" };
+        private static readonly string[] Actions = { "state", "open", "close", "search", "filter", "debug", "groups", "collapse", "collapseAll", "settings", "getBoolean", "setBoolean", "resetBoolean", "getScalar", "setScalar", "resetScalar", "getShortcut", "setShortcut", "clearShortcut", "resetShortcut", "getFlags", "setFlags", "resetFlags", "getString", "setString", "resetString", "scrollState", "setScroll" };
         public string Id { get { return "configurationManager"; } }
 
         private static BaseUnityPlugin Manager()
@@ -63,11 +63,15 @@ namespace KKStudioSocket.UI
             {
                 case "state": return State(m);
                 case "open": Write(m, "DisplayingWindow", true); return State(m);
-                case "close": Write(m, "DisplayingWindow", false); return State(m);
+                case "close": StopScrollObservation(); Write(m, "DisplayingWindow", false); return State(m);
             }
             if (!IsOpen(m)) throw new UiCommandException("window_closed", "Open the window first");
             switch (cmd.action)
             {
+                case "scrollState": return ScrollState(m, null);
+                case "setScroll":
+                    if (!cmd.number.HasValue) throw new UiCommandException("invalid_value", "Expected scroll position");
+                    return ScrollState(m, cmd.number);
                 case "search":
                     if (cmd.search == null || cmd.search.Length > 256)
                         throw new UiCommandException("invalid_search", "search must be a string of at most 256 characters");

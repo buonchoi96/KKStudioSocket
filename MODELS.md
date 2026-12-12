@@ -473,6 +473,7 @@ Common request fields: type="ui", adapter="configurationManager", action, option
 |---|---|---|
 | state | None | Read actual window visibility, search text, three filters, debug flag, collapse default, and group count |
 | open / close | None | Use the native DisplayingWindow property |
+| scrollState / setScroll | number (vertical pixel position for mutation) | Exact reviewed Configuration Manager 19.1 ABI; actual native scroll position, conservative max and measured group count. Poll scrollState until settled=true and layout fully measured; renderedGroupIds come from native DrawSinglePlugin calls during Repaint. Mutation requires open window, settled layout and no active shortcut capture. No physical wheel/drag/resize claim. |
 | search | search (0..256 characters) | Invoke the native SearchString setter; empty clears search |
 | filter | filter=normal/shortcuts/advanced, value=boolean | Change native filter and rebuild the filtered list; disabled while searching |
 | debug | value=boolean | Change native debug flag and rebuild settings list |
