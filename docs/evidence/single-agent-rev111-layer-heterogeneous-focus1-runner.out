@@ -1,0 +1,22 @@
+Studio FIFO acquired: single-agent-rev111-layer-heterogeneous-focus1 (PID 5212)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+config PASS assertions=16
+scalar PASS assertions=13
+shortcut PASS assertions=7
+flags-string PASS assertions=12
+item-layer-multi PASS assertions=6
+item-layer-heterogeneous PASS assertions=8
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+Restored 25 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261212-140414153
+Studio running: False
+Port listening: False
+Matched errors: 0
+Unity matched exceptions: 0
+Studio FIFO released: single-agent-rev111-layer-heterogeneous-focus1

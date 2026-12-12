@@ -1,0 +1,8 @@
+{"test": "native_heterogeneous_identity_and_read", "status": "PASS", "before": [11, 11], "bundleSHA256": "0CE72A22281A46ECCDD8D50BED248C830BFE8042CE7D4CE29A5FD736E8E9CCE0"}
+{"test": "native_heterogeneous_selection_guard", "status": "PASS"}
+{"test": "native_heterogeneous_explicit_set", "status": "PASS", "items": [{"objectId": 0, "layer": 10, "defaultLayer": 11, "overridden": true, "activeNodes": 1, "layers": [{"layer": 10, "count": 1}], "writable": true}, {"objectId": 2, "layer": 10, "defaultLayer": 11, "overridden": true, "activeNodes": 2, "layers": [{"layer": 10, "count": 2}], "writable": true}]}
+{"test": "native_heterogeneous_toggle", "status": "PASS"}
+{"test": "native_heterogeneous_mixed_guard", "status": "PASS"}
+{"test": "native_heterogeneous_mixed_normalization", "status": "PASS"}
+{"test": "native_heterogeneous_baselines_restored", "status": "PASS", "items": [{"objectId": 0, "layer": 11, "defaultLayer": 11, "overridden": false, "activeNodes": 1, "layers": [{"layer": 11, "count": 1}], "writable": true}, {"objectId": 2, "layer": 11, "defaultLayer": 11, "overridden": false, "activeNodes": 2, "layers": [{"layer": 11, "count": 2}], "writable": true}]}
+{"test": "native_heterogeneous_cleanup", "status": "PASS"}

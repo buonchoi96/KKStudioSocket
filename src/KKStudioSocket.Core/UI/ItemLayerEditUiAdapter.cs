@@ -152,6 +152,23 @@ namespace KKStudioSocket.UI
             return new { selectedIds = selected.Select(o => o.objectInfo.dicKey).ToArray(),
                 layer = (int)Method(p, "GetSelectedObjectLayer", Type.EmptyTypes).Invoke(null, null) };
         }
+        private static bool ReviewedMultiItem(Studio.OCIItem item)
+        {
+            int g=item.itemInfo.group,c=item.itemInfo.category,id=item.itemInfo.no;
+            if(g==0&&c==0&&id==1)return true;
+#if KK
+            string asset=null;
+            if(g==1&&c==6&&id==656)asset="o_koi_stu_yuka_00_01";
+            else if(g==2&&c==12&&id==58)asset="p_koi_stu_table00_00";
+            if(asset==null)return false;
+            var catalog=global::Studio.Info.Instance.dicItemLoadInfo;
+            if(catalog==null||!catalog.ContainsKey(g)||!catalog[g].ContainsKey(c)||!catalog[g][c].ContainsKey(id))return false;
+            var info=catalog[g][c][id];
+            return info!=null&&info.manifest=="studio00"&&info.bundlePath=="studio/00.unity3d"&&info.fileName==asset;
+#else
+            return false;
+#endif
+        }
         private static Studio.OCIItem[] Items(UiCommand cmd)
         {
             var ids=cmd.objectIds;
@@ -160,8 +177,8 @@ namespace KKStudioSocket.UI
             var studio=Studio.Studio.Instance;
             return ids.Select(id=>{
                 var item=Item(new UiCommand{objectId=id});
-                if(item.itemInfo.group!=0||item.itemInfo.category!=0||item.itemInfo.no!=1)
-                    throw new UiCommandException("unsupported_object","Multi-item fixture currently requires stock cubes");
+                if(!ReviewedMultiItem(item))
+                    throw new UiCommandException("unsupported_object","Multi-item requires exact reviewed stock identities");
                 if(item.guideObject==null||item.guideObject.transformTarget==null||item.treeNodeObject.childCount!=0)
                     throw new UiCommandException("unsupported_object","Independent leaf items required");
                 if(studio.dicObjectCtrl.Values.Any(o=>o!=item&&o.guideObject!=null&&o.guideObject.transformTarget!=null&&

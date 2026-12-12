@@ -48,7 +48,7 @@ $root=(Get-Location).Path
 $game=(Resolve-Path -LiteralPath $GamePath).Path
 if($env:KKSTUDIOSOCKET_VERIFY_STOCK_PRIMITIVES -ceq '1'){$env:KKSTUDIOSOCKET_PRIMITIVE_GAME_PATH=$game}
 if($env:KKSTUDIOSOCKET_VERIFY_STOCK_MAPS -ceq '1'){$env:KKSTUDIOSOCKET_STOCK_MAP_GAME_PATH=$game}
-if($env:KKSTUDIOSOCKET_VERIFY_ORDINARY_ITEMS -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_SCENE_FURNITURE -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_SCENE_BASE -ceq '1'){$env:KKSTUDIOSOCKET_ORDINARY_ITEM_GAME_PATH=$game}
+if($env:KKSTUDIOSOCKET_VERIFY_ORDINARY_ITEMS -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_SCENE_FURNITURE -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_SCENE_BASE -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_ITEM_LAYER_HETEROGENEOUS -ceq '1'){$env:KKSTUDIOSOCKET_ORDINARY_ITEM_GAME_PATH=$game}
 # Derive the FK fixture root from the authoritative runner game path, not the caller environment.
 if($env:KKSTUDIOSOCKET_VERIFY_FK_ITEM -ceq '1'){
     if(!(Test-Path -LiteralPath (Join-Path $game 'CharaStudio.exe'))){throw 'FK fixture game path is not a Studio installation'}
@@ -457,6 +457,7 @@ try{
     if($FocusConfig -and $env:KKSTUDIOSOCKET_VERIFY_CONFIG_GEOMETRY -ceq '1'){Run-Test 'config-geometry' @('tests\configuration_manager_geometry.py')}
     if($FocusConfig -and $env:KKSTUDIOSOCKET_VERIFY_RUE_VISIBILITY -ceq '1'){Run-Test 'rue-visibility' @('tests\runtime_unity_editor_visibility.py')}
     if($FocusConfig -and $env:KKSTUDIOSOCKET_VERIFY_ITEM_LAYER_SHORTCUT -ceq '1'){Run-Test 'item-layer-shortcut' @('tests\configuration_manager_shortcut.py',(Join-Path $game 'BepInEx\config\keelhauled.itemlayeredit.cfg'),'itemLayerEdit')}
+    if($FocusConfig -and $env:KKSTUDIOSOCKET_VERIFY_ITEM_LAYER_HETEROGENEOUS -ceq '1'){Run-Test 'item-layer-multi' @('tests\item_layer_edit_multi.py');Run-Test 'item-layer-heterogeneous' @('tests\item_layer_edit_heterogeneous.py')}
     if($FocusQuickAccess){Run-Test 'quickaccess' @('tests\quick_access_box_ui.py');Run-Test 'quickaccess-scroll' @('tests\quick_access_box_scroll.py');Run-Test 'quickaccess-grouping' @('tests\quick_access_box_mod_grouping.py')}
     if($FocusLifetime){Run-Test 'quickaccess' @('tests\quick_access_box_ui.py');Run-Test 'renderer-editor' @('tests\renderer_editor_ui.py');Run-Test 'renderer-material' @('tests\renderer_editor_material.py');Run-Test 'renderer-enum' @('tests\renderer_editor_enum.py')}
     if($FocusRenderer){Run-Test 'renderer-editor' @('tests\renderer_editor_ui.py');Run-Test 'renderer-material' @('tests\renderer_editor_material.py');Run-Test 'renderer-enum' @('tests\renderer_editor_enum.py')}

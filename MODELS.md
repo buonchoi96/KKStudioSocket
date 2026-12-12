@@ -815,7 +815,7 @@ Adapter lightManager: state/read/select, applyTarget, setSpeed, clearTarget. Nat
 
 ### Item Layer Edit multi-selection
 
-selectItems/readItems/setLayers/toggleLayers take 2..32 unique current objectIds, initially independent stock cubes only. Mutations require exact native selected set and homogeneous active layer 10/11 per item. toggleLayers requires common root layer; setLayers requires number 10 or 11 and supports explicit normalization of mixed root layers. Native hotkey action called once, actual descendants/baseline records verified. Other item types and heterogeneous descendant layers remain guarded.
+selectItems/readItems/setLayers/toggleLayers take 2..32 unique current objectIds. Independent stock cubes are supported; Rev111 additionally qualifies exact KK Stone Floor 1 (1/6/656) and Rectangular Table (2/12/58) with reviewed manifest/bundle/file-name identities. Mutations require exact native selected set and homogeneous active layer 10/11 per item. toggleLayers requires common root layer; setLayers requires number 10 or 11 and supports explicit normalization of mixed root layers. Native hotkey action called once, actual descendants/baseline records verified. Other unreviewed item types, nested selection and heterogeneous descendant layers remain guarded.
 
 ### Compatibility and private fixtures
 
