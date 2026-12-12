@@ -1,0 +1,5 @@
+{"test": "native_init_open_guards", "status": "PASS"}
+{"test": "native_init_modal", "status": "PASS", "objectCount": 1}
+{"test": "native_init_confirmation_guards", "status": "PASS"}
+{"test": "native_init_cancel_preserves_object", "status": "PASS"}
+{"test": "native_init_confirm_clears_scene", "status": "PASS"}

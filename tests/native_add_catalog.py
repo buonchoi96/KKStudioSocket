@@ -216,6 +216,49 @@ async def main():
                     (2,"Furniture",15,"Shelves",129,"Small Shelf 7","p_koi_stu_kodana06_00"),
                     (2,"Furniture",15,"Shelves",130,"Office Shelf 6","p_koi_stu_tana08_00"),
                 )
+                if os.environ.get("KKSTUDIOSOCKET_VERIFY_ORDINARY_EXTENDED")=="1":
+                    # Rev132 exact live identities; the 30-renderer shelf is a distinct complex fixture.
+                    fixtures=(
+                        (2,"Furniture",15,"Shelves",114,"Large Shelf 1","p_koi_stu_syokkidana00_00"),
+                        (2,"Furniture",15,"Shelves",115,"Large Shelf 2","p_koi_stu_kidana00_00"),
+                        (2,"Furniture",15,"Shelves",107,"Bedroom Shelf 5","p_koi_stu_tvtana00_00"),
+                        (2,"Furniture",15,"Shelves",113,"Shelf 8","p_koi_stu_tana17_00"),
+                        (2,"Furniture",15,"Shelves",116,"Bedroom Shelf 1","p_koi_stu_tana00_00"),
+                        (2,"Furniture",15,"Shelves",117,"Bedroom Shelf 2","p_koi_stu_tana00a_00"),
+                        (2,"Furniture",12,"Desk",55,"Folding Desk","p_koi_stu_desk01_00"),
+                        (2,"Furniture",12,"Desk",56,"Corner Desk","p_koi_stu_desk03_00"),
+                        (2,"Furniture",12,"Desk",682,"Teacher's Desk","p_koi_stu_kyoutaku00_01"),
+                        (1,"Base",6,"Ground",738,"Gym Floor","p_koi_stu_taiikuyuka_00_00"),
+                        (1,"Base",8,"Walls",739,"Gym Wall","p_koi_stu_taikukabe00_00"),
+                    )
+                if os.environ.get("KKSTUDIOSOCKET_VERIFY_STRUCTURAL_ITEMS")=="1":
+                    assert os.environ.get("KKSTUDIOSOCKET_VERIFY_ORDINARY_EXTENDED")!="1"
+                    # Exact Rev134 Focus1 stock provenance; no arbitrary discovered row is created.
+                    fixtures=(
+                        (1, 'Base', 7, 'Doors', 19, 'Sliding Door 1', 'p_koi_stu_husuma00_00'),
+                        (1, 'Base', 7, 'Doors', 20, 'Sliding Door 2', 'p_koi_stu_husuma01_00'),
+                        (1, 'Base', 7, 'Doors', 21, 'Shower Door', 'p_koi_stu_shawerdoa00_00'),
+                        (1, 'Base', 7, 'Doors', 22, 'Paper Door 1', 'p_koi_stu_syouzi00_00'),
+                        (1, 'Base', 7, 'Doors', 23, 'Paper Door 2', 'p_koi_stu_syouzi01_00'),
+                        (1, 'Base', 7, 'Doors', 24, 'Door', 'p_koi_stu_to00_00'),
+                        (1, 'Base', 7, 'Doors', 25, 'Toilet Door 1', 'p_koi_stu_toiletdoa00_00'),
+                        (1, 'Base', 7, 'Doors', 26, 'Toilet Door 2', 'p_koi_stu_toiletdoa01_00'),
+                        (1, 'Base', 7, 'Doors', 892, 'Glass-Paned Paper Door', 'o_koi_stu_watobira00_01'),
+                        (1, 'Base', 9, 'Stairs', 34, 'Wooden Stairs', 'p_koi_stu_kaidan00_00'),
+                        (1, 'Base', 9, 'Stairs', 676, 'Stone Stairs 1', 'o_koi_stu_kaidan00_01'),
+                        (1, 'Base', 9, 'Stairs', 677, 'Stone Stairs 2', 'o_koi_stu_kaidan01_01'),
+                        (1, 'Base', 76, 'Structures', 989, 'Building 1', 'o_koi_stu_bir00_01'),
+                        (1, 'Base', 76, 'Structures', 990, 'Building 2', 'o_koi_stu_bir01_01'),
+                        (1, 'Base', 76, 'Structures', 991, 'Building 3', 'o_koi_stu_bir02_01'),
+                        (2, 'Furniture', 14, 'Dividers', 27, 'Shower Divider 1', 'p_koi_stu_shawerwall00_00'),
+                        (2, 'Furniture', 14, 'Dividers', 28, 'Shower Divider 2', 'p_koi_stu_shawerwall01_00'),
+                        (2, 'Furniture', 14, 'Dividers', 29, 'Shower Divider 3', 'p_koi_stu_shawerwall02_00'),
+                        (2, 'Furniture', 14, 'Dividers', 30, 'Toilet Divider 1', 'p_koi_stu_toiletwall00_00'),
+                        (2, 'Furniture', 14, 'Dividers', 31, 'Toilet Divider 2', 'p_koi_stu_toiletwall01_00'),
+                        (2, 'Furniture', 14, 'Dividers', 32, 'Toilet Divider 3', 'p_koi_stu_toiletwall02_00'),
+                        (2, 'Furniture', 14, 'Dividers', 33, 'Toilet Divider 4', 'p_koi_stu_toiletwall03_00'),
+                        (2, 'Furniture', 14, 'Dividers', 189, 'Partition', 'p_koi_stu_part00_00'),
+                    )
                 # Review every exact live identity before any fixture creation.
                 async def ordinary_item(fixture):
                     g,gn,c,cn,i,label,asset=fixture
@@ -242,6 +285,8 @@ async def main():
                     assert q["type"]=="OCIItem" and (q["group"],q["category"],q["catalogId"])==(g,c,i) and q["itemActive"] and q["rendererCount"]>0,q
                     actual=await workspace("readNode",objectId=q["objectId"])
                     assert actual["itemActive"] and actual["enabledRenderers"]>0,actual
+                    if os.environ.get("KKSTUDIOSOCKET_VERIFY_ORDINARY_EXTENDED")=="1" and (g,c,i)==(2,15,117):
+                        assert actual["rendererCount"]==30 and actual["enabledRenderers"]==30,actual
                     if os.environ.get("KKSTUDIOSOCKET_VERIFY_ORDINARY_VISIBILITY")=="1":
                         for visible in (False,True):
                             state=await workspace("setVisible",objectId=q["objectId"],value=visible)
@@ -277,6 +322,31 @@ async def main():
                 await choose_group(0)
                 await choose_category(0,0)
                 passed("native_ordinary_item_discovery")
+
+            if os.environ.get("KKSTUDIOSOCKET_DISCOVER_STRUCTURAL_ITEMS")=="1":
+                # Read-only exact neutral category inventory. Never create a newly discovered row.
+                scopes=((1,"Base",7,"Doors",("door",)),(1,"Base",9,"Stairs",("stair",)),
+                        (1,"Base",76,"Structures",("structure","building","bridge","pillar","roof")),
+                        (2,"Furniture",14,"Dividers",("divider","partition","screen")))
+                for group_id,group_name,category_id,category_name,terms in scopes:
+                    await panel("item")
+                    groups=await add("groups",limit=200)
+                    assert any(x["id"]==group_id and x["name"]==group_name and x["enabled"] for x in groups["items"]),groups
+                    categories=await choose_group(group_id)
+                    assert any(x["id"]==category_id and x["name"]==category_name and x["enabled"] for x in categories["page"]["items"]),categories
+                    await choose_category(group_id,category_id)
+                    found={}
+                    for term in terms:
+                        page=await add("items",option="provenance",search=term,limit=100)
+                        assert page["group"]==group_id and page["category"]==category_id,page
+                        for row in page["items"]:
+                            if row.get("manifest")=="studio00" and row.get("bundlePath")=="studio/00.unity3d" and row["enabled"]:
+                                found[row["id"]]=row
+                    print(json.dumps(dict(test="native_structural_catalog_candidates",status="OBSERVED",group=group_id,category=category_id,name=category_name,items=list(found.values()))),flush=True)
+                assert await raw(type="tree")==[]
+                await choose_group(0)
+                await choose_category(0,0)
+                passed("native_structural_catalog_discovery")
 
             await panel("light")
             lights=await add("lights",limit=200)

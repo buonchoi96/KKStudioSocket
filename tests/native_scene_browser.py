@@ -48,9 +48,13 @@ async def main():
             await native("saveNew",itemKey="invalid",objectIds=[],value=True,expect="folder_not_found")
             furniture=os.environ.get("KKSTUDIOSOCKET_VERIFY_SCENE_FURNITURE")=="1"
             base=os.environ.get("KKSTUDIOSOCKET_VERIFY_SCENE_BASE")=="1"
-            assert not (furniture and base), "Choose one exact stock fixture"
-            stock_fixture=furniture or base
-            if base:
+            complex_shelf=os.environ.get("KKSTUDIOSOCKET_VERIFY_SCENE_COMPLEX_SHELF")=="1"
+            assert sum((furniture,base,complex_shelf))<=1, "Choose one exact stock fixture"
+            stock_fixture=furniture or base or complex_shelf
+            stock_kind="complex_shelf" if complex_shelf else "base" if base else "furniture"
+            if complex_shelf:
+                group_id,group_name,category_id,category_name,item_id,item_name,asset=2,"Furniture",15,"Shelves",117,"Bedroom Shelf 2","p_koi_stu_tana00a_00"
+            elif base:
                 group_id,group_name,category_id,category_name,item_id,item_name,asset=1,"Base",6,"Ground",656,"Stone Floor 1","o_koi_stu_yuka_00_01"
             elif furniture:
                 group_id,group_name,category_id,category_name,item_id,item_name,asset=2,"Furniture",12,"Desk",58,"Rectangular Table","p_koi_stu_table00_00"
@@ -88,7 +92,7 @@ async def main():
                 return a
             if stock_fixture:
                 await identity(oid)
-                passed("native_scene_base_identity" if base else "native_scene_furniture_identity",bundleSHA256=sha)
+                passed("native_scene_"+stock_kind+"_identity",bundleSHA256=sha)
             await menu(option="system")
             await native("saveNew",itemKey=target["itemKey"],objectIds=[],value=True,expect="selection_mismatch")
             await native("saveNew",itemKey=target["itemKey"],objectIds=[oid,oid],value=True,expect="selection_mismatch")
@@ -100,6 +104,7 @@ async def main():
                 assert state.get("parentId") is None and state["itemActive"] and state["rendererCount"]>0,state
                 assert state["visible"]==state["itemVisible"]==visible,state
                 assert state["enabledRenderers"]==(state["rendererCount"] if visible else 0),state
+                if complex_shelf: assert state["rendererCount"]==30,state
                 return state
             verify_transform=stock_fixture or os.environ.get("KKSTUDIOSOCKET_VERIFY_SCENE_TRANSFORM")=="1"
             transform_cases={ (1,2,3):([15,25,35],[.75,1.25,1.5]), (4,5,6):([45,10,20],[1.5,.5,2]) }
@@ -220,7 +225,7 @@ async def main():
             passed("native_scene_saved_file_reload",objectCount=len(nodes))
             if stock_fixture:
                 await identity(loaded_id)
-                passed("native_scene_base_loaded_identity" if base else "native_scene_furniture_loaded_identity",objectId=loaded_id)
+                passed("native_scene_"+stock_kind+"_loaded_identity",objectId=loaded_id)
             if verify_visibility:
                 state=await verify_visibility_node(loaded_id,False)
                 passed("native_scene_visibility_load",visible=state["visible"],enabledRenderers=state["enabledRenderers"])
@@ -241,7 +246,7 @@ async def main():
             if stock_fixture:
                 await identity(loaded_id)
                 await identity(imported["objectInfo"]["id"])
-                passed("native_scene_base_import_identity" if base else "native_scene_furniture_import_identity",preservedId=loaded_id,importedId=imported["objectInfo"]["id"])
+                passed("native_scene_"+stock_kind+"_import_identity",preservedId=loaded_id,importedId=imported["objectInfo"]["id"])
             if verify_visibility:
                 old=await verify_visibility_node(loaded_id,False)
                 new=await verify_visibility_node(imported["objectInfo"]["id"],True)
