@@ -58,7 +58,7 @@ async def main():
             await plugin(guid,missing=True)
         passed("bepis_game_only_process_filter",count=2)
         ve=await plugin("com.joan6694.illusionplugins.videoexport")
-        assert ve["version"]=="2.1.1" and ve["enabled"] and all(d["satisfied"] for d in ve["dependencies"] if d["hard"]),ve
+        assert ve["version"]==os.environ.get("KKSTUDIOSOCKET_EXPECTED_VIDEOEXPORT_VERSION","2.1.1") and ve["enabled"] and all(d["satisfied"] for d in ve["dependencies"] if d["hard"]),ve
         passed("videoexport_live_dependencies",version=ve["version"])
         print(json.dumps(dict(test="videoexport_abi_probe",status="OBSERVED",state=state)),flush=True)
 if __name__=="__main__":asyncio.run(main())

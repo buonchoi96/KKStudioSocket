@@ -1,0 +1,12 @@
+{"test": "videoexport_capture_discovery", "status": "PASS", "fps": 60, "exportFps": 60, "same": true, "presets": [12, 24, 30, 60, 120]}
+{"test": "videoexport_capture_collapse", "status": "PASS", "expandedHeight": 919.9999, "collapsedHeight": 641.6666}
+{"test": "videoexport_capture_expand", "status": "PASS"}
+{"test": "videoexport_independent_export_fps", "status": "PASS"}
+{"test": "videoexport_native_export_fps_clamp", "status": "PASS"}
+{"test": "videoexport_native_export_fps_sync", "status": "PASS", "fps": 24}
+{"test": "videoexport_native_export_fps_sync", "status": "PASS", "fps": 30}
+{"test": "videoexport_native_export_fps_sync", "status": "PASS", "fps": 60}
+{"test": "videoexport_native_export_fps_sync", "status": "PASS", "fps": 120}
+{"test": "videoexport_capture_invalid_guards", "status": "PASS"}
+{"test": "videoexport_capture_original_fps_restored", "status": "PASS"}
+{"test": "videoexport_capture_window_restored", "status": "PASS", "open": false, "expanded": true}

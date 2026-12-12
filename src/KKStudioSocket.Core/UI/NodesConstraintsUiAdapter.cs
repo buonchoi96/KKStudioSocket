@@ -26,8 +26,8 @@ namespace KKStudioSocket.UI
             if (!Chainloader.PluginInfos.TryGetValue(Guid, out info) || info.Instance == null)
                 throw new UiCommandException("plugin_not_loaded", "NodesConstraints is not loaded");
             var m = info.Instance;
-            if (m.GetType().FullName != "NodesConstraints.NodesConstraints" || info.Metadata.Version.ToString() != "1.7")
-                throw new UiCommandException("unsupported_version", "Expected NodesConstraints 1.7");
+            if (m.GetType().FullName != "NodesConstraints.NodesConstraints" || (info.Metadata.Version.ToString() != "1.7" && info.Metadata.Version.ToString() != "1.7.1"))
+                throw new UiCommandException("unsupported_version", "Expected NodesConstraints 1.7 or 1.7.1");
             if (!m.enabled) throw new UiCommandException("plugin_disabled", "NodesConstraints is disabled");
             if (Field(m, "_toolbarButton") == null || Field(m, "_displayedConstraint") == null)
                 throw new UiCommandException("plugin_not_ready", "NodesConstraints UI is initializing");

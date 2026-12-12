@@ -1,0 +1,14 @@
+{"test": "videoexport_native_size", "status": "PASS", "pair": "r21.2-compatible", "mode": 0, "stereo": false, "width": 1920.0, "height": 1080.0}
+{"test": "videoexport_native_size", "status": "PASS", "pair": "r21.2-compatible", "mode": 0, "stereo": true, "width": 2880.0, "height": 1080.0}
+{"test": "videoexport_native_size", "status": "PASS", "pair": "r21.2-compatible", "mode": 1, "stereo": false, "width": 4096.0, "height": 2048.0}
+{"test": "videoexport_native_size", "status": "PASS", "pair": "r21.2-compatible", "mode": 1, "stereo": true, "width": 8192.0, "height": 2048.0}
+{"test": "videoexport_size_readonly_repeatability", "status": "PASS", "pair": "r21.2-compatible"}
+{"test": "bepis_live_plugin", "status": "PASS", "guid": "KK_com.bepis.bepinex.configurationmanager", "version": "21.2"}
+{"test": "bepis_live_plugin", "status": "PASS", "guid": "com.bepis.bepinex.extendedsave", "version": "21.2"}
+{"test": "bepis_live_plugin", "status": "PASS", "guid": "com.bepis.bepinex.inputunlocker", "version": "21.2"}
+{"test": "bepis_live_plugin", "status": "PASS", "guid": "com.bepis.bepinex.screenshotmanager", "version": "21.2"}
+{"test": "bepis_live_plugin", "status": "PASS", "guid": "com.bepis.bepinex.sideloader", "version": "21.2"}
+{"test": "bepis_live_plugin", "status": "PASS", "guid": "com.bepis.bepinex.sliderunlocker", "version": "21.2"}
+{"test": "bepis_game_only_process_filter", "status": "PASS", "count": 2}
+{"test": "videoexport_live_dependencies", "status": "PASS", "version": "2.1.2"}
+{"test": "videoexport_abi_probe", "status": "OBSERVED", "state": {"pair": "r21.2-compatible", "videoVersion": "2.1.2.0", "screenVersion": "21.2.0.0", "resolution360": 4096, "resolutionType": "Screencap.Resolution360Size", "resolutionX": 1920, "resolutionY": 1080, "is180": false, "separation": 0.25, "rows": [{"mode": 0, "stereo": false, "width": 1920.0, "height": 1080.0}, {"mode": 0, "stereo": true, "width": 2880.0, "height": 1080.0}, {"mode": 1, "stereo": false, "width": 4096.0, "height": 2048.0}, {"mode": 1, "stereo": true, "width": 8192.0, "height": 2048.0}], "isolated": true, "configUnchanged": true}}

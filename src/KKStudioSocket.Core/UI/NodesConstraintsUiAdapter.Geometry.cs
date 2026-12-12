@@ -17,7 +17,7 @@ namespace KKStudioSocket.UI
 
         private static Rect NativeWindowRect(object m)
         {
-            if (m.GetType().Module.ModuleVersionId != new System.Guid("34c752d4-b953-4853-bd92-5c4c8b761842"))
+            if (m.GetType().Module.ModuleVersionId != new System.Guid("34c752d4-b953-4853-bd92-5c4c8b761842") && m.GetType().Module.ModuleVersionId != new System.Guid("39b552fa-75a7-424c-92eb-f54310876d44"))
                 throw new UiCommandException("unsupported_version", "Expected reviewed NodesConstraints window ABI");
             var field = F(m, "_windowRect");
             if (field.FieldType != typeof(Rect))

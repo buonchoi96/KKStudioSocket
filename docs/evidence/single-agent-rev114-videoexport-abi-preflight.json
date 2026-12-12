@@ -1,0 +1,50 @@
+﻿[
+    {
+        "kind":  "installed-patched",
+        "version":  "2.1.1.0",
+        "mvid":  "5b859e34-bbb9-4a67-b7d5-ed7080636e58",
+        "screencapReference":  [
+                                   "Screencap, Version=21.2.0.0, Culture=neutral, PublicKeyToken=null"
+                               ],
+        "sizeGetter":  [
+                           "IL_0008: brfalse.s IL_0013",
+                           "IL_000c: beq.s IL_006a",
+                           "IL_0013: call BepInEx.Configuration.ConfigEntry`1\u003cSystem.Int32\u003e Screencap.ScreenshotManager::get_ResolutionX()",
+                           "IL_0018: callvirt !0 BepInEx.Configuration.ConfigEntry`1\u003cSystem.Int32\u003e::get_Value()",
+                           "IL_001e: call BepInEx.Configuration.ConfigEntry`1\u003cSystem.Int32\u003e Screencap.ScreenshotManager::get_ResolutionY()",
+                           "IL_0023: callvirt !0 BepInEx.Configuration.ConfigEntry`1\u003cSystem.Int32\u003e::get_Value()",
+                           "IL_004a: call BepInEx.Configuration.ConfigEntry`1\u003cSystem.Single\u003e Screencap.ScreenshotManager::get_ImageSeparationOffset()",
+                           "IL_004f: callvirt !0 BepInEx.Configuration.ConfigEntry`1\u003cSystem.Single\u003e::get_Value()",
+                           "IL_006a: call BepInEx.Configuration.ConfigEntry`1\u003cSystem.Boolean\u003e Screencap.ScreenshotManager::get_is180()",
+                           "IL_006f: callvirt !0 BepInEx.Configuration.ConfigEntry`1\u003cSystem.Boolean\u003e::get_Value()",
+                           "IL_0074: brtrue.s IL_0083",
+                           "IL_0076: call BepInEx.Configuration.ConfigEntry`1\u003cScreencap.Resolution360Size\u003e Screencap.ScreenshotManager::get_Resolution360()",
+                           "IL_007b: callvirt !0 BepInEx.Configuration.ConfigEntry`1\u003cScreencap.Resolution360Size\u003e::get_Value()",
+                           "IL_0083: call BepInEx.Configuration.ConfigEntry`1\u003cScreencap.Resolution360Size\u003e Screencap.ScreenshotManager::get_Resolution360()",
+                           "IL_0088: callvirt !0 BepInEx.Configuration.ConfigEntry`1\u003cScreencap.Resolution360Size\u003e::get_Value()",
+                           "IL_0096: call BepInEx.Configuration.ConfigEntry`1\u003cScreencap.Resolution360Size\u003e Screencap.ScreenshotManager::get_Resolution360()",
+                           "IL_009b: callvirt !0 BepInEx.Configuration.ConfigEntry`1\u003cScreencap.Resolution360Size\u003e::get_Value()"
+                       ]
+    },
+    {
+        "kind":  "official-candidate",
+        "version":  "2.1.2.0",
+        "mvid":  "a2280fdd-57c4-4a8d-8ca2-9b634e55e9d9",
+        "screencapReference":  [
+                                   "Screencap, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+                               ],
+        "sizeGetter":  [
+                           "IL_0008: brfalse.s IL_0013",
+                           "IL_000c: beq.s IL_006a",
+                           "IL_0013: call BepInEx.Configuration.ConfigEntry`1\u003cSystem.Int32\u003e Screencap.ScreenshotManager::get_ResolutionX()",
+                           "IL_0018: callvirt !0 BepInEx.Configuration.ConfigEntry`1\u003cSystem.Int32\u003e::get_Value()",
+                           "IL_001e: call BepInEx.Configuration.ConfigEntry`1\u003cSystem.Int32\u003e Screencap.ScreenshotManager::get_ResolutionY()",
+                           "IL_0023: callvirt !0 BepInEx.Configuration.ConfigEntry`1\u003cSystem.Int32\u003e::get_Value()",
+                           "IL_004a: call BepInEx.Configuration.ConfigEntry`1\u003cSystem.Single\u003e Screencap.ScreenshotManager::get_ImageSeparationOffset()",
+                           "IL_004f: callvirt !0 BepInEx.Configuration.ConfigEntry`1\u003cSystem.Single\u003e::get_Value()",
+                           "IL_006a: call System.Int32 VideoExport.ScreenshotPlugins.ScreencapPlugin::get_Resolution360Width()",
+                           "IL_0070: call BepInEx.Configuration.ConfigEntry`1\u003cSystem.Boolean\u003e Screencap.ScreenshotManager::get_is180()",
+                           "IL_0075: callvirt !0 BepInEx.Configuration.ConfigEntry`1\u003cSystem.Boolean\u003e::get_Value()"
+                       ]
+    }
+]

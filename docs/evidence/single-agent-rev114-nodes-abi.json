@@ -1,0 +1,52 @@
+﻿{
+    "oldMvid":  "34c752d4-b953-4853-bd92-5c4c8b761842",
+    "newMvid":  "39b552fa-75a7-424c-92eb-f54310876d44",
+    "before":  "BFCFE9B479A9DFFBE143B0DC82CDC57F0125354592EA20BA45BEC9BDE7EFEEE2",
+    "after":  "85FF938374B80F6BF1FD8D447FDAADE66DF5224AAB420696A039B6ABA61748B6",
+    "nonGeneratedRemoved":  0,
+    "added":  [
+                  "Studio.ObjectCtrlInfo NodesConstraints.NodesConstraints/Constraint::childObject",
+                  "Studio.ObjectCtrlInfo NodesConstraints.NodesConstraints/Constraint::parentObject",
+                  "Studio.ObjectCtrlInfo NodesConstraints.NodesConstraints::OwnerOf(UnityEngine.Transform,System.String\u0026)",
+                  "System.Boolean NodesConstraints.NodesConstraints/Constraint::parentBaselineMissing",
+                  "System.Boolean NodesConstraints.NodesConstraints::_uncensorHooked",
+                  "System.Boolean NodesConstraints.NodesConstraints::_waitForUncensor",
+                  "System.Boolean NodesConstraints.NodesConstraints::CanWaitForBone(System.Xml.XmlNode,System.Collections.Generic.List`1\u003cSystem.Collections.Generic.KeyValuePair`2\u003cSystem.Int32,Studio.ObjectCtrlInfo\u003e\u003e,System.Int32)",
+                  "System.Collections.Generic.Dictionary`2\u003cUnityEngine.Transform,System.Collections.Generic.List`1\u003cNodesConstraints.NodesConstraints/Constraint\u003e\u003e NodesConstraints.NodesConstraints::_reloading",
+                  "System.Collections.Generic.List`1\u003cNodesConstraints.NodesConstraints/Constraint\u003e NodesConstraints.NodesConstraints::_waiting",
+                  "System.Collections.IEnumerator NodesConstraints.NodesConstraints::AfterUncensorReload(UnityEngine.Transform)",
+                  "System.Int32 NodesConstraints.NodesConstraints/Constraint::waitingIndex",
+                  "System.String NodesConstraints.NodesConstraints/Constraint::childPath",
+                  "System.String NodesConstraints.NodesConstraints/Constraint::parentPath",
+                  "System.Void NodesConstraints.NodesConstraints::AttachWaiting()",
+                  "System.Void NodesConstraints.NodesConstraints::BeforeUncensorReload(System.Object)",
+                  "System.Void NodesConstraints.NodesConstraints::HookUncensorSelector(HarmonyLib.Harmony)",
+                  "System.Void NodesConstraints.NodesConstraints::ParkConstraintAt(System.Int32)",
+                  "System.Void NodesConstraints.NodesConstraints::ResetChild(NodesConstraints.NodesConstraints/Constraint)",
+                  "UnityEngine.Transform NodesConstraints.NodesConstraints::Resolve(Studio.ObjectCtrlInfo,System.String)"
+              ],
+    "attributes":  [
+                       {
+                           "type":  "BepInEx.BepInPlugin",
+                           "args":  [
+                                        "com.joan6694.illusionplugins.nodesconstraints",
+                                        "NodesConstraints",
+                                        "1.7.1"
+                                    ]
+                       },
+                       {
+                           "type":  "BepInEx.BepInProcess",
+                           "args":  [
+                                        "CharaStudio"
+                                    ]
+                       },
+                       {
+                           "type":  "BepInEx.BepInDependency",
+                           "args":  [
+                                        "marco.kkapi",
+                                        "1.43"
+                                    ]
+                       }
+                   ],
+    "source":  "https://github.com/IllusionMods/HSPlugins/blob/r2.26.1/NodesConstraints.Core/NodesConstraints.cs"
+}

@@ -1,0 +1,19 @@
+{"test": "videoexport_builtin_source_settings_discovery", "status": "PASS", "state": {"open": true, "expanded": true, "source": "VideoExport.ScreenshotPlugins.Builtin", "selected": 1, "width": 1280.0, "height": 720.0, "format": "BMP", "extension": "bmp", "bitDepth": 8, "transparency": false, "mode": "Normal", "modes": ["Normal", "Immediate"], "formats": ["BMP", "PNG", "JPG", "EXR"], "multiplier": 1.0, "screenWidth": 1280, "screenHeight": 720}}
+{"test": "videoexport_builtin_native_dimensions", "status": "PASS", "scale": 1, "width": 1280.0, "height": 720.0}
+{"test": "videoexport_builtin_native_dimensions", "status": "PASS", "scale": 1.25, "width": 1600.0, "height": 900.0}
+{"test": "videoexport_builtin_native_dimensions", "status": "PASS", "scale": 1.5, "width": 1920.0, "height": 1080.0}
+{"test": "videoexport_builtin_native_dimensions", "status": "PASS", "scale": 2, "width": 2560.0, "height": 1440.0}
+{"test": "videoexport_builtin_mode_selection", "status": "PASS", "mode": "Normal"}
+{"test": "videoexport_builtin_mode_selection", "status": "PASS", "mode": "Immediate"}
+{"test": "videoexport_builtin_format_native_readback", "status": "PASS", "format": "BMP", "bitDepth": 8, "extension": "bmp"}
+{"test": "videoexport_builtin_format_native_readback", "status": "PASS", "format": "PNG", "bitDepth": 8, "extension": "png"}
+{"test": "videoexport_builtin_format_native_readback", "status": "PASS", "format": "JPG", "bitDepth": 8, "extension": "jpg"}
+{"test": "videoexport_builtin_format_native_readback", "status": "PASS", "format": "EXR", "bitDepth": 10, "extension": "exr"}
+{"test": "videoexport_builtin_guards", "status": "PASS"}
+{"test": "videoexport_screencap_source_settings_discovery", "status": "PASS", "state": {"open": true, "expanded": true, "source": "VideoExport.ScreenshotPlugins.ScreencapPlugin", "selected": 0, "width": 1920.0, "height": 1080.0, "format": "PNG", "extension": "png", "bitDepth": 8, "transparency": true, "mode": "Normal", "modes": ["Normal", "ThreeHundredSixty"], "formats": [], "stereo": false, "screenWidth": 1280, "screenHeight": 720}}
+{"test": "videoexport_screencap_live_dimensions", "status": "PASS", "mode": "Normal", "stereo": false, "width": 1920.0, "height": 1080.0}
+{"test": "videoexport_screencap_live_dimensions", "status": "PASS", "mode": "Normal", "stereo": true, "width": 2880.0, "height": 1080.0}
+{"test": "videoexport_screencap_live_dimensions", "status": "PASS", "mode": "ThreeHundredSixty", "stereo": false, "width": 4096.0, "height": 2048.0}
+{"test": "videoexport_screencap_live_dimensions", "status": "PASS", "mode": "ThreeHundredSixty", "stereo": true, "width": 8192.0, "height": 2048.0}
+{"test": "videoexport_screencap_guards", "status": "PASS"}
+{"test": "videoexport_source_settings_restored", "status": "PASS"}

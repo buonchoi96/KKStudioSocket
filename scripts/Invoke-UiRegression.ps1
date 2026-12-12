@@ -454,6 +454,7 @@ try{
     if($FocusAddonLite){Run-Test 'studio-addon-multi' @('tests\studio_addon_lite_multi.py')}
     if($FocusNodes){Run-Test 'nodes-lookat' @('tests\nodes_constraints_lookat.py');Run-Test 'nodes-lifecycle' @('tests\nodes_constraints_lifecycle.py');Run-Test 'nodes-channel' @('tests\nodes_constraints_channel_advanced.py')}
     if($FocusNodes -and $env:KKSTUDIOSOCKET_VERIFY_NODES_GEOMETRY -ceq '1'){Run-Test 'nodes-geometry' @('tests\nodes_constraints_geometry.py')}
+    if($FocusNodes -and $env:KKSTUDIOSOCKET_VERIFY_NODES_RELEASE -ceq '1'){Run-Test 'nodes' @('tests\nodes_constraints_ui.py');Run-Test 'nodes-draft' @('tests\nodes_constraints_draft.py');Run-Test 'nodes-advanced' @('tests\nodes_constraints_advanced.py');Run-Test 'nodes-persistence' @('tests\nodes_constraints_persistence.py')}
     if($FocusProjectorCatalog){Run-Test 'projector-catalog' @('tests\renderer_projector_catalog.py')}
     if($FocusConfig){Run-Test 'config' @('tests\configuration_manager_ui.py',(Join-Path $game 'BepInEx\config\MarC0.FPSCounter.cfg'));Run-Test 'scalar' @('tests\configuration_manager_scalar.py',(Join-Path $game 'BepInEx\config'));Run-Test 'shortcut' @('tests\configuration_manager_shortcut.py',(Join-Path $game 'BepInEx\config\MarC0.FPSCounter.cfg'));Run-Test 'flags-string' @('tests\configuration_manager_flags_string.py',(Join-Path $game 'BepInEx\config\com.bepis.bepinex.screenshotmanager.cfg'))}
     if($FocusConfig -and $env:KKSTUDIOSOCKET_VERIFY_CONFIG_SCROLL -ceq '1'){Run-Test 'config-scroll' @('tests\configuration_manager_scroll.py')}

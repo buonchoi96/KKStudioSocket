@@ -1,0 +1,19 @@
+﻿{
+    "version":  "2.1.2.0",
+    "mvid":  "a2280fdd-57c4-4a8d-8ca2-9b634e55e9d9",
+    "sha256":  "36853A2840666FDCB09B5F2D338D78872331E3CE49BF0091D94AD88D4EFE07CB",
+    "helper":  [
+                   "IL_0000: ldsfld System.Reflection.PropertyInfo VideoExport.ScreenshotPlugins.ScreencapPlugin::_resolution360",
+                   "IL_0005: ldnull",
+                   "IL_0006: ldnull",
+                   "IL_0007: callvirt System.Object System.Reflection.PropertyInfo::GetValue(System.Object,System.Object[])",
+                   "IL_000c: castclass BepInEx.Configuration.ConfigEntryBase",
+                   "IL_0011: callvirt System.Object BepInEx.Configuration.ConfigEntryBase::get_BoxedValue()",
+                   "IL_0016: call System.Int32 System.Convert::ToInt32(System.Object)",
+                   "IL_001b: ret"
+               ],
+    "staticInitializers":  [
+                               "IL_000a: ldstr \"Resolution360\"",
+                               "IL_0014: stsfld System.Reflection.PropertyInfo VideoExport.ScreenshotPlugins.ScreencapPlugin::_resolution360"
+                           ]
+}

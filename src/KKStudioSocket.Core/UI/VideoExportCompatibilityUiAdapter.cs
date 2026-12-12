@@ -20,6 +20,7 @@ namespace KKStudioSocket.UI
         private const BindingFlags S=BindingFlags.Static|BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.DeclaredOnly;
         private const string OldVideo="31E7DBCE4FC87A280AD1016586786E886F4D357E174E7D6954544E8B70677BC9";
         private const string NewVideo="6C272456190971344081AF0EAC8E9B9A18CC44D5599EB7D6E19EC3E2B82C69BA";
+        private const string OfficialVideo212="36853A2840666FDCB09B5F2D338D78872331E3CE49BF0091D94AD88D4EFE07CB";
         private const string OldScreen="8AEFD603EFE78FE6B9D1020375F35370204D9E639BAD5C1F50EC02A8D0C21049";
         private const string NewScreen="FEB403EC5E720C11619836DA6F5F98D6994CD5CEBC8277E495F1500E6A310A2F";
         private static void Demand(bool ok,string code,string message){if(!ok)throw new UiCommandException(code,message);}
@@ -49,7 +50,7 @@ namespace KKStudioSocket.UI
         {
             video=Loaded(VideoGuid);screen=Loaded(ScreenGuid);
             var vh=Hash(video);var sh=Hash(screen);
-            bool old=vh==OldVideo&&sh==OldScreen,updated=vh==NewVideo&&sh==NewScreen;
+            bool old=vh==OldVideo&&sh==OldScreen,updated=(vh==NewVideo||vh==OfficialVideo212)&&sh==NewScreen;
             Demand(old||updated,"unsupported_version","Exact reviewed VideoExport/Screencap pair required");
             return old;
         }

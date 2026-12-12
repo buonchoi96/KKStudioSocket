@@ -1,0 +1,11 @@
+﻿[
+    {
+        "Operation":  "copy",
+        "Package":  "IllusionMods/HSPlugins r2.26.1",
+        "Source":  "F:\\Source Projects\\KKStudioSocket\\bin\\updates\\KK_HSPlugins_2026-12-12\\VideoExport_v2.1.2.0\\BepInEx\\plugins\\VideoExport.dll",
+        "Target":  "D:\\Koikatsu.Party_LinkNeverDie.Com\\BepInEx\\plugins\\VideoExport.dll",
+        "Before":  "6C272456190971344081AF0EAC8E9B9A18CC44D5599EB7D6E19EC3E2B82C69BA",
+        "After":  "36853A2840666FDCB09B5F2D338D78872331E3CE49BF0091D94AD88D4EFE07CB",
+        "Backup":  "D:\\Koikatsu.Party_LinkNeverDie.Com\\_AgentBackups\\KKStudioSocket-transaction-rev114-video212-20261212-081357-213\\BepInEx\\plugins\\VideoExport.dll"
+    }
+]
