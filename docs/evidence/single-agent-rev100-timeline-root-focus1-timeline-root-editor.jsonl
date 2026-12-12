@@ -1,0 +1,16 @@
+{"test": "root_editor_native_presets_clipboard_invert", "status": "PASS", "fixture": "cube", "model": "position"}
+{"test": "root_editor_native_curve_points", "status": "PASS", "fixture": "cube", "model": "position"}
+{"test": "root_editor_native_capture_value_time", "status": "PASS", "fixture": "cube", "model": "position", "midpoint": [2.0, 4.0, 6.0]}
+{"test": "root_editor_native_presets_clipboard_invert", "status": "PASS", "fixture": "cube", "model": "rotation"}
+{"test": "root_editor_native_curve_points", "status": "PASS", "fixture": "cube", "model": "rotation"}
+{"test": "root_editor_native_capture_value_time", "status": "PASS", "fixture": "cube", "model": "rotation", "midpoint": [0.0, 60.0000038, 0.0]}
+{"test": "root_editor_native_presets_clipboard_invert", "status": "PASS", "fixture": "cube", "model": "scale"}
+{"test": "root_editor_native_curve_points", "status": "PASS", "fixture": "cube", "model": "scale"}
+{"test": "root_editor_native_capture_value_time", "status": "PASS", "fixture": "cube", "model": "scale", "midpoint": [2.0, 2.5, 3.0]}
+{"test": "root_editor_native_presets_clipboard_invert", "status": "PASS", "fixture": "folder", "model": "position"}
+{"test": "root_editor_native_curve_points", "status": "PASS", "fixture": "folder", "model": "position"}
+{"test": "root_editor_native_capture_value_time", "status": "PASS", "fixture": "folder", "model": "position", "midpoint": [2.0, 4.0, 6.0]}
+{"test": "root_editor_native_presets_clipboard_invert", "status": "PASS", "fixture": "folder", "model": "rotation"}
+{"test": "root_editor_native_curve_points", "status": "PASS", "fixture": "folder", "model": "rotation"}
+{"test": "root_editor_native_capture_value_time", "status": "PASS", "fixture": "folder", "model": "rotation", "midpoint": [0.0, 60.0000038, 0.0]}
+{"test": "root_editor_fixture_restored", "status": "PASS"}

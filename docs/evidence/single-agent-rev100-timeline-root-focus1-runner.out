@@ -1,0 +1,51 @@
+Studio FIFO acquired: single-agent-rev100-timeline-root-focus1 (PID 26420)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+videoexport-compatibility PASS assertions=13
+{"test": "root_editor_native_presets_clipboard_invert", "status": "PASS", "fixture": "cube", "model": "position"}
+{"test": "root_editor_native_curve_points", "status": "PASS", "fixture": "cube", "model": "position"}
+{"test": "root_editor_native_capture_value_time", "status": "PASS", "fixture": "cube", "model": "position", "midpoint": [2.0, 4.0, 6.0]}
+{"test": "root_editor_native_presets_clipboard_invert", "status": "PASS", "fixture": "cube", "model": "rotation"}
+{"test": "root_editor_native_curve_points", "status": "PASS", "fixture": "cube", "model": "rotation"}
+{"test": "root_editor_native_capture_value_time", "status": "PASS", "fixture": "cube", "model": "rotation", "midpoint": [0.0, 60.0000038, 0.0]}
+{"test": "root_editor_native_presets_clipboard_invert", "status": "PASS", "fixture": "cube", "model": "scale"}
+{"test": "root_editor_native_curve_points", "status": "PASS", "fixture": "cube", "model": "scale"}
+{"test": "root_editor_native_capture_value_time", "status": "PASS", "fixture": "cube", "model": "scale", "midpoint": [2.0, 2.5, 3.0]}
+{"test": "root_editor_native_presets_clipboard_invert", "status": "PASS", "fixture": "folder", "model": "position"}
+{"test": "root_editor_native_curve_points", "status": "PASS", "fixture": "folder", "model": "position"}
+{"test": "root_editor_native_capture_value_time", "status": "PASS", "fixture": "folder", "model": "position", "midpoint": [2.0, 4.0, 6.0]}
+{"test": "root_editor_native_presets_clipboard_invert", "status": "PASS", "fixture": "folder", "model": "rotation"}
+{"test": "root_editor_native_curve_points", "status": "PASS", "fixture": "folder", "model": "rotation"}
+{"test": "root_editor_native_capture_value_time", "status": "PASS", "fixture": "folder", "model": "rotation", "midpoint": [0.0, 60.0000038, 0.0]}
+{"test": "root_editor_fixture_restored", "status": "PASS"}
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\timeline_root_editor.py", line 157, in <module>
+    if __name__=="__main__":asyncio.run(main())
+                            ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\timeline_root_editor.py", line 79, in main
+    await update(oid,model,v)
+  File "F:\Source Projects\KKStudioSocket\tests\timeline_root_editor.py", line 47, in update
+    await check(oid,model,value)
+  File "F:\Source Projects\KKStudioSocket\tests\timeline_root_editor.py", line 42, in check
+    assert time.monotonic()<deadline,(model,expected,r)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('scale', [2, 3, 4], {'objectId': 0, 'root': True, 'modelPosition': [2.0, 4.0, 6.0], 'modelRotation': [0.0, 60.0000038, 0.0], 'modelScale': [2.0, 3.0, 4.0], 'localPosition': [2.0, 4.0, 6.0], 'localEulerAngles': [0.0, 60.0000038, 0.0], 'localScale': [1.0, 1.0, 1.0]})
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+Restored 37 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261212-094820349
+WARNING: Studio FIFO owner retained for single-agent-rev100-timeline-root-focus1; do not clear automatically. Inspect 
+runner evidence and process identity.

@@ -1,0 +1,29 @@
+﻿{
+    "Mvid":  "24b68f41-fe8c-4fca-8a8e-43730a27bc25",
+    "FolderLoad":  [
+                       "IL_0088: ldloc.2",
+                       "IL_0089: ldc.i4.0",
+                       "IL_008a: callvirt System.Void Studio.GuideObject::set_enableScale(System.Boolean)",
+                       "IL_008f: ldloc.2"
+                   ],
+    "CalcScale":  [
+                      "IL_0000: ldarg.0",
+                      "IL_0001: ldfld UnityEngine.Transform Studio.GuideObject::transformTarget",
+                      "IL_0006: call System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)",
+                      "IL_000b: brfalse IL_0041",
+                      "IL_0010: ldarg.0",
+                      "IL_0011: ldfld UnityEngine.Transform Studio.GuideObject::parent",
+                      "IL_0016: call System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)",
+                      "IL_001b: brfalse IL_0041",
+                      "IL_0020: ldarg.0",
+                      "IL_0021: ldfld System.Boolean Studio.GuideObject::nonconnect",
+                      "IL_0026: brfalse IL_0041",
+                      "IL_002b: ldarg.0",
+                      "IL_002c: ldfld UnityEngine.Transform Studio.GuideObject::transformTarget",
+                      "IL_0031: ldarg.0",
+                      "IL_0032: call Studio.ChangeAmount Studio.GuideObject::get_changeAmount()",
+                      "IL_0037: callvirt UnityEngine.Vector3 Studio.ChangeAmount::get_scale()",
+                      "IL_003c: callvirt System.Void UnityEngine.Transform::set_localScale(UnityEngine.Vector3)",
+                      "IL_0041: ret"
+                  ]
+}

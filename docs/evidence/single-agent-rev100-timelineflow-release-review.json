@@ -1,0 +1,102 @@
+﻿[
+    {
+        "Source":  "official-v249",
+        "ArchiveBytes":  17038,
+        "ArchiveSHA256":  "FD0204E43B893492119FD1ED7FF3102722712A66EBD239865F97FED96A66E0A5",
+        "Entry":  "BepInEx/plugins/KK_Plugins/KK_TimelineFlowControl.dll",
+        "EntrySHA256":  "A953A9EB50FF16E0960B651F543FB453089AB7065FFA60AFE88F98D8A6C69D6A",
+        "Version":  "1.0.0.0",
+        "Mvid":  "1c692839-bcc0-45a6-af1d-c6317b08cf25",
+        "Attributes":  [
+                           {
+                               "Type":  "BepInPlugin",
+                               "Args":  [
+                                            "TimelineFlowControl",
+                                            "Timeline Flow Control Logic",
+                                            "1.0"
+                                        ]
+                           },
+                           {
+                               "Type":  "BepInProcess",
+                               "Args":  [
+                                            "CharaStudio"
+                                        ]
+                           },
+                           {
+                               "Type":  "BepInDependency",
+                               "Args":  [
+                                            "marco.kkapi",
+                                            "1.38"
+                                        ]
+                           },
+                           {
+                               "Type":  "BepInDependency",
+                               "Args":  [
+                                            "com.joan6694.illusionplugins.timeline",
+                                            "1.2.0"
+                                        ]
+                           }
+                       ],
+        "References":  [
+                           "mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                           "System.Xml, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                           "System.Core, Version=3.5.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                           "KKAPI, Version=1.38.0.0, Culture=neutral, PublicKeyToken=null",
+                           "UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                           "Timeline, Version=1.2.0.0, Culture=neutral, PublicKeyToken=null",
+                           "BepInEx, Version=5.4.22.0, Culture=neutral, PublicKeyToken=null",
+                           "Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                           "System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+                       ]
+    },
+    {
+        "Source":  "previous-staged-bundle",
+        "ArchiveBytes":  17460,
+        "ArchiveSHA256":  "0E862F9BDDFF6677A8050AD6F1ACE3CDE7555BD05E273D1F74339E4F9AEF0D49",
+        "Entry":  "BepInEx/plugins/KK_Plugins/KK_TimelineFlowControl.dll",
+        "EntrySHA256":  "0006CF2DA4D06E39A0A1E21D726E044DD9A1EEC3EE042B1EBE80A0C5AED11447",
+        "Version":  "1.0.0.0",
+        "Mvid":  "3cfeafd9-9adb-4984-8cb9-1ed676b45dc4",
+        "Attributes":  [
+                           {
+                               "Type":  "BepInPlugin",
+                               "Args":  [
+                                            "TimelineFlowControl",
+                                            "Timeline Flow Control Logic",
+                                            "1.0"
+                                        ]
+                           },
+                           {
+                               "Type":  "BepInProcess",
+                               "Args":  [
+                                            "CharaStudio"
+                                        ]
+                           },
+                           {
+                               "Type":  "BepInDependency",
+                               "Args":  [
+                                            "marco.kkapi",
+                                            "1.45.1"
+                                        ]
+                           },
+                           {
+                               "Type":  "BepInDependency",
+                               "Args":  [
+                                            "com.joan6694.illusionplugins.timeline",
+                                            "1.5.1"
+                                        ]
+                           }
+                       ],
+        "References":  [
+                           "mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                           "System.Xml, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                           "System.Core, Version=3.5.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+                           "KKAPI, Version=1.45.1.0, Culture=neutral, PublicKeyToken=null",
+                           "UnityEngine, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                           "Timeline, Version=1.5.1.0, Culture=neutral, PublicKeyToken=null",
+                           "BepInEx, Version=5.4.22.0, Culture=neutral, PublicKeyToken=null",
+                           "Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                           "System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+                       ]
+    }
+]
