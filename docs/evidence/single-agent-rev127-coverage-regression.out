@@ -1,0 +1,17 @@
+PASS: historical-total-preserved
+PASS: disjoint-row-partition
+PASS: pass-count-not-inflated
+PASS: inventory-representatives-complete
+Updated 210 plugin summary rows; preserved 1273 detailed rows.
+PASS: refresh-keeps-audit-identical
+PASS: refresh-preserves-exact-detail-evidence
+Updated 210 plugin summary rows; preserved 1273 detailed rows.
+PASS: refresh-byte-idempotent
+PASS: duplicate-row-rejected
+PASS: double-counted-representative-rejected
+PASS: stale-inventory-version-rejected
+PASS: missing-pass-evidence-rejected
+PASS: missing-evidence-file-rejected
+PASS: outside-evidence-root-rejected
+PASS: missing-inventory-representative-rejected
+Coverage matrix regression PASS: 14 assertion groups

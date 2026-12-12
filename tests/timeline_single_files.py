@@ -191,6 +191,69 @@ async def main():
                             assert [r["name"] for r in full["items"] if r["selected"]]==[filename],full
                             checks.append(dict(name=filename,row=index))
                         passed("timeline_single_file_native_row_toggle",checks=checks,exclusive=True,staleAndInvalidGuards=True)
+                    if os.environ.get("KKSTUDIOSOCKET_VERIFY_TIMELINE_SINGLE_SCROLL")=="1":
+                        await req("setSingleFilesVisible",value=False)
+                        await req("singleFileScrollState",expect="control_disabled")
+                        await req("setSingleFilesVisible",value=True)
+                        base=await req("singleFileScrollState")
+                        await req("setSingleFileScroll",number=1.1,expect="invalid_value")
+                        if not base["scrollable"]:
+                            await req("setSingleFileScroll",number=.5,expect="control_disabled")
+                        # Create only uniquely named files through the native save callback.
+                        for i in range(36):
+                            if base["overflow"]>120:break
+                            filename=name+"_s%02d"%i
+                            path=root/(filename+".xml")
+                            assert not path.exists()
+                            extra_files.append(path)
+                            await req("setSingleFileName",name=filename)
+                            await req("saveSingleTrackFile",name=filename,objectId=other)
+                            assert path.is_file()
+                            await asyncio.sleep(.05)
+                            base=await req("singleFileScrollState")
+                        assert base["overflow"]>120 and base["scrollable"],base
+                        async def scroll_at(position):
+                            await req("setSingleFileScroll",number=position)
+                            await asyncio.sleep(.2)
+                            actual=await req("singleFileScrollState")
+                            assert abs(actual["position"]-position)<.025 and abs(actual["velocity"])<.01,actual
+                            if actual["scrollbarPosition"] is not None:assert abs(actual["scrollbarPosition"]-position)<.025,actual
+                            assert actual["name"]==base["name"] and actual["rows"]==base["rows"],actual
+                            return actual
+                        top=await scroll_at(1)
+                        bottom=await scroll_at(0)
+                        middle=await scroll_at(.5)
+                        restored=await scroll_at(1)
+                        assert abs((bottom["contentY"]-top["contentY"])-top["overflow"])<1.5,(top,bottom)
+                        assert abs((middle["contentY"]-top["contentY"])-top["overflow"]*.5)<1.5,(middle,top)
+                        assert abs(restored["contentY"]-top["contentY"])<.5,(restored,top)
+                        passed("timeline_single_file_native_vertical_scroll",top=top,bottom=bottom,middle=middle,restored=restored)
+                        if os.environ.get("KKSTUDIOSOCKET_VERIFY_TIMELINE_SINGLE_GESTURES")=="1":
+                            await scroll_at(.5)
+                            await req("dragSingleFileContent",number=.99,expect="invalid_value")
+                            await req("singleFileScrollWheel",number=4,expect="invalid_value")
+                            async def verify_gesture(action,number,expected,previous):
+                                await req(action,number=number)
+                                await asyncio.sleep(.25)
+                                state=await req("singleFileScrollState")
+                                assert not state["dragging"] and abs(state["velocity"])<.01,state
+                                assert abs(state["position"]-expected)<.025,state
+                                assert abs(state["scrollbarPosition"]-expected)<.025,state
+                                assert abs((state["contentY"]-previous["contentY"])+(expected-previous["position"])*previous["overflow"])<1.5,(state,previous)
+                                assert state["name"]==previous["name"] and state["rows"]==previous["rows"],state
+                                return state
+                            prev=await req("singleFileScrollState")
+                            d1=await verify_gesture("dragSingleFileContent",.65,.65,prev)
+                            d2=await verify_gesture("dragSingleFileContent",.5,.5,d1)
+                            passed("timeline_single_file_native_content_drag",before=prev,forward=d1,reverse=d2)
+                            assert d2["sensitivity"]>0,d2
+                            delta=min(2,.2*d2["overflow"]/d2["sensitivity"])
+                            assert delta>=.1,delta
+                            w1=await verify_gesture("singleFileScrollWheel",delta,d2["position"]+delta*d2["sensitivity"]/d2["overflow"],d2)
+                            w2=await verify_gesture("singleFileScrollWheel",-delta,w1["position"]-delta*w1["sensitivity"]/w1["overflow"],w1)
+                            assert abs(w2["contentY"]-d2["contentY"])<.5,(w2,d2)
+                            passed("timeline_single_file_native_wheel",delta=delta,before=d2,forward=w1,reverse=w2)
+                            await scroll_at(1)
         finally:
             if owned and target.is_file():target.unlink()
             for path in extra_files:

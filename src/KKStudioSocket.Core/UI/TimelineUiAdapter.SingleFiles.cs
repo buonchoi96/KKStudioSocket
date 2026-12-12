@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 using KKStudioSocket.Models.Requests;
 
 namespace KKStudioSocket.UI
@@ -81,6 +82,100 @@ namespace KKStudioSocket.UI
             return new { open=b.panel.activeSelf, name=b.name.text, directoryExists=Directory.Exists(b.directory),
                 total=rows.Count, offset=cmd.offset, items=rows.Skip(cmd.offset).Take(cmd.limit).Select((r,i)=>new { row=cmd.offset+i, name=r.label.text, selected=r.toggle.isOn }).ToArray(),
                 selectedObjectId=SelectedObjectId(m), canSave=b.save.isActiveAndEnabled && b.save.IsInteractable() };
+        }
+
+        private static ScrollRect SingleFileScroll(SingleFilesBinding b)
+        {
+            var node=b.panel.transform.Find("Main Container/Scroll View");
+            var scroll=node==null ? null : node.GetComponent<ScrollRect>();
+            if (scroll==null || scroll.content!=b.container || !scroll.vertical)
+                throw new UiCommandException("unsupported_layout", "Expected exact native single files vertical ScrollRect");
+            if (!scroll.isActiveAndEnabled) throw new UiCommandException("control_disabled", "Open native single files panel");
+            return scroll;
+        }
+
+        private static object SingleFileScrollState(object m, SingleFilesBinding b, ScrollRect scroll)
+        {
+            var view=TimelineViewport(scroll);
+            var extent=NativeTimelineExtent(scroll,view);
+            var pos=scroll.content.anchoredPosition;
+            float overflow=extent.y-view.rect.height;
+            var bar=scroll.verticalScrollbar;
+            return new { position=scroll.verticalNormalizedPosition, contentY=pos.y, contentHeight=extent.y,
+                viewportHeight=view.rect.height, overflow, scrollable=overflow>1f, velocity=scroll.velocity.y,
+                scrollbarPosition=bar==null ? (float?)null : bar.value, rows=SingleFileRows(m,b).Count, name=b.name.text,
+                dragging=(bool)ReadField(scroll,"m_Dragging"), sensitivity=scroll.scrollSensitivity };
+        }
+
+        private static object SingleFileScrollAction(object m,SingleFilesBinding b,UiCommand cmd)
+        {
+            var scroll=SingleFileScroll(b);
+            if (cmd.action=="singleFileScrollState") return SingleFileScrollState(m,b,scroll);
+            if (cmd.action=="singleFileScrollWheel" || cmd.action=="dragSingleFileContent") return SingleFileGesture(m,b,scroll,cmd);
+            if (!cmd.number.HasValue || double.IsNaN(cmd.number.Value) || double.IsInfinity(cmd.number.Value) || cmd.number.Value<0 || cmd.number.Value>1)
+                throw new UiCommandException("invalid_value", "Expected normalized vertical position 0..1");
+            var view=TimelineViewport(scroll);
+            if (NativeTimelineExtent(scroll,view).y-view.rect.height<=1f)
+                throw new UiCommandException("control_disabled", "Native file list does not overflow");
+            scroll.StopMovement();
+            scroll.verticalNormalizedPosition=(float)cmd.number.Value;
+            scroll.StopMovement();
+            if (Mathf.Abs(scroll.verticalNormalizedPosition-(float)cmd.number.Value)>.025f)
+                throw new UiCommandException("unexpected_readback", "Native file list scroll differs");
+            return SingleFileScrollState(m,b,scroll);
+        }
+
+        private static object SingleFileGesture(object m,SingleFilesBinding b,ScrollRect scroll,UiCommand cmd)
+        {
+            var canvas=ReadField(m,"_ui") as Canvas;
+            if (typeof(ScrollRect).Module.ModuleVersionId!=new Guid("42398179-8a84-4b21-8c31-bc1dba2ecaec") ||
+                scroll.GetType()!=typeof(ScrollRect) || canvas==null || canvas.renderMode!=RenderMode.ScreenSpaceOverlay || canvas.rootCanvas!=canvas)
+                throw new UiCommandException("unsupported_layout","Expected reviewed native overlay ScrollRect ABI");
+            if (EventSystem.current==null || (bool)ReadField(scroll,"m_Dragging"))
+                throw new UiCommandException("control_disabled","Release native pointer gesture");
+            var view=TimelineViewport(scroll);
+            float overflow=NativeTimelineExtent(scroll,view).y-view.rect.height;
+            if (overflow<=1f) throw new UiCommandException("control_disabled","Native file list does not overflow");
+            float initial=scroll.verticalNormalizedPosition;
+            if (!cmd.number.HasValue || double.IsNaN(cmd.number.Value) || double.IsInfinity(cmd.number.Value))
+                throw new UiCommandException("invalid_value","Expected finite native gesture parameter");
+            float number=(float)cmd.number.Value;
+            if (initial<.05f || initial>.95f) throw new UiCommandException("invalid_value","Expected interior scroll position");
+            float expected;
+            if (cmd.action=="singleFileScrollWheel")
+            {
+                expected=initial+number*scroll.scrollSensitivity/overflow;
+                if (Mathf.Abs(number)<.1f || Mathf.Abs(number)>3f || expected<.05f || expected>.95f || Mathf.Abs(expected-initial)<.0001f)
+                    throw new UiCommandException("invalid_value","Expected bounded interior wheel delta");
+                var ev=new PointerEventData(EventSystem.current) { position=ScreenGesturePoint(view,view.rect.center), scrollDelta=new Vector2(0,number) };
+                scroll.StopMovement();
+                try { scroll.OnScroll(ev); }
+                finally { scroll.StopMovement(); }
+            }
+            else
+            {
+                expected=number;
+                if (expected<.05f || expected>.95f || Mathf.Abs(expected-initial)<.015f || Mathf.Abs(expected-initial)>.3f)
+                    throw new UiCommandException("invalid_value","Expected bounded interior drag target");
+                var begin=view.rect.center;
+                var end=begin+new Vector2(0,-(expected-initial)*overflow);
+                if (!view.rect.Contains(end)) throw new UiCommandException("invalid_value","Gesture would leave native viewport");
+                var ev=new PointerEventData(EventSystem.current) { button=PointerEventData.InputButton.Left, position=ScreenGesturePoint(view,begin) };
+                var target=ScreenGesturePoint(view,end);
+                scroll.StopMovement();
+                try
+                {
+                    scroll.OnInitializePotentialDrag(ev);
+                    scroll.OnBeginDrag(ev);
+                    if (!(bool)ReadField(scroll,"m_Dragging")) throw new UiCommandException("unexpected_readback","Native file drag did not begin");
+                    ev.delta=target-ev.position; ev.position=target;
+                    scroll.OnDrag(ev);
+                }
+                finally { scroll.OnEndDrag(ev); scroll.StopMovement(); }
+            }
+            if ((bool)ReadField(scroll,"m_Dragging") || Mathf.Abs(scroll.verticalNormalizedPosition-expected)>.035f)
+                throw new UiCommandException("unexpected_readback","Native file gesture did not settle");
+            return SingleFileScrollState(m,b,scroll);
         }
 
         private static object SelectSingleFileRow(object m,SingleFilesBinding b,UiCommand cmd)
@@ -206,6 +301,7 @@ namespace KKStudioSocket.UI
             RequireSingleFilesPage(cmd);
             var b=BindSingleFiles(m);
             if (cmd.action=="singleFilesState") return SingleFilesState(m,b,cmd);
+            if (cmd.action=="singleFileScrollState") return SingleFileScrollAction(m,b,cmd);
             if (Playing(m) || Input.GetMouseButton(0) || Input.GetMouseButton(1) || Input.GetMouseButton(2))
                 throw new UiCommandException("control_disabled", "Pause Timeline and release pointer input");
             if (cmd.action=="setSingleFilesVisible")
@@ -218,6 +314,7 @@ namespace KKStudioSocket.UI
             }
             if (!b.panel.activeInHierarchy || !b.name.isActiveAndEnabled || !b.name.IsInteractable() || b.name.isFocused)
                 throw new UiCommandException("control_disabled", "Open native single files panel and release name focus");
+            if (cmd.action=="setSingleFileScroll" || cmd.action=="singleFileScrollWheel" || cmd.action=="dragSingleFileContent") return SingleFileScrollAction(m,b,cmd);
             if (cmd.action=="selectSingleFileRow") return SelectSingleFileRow(m,b,cmd);
             if (cmd.action=="setSingleFileName")
             {
