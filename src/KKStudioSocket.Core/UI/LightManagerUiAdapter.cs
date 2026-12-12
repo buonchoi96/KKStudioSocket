@@ -50,10 +50,20 @@ namespace KKStudioSocket.UI
         private static object Read(BaseUnityPlugin p,object m,OCILight l)
         {
             var tr=Tracker(p,l);
+            var target=tr==null?null:(Transform)Field(tr,"target");
+            var light=l.light.transform;var delta=target==null?Vector3.zero:target.position-light.position;
+            var direction=delta.sqrMagnitude>0.000001f?delta.normalized:Vector3.zero;
+            ObjectCtrlInfo targetObject;
+            bool targetBound=tr!=null&&target!=null&&Studio.Studio.Instance.dicObjectCtrl.TryGetValue((int)Field(tr,"targetKey"),out targetObject)&&
+                targetObject is OCIChar&&((OCIChar)targetObject).charInfo!=null&&((OCIChar)targetObject).charInfo.objBody!=null&&
+                ((OCIChar)targetObject).charInfo.objBody.transform==target;
             return new{objectId=l.objectInfo.dicKey,kind=l.lightType.ToString(),selected=Studio.Studio.Instance.treeNodeCtrl.selectObjectCtrl.Contains(l),
                 panelVisible=((Image)Field(m,"mainPanel")).gameObject.activeInHierarchy,targetText=((Text)Field(m,"targetText")).text,
                 speedText=((InputField)Field(m,"speedField")).text,tracking=tr!=null,targetId=tr==null?(int?)null:(int)Field(tr,"targetKey"),
-                targetAlive=tr!=null&&(Transform)Field(tr,"target")!=null,rotationSpeed=tr==null?(float?)null:(float)Field(tr,"rotationSpeed")};
+                targetAlive=target!=null,targetBound,rotationSpeed=tr==null?(float?)null:(float)Field(tr,"rotationSpeed"),
+                lightPosition=new[]{light.position.x,light.position.y,light.position.z},forward=new[]{light.forward.x,light.forward.y,light.forward.z},
+                targetPosition=target==null?null:new[]{target.position.x,target.position.y,target.position.z},
+                alignment=target==null||delta.sqrMagnitude<=0.000001f?(float?)null:Vector3.Dot(light.forward,direction)};
         }
         private static void Apply(object m)
         {
@@ -93,10 +103,12 @@ namespace KKStudioSocket.UI
                 var target=(OCIChar)o;
                 if(target.charInfo==null||target.charInfo.objBody==null)
                     throw new UiCommandException("selection_not_ready","Target transform unavailable");
-                if(cmd.number.HasValue)((InputField)Field(m,"speedField")).text=Speed(cmd).ToString(CultureInfo.CurrentCulture);
+                float? requested=cmd.number.HasValue?(float?)Speed(cmd):null;
+                if(requested.HasValue)((InputField)Field(m,"speedField")).text=requested.Value.ToString(CultureInfo.CurrentCulture);
                 Apply(m);
                 var tr=Tracker(p,l);
-                if(tr==null||(int)Field(tr,"targetKey")!=cmd.parentId.Value||(Transform)Field(tr,"target")!=target.charInfo.objBody.transform)
+                if(tr==null||(int)Field(tr,"targetKey")!=cmd.parentId.Value||(Transform)Field(tr,"target")!=target.charInfo.objBody.transform||
+                    (requested.HasValue&&Math.Abs((float)Field(tr,"rotationSpeed")-requested.Value)>.0001f))
                     throw new UiCommandException("unexpected_readback","Native tracker mismatch");
                 return Read(p,m,l);
             }

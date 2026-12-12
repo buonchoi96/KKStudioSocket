@@ -1,0 +1,21 @@
+﻿{
+    "session":  "single-agent-rev139-light-tracker-focus1",
+    "outcome":  "verified-terminal-test-failure",
+    "test":  {
+                 "test":  "light-manager-tracker",
+                 "pid":  6024,
+                 "startTicks":  "639327153070007508",
+                 "exitCode":  1,
+                 "message":  "light-manager-tracker failed (1)"
+             },
+    "ownedTestCount":  2,
+    "ownedStudioCount":  1,
+    "matchingLiveProcesses":  0,
+    "portListening":  false,
+    "restorationRows":  25,
+    "cardHashes":  82,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "matchedErrors":  0,
+    "unityErrors":  0
+}

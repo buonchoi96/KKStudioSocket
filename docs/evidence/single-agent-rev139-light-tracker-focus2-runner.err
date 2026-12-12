@@ -1,0 +1,7 @@
+light-manager-tracker failed (1)
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:267 char:9
++         throw $message
++         ~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (light-manager-tracker failed (1):String) [], RuntimeException
+    + FullyQualifiedErrorId : light-manager-tracker failed (1)
+ 
