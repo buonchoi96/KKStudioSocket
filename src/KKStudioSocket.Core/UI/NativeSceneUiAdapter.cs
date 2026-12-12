@@ -338,7 +338,7 @@ namespace KKStudioSocket.UI
             return new{pending=_operationPending,operation=_operation,result=_operationResult,itemKey=_operationKey,loadedObjects=_loadedObjects};
         }
         // A bounded structural preflight, not a complete parser or a guarantee of load success.
-        private static bool SceneHeader(string path)
+        internal static bool SceneHeader(string path)
         {
             try
             {

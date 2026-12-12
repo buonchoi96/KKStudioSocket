@@ -9,8 +9,8 @@ using KKStudioSocket.Models.Requests;
 
 namespace KKStudioSocket.UI
 {
-    // Only reviewed native window lifecycle. Do not expose or act on user scene paths.
-    internal sealed class BetterSceneLoaderUiAdapter : IUiAdapter
+    // Reviewed native controls; scene operations are restricted to disposable fixtures.
+    internal sealed partial class BetterSceneLoaderUiAdapter : IUiAdapter
     {
         public string Id {get{return "betterSceneLoader";}}
         private const string Guid="keelhauled.bettersceneloader";
@@ -31,6 +31,8 @@ namespace KKStudioSocket.UI
         }
         private sealed class Window
         {
+            internal object Grid;
+            internal Type GridBase,PluginType;
             internal Canvas Canvas;
             internal Image Panel;
             internal Button CloseButton;
@@ -80,7 +82,7 @@ namespace KKStudioSocket.UI
             var next=subject.GetType().GetMethod("OnNext",BindingFlags.Public|BindingFlags.Instance,null,new[]{typeof(bool)},null);
             Demand(value!=null&&value.PropertyType==typeof(bool)&&next!=null&&next.ReturnType==typeof(void),
                 "unsupported_layout","Unexpected native toolbar subject");
-            return new Window{Canvas=canvas,Panel=panel,CloseButton=close,Subject=subject,Value=value,Next=next};
+            return new Window{Grid=grid,GridBase=baseType,PluginType=t,Canvas=canvas,Panel=panel,CloseButton=close,Subject=subject,Value=value,Next=next};
         }
         private static object State(Window w)
         {
@@ -92,7 +94,7 @@ namespace KKStudioSocket.UI
         public object Describe()
         {
 #if KK
-            try{Resolve();return new{id=Id,guid=Guid,available=true,actions=new[]{"state","open","close","closeButton"}};}
+            try{Resolve();return new{id=Id,guid=Guid,available=true,actions=new[]{"state","open","close","closeButton","configState","setConfig","setAutoClose","fixtureState","selectFixtureCategory","restoreFixtureCategory","setFixtureSort","refreshFixture","hoverFixtureRow","loadFixture","importFixture","requestFixtureDelete","resolveFixtureDelete","fixtureScrollState","setFixtureScroll"}};}
             catch(UiCommandException e){return new{id=Id,guid=Guid,available=false,reason=e.Message};}
 #else
             return new{id=Id,guid=Guid,available=false,reason="KK reviewed binary only"};
@@ -103,6 +105,9 @@ namespace KKStudioSocket.UI
 #if KK
             var w=Resolve();
             if(cmd.action=="state")return State(w);
+            if(cmd.action=="configState"||cmd.action=="setConfig"||cmd.action=="setAutoClose")return Config(w,cmd);
+            if(cmd.action=="fixtureState"||cmd.action=="selectFixtureCategory"||cmd.action=="restoreFixtureCategory"||cmd.action=="setFixtureSort"||cmd.action=="refreshFixture"||cmd.action=="hoverFixtureRow"||cmd.action=="fixtureScrollState"||cmd.action=="setFixtureScroll")return Fixture(w,cmd);
+            if(cmd.action=="loadFixture"||cmd.action=="importFixture"||cmd.action=="requestFixtureDelete"||cmd.action=="resolveFixtureDelete")return FixtureAction(w,FixturePath(w),cmd);
             Demand(w.Open==w.Toolbar,"unexpected_readback","Toolbar and canvas disagree");
             if(cmd.action=="open"||cmd.action=="close")
             {

@@ -48,7 +48,7 @@ async def main():
         assert (await raw(type="tree"))["data"]==[]
         available=await req("discover")
         adapter=[a for a in available if a["id"]=="betterSceneLoader"]
-        assert len(adapter)==1 and adapter[0]["available"] and set(adapter[0]["actions"])=={"state","open","close","closeButton"},adapter
+        assert len(adapter)==1 and adapter[0]["available"] and {"state","open","close","closeButton"}.issubset(adapter[0]["actions"]),adapter
         initial=await req("state")
         assert initial["canvas"]=="BetterSceneLoaderCanvas" and initial["open"]==initial["toolbar"],initial
         passed("better_scene_loader_native_discovery",state=initial)

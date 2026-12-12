@@ -1,0 +1,20 @@
+{"test": "better_scene_loader_native_category_default_sort", "status": "PASS", "rows": 2, "sort": "DateAscending"}
+{"test": "better_scene_loader_native_owned_row_hover_and_guards", "status": "PASS"}
+{"test": "better_scene_loader_native_date_sort", "status": "PASS", "rows": 2}
+{"test": "better_scene_loader_native_column_amount", "status": "PASS", "values": [3, 9]}
+{"test": "better_scene_loader_native_scroll_sensitivity", "status": "PASS", "values": [2, 8]}
+{"test": "better_scene_loader_native_left_anchor", "status": "PASS", "value": 0.12, "actual": 0.12}
+{"test": "better_scene_loader_native_bottom_anchor", "status": "PASS", "value": 0.15, "actual": 0.15}
+{"test": "better_scene_loader_native_right_anchor", "status": "PASS", "value": 0.85, "actual": 0.85}
+{"test": "better_scene_loader_native_top_anchor", "status": "PASS", "value": 0.9, "actual": 0.9}
+{"test": "better_scene_loader_native_margin", "status": "PASS", "values": [30, 90]}
+{"test": "better_scene_loader_native_auto_close_toggle", "status": "PASS", "values": [false, true]}
+{"test": "better_scene_loader_native_refresh", "status": "PASS", "before": 2, "after": 3}
+{"test": "better_scene_loader_native_size_sort", "status": "PASS", "sizes": [7650, 8725, 9799]}
+{"test": "better_scene_loader_native_load_and_auto_close", "status": "PASS", "objectCount": 1, "position": [1, 2, 3]}
+{"test": "better_scene_loader_native_import_preserves_scene", "status": "PASS", "objectCount": 3, "originalId": 0}
+{"test": "better_scene_loader_native_delete_confirmation", "status": "PASS"}
+{"test": "better_scene_loader_native_delete_cancel", "status": "PASS"}
+{"test": "better_scene_loader_native_delete_owned_file", "status": "PASS", "remaining": 2}
+{"test": "better_scene_loader_native_confirm_delete_guard", "status": "PASS"}
+{"test": "better_scene_loader_owned_files_and_scene_restored", "status": "PASS", "files": 2}

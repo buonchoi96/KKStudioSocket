@@ -373,8 +373,10 @@ try{
     $nativeFixtureDir=Join-Path (Join-Path $game 'UserData\studio\scene') ('KKStudioSocket_Fixture_'+[Guid]::NewGuid().ToString('N'))
     if(Test-Path -LiteralPath $nativeFixtureDir){throw 'Native fixture directory exists'}
     New-Item -ItemType Directory -Path $nativeFixtureDir|Out-Null
+    $previousBetterSceneFixture=$env:KKSTUDIOSOCKET_BETTER_SCENE_FIXTURE
+    if($env:KKSTUDIOSOCKET_VERIFY_BETTER_SCENE_FIXTURE -ceq '1'){$env:KKSTUDIOSOCKET_BETTER_SCENE_FIXTURE=$nativeFixtureDir}
     $env:KKSTUDIOSOCKET_FIXTURE_DIR=$fixtureDir
-    try{if($ShowStartupDialog){$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -ArgumentList '-show-screen-selector' -WorkingDirectory $game -PassThru}else{$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -WorkingDirectory $game -PassThru}}finally{$env:KKSTUDIOSOCKET_FIXTURE_DIR=$previousFixtureDir;$env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$previousNavFixtureDir}
+    try{if($ShowStartupDialog){$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -ArgumentList '-show-screen-selector' -WorkingDirectory $game -PassThru}else{$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -WorkingDirectory $game -PassThru}}finally{$env:KKSTUDIOSOCKET_FIXTURE_DIR=$previousFixtureDir;$env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$previousNavFixtureDir;$env:KKSTUDIOSOCKET_BETTER_SCENE_FIXTURE=$previousBetterSceneFixture}
     $script:runnerStudioIds+=@($p.Id)
     $p.Id|Set-Content bin\agent-studio.pid
     Run-Test 'smoke' @('tests\smoke.py') $p
@@ -389,6 +391,7 @@ try{
     if($FocusConfig -and $env:KKSTUDIOSOCKET_BEPIS_EXPECTED_PAIR -ceq 'r21.2-compatible' -and $env:KKSTUDIOSOCKET_VERIFY_VIDEOEXPORT_RECORDING -ceq '1'){Run-Test 'videoexport-recording-fixture' @('tests\videoexport_recording_fixture.py')}
     if($env:KKSTUDIOSOCKET_VERIFY_BETTER_SCENE_LOADER -ceq '1'){
         Run-Test 'better-scene-loader-window' @('tests\better_scene_loader_window.py',(Join-Path $evidence "$EvidencePrefix-live-registry.json"))
+        if($env:KKSTUDIOSOCKET_VERIFY_BETTER_SCENE_FIXTURE -ceq '1'){Run-Test 'better-scene-loader-fixture' @('tests\better_scene_loader_fixture.py',$nativeFixtureDir)}
     }
     if($FocusConfig -and $env:KKSTUDIOSOCKET_BEPIS_EXPECTED_PAIR -ceq 'r21.2-compatible' -and $env:KKSTUDIOSOCKET_VERIFY_SCREENCAP_SETTINGS -ceq '1'){Run-Test 'screencap-resolution-config' @('tests\screencap_resolution_config.py',(Join-Path $game 'BepInEx\config\com.bepis.bepinex.screenshotmanager.cfg'))}
     if($FocusNativeExit){
@@ -425,8 +428,10 @@ try{
             if($firstErrors.Count -or $firstUnityErrors.Count){throw 'Intermediate restart runtime diagnostics'}
             Write-Host "Native exit persisted startupLoad=$expected; matched errors 0/0"
             $env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$navFixtureDir
-            $env:KKSTUDIOSOCKET_FIXTURE_DIR=$fixtureDir
-            try{$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -WorkingDirectory $game -PassThru}finally{$env:KKSTUDIOSOCKET_FIXTURE_DIR=$previousFixtureDir;$env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$previousNavFixtureDir}
+            $previousBetterSceneFixture=$env:KKSTUDIOSOCKET_BETTER_SCENE_FIXTURE
+    if($env:KKSTUDIOSOCKET_VERIFY_BETTER_SCENE_FIXTURE -ceq '1'){$env:KKSTUDIOSOCKET_BETTER_SCENE_FIXTURE=$nativeFixtureDir}
+    $env:KKSTUDIOSOCKET_FIXTURE_DIR=$fixtureDir
+            try{$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -WorkingDirectory $game -PassThru}finally{$env:KKSTUDIOSOCKET_FIXTURE_DIR=$previousFixtureDir;$env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$previousNavFixtureDir;$env:KKSTUDIOSOCKET_BETTER_SCENE_FIXTURE=$previousBetterSceneFixture}
             $script:runnerStudioIds+=@($p.Id)
             $p.Id|Set-Content bin\agent-studio.pid
             Run-Test ('restart-smoke-'+$phase) @('tests\smoke.py') $p
@@ -538,8 +543,10 @@ try{
         if($firstErrors.Count -ne 0 -or $firstUnityErrors.Count -ne 0){throw "First session errors: $($firstErrors.Count)/$($firstUnityErrors.Count)"}
         Write-Host 'First session closed; BepInEx/Unity matched errors 0/0'
         $env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$navFixtureDir
+        $previousBetterSceneFixture=$env:KKSTUDIOSOCKET_BETTER_SCENE_FIXTURE
+        if($env:KKSTUDIOSOCKET_VERIFY_BETTER_SCENE_FIXTURE -ceq '1'){$env:KKSTUDIOSOCKET_BETTER_SCENE_FIXTURE=$nativeFixtureDir}
         $env:KKSTUDIOSOCKET_FIXTURE_DIR=$fixtureDir
-        try{if($ShowStartupDialog){$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -ArgumentList '-show-screen-selector' -WorkingDirectory $game -PassThru}else{$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -WorkingDirectory $game -PassThru}}finally{$env:KKSTUDIOSOCKET_FIXTURE_DIR=$previousFixtureDir;$env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$previousNavFixtureDir}
+        try{if($ShowStartupDialog){$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -ArgumentList '-show-screen-selector' -WorkingDirectory $game -PassThru}else{$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -WorkingDirectory $game -PassThru}}finally{$env:KKSTUDIOSOCKET_FIXTURE_DIR=$previousFixtureDir;$env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$previousNavFixtureDir;$env:KKSTUDIOSOCKET_BETTER_SCENE_FIXTURE=$previousBetterSceneFixture}
         $script:runnerStudioIds+=@($p.Id)
         $p.Id|Set-Content bin\agent-studio.pid
         Run-Test 'restart-smoke' @('tests\smoke.py') $p
