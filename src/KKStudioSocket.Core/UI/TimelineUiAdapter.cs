@@ -11,6 +11,7 @@ using BepInEx.Bootstrap;
 using HarmonyLib;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 using KKStudioSocket.Models.Requests;
 
 namespace KKStudioSocket.UI
@@ -21,7 +22,7 @@ namespace KKStudioSocket.UI
         private const string Guid = "com.joan6694.illusionplugins.timeline";
         private const BindingFlags Instance = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
         private const BindingFlags Static = BindingFlags.Public | BindingFlags.Static;
-        private static readonly string[] Actions = { "state", "open", "close", "play", "pause", "stop", "seek",
+        private static readonly string[] Actions = { "state", "open", "close", "toolbarState", "setToolbarVisible", "play", "pause", "stop", "seek",
             "previousFrame", "nextFrame", "setDuration", "setFrameRate", "setSpeed", "setBlockLength", "setDivisions",
             "zoomIn", "zoomOut", "help", "tracks", "filterState", "setSearch", "setAll", "visibleModels", "visibleTracks", "headers", "setHeaderExpanded", "groups", "groupTree", "nestTracks", "reparentGroup", "reparentTrack", "moveGroup", "moveGroupTrack", "groupTracks", "renameGroup", "setGroupExpanded", "ungroupTrack", "setGroupEnabled", "selectGroupTracks", "addCameraFovTrack", "selectObject", "addObjectTransformTrack", "selectTrack", "clearTrackSelection",
             "keyframes", "addKeyframe", "removeTrack", "setTrackEnabled", "selectKeyframe", "selectKeyframes", "selectKeyframesAcrossTracks", "selectedKeyframes", "applySelectedCurvePreset", "clearKeyframeSelection", "previousKeyframe", "nextKeyframe", "moveKeyframe", "deleteKeyframe", "keyframeEditorState", "useCurrentKeyframeValue", "useCurrentKeyframeTime", "applyCurvePreset", "copyCurve", "pasteCurve", "invertCurve", "keyframeClipboard", "copyKeyframes", "cutKeyframes", "pasteKeyframes", "clearKeyframeClipboard", "trackAppearance", "setTrackAlias", "setTrackColor", "resetTrackColor", "trimState", "setTrimRange", "setTrimEdge", "trimFromSelection", "clearTrimRange", "trimPlan", "executeTrim", "selectCurvePoint", "addCurvePoint", "setCurvePoint", "removeCurvePoint", "flowState", "createFlowFixture", "setFlowFixtureLabel", "closeFlowFixtureEditor", "removeFlowFixture" };
@@ -94,6 +95,10 @@ namespace KKStudioSocket.UI
                 case "state": return State(m);
                 case "open": SetVisible(m, true); return State(m);
                 case "close": SetVisible(m, false); return State(m);
+                case "toolbarState": return TimelineToolbarState(m, null);
+                case "setToolbarVisible":
+                    if (!cmd.value.HasValue) throw new UiCommandException("invalid_value", "Expected boolean value");
+                    return TimelineToolbarState(m, cmd.value);
             }
             if (cmd.action=="flowState")return FlowAction(m,cmd);
             if (!(bool)ReadStatic(m, "InterfaceVisible"))
@@ -266,6 +271,61 @@ namespace KKStudioSocket.UI
         private static float Duration(object m) { return (float)ReadStatic(m, "duration"); }
         private static bool Playing(object m) { return (bool)ReadStatic(m, "isPlaying"); }
         private static void SetVisible(object m, bool v) { StaticProperty(m, "InterfaceVisible").SetValue(null, v, null); }
+        private static object TimelineToolbarState(object m, bool? requested)
+        {
+            var type=m.GetType();
+            var field=type.GetField("_toolbarButton",BindingFlags.Static|BindingFlags.NonPublic);
+            if(type.Module.ModuleVersionId!=new Guid("cc6450b1-ad5e-4cfc-b0ff-39d17d797d42")||
+                field==null||field.DeclaringType!=type||field.FieldType.FullName!="Timeline.TimelineButton")
+                throw new UiCommandException("unsupported_layout","Expected reviewed Timeline toolbar assembly");
+            var toolbar=field.GetValue(null);
+            if(toolbar==null)throw new UiCommandException("plugin_not_ready","Timeline toolbar not initialized");
+            var baseType=toolbar.GetType().BaseType;
+            if(toolbar.GetType()!=field.FieldType||baseType==null||baseType.FullName!="KKAPI.Studio.UI.Toolbars.SimpleToolbarButton"||
+                baseType.Module.ModuleVersionId!=new Guid("87126a0a-3c8e-4f1d-84d1-35318525cc04")||
+                !ReferenceEquals(Property(toolbar,"Owner"),m)||(string)Property(toolbar,"ButtonID")!="Timeline"||
+                (bool)Property(toolbar,"IsDisposed"))
+                throw new UiCommandException("unsupported_layout","Expected exact Timeline toolbar owner and ABI");
+            var button=Property(toolbar,"ButtonObject") as Button;
+            var canvas=ReadField(m,"_ui") as Canvas;
+            if(button==null||button.image==null||canvas==null)
+                throw new UiCommandException("plugin_not_ready","Native Timeline toolbar or canvas unavailable");
+            bool before=(bool)ReadStatic(m,"InterfaceVisible");
+            bool playing=Playing(m);
+            int tracks=AllTracks(m).Count;
+            if(requested.HasValue)
+            {
+                if(playing||!button.IsActive()||!button.IsInteractable())
+                    throw new UiCommandException("control_disabled","Pause Timeline and enable its toolbar");
+                if(before!=canvas.gameObject.activeSelf||before!=(bool)ReadField(toolbar,"_currentlyShown")||
+                    button.image.color!=(before?Color.green:tracks>0?Color.yellow:Color.white))
+                    throw new UiCommandException("control_disabled","Wait for native toolbar state to settle");
+                if(before!=requested.Value)
+                {
+                    // Use the exact right-click subject subscribed by TimelineButton.DoClick.
+                    var subject=Property(toolbar,"OnClicked");
+                    var method=subject==null?null:subject.GetType().GetMethod("OnNext",BindingFlags.Public|BindingFlags.Instance,null,
+                        new[]{typeof(PointerEventData.InputButton)},null);
+                    if(method==null||method.ReturnType!=typeof(void))
+                        throw new UiCommandException("unsupported_layout","Native toolbar right-click subject unavailable");
+                    method.Invoke(subject,new object[]{PointerEventData.InputButton.Right});
+                }
+                // Opening schedules the native toolbar update two frames later. Verify the
+                // canvas immediately and expose settlement for bounded client-side polling.
+                if((bool)ReadStatic(m,"InterfaceVisible")!=requested.Value||canvas.gameObject.activeSelf!=requested.Value||
+                    Playing(m)||AllTracks(m).Count!=tracks)
+                    throw new UiCommandException("unexpected_readback","Native toolbar canvas visibility did not retain requested state");
+            }
+            bool open=(bool)ReadStatic(m,"InterfaceVisible");
+            var color=button.image.color;
+            bool shown=(bool)ReadField(toolbar,"_currentlyShown");
+            return new {buttonId="Timeline",open,canvasActive=canvas.gameObject.activeSelf,
+                toolbarShown=shown,playing=Playing(m),tracks=AllTracks(m).Count,
+                settled=!Playing(m)&&open==shown&&open==canvas.gameObject.activeSelf&&
+                    color==(open?Color.green:tracks>0?Color.yellow:Color.white),
+                visible=button.IsActive(),interactable=button.IsInteractable(),
+                iconColor=new[]{color.r,color.g,color.b,color.a}};
+        }
         private static object State(object m)
         {
             return new

@@ -1,4 +1,4 @@
-﻿"""Native Configuration Manager shortcut edit, clear, reset, and disk readback."""
+"""Native Configuration Manager shortcut edit, clear, reset, and disk readback."""
 import asyncio
 import configparser
 import json
@@ -9,7 +9,9 @@ import websockets
 
 async def main():
     path=pathlib.Path(sys.argv[1])
-    key=dict(guid="MarC0.FPSCounter",category="General",name="Toggle counter and reset stats")
+    item_layer=len(sys.argv)==3 and sys.argv[2]=="itemLayerEdit"
+    key=(dict(guid="keelhauled.itemlayeredit",category="General",name="Change layer") if item_layer
+         else dict(guid="MarC0.FPSCounter",category="General",name="Toggle counter and reset stats"))
     async with websockets.connect("ws://127.0.0.1:8765/ws",open_timeout=3) as ws:
         async def req(action,expect=None,**p):
             await ws.send(json.dumps(dict(type="ui",adapter="configurationManager",action=action,**p)))
@@ -31,13 +33,17 @@ async def main():
                 assert time.monotonic()<deadline,(disk(),value)
                 await asyncio.sleep(.1)
             assert (await req("getShortcut",**key))["value"]==value
+            if item_layer:
+                await ws.send(json.dumps(dict(type="ui",adapter="itemLayerEdit",action="shortcut")))
+                native=json.loads(await asyncio.wait_for(ws.recv(),20))
+                assert native["type"]=="success" and native["data"]==value,native
         initial=await req("state")
         original=None
         try:
             await req("open")
             await req("search",search="")
             await req("filter",filter="shortcuts",value=True)
-            await req("search",search="FPS Counter")
+            await req("search",search="Item Layer Edit" if item_layer else "FPS Counter")
             page=await req("settings",guid=key["guid"],limit=200)
             rows=[s for s in page["items"] if s["category"]==key["category"] and s["name"]==key["name"]]
             assert len(rows)==1 and rows[0]["kind"]=="KeyboardShortcut" and rows[0]["shortcutWritable"],rows
@@ -56,7 +62,7 @@ async def main():
             for invalid in ("","None","99999","f11","F11 + F11","F11 + A","Mouse0","JoystickButton0","F11 + ","F11 + LeftShift + LeftShift"):
                 await req("setShortcut",**key,option=invalid,expect="invalid_value")
             await req("setShortcut",**dict(key,name="__missing__"),option=alternate,expect="setting_not_unique")
-            await req("setShortcut",**dict(key,name="Enable"),option=alternate,expect="unsupported_setting_type")
+            if not item_layer:await req("setShortcut",**dict(key,name="Enable"),option=alternate,expect="unsupported_setting_type")
             await verify(changed["value"])
             passed("shortcut_invalid_values_no_mutation")
             cleared=await req("clearShortcut",**key)

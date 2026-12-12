@@ -524,6 +524,7 @@ Discover with ui/discover. adapter="timeline" is registered for the exact live T
 |---|---|---|
 | state | None | Window visibility, playing, cursor time, duration, FPS, block length, divisions, zoom, help, track and selection counts, keyframe editor state |
 | open / close | None | Native InterfaceVisible |
+| toolbarState / setToolbarVisible | value (boolean for mutation) | Exact reviewed Timeline/KKAPI toolbar right-click subject; paused, active and settled toolbar required for mutation. Read back canvas immediately; poll toolbarState until settled=true to verify native icon. Empty paused scene verified. |
 | play / pause / stop | None | Native transport; play is idempotent instead of toggling |
 | seek | number (seconds) | Native seek, 0 through duration |
 | previousFrame / nextFrame | None | Native frame stepping |
@@ -740,6 +741,8 @@ Extended material persistence verified on stock Cube through private sceneFixtur
 ### Item Layer Edit 1.1.3.1
 
 Adapter itemLayerEdit: state, readItem, select, setLayer, toggleLayer. Exact independent item objectId, single selected item and homogeneous active descendant layer 10 or 11. setLayer takes number 10 or 11. Native hotkey method is invoked directly, not the keyboard. Read actual root layer, baseline record and active descendant counts. Mixed layers and multiple selection not supported.
+
+Item Layer Edit shortcut configuration: use itemLayerEdit action shortcut for independent readback of its native ChangeLayer ConfigEntry (mainKey, modifiers, serialized, display). Edit through configurationManager getShortcut/setShortcut/clearShortcut/resetShortcut with guid=keelhauled.itemlayeredit, category=General, name="Change layer". Requires the exact visible setting and native capture inactive for mutation. Rev104 verifies native plugin getter, Configuration Manager and persisted file agree, including original restoration. No physical hotkey activation claim.
 
 ### StudioSceneSettings 1.3.2
 

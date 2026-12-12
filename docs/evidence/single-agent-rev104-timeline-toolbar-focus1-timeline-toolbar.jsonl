@@ -1,0 +1,2 @@
+{"test": "timeline_toolbar_discovery", "status": "PASS", "state": {"buttonId": "Timeline", "open": false, "canvasActive": false, "toolbarShown": false, "playing": false, "tracks": 0, "visible": true, "interactable": true, "iconColor": [1.0, 1.0, 1.0, 1.0]}}
+{"test": "timeline_toolbar_missing_value_guard", "status": "PASS"}

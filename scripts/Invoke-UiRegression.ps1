@@ -81,6 +81,10 @@ if($LASTEXITCODE -ne 0){throw 'Build/deploy failed'}
 $backup=Join-Path $root ('bin\ui-regression-pretest-'+(Get-Date -Format yyyyMMdd-HHmmssfff))
 New-Item -ItemType Directory -Path $backup -Force|Out-Null
 $paths=@('BepInEx\cache\KK_QuickAccessBox.cache','BepInEx\cache\KK_QuickAccessBox.recents','BepInEx\cache\KK_QuickAccessBox.faves','BepInEx\cache\KK_QuickAccessBox.blacklist','BepInEx\config\KK_QuickAccessBox.cfg','BepInEx\config\com.joan6694.illusionplugins.nodesconstraints.cfg','BepInEx\config\com.joan6694.illusionplugins.timeline.cfg','BepInEx\config\com.deathweasel.bepinex.materialeditor.cfg','BepInEx\config\com.gebo.BepInEx.StudioSceneInitialCamera.cfg','BepInEx\config\com.gebo.BepInEx.StudioSceneNavigation.cfg','UserData\config\system.xml','UserData\config\voice.xml','UserData\studio\option.xml','UserData\studio\work.dat','BepInEx\config\com.bepis.bepinex.configurationmanager.cfg','BepInEx\config\MarC0.FPSCounter.cfg','BepInEx\config\RendererEditor.cfg','BepInEx\config\keelhauled.studioaddonlite.cfg','BepInEx\config\com.deathweasel.bepinex.studiocustommasking.cfg','BepInEx\cache\StudioSceneNavigation.LastLoadedScene.data','BepInEx\config\com.gebo.BepInEx.StudioSceneNavigation.LastLoadedScene.data','UserData\studio\StudioSceneNavigation.LastLoadedScene.data','BepInEx\config\marco.FolderBrowser.cfg','BepInEx\config\com.bepis.bepinex.screenshotmanager.cfg')
+if($env:KKSTUDIOSOCKET_VERIFY_ITEM_LAYER_SHORTCUT -ceq '1'){
+    if(!$FocusConfig){throw 'Item Layer Edit shortcut requires FocusConfig'}
+    $paths+='BepInEx\config\keelhauled.itemlayeredit.cfg'
+}
 # Coupled release qualification must preserve both participating plugin configs and loader caches.
 if($env:KKSTUDIOSOCKET_BEPIS_EXPECTED_PAIR){
     if($env:KKSTUDIOSOCKET_BEPIS_EXPECTED_PAIR -notin @('baseline','r21.2-compatible')){throw 'Invalid reviewed Bepis pair'}
@@ -445,9 +449,11 @@ try{
     if($FocusNodes){Run-Test 'nodes-lookat' @('tests\nodes_constraints_lookat.py');Run-Test 'nodes-lifecycle' @('tests\nodes_constraints_lifecycle.py');Run-Test 'nodes-channel' @('tests\nodes_constraints_channel_advanced.py')}
     if($FocusProjectorCatalog){Run-Test 'projector-catalog' @('tests\renderer_projector_catalog.py')}
     if($FocusConfig){Run-Test 'config' @('tests\configuration_manager_ui.py',(Join-Path $game 'BepInEx\config\MarC0.FPSCounter.cfg'));Run-Test 'scalar' @('tests\configuration_manager_scalar.py',(Join-Path $game 'BepInEx\config'));Run-Test 'shortcut' @('tests\configuration_manager_shortcut.py',(Join-Path $game 'BepInEx\config\MarC0.FPSCounter.cfg'));Run-Test 'flags-string' @('tests\configuration_manager_flags_string.py',(Join-Path $game 'BepInEx\config\com.bepis.bepinex.screenshotmanager.cfg'))}
+    if($FocusConfig -and $env:KKSTUDIOSOCKET_VERIFY_ITEM_LAYER_SHORTCUT -ceq '1'){Run-Test 'item-layer-shortcut' @('tests\configuration_manager_shortcut.py',(Join-Path $game 'BepInEx\config\keelhauled.itemlayeredit.cfg'),'itemLayerEdit')}
     if($FocusQuickAccess){Run-Test 'quickaccess' @('tests\quick_access_box_ui.py');Run-Test 'quickaccess-scroll' @('tests\quick_access_box_scroll.py');Run-Test 'quickaccess-grouping' @('tests\quick_access_box_mod_grouping.py')}
     if($FocusLifetime){Run-Test 'quickaccess' @('tests\quick_access_box_ui.py');Run-Test 'renderer-editor' @('tests\renderer_editor_ui.py');Run-Test 'renderer-material' @('tests\renderer_editor_material.py');Run-Test 'renderer-enum' @('tests\renderer_editor_enum.py')}
     if($FocusRenderer){Run-Test 'renderer-editor' @('tests\renderer_editor_ui.py');Run-Test 'renderer-material' @('tests\renderer_editor_material.py');Run-Test 'renderer-enum' @('tests\renderer_editor_enum.py')}
+    if($FocusTimeline -and $env:KKSTUDIOSOCKET_VERIFY_TIMELINE_TOOLBAR -ceq '1'){Run-Test 'timeline-toolbar' @('tests\timeline_toolbar.py')}
     if($FocusTimeline -and $env:KKSTUDIOSOCKET_VERIFY_TIMELINE_FLOW -ceq '1'){Run-Test 'timeline-flow' @('tests\timeline_flow_control.py')}
     if($FocusTimeline -and $env:KKSTUDIOSOCKET_VERIFY_TIMELINE_ROOT_EDITOR -ceq '1'){Run-Test 'timeline-root-editor' @('tests\timeline_root_editor.py')}
     if($FocusTimeline){Run-Test 'timeline-clipboard' @('tests\timeline_clipboard.py');Run-Test 'timeline-nested' @('tests\timeline_nested_groups.py');Run-Test 'timeline-trim' @('tests\timeline_appearance_trim.py');Run-Test 'timeline-persistence' @('tests\timeline_persistence.py')}

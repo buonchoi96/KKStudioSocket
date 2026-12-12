@@ -1,0 +1,16 @@
+﻿{
+    "session":  "single-agent-rev104-timeline-toolbar-focus1",
+    "ticket":  "d79ad1237e58492ba2854c4d08b87e97",
+    "pid":  26812,
+    "startTicks":  "639326469599423930",
+    "outcome":  "reconciled-terminal-test-failure",
+    "reason":  "Native toolbar updates two frames after opening; synchronous assertion failed",
+    "exactRestorationRows":  25,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "runtimeMatchedErrors":  0,
+    "unityMatchedExceptions":  0,
+    "matchingLiveProcesses":  0,
+    "listenerCount":  0,
+    "utc":  "2026-12-12T04:38:49.0857366Z"
+}

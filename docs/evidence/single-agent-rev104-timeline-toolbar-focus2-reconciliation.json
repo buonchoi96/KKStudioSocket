@@ -1,0 +1,16 @@
+﻿{
+    "session":  "single-agent-rev104-timeline-toolbar-focus2",
+    "ticket":  "91f41d71b36c4550b2a8e38aad6b7e7d",
+    "pid":  13828,
+    "startTicks":  "639326471835048312",
+    "outcome":  "reconciled-terminal-test-failure",
+    "reason":  "Toolbar GameObject not yet created after smoke ping",
+    "exactRestorationRows":  25,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "runtimeMatchedErrors":  0,
+    "unityMatchedExceptions":  0,
+    "matchingLiveProcesses":  0,
+    "listenerCount":  0,
+    "utc":  "2026-12-12T04:41:59.3917188Z"
+}

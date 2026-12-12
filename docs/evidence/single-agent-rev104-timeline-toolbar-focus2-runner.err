@@ -1,0 +1,6 @@
+timeline-toolbar failed (1)
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:260 char:9
++         throw $message
++         ~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (timeline-toolbar failed (1):String) [], RuntimeException
+    + FullyQualifiedErrorId : timeline-toolbar failed (1)

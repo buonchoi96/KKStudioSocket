@@ -1,0 +1,6 @@
+{"test": "timeline_toolbar_discovery", "status": "PASS", "state": {"buttonId": "Timeline", "open": false, "canvasActive": false, "toolbarShown": false, "playing": false, "tracks": 0, "settled": true, "visible": true, "interactable": true, "iconColor": [1.0, 1.0, 1.0, 1.0]}}
+{"test": "timeline_toolbar_missing_value_guard", "status": "PASS"}
+{"test": "timeline_toolbar_visibility", "status": "PASS", "open": true, "icon": [0.0, 1.0, 0.0, 1.0]}
+{"test": "timeline_toolbar_visibility", "status": "PASS", "open": false, "icon": [1.0, 1.0, 1.0, 1.0]}
+{"test": "timeline_toolbar_visibility", "status": "PASS", "open": true, "icon": [0.0, 1.0, 0.0, 1.0]}
+{"test": "timeline_toolbar_restore", "status": "PASS"}

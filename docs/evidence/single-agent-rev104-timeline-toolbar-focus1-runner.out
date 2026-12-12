@@ -1,0 +1,45 @@
+Studio FIFO acquired: single-agent-rev104-timeline-toolbar-focus1 (PID 26812)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+{"test": "timeline_toolbar_discovery", "status": "PASS", "state": {"buttonId": "Timeline", "open": false, "canvasActive": false, "toolbarShown": false, "playing": false, "tracks": 0, "visible": true, "interactable": true, "iconColor": [1.0, 1.0, 1.0, 1.0]}}
+{"test": "timeline_toolbar_missing_value_guard", "status": "PASS"}
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\timeline_toolbar.py", line 37, in main
+    q=await req("setToolbarVisible",value=opened)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\timeline_toolbar.py", line 15, in req
+    assert r["type"]=="success",r
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'type': 'error', 'command': 'ui', 'adapter': 'timeline', 'action': 'setToolbarVisible', 'code': 'unexpected_readback', 'message': 'Native toolbar visibility did not retain requested state'}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\timeline_toolbar.py", line 46, in <module>
+    if __name__=="__main__":asyncio.run(main())
+                            ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\timeline_toolbar.py", line 42, in main
+    await req("setToolbarVisible",value=initial["open"])
+  File "F:\Source Projects\KKStudioSocket\tests\timeline_toolbar.py", line 15, in req
+    assert r["type"]=="success",r
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'type': 'error', 'command': 'ui', 'adapter': 'timeline', 'action': 'setToolbarVisible', 'code': 'unexpected_readback', 'message': 'Native toolbar and canvas disagree'}
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+Restored 25 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261212-113627239
+WARNING: Studio FIFO owner retained for single-agent-rev104-timeline-toolbar-focus1; do not clear automatically.
+Inspect runner evidence and process identity.

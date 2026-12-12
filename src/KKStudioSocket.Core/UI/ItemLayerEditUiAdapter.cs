@@ -5,6 +5,7 @@ using HarmonyLib;
 using System.Reflection;
 using BepInEx;
 using BepInEx.Bootstrap;
+using BepInEx.Configuration;
 using UnityEngine;
 using KKStudioSocket.Models.Requests;
 
@@ -16,7 +17,7 @@ namespace KKStudioSocket.UI
         private const string Guid = "keelhauled.itemlayeredit";
         private const BindingFlags Static = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static;
         private const BindingFlags Instance = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
-        private static readonly string[] Actions = { "state", "readItem", "select", "setLayer", "toggleLayer", "selectItems", "readItems", "setLayers", "toggleLayers" };
+        private static readonly string[] Actions = { "state", "shortcut", "readItem", "select", "setLayer", "toggleLayer", "selectItems", "readItems", "setLayers", "toggleLayers" };
         public string Id { get { return "itemLayerEdit"; } }
 
         private static bool _fixInstalled;
@@ -135,6 +136,16 @@ namespace KKStudioSocket.UI
                 overridden = baseline.HasValue && baseline.Value != go.layer, activeNodes = nodes.Length, layers,
                 writable = (go.layer == 10 || go.layer == 11) && nodes.All(t => t.gameObject.layer == go.layer) };
         }
+        private static object Shortcut(object p)
+        {
+            var property = p.GetType().GetProperty("ChangeLayer", Instance);
+            var entry = property == null ? null : property.GetValue(p, null) as ConfigEntry<KeyboardShortcut>;
+            if (entry == null || entry.Definition.Section != "General" || entry.Definition.Key != "Change layer")
+                throw new UiCommandException("unsupported_layout", "Native Item Layer Edit shortcut unavailable");
+            var value = entry.Value;
+            return new { mainKey = value.MainKey.ToString(), modifiers = value.Modifiers.Select(k => k.ToString()).ToArray(),
+                serialized = value.Serialize(), display = value.ToString() };
+        }
         private static object State(object p)
         {
             var selected = Studio.Studio.GetSelectObjectCtrl();
@@ -202,6 +213,7 @@ namespace KKStudioSocket.UI
         {
             var p = Manager();
             if (cmd.action == "state") return State(p);
+            if (cmd.action == "shortcut") return Shortcut(p);
             if(new[]{"selectItems","readItems","setLayers","toggleLayers"}.Contains(cmd.action))return Multiple(p,cmd);
             var item = Item(cmd);
             if (cmd.action == "readItem") return ReadItem(p, item);
