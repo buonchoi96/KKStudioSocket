@@ -253,6 +253,26 @@ async def main():
                             w2=await verify_gesture("singleFileScrollWheel",-delta,w1["position"]-delta*w1["sensitivity"]/w1["overflow"],w1)
                             assert abs(w2["contentY"]-d2["contentY"])<.5,(w2,d2)
                             passed("timeline_single_file_native_wheel",delta=delta,before=d2,forward=w1,reverse=w2)
+                            if os.environ.get("KKSTUDIOSOCKET_VERIFY_TIMELINE_SINGLE_BAR")=="1":
+                                prev=await scroll_at(.5)
+                                assert prev["scrollbarDirection"]=="BottomToTop" and .01<prev["scrollbarSize"]<.95,prev
+                                await req("dragSingleFileScrollbar",number=.99,expect="invalid_value")
+                                await req("pressSingleFileScrollbarTrack",number=0,expect="invalid_value")
+                                t1=await verify_gesture("dragSingleFileScrollbar",.65,.65,prev)
+                                t2=await verify_gesture("dragSingleFileScrollbar",.5,.5,t1)
+                                assert not t1["scrollbarPressed"] and not t2["scrollbarPressed"],(t1,t2)
+                                passed("timeline_single_file_native_thumb_drag",before=prev,forward=t1,reverse=t2)
+                                pages=[]
+                                for direction,position in ((1,.1),(-1,.9)):
+                                    previous=await scroll_at(position)
+                                    expected=max(0,min(1,position+direction*previous["scrollbarSize"]))
+                                    state=await verify_gesture("pressSingleFileScrollbarTrack",direction,expected,previous)
+                                    assert not state["scrollbarPressed"],state
+                                    await asyncio.sleep(.25)
+                                    stable=await req("singleFileScrollState")
+                                    assert abs(stable["position"]-expected)<.025 and not stable["scrollbarPressed"],stable
+                                    pages.append(dict(direction=direction,before=previous,after=state,stable=stable))
+                                passed("timeline_single_file_native_track_page_press",pages=pages)
                             await scroll_at(1)
         finally:
             if owned and target.is_file():target.unlink()

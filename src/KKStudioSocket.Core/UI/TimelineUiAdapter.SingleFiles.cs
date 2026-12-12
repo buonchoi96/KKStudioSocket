@@ -104,14 +104,16 @@ namespace KKStudioSocket.UI
             return new { position=scroll.verticalNormalizedPosition, contentY=pos.y, contentHeight=extent.y,
                 viewportHeight=view.rect.height, overflow, scrollable=overflow>1f, velocity=scroll.velocity.y,
                 scrollbarPosition=bar==null ? (float?)null : bar.value, rows=SingleFileRows(m,b).Count, name=b.name.text,
-                dragging=(bool)ReadField(scroll,"m_Dragging"), sensitivity=scroll.scrollSensitivity };
+                dragging=(bool)ReadField(scroll,"m_Dragging"), sensitivity=scroll.scrollSensitivity,
+                scrollbarSize=bar==null ? (float?)null : bar.size, scrollbarPressed=bar!=null && (bool)ReadField(bar,"isPointerDownAndNotDragging"),
+                scrollbarPath=bar==null ? null : GesturePath(bar.transform), scrollbarDirection=bar==null ? null : bar.direction.ToString() };
         }
 
         private static object SingleFileScrollAction(object m,SingleFilesBinding b,UiCommand cmd)
         {
             var scroll=SingleFileScroll(b);
             if (cmd.action=="singleFileScrollState") return SingleFileScrollState(m,b,scroll);
-            if (cmd.action=="singleFileScrollWheel" || cmd.action=="dragSingleFileContent") return SingleFileGesture(m,b,scroll,cmd);
+            if (cmd.action=="singleFileScrollWheel" || cmd.action=="dragSingleFileContent" || cmd.action=="dragSingleFileScrollbar" || cmd.action=="pressSingleFileScrollbarTrack") return SingleFileGesture(m,b,scroll,cmd);
             if (!cmd.number.HasValue || double.IsNaN(cmd.number.Value) || double.IsInfinity(cmd.number.Value) || cmd.number.Value<0 || cmd.number.Value>1)
                 throw new UiCommandException("invalid_value", "Expected normalized vertical position 0..1");
             var view=TimelineViewport(scroll);
@@ -142,7 +144,9 @@ namespace KKStudioSocket.UI
             float number=(float)cmd.number.Value;
             if (initial<.05f || initial>.95f) throw new UiCommandException("invalid_value","Expected interior scroll position");
             float expected;
-            if (cmd.action=="singleFileScrollWheel")
+            if (cmd.action=="dragSingleFileScrollbar" || cmd.action=="pressSingleFileScrollbarTrack")
+                expected=SingleFileBarGesture(b,scroll,cmd,initial,number);
+            else if (cmd.action=="singleFileScrollWheel")
             {
                 expected=initial+number*scroll.scrollSensitivity/overflow;
                 if (Mathf.Abs(number)<.1f || Mathf.Abs(number)>3f || expected<.05f || expected>.95f || Mathf.Abs(expected-initial)<.0001f)
@@ -176,6 +180,64 @@ namespace KKStudioSocket.UI
             if ((bool)ReadField(scroll,"m_Dragging") || Mathf.Abs(scroll.verticalNormalizedPosition-expected)>.035f)
                 throw new UiCommandException("unexpected_readback","Native file gesture did not settle");
             return SingleFileScrollState(m,b,scroll);
+        }
+
+        private static float SingleFileBarGesture(SingleFilesBinding b,ScrollRect scroll,UiCommand cmd,float initial,float number)
+        {
+            var bar=scroll.verticalScrollbar;
+            if (bar==null || bar.GetType()!=typeof(Scrollbar) || !bar.isActiveAndEnabled || !bar.IsInteractable() ||
+                bar.numberOfSteps!=0 || Mathf.Abs(bar.value-initial)>.025f || bar.size<=.01f || bar.size>=.95f ||
+                (bool)ReadField(bar,"isPointerDownAndNotDragging"))
+                throw new UiCommandException("control_disabled","Expected idle continuous native file scrollbar");
+            var handle=bar.handleRect;
+            var container=ReadField(bar,"m_ContainerRect") as RectTransform;
+            if (!bar.transform.IsChildOf(b.panel.transform) || bar.direction!=Scrollbar.Direction.BottomToTop ||
+                container==null || container!=bar.transform.Find("Sliding Area") || handle==null || handle!=container.Find("Handle"))
+                throw new UiCommandException("unsupported_layout","Expected exact native file scrollbar hierarchy: "+GesturePath(bar.transform));
+            var begin=(Vector2)container.InverseTransformPoint(handle.TransformPoint(handle.rect.center));
+            var rect=container.rect;
+            var es=EventSystem.current;
+            if (cmd.action=="dragSingleFileScrollbar")
+            {
+                if (number<.05f || number>.95f || Mathf.Abs(number-initial)<.015f || Mathf.Abs(number-initial)>.3f)
+                    throw new UiCommandException("invalid_value","Expected bounded interior thumb target");
+                float travel=rect.height*(1f-bar.size);
+                if (travel<=1f) throw new UiCommandException("control_disabled","Native file thumb has no travel");
+                var end=begin+new Vector2(0,(number-bar.value)*travel);
+                if (begin.y<rect.yMin || begin.y>rect.yMax || end.y<rect.yMin || end.y>rect.yMax)
+                    throw new UiCommandException("invalid_value","Thumb gesture would leave native axis");
+                var start=ScreenGesturePoint(container,begin);
+                var target=ScreenGesturePoint(container,end);
+                if (!RectTransformUtility.RectangleContainsScreenPoint(handle,start,null)) throw new UiCommandException("unsupported_layout","Expected native thumb hit");
+                var ev=new PointerEventData(es) { button=PointerEventData.InputButton.Left, position=start };
+                scroll.StopMovement();
+                try { bar.OnBeginDrag(ev); ev.delta=target-start; ev.position=target; bar.OnDrag(ev); }
+                finally { bar.OnPointerUp(ev); scroll.StopMovement(); }
+                return number;
+            }
+            if (number!=1 && number!=-1) throw new UiCommandException("invalid_value","Expected page direction -1 or 1");
+            var expected=Mathf.Clamp01(initial+number*bar.size);
+            if (Mathf.Abs(expected-initial)<.015f) throw new UiCommandException("control_disabled","Native file scrollbar at edge");
+            begin.y=Mathf.Lerp(rect.yMin,rect.yMax,number>0?.98f:.02f);
+            var point=ScreenGesturePoint(container,begin);
+            Vector2 handleLocal;
+            if (!RectTransformUtility.RectangleContainsScreenPoint(bar.transform as RectTransform,point,null) ||
+                RectTransformUtility.RectangleContainsScreenPoint(handle,point,null) ||
+                !RectTransformUtility.ScreenPointToLocalPointInRectangle(handle,point,null,out handleLocal) || handleLocal.y*number<=0)
+                throw new UiCommandException("control_disabled","No exposed native file track at requested side");
+            var selected=es.currentSelectedGameObject;
+            var pointer=new PointerEventData(es) { button=PointerEventData.InputButton.Left, position=point };
+            Coroutine repeat=null;
+            scroll.StopMovement();
+            try { bar.OnPointerDown(pointer); repeat=ReadField(bar,"m_PointerDownRepeat") as Coroutine; }
+            finally
+            {
+                ReleaseNativeScrollbarPress(bar,pointer,repeat);
+                scroll.StopMovement();
+                if (es.currentSelectedGameObject==bar.gameObject && selected!=bar.gameObject) es.SetSelectedGameObject(selected);
+            }
+            if ((bool)ReadField(bar,"isPointerDownAndNotDragging")) throw new UiCommandException("unexpected_readback","Native file track did not release");
+            return expected;
         }
 
         private static object SelectSingleFileRow(object m,SingleFilesBinding b,UiCommand cmd)
@@ -314,7 +376,7 @@ namespace KKStudioSocket.UI
             }
             if (!b.panel.activeInHierarchy || !b.name.isActiveAndEnabled || !b.name.IsInteractable() || b.name.isFocused)
                 throw new UiCommandException("control_disabled", "Open native single files panel and release name focus");
-            if (cmd.action=="setSingleFileScroll" || cmd.action=="singleFileScrollWheel" || cmd.action=="dragSingleFileContent") return SingleFileScrollAction(m,b,cmd);
+            if (cmd.action=="setSingleFileScroll" || cmd.action=="singleFileScrollWheel" || cmd.action=="dragSingleFileContent" || cmd.action=="dragSingleFileScrollbar" || cmd.action=="pressSingleFileScrollbarTrack") return SingleFileScrollAction(m,b,cmd);
             if (cmd.action=="selectSingleFileRow") return SelectSingleFileRow(m,b,cmd);
             if (cmd.action=="setSingleFileName")
             {
