@@ -7,7 +7,7 @@ using KKStudioSocket.Models.Requests;
 namespace KKStudioSocket.UI
 {
     // Native VideoExport window lifecycle only; no recording, capture or output operations.
-    internal sealed class VideoExportUiAdapter : IUiAdapter
+    internal sealed partial class VideoExportUiAdapter : IUiAdapter
     {
         public string Id {get{return "videoExport";}}
         private const string Guid="com.joan6694.illusionplugins.videoexport";
@@ -378,7 +378,7 @@ namespace KKStudioSocket.UI
         public object Describe()
         {
 #if KK
-            try{Resolve();return new{id=Id,guid=Guid,available=true,actions=new[]{"state","open","close","captureState","setCaptureExpanded","setCaptureFps","setExportFpsSame","setExportFps","durationState","setLimitDuration","setDurationMode","setDurationCount","sourceState","setSource","videoState","setVideoExpanded","setAutoGenerate","setResize","setVideoFormat","setResizeDimensions","resetResize","otherState","setOtherExpanded","setTooltips"}};}
+            try{Resolve();return new{id=Id,guid=Guid,available=true,actions=new[]{"state","open","close","captureState","setCaptureExpanded","setCaptureFps","setExportFpsSame","setExportFps","durationState","setLimitDuration","setDurationMode","setDurationCount","sourceState","setSource","videoState","setVideoExpanded","setAutoGenerate","setResize","setVideoFormat","setResizeDimensions","resetResize","otherState","setOtherExpanded","setTooltips","sourceSettingsState","setBuiltinMultiplier","setBuiltinMode","setBuiltinFormat","setScreencapMode","setScreencapStereo","mp4State","setMp4Codec","setMp4Preset","setMp4Quality","setMp4Hardware","setMp4VendorFolded","setMp4Vendor","setMp4Rotation"}};}
             catch(UiCommandException e){return new{id=Id,guid=Guid,available=false,code=e.Code};}
 #else
             return new{id=Id,guid=Guid,available=false,code="unsupported_game"};
@@ -387,6 +387,8 @@ namespace KKStudioSocket.UI
         public object Execute(UiCommand cmd)
         {
 #if KK
+            if(cmd.action=="mp4State"||cmd.action=="setMp4Codec"||cmd.action=="setMp4Preset"||cmd.action=="setMp4Quality"||cmd.action=="setMp4Hardware"||cmd.action=="setMp4VendorFolded"||cmd.action=="setMp4Vendor"||cmd.action=="setMp4Rotation")return Mp4(Resolve(),cmd);
+            if(cmd.action=="sourceSettingsState"||cmd.action=="setBuiltinMultiplier"||cmd.action=="setBuiltinMode"||cmd.action=="setBuiltinFormat"||cmd.action=="setScreencapMode"||cmd.action=="setScreencapStereo")return SourceSettings(Resolve(),cmd);
             if(cmd.action=="sourceState"||cmd.action=="setSource")return Source(Resolve(),cmd);
             if(cmd.action=="videoState"||cmd.action=="setVideoExpanded"||cmd.action=="setAutoGenerate"||cmd.action=="setResize"||cmd.action=="setVideoFormat"||cmd.action=="setResizeDimensions"||cmd.action=="resetResize")return Video(Resolve(),cmd);
             if(cmd.action=="otherState"||cmd.action=="setOtherExpanded"||cmd.action=="setTooltips")return Other(Resolve(),cmd);

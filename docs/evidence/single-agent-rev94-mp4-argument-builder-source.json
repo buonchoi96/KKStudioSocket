@@ -1,0 +1,46 @@
+﻿{
+    "AssemblySHA256":  "6C272456190971344081AF0EAC8E9B9A18CC44D5599EB7D6E19EC3E2B82C69BA",
+    "SourceCommit":  "ecff1b4143fd47a20dcd66d0f592965da8a8a336",
+    "Methods":  [
+                    {
+                        "Method":  "System.Void VideoExport.VideoExtensions.MP4Extension::GetArguments(System.String,System.String,System.String,System.String,System.Byte,System.Int32,System.Boolean,System.Boolean,System.Int32,System.Int32,System.String,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026)",
+                        "CalledMembers":  [
+                                              "System.Boolean System.String::op_Equality(System.String,System.String)",
+                                              "System.String System.String::Concat(System.String,System.String)",
+                                              "System.String System.String::Concat(System.String[])",
+                                              "System.String System.String::Format(System.String,System.Object)",
+                                              "System.String System.String::Format(System.String,System.Object,System.Object,System.Object)",
+                                              "System.String VideoExport.VideoExtensions.AFFMPEGBasedExtension::CompileFilters(System.Boolean,System.Int32,System.Int32,System.String,System.String)",
+                                              "System.Void VideoExport.VideoExtensions.AFFMPEGBasedExtension::BuildCommonArgs(System.String,System.Int32,System.String,System.String,System.String,System.String,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026,System.Boolean)"
+                                          ]
+                    },
+                    {
+                        "Method":  "System.Void VideoExport.VideoExtensions.AFFMPEGBasedExtension::GetArguments(System.String,System.String,System.Byte,System.Int32,System.Boolean,System.Boolean,System.Int32,System.Int32,System.String,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026)",
+                        "CalledMembers":  [
+                                              "System.Void VideoExport.VideoExtensions.AFFMPEGBasedExtension::GetArguments(System.String,System.String,System.String,System.String,System.Byte,System.Int32,System.Boolean,System.Boolean,System.Int32,System.Int32,System.String,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026)"
+                                          ]
+                    },
+                    {
+                        "Method":  "System.String VideoExport.VideoExtensions.AFFMPEGBasedExtension::CompileFilters(System.Boolean,System.Int32,System.Int32,System.String,System.String)",
+                        "CalledMembers":  [
+                                              "System.String System.String::Concat(System.String,System.String)",
+                                              "System.String System.String::Format(System.String,System.Object)",
+                                              "System.String System.String::Format(System.String,System.Object,System.Object)",
+                                              "System.Void UnityEngine.Debug::Log(System.Object)"
+                                          ]
+                    },
+                    {
+                        "Method":  "System.Void VideoExport.VideoExtensions.AFFMPEGBasedExtension::BuildCommonArgs(System.String,System.Int32,System.String,System.String,System.String,System.String,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026,System.Boolean)",
+                        "CalledMembers":  [
+                                              "System.Int32 VideoExport.VideoExtensions.AFFMPEGBasedExtension::get_channelType()",
+                                              "System.String System.Object::ToString()",
+                                              "System.String System.String::Concat(System.String,System.String)",
+                                              "System.String System.String::Concat(System.String,System.String,System.String)",
+                                              "System.String System.String::Concat(System.String[])",
+                                              "System.String System.String::Format(System.String,System.Object[])",
+                                              "System.String System.String::ToLower()"
+                                          ]
+                    }
+                ],
+    "Scope":  "Installed IL call inventory; fixed inert inputs only, no FFmpeg invocation"
+}
