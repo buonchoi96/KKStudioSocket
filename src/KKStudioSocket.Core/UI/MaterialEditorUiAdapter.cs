@@ -894,9 +894,14 @@ namespace KKStudioSocket.UI
             if (cmd.action == "openRename")
             {
                 var row = FindRow(m, cmd, "Material");
-                ResolveMaterial(m, item.objectItem, row.Material);
+                // The exact current native row owns the open callback. Shared formatted names
+                // are valid for list observation; renameApply still requires unique material and renderer identity.
                 if (row.Material.Contains(".MECopy")) throw new UiCommandException("unsupported_property", "Copy rename is not supported yet");
                 InvokeRow(row, "MaterialOnRename");
+                if (!(bool)StaticField(m, "RenameListVisible") ||
+                    ((Text)StaticField(m, "MaterialEditorRenameMaterial")).text != row.Material ||
+                    ((Button)StaticField(m, "MaterialEditorRenameButton")).interactable)
+                    throw new UiCommandException("unexpected_readback", "Native rename panel did not open for the exact row with an empty selection");
                 return RenameState(m);
             }
             if (!(bool)StaticField(m, "RenameListVisible"))

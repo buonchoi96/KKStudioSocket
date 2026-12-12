@@ -1,0 +1,7 @@
+A game process is still open; do not restore concurrently
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:211 char:13
++             throw 'A game process is still open; do not restore concu ...
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (A game process ...re concurrently:String) [], RuntimeException
+    + FullyQualifiedErrorId : A game process is still open; do not restore concurrently
+ 

@@ -1,0 +1,8 @@
+﻿Recovered terminal smoke failure; no test coverage credit.
+Restored 25 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261213-035420254
+User scene hashes independently unchanged: 130
+User media pre-run hashes not persisted; no media hash claim.
+Studio running: False
+Port listening: False
+Matched errors: 0
+Unity matched exceptions: 0 (log present: True)

@@ -207,7 +207,7 @@ function Close-OwnedStudio([Diagnostics.Process]$studioProcess) {
     while($true){
         $games=@(Get-LiveGameProcesses)
         if($games.Count -eq 0){return}
-        if(@($games|Where-Object {$_.Id -ne $ownedId}).Count -or $watch.ElapsedMilliseconds -ge 5000){
+        if(@($games|Where-Object {$_.Id -ne $ownedId}).Count -or $watch.ElapsedMilliseconds -ge 20000){
             throw 'A game process is still open; do not restore concurrently'
         }
         Start-Sleep -Milliseconds 250
@@ -296,6 +296,7 @@ function Media-Manifest {
     })
 }
 $mediaBefore=Media-Manifest
+$mediaBefore|Set-Content (Join-Path $backup "user-media-before.txt") -Encoding UTF8
 $cardFixtureId='KKStudioSocket_Fixture_'+[Guid]::NewGuid().ToString('N')
 $cardEnabled=$FocusNativeRegistration -or $FocusNativeCharacter -or $FocusNativeCharacterStatus -or $FocusMaterialCharacter -or @($PSBoundParameters.Keys|Where-Object {$_ -like 'Focus*'}).Count -eq 0
 function Card-Manifest {

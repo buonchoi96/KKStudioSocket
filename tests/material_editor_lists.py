@@ -127,12 +127,12 @@ async def main():
 async def verify_renderer_lists(raw, req, emit):
     # Exact previously observed stock identities (Rev85, studio00 manifest).
     fixtures = (
+        (2, 15, 117, "Bedroom Shelf 2", "p_koi_stu_tana00a_00"),
         (2, 15, 114, "Large Shelf 1", "p_koi_stu_syokkidana00_00"),
         (2, 15, 115, "Large Shelf 2", "p_koi_stu_kidana00_00"),
         (2, 15, 107, "Bedroom Shelf 5", "p_koi_stu_tvtana00_00"),
         (2, 15, 113, "Shelf 8", "p_koi_stu_tana17_00"),
         (2, 15, 116, "Bedroom Shelf 1", "p_koi_stu_tana00_00"),
-        (2, 15, 117, "Bedroom Shelf 2", "p_koi_stu_tana00a_00"),
         (2, 12, 55, "Folding Desk", "p_koi_stu_desk01_00"),
         (2, 12, 56, "Corner Desk", "p_koi_stu_desk03_00"),
         (2, 12, 682, "Teacher's Desk", "p_koi_stu_kyoutaku00_01"),
@@ -213,15 +213,29 @@ async def verify_renderer_lists(raw, req, emit):
                     p = await req("rows", objectId=oid, offset=offset, limit=200)
                     rows.extend(x for x in p["items"] if x["kind"] == "Material" and ".MECopy" not in x["material"])
                     offset = p.get("nextOffset")
-                for row in rows[:12]:
+                unique_rows = {r["material"]: r for r in reversed(rows)}
+                for row in unique_rows.values():
                     args = dict(objectId=oid, row=row["row"], option=row["kind"], name=row["name"], material=row.get("material"), renderer=row.get("renderer"))
                     r = await raw(type="ui", adapter="materialEditor", action="openRename", **args)
                     if r["type"] == "error" and r.get("code") in ("ambiguous_material", "material_not_found", "unsupported_property"):
                         emit("material_rename_candidate_rejected", "OBSERVED", fixture=fixture, code=r["code"])
                         continue
                     assert r["type"] == "success" and r["data"]["open"], r
+                    assert r["data"]["material"] == row["material"] and not r["data"]["canApply"] and not r["data"]["selected"], r
                     try:
                         rename_pass = await check(oid, "rename", "renameRenderers", fixture)
+                        if rename_pass:
+                            panel_rows = await req("renameRenderers", objectId=oid, limit=200)
+                            assert panel_rows["total"] >= 6, panel_rows
+                            renderer = panel_rows["items"][0]["name"]
+                            await req("renameSelectRenderer", objectId=oid, name=renderer, value=True)
+                            await req("renameText", objectId=oid, search="KKStudioSocketRev133Guard")
+                            await req("renameApply", objectId=oid, material=row["material"], renderer=renderer, expect="ambiguous_material")
+                            after = await req("renameState", objectId=oid)
+                            assert after["open"] and after["material"] == row["material"] and after["selected"] == [renderer], after
+                            await req("renameSelectRenderer", objectId=oid, name=renderer, value=False)
+                            emit("material_rename_shared_name_mutation_guard", fixture=fixture, material=row["material"], renderer=renderer, count=panel_rows["total"])
+
                     finally:
                         await req("closeRename", objectId=oid)
                     await req("scrollState", objectId=oid, category="rename", expect="control_disabled")
@@ -234,6 +248,7 @@ async def verify_renderer_lists(raw, req, emit):
         if renderer_pass and rename_pass:
             break
     assert renderer_pass, "Reviewed Bedroom Shelf 2 must have a positive renderer-list overflow"
+    assert rename_pass, "No positive native shared-material rename-list overflow"
     emit("material_renderer_fixture_cleanup", renderer=renderer_pass, rename=rename_pass)
 
 if __name__ == "__main__":
