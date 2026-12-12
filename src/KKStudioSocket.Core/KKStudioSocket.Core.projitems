@@ -21,6 +21,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)UI\TimelineUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\TimelineUiAdapter.Scroll.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\TimelineUiAdapter.Gesture.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\TimelineUiAdapter.ScrollHold.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\TimelineUiAdapter.Resize.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\TimelineUiAdapter.Flow.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\QuickAccessBoxUiAdapter.cs" />

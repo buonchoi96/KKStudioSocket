@@ -56,7 +56,7 @@ namespace KKStudioSocket.UI
             return point;
         }
 
-        private static object PressTimelineScrollbarTrack(object m, UiCommand cmd)
+        private static object PressTimelineScrollbarTrack(BepInEx.BaseUnityPlugin m, UiCommand cmd)
         {
             var scroll = GestureScroll(m, cmd.option);
             bool horizontal = cmd.option == "horizontal";
@@ -92,6 +92,15 @@ namespace KKStudioSocket.UI
                 throw new UiCommandException("control_disabled", "No exposed native track at requested side");
             var selected = es.currentSelectedGameObject;
             var ev = new PointerEventData(es) { button = PointerEventData.InputButton.Left, position = point };
+            if (cmd.action == "holdScrollbarTrack")
+            {
+                var hold = new TimelineScrollbarHold { owner = m, scroll = scroll, bar = bar, events = es,
+                    pointer = ev, previousSelection = selected, axis = cmd.option, direction = direction, initial = position,
+                    size = bar.size, pending = true, reason = "holding" };
+                activeScrollbarHold = hold;
+                m.StartCoroutine(RunScrollbarHold(hold));
+                return ScrollbarHoldState(m);
+            }
             scroll.StopMovement();
             try { bar.OnPointerDown(ev); }
             finally

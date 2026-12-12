@@ -87,6 +87,37 @@ async def main():
                 await req("setScroll",option=axis,number=.5)
                 restored=await settle(axis,.5,True)
                 passed("timeline_native_track_page_press",axis=axis,pages=pages,restored=restored)
+            if os.environ.get("KKSTUDIOSOCKET_VERIFY_TIMELINE_TRACK_HOLD")=="1":
+                holds=[]
+                for direction,position in ((1,.05),(-1,.95)):
+                    await req("setScroll",option=axis,number=position)
+                    start=await settle(axis,position,True)
+                    native=await req("scrollGestureState",option=axis)
+                    first=await req("holdScrollbarTrack",option=axis,number=direction)
+                    assert first["axis"]==axis and first["direction"]==direction,first
+                    deadline=time.monotonic()+5
+                    while True:
+                        held=await req("scrollbarHoldState")
+                        if not held["pending"]:break
+                        assert time.monotonic()<deadline,held
+                        await asyncio.sleep(.02)
+                    assert held["reason"]=="completed" and not held["nativePressed"],held
+                    assert len(held["samples"])==4 and len(set(held["frames"]))==4,held
+                    step=native["scrollbarSize"]
+                    samples=held["samples"]
+                    assert near(samples[0],max(0,min(1,position+direction*step))),held
+                    assert direction*(samples[-1]-samples[0])>.05,held
+                    assert all(direction*(b-a)>=-.025 for a,b in zip(samples,samples[1:])),held
+                    assert near(samples[-1],held["final"]),held
+                    result=await settle(axis,held["final"],True)
+                    assert near(result["contentPosition"][0 if axis=="horizontal" else 1]-start["contentPosition"][0 if axis=="horizontal" else 1],-(held["final"]-position)*start["overflow"],1.5),result
+                    await asyncio.sleep(.25)
+                    released=await req("scrollGestureState",option=axis)
+                    assert not released["scrollbarPressed"] and near(released["scroll"]["position"],held["final"]),released
+                    holds.append(dict(direction=direction,start=start,hold=held,released=released))
+                await req("setScroll",option=axis,number=.5)
+                restored=await settle(axis,.5,True)
+                passed("timeline_native_track_held_repeat",axis=axis,holds=holds,restored=restored)
         initial=await req("state")
         assert initial["tracks"]==0 and not initial["playing"] and (await raw(type="tree"))["data"]==[],initial
         folders=[]; tracks=[]; before={}; old_filter=None

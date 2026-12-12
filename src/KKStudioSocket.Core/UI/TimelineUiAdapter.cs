@@ -24,7 +24,7 @@ namespace KKStudioSocket.UI
         private const BindingFlags Static = BindingFlags.Public | BindingFlags.Static;
         private static readonly string[] Actions = { "state", "open", "close", "toolbarState", "setToolbarVisible", "play", "pause", "stop", "seek",
             "previousFrame", "nextFrame", "setDuration", "setFrameRate", "setSpeed", "setBlockLength", "setDivisions",
-            "zoomIn", "zoomOut", "help", "scrollState", "setScroll", "scrollGestureState", "dragScrollContent", "dragScrollbar", "scrollWheel", "pressScrollbarTrack", "windowGeometry", "setWindowSize", "tracks", "filterState", "setSearch", "setAll", "visibleModels", "visibleTracks", "headers", "setHeaderExpanded", "groups", "groupTree", "nestTracks", "reparentGroup", "reparentTrack", "moveGroup", "moveGroupTrack", "groupTracks", "renameGroup", "setGroupExpanded", "ungroupTrack", "setGroupEnabled", "selectGroupTracks", "addCameraFovTrack", "selectObject", "addObjectTransformTrack", "selectTrack", "clearTrackSelection",
+            "zoomIn", "zoomOut", "help", "scrollState", "setScroll", "scrollGestureState", "dragScrollContent", "dragScrollbar", "scrollWheel", "pressScrollbarTrack", "holdScrollbarTrack", "scrollbarHoldState", "cancelScrollbarHold", "windowGeometry", "setWindowSize", "tracks", "filterState", "setSearch", "setAll", "visibleModels", "visibleTracks", "headers", "setHeaderExpanded", "groups", "groupTree", "nestTracks", "reparentGroup", "reparentTrack", "moveGroup", "moveGroupTrack", "groupTracks", "renameGroup", "setGroupExpanded", "ungroupTrack", "setGroupEnabled", "selectGroupTracks", "addCameraFovTrack", "selectObject", "addObjectTransformTrack", "selectTrack", "clearTrackSelection",
             "keyframes", "addKeyframe", "removeTrack", "setTrackEnabled", "selectKeyframe", "selectKeyframes", "selectKeyframesAcrossTracks", "selectedKeyframes", "applySelectedCurvePreset", "clearKeyframeSelection", "previousKeyframe", "nextKeyframe", "moveKeyframe", "deleteKeyframe", "keyframeEditorState", "useCurrentKeyframeValue", "useCurrentKeyframeTime", "applyCurvePreset", "copyCurve", "pasteCurve", "invertCurve", "keyframeClipboard", "copyKeyframes", "cutKeyframes", "pasteKeyframes", "clearKeyframeClipboard", "trackAppearance", "setTrackAlias", "setTrackColor", "resetTrackColor", "trimState", "setTrimRange", "setTrimEdge", "trimFromSelection", "clearTrimRange", "trimPlan", "executeTrim", "selectCurvePoint", "addCurvePoint", "setCurvePoint", "removeCurvePoint", "flowState", "createFlowFixture", "setFlowFixtureLabel", "closeFlowFixtureEditor", "removeFlowFixture" };
         public string Id { get { return "timeline"; } }
         private static bool _staleLightFixInstalled;
@@ -90,6 +90,18 @@ namespace KKStudioSocket.UI
         public object Execute(UiCommand cmd)
         {
             var m = Manager();
+            if (cmd.action == "scrollbarHoldState") return ScrollbarHoldState(m);
+            if (cmd.action == "cancelScrollbarHold")
+            {
+                if (activeScrollbarHold != null && activeScrollbarHold.owner == m) EndScrollbarHold(activeScrollbarHold, "cancelled");
+                return ScrollbarHoldState(m);
+            }
+            if (activeScrollbarHold != null && activeScrollbarHold.pending)
+            {
+                if (cmd.action == "close") EndScrollbarHold(activeScrollbarHold, "window_closed");
+                else if (cmd.action != "state" && cmd.action != "scrollState" && cmd.action != "scrollGestureState")
+                    throw new UiCommandException("control_disabled", "Wait for bounded native scrollbar hold to release");
+            }
             switch (cmd.action)
             {
                 case "state": return State(m);
@@ -114,7 +126,8 @@ namespace KKStudioSocket.UI
                 case "dragScrollContent":
                 case "dragScrollbar":
                 case "scrollWheel": return TimelineGesture(m, cmd);
-                case "pressScrollbarTrack": return PressTimelineScrollbarTrack(m, cmd);
+                case "pressScrollbarTrack":
+                case "holdScrollbarTrack": return PressTimelineScrollbarTrack(m, cmd);
                 case "windowGeometry": return TimelineWindowGeometry(m);
                 case "setWindowSize": return ResizeTimelineWindow(m, cmd);
                 case "tracks": return Tracks(m, cmd);
