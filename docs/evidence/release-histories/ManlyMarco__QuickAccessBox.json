@@ -1,0 +1,337 @@
+﻿{
+    "Repo":  "ManlyMarco/QuickAccessBox",
+    "FetchedUtc":  "2026-12-12T07:18:04.4661055Z",
+    "Complete":  true,
+    "Releases":  [
+                     {
+                         "Tag":  "v3.4.1",
+                         "Published":  "2026-06-04T00:38:37Z",
+                         "Url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/tag/v3.4.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_QuickAccessBox_v3.4.1.zip",
+                                            "size":  67758,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.4.1/AI_QuickAccessBox_v3.4.1.zip",
+                                            "digest":  "sha256:5956d3592945ccc1676ba59fd176638f896079b052107bccb1e36e50bdc167a4"
+                                        },
+                                        {
+                                            "name":  "HS2_QuickAccessBox_v3.4.1.zip",
+                                            "size":  67776,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.4.1/HS2_QuickAccessBox_v3.4.1.zip",
+                                            "digest":  "sha256:4a3b45f26a6c84cb205c1295f66d625bc8665f1c372406e445cb86516111105e"
+                                        },
+                                        {
+                                            "name":  "KKS_QuickAccessBox_v3.4.1.zip",
+                                            "size":  100786,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.4.1/KKS_QuickAccessBox_v3.4.1.zip",
+                                            "digest":  "sha256:4d35f01d98f874685c9f872952bd192cb4fe83d66c2d5b687811a09b2afd611b"
+                                        },
+                                        {
+                                            "name":  "KK_QuickAccessBox_v3.4.1.zip",
+                                            "size":  99882,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.4.1/KK_QuickAccessBox_v3.4.1.zip",
+                                            "digest":  "sha256:c40d534782d4891c718a6b452d1354a70dccaf6f053ccdaac445275ff160c3be"
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v3.4",
+                         "Published":  "2025-10-11T17:00:19Z",
+                         "Url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/tag/v3.4",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_QuickAccessBox_v3.4.zip",
+                                            "size":  67792,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.4/AI_QuickAccessBox_v3.4.zip",
+                                            "digest":  "sha256:5703d3bd3cf16c493f2400a41ec4237f18f3eb6401e219e0b3019aa4a041b209"
+                                        },
+                                        {
+                                            "name":  "HS2_QuickAccessBox_v3.4.zip",
+                                            "size":  67782,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.4/HS2_QuickAccessBox_v3.4.zip",
+                                            "digest":  "sha256:a144954f0be299844dd188fc52a3d3702b6c57a45814ad262ecdfd64abf2625b"
+                                        },
+                                        {
+                                            "name":  "KKS_QuickAccessBox_v3.4.zip",
+                                            "size":  100804,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.4/KKS_QuickAccessBox_v3.4.zip",
+                                            "digest":  "sha256:7fd72741a93fbc63c4b40a291f31978b22b09ec0a2cd1cccf8bdf911af7db27b"
+                                        },
+                                        {
+                                            "name":  "KK_QuickAccessBox_v3.4.zip",
+                                            "size":  99826,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.4/KK_QuickAccessBox_v3.4.zip",
+                                            "digest":  "sha256:fbb496154aa5927b921c38a1a886151621864d991750fec1a9a804f8400bb9fe"
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v3.3",
+                         "Published":  "2025-09-19T23:41:23Z",
+                         "Url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/tag/v3.3",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_QuickAccessBox_v3.3.zip",
+                                            "size":  67509,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.3/AI_QuickAccessBox_v3.3.zip",
+                                            "digest":  "sha256:46a925eb5d9711b55008f76e016771df9d0621fdfd7143b29026438e4f3aee9b"
+                                        },
+                                        {
+                                            "name":  "HS2_QuickAccessBox_v3.3.zip",
+                                            "size":  67486,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.3/HS2_QuickAccessBox_v3.3.zip",
+                                            "digest":  "sha256:8a8cea50b89cbe6f9f36b529a2dfcdb305c137345d2bea7906e6e89bf6d0aa35"
+                                        },
+                                        {
+                                            "name":  "KKS_QuickAccessBox_v3.3.zip",
+                                            "size":  100505,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.3/KKS_QuickAccessBox_v3.3.zip",
+                                            "digest":  "sha256:6e7fe786e5c6dde5edc18184a79c91c8c271b77b152d4581cf384c5cee4ba4dd"
+                                        },
+                                        {
+                                            "name":  "KK_QuickAccessBox_v3.3.zip",
+                                            "size":  99544,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.3/KK_QuickAccessBox_v3.3.zip",
+                                            "digest":  "sha256:3dead904659a197b21ea09bf908b11dc2570439b40bc5b30a1b9fa96a2624d3b"
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v3.2",
+                         "Published":  "2024-07-06T14:33:37Z",
+                         "Url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/tag/v3.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_QuickAccessBox_v3.2.zip",
+                                            "size":  63097,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.2/AI_QuickAccessBox_v3.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_QuickAccessBox_v3.2.zip",
+                                            "size":  63125,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.2/HS2_QuickAccessBox_v3.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_QuickAccessBox_v3.2.zip",
+                                            "size":  96728,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.2/KKS_QuickAccessBox_v3.2.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_QuickAccessBox_v3.2.zip",
+                                            "size":  95795,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.2/KK_QuickAccessBox_v3.2.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v3.1.1.1",
+                         "Published":  "2023-12-03T10:36:35Z",
+                         "Url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/tag/v3.1.1.1",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_QuickAccessBox_3.1.1.1.zip",
+                                            "size":  62176,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.1.1.1/AI_QuickAccessBox_3.1.1.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_QuickAccessBox_3.1.1.1.zip",
+                                            "size":  62219,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.1.1.1/HS2_QuickAccessBox_3.1.1.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_QuickAccessBox_3.1.1.1.zip",
+                                            "size":  95790,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.1.1.1/KKS_QuickAccessBox_3.1.1.1.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_QuickAccessBox_3.1.1.1.zip",
+                                            "size":  94887,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.1.1.1/KK_QuickAccessBox_3.1.1.1.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v3.1",
+                         "Published":  "2023-12-02T22:35:35Z",
+                         "Url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/tag/v3.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v3.0",
+                         "Published":  "2023-07-11T13:50:59Z",
+                         "Url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/tag/v3.0",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_QuickAccessBox_3.0.0.0.zip",
+                                            "size":  61108,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.0/AI_QuickAccessBox_3.0.0.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_QuickAccessBox_3.0.0.0.zip",
+                                            "size":  61126,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.0/HS2_QuickAccessBox_3.0.0.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_QuickAccessBox_3.0.0.0.zip",
+                                            "size":  94697,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.0/KKS_QuickAccessBox_3.0.0.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_QuickAccessBox_3.0.0.0.zip",
+                                            "size":  93762,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v3.0/KK_QuickAccessBox_3.0.0.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.4.5",
+                         "Published":  "2022-12-25T05:39:21Z",
+                         "Url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/tag/v2.4.5",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_QuickAccessBox_2.4.5.0.zip",
+                                            "size":  47753,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v2.4.5/AI_QuickAccessBox_2.4.5.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_QuickAccessBox_2.4.5.0.zip",
+                                            "size":  47774,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v2.4.5/HS2_QuickAccessBox_2.4.5.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KKS_QuickAccessBox_2.4.5.0.zip",
+                                            "size":  80847,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v2.4.5/KKS_QuickAccessBox_2.4.5.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_QuickAccessBox_2.4.5.0.zip",
+                                            "size":  79846,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v2.4.5/KK_QuickAccessBox_2.4.5.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.4.4",
+                         "Published":  "2021-10-15T14:43:54Z",
+                         "Url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/tag/v2.4.4",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.4.3",
+                         "Published":  "2021-09-28T15:34:49Z",
+                         "Url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/tag/v2.4.3",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.4.2",
+                         "Published":  "2021-08-13T12:09:46Z",
+                         "Url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/tag/v2.4.2",
+                         "Assets":  [
+                                        {
+                                            "name":  "AI_QuickAccessBox_2.4.2.0.zip",
+                                            "size":  49612,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v2.4.2/AI_QuickAccessBox_2.4.2.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "HS2_QuickAccessBox_2.4.2.0.zip",
+                                            "size":  49733,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v2.4.2/HS2_QuickAccessBox_2.4.2.0.zip",
+                                            "digest":  null
+                                        },
+                                        {
+                                            "name":  "KK_QuickAccessBox_2.4.2.0.zip",
+                                            "size":  81786,
+                                            "browser_download_url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/download/v2.4.2/KK_QuickAccessBox_2.4.2.0.zip",
+                                            "digest":  null
+                                        }
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.4.1",
+                         "Published":  "2021-05-28T19:28:21Z",
+                         "Url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/tag/v2.4.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.4",
+                         "Published":  "2021-05-27T17:17:15Z",
+                         "Url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/tag/v2.4",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.3",
+                         "Published":  "2020-10-16T11:31:39Z",
+                         "Url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/tag/v2.3",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.2.1",
+                         "Published":  "2020-06-09T17:51:02Z",
+                         "Url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/tag/v2.2.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.2",
+                         "Published":  "2019-12-21T06:05:42Z",
+                         "Url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/tag/v2.2",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.1",
+                         "Published":  "2019-11-26T22:19:11Z",
+                         "Url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/tag/v2.1",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v2.0",
+                         "Published":  "2019-10-21T23:50:46Z",
+                         "Url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/tag/v2.0",
+                         "Assets":  [
+
+                                    ]
+                     },
+                     {
+                         "Tag":  "v1.0",
+                         "Published":  "2019-07-26T21:48:26Z",
+                         "Url":  "https://github.com/ManlyMarco/QuickAccessBox/releases/tag/v1.0",
+                         "Assets":  [
+
+                                    ]
+                     }
+                 ]
+}

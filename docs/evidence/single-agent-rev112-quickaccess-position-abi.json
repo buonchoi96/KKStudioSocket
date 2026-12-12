@@ -1,0 +1,49 @@
+﻿{
+    "source":  "https://github.com/ManlyMarco/QuickAccessBox/blob/2695d6fcb577f7b29e4b69cb69d1da505994a2de/Shared_QuickAccessBox/UI/InterfaceManager.cs",
+    "ownerSource":  "https://github.com/ManlyMarco/QuickAccessBox/blob/2695d6fcb577f7b29e4b69cb69d1da505994a2de/Shared_QuickAccessBox/QuickAccessBox.cs",
+    "version":  "3.4.1.0",
+    "mvid":  "07b6d7a5-c6c9-4e8a-9065-81f362a5e9b3",
+    "sha256":  "4D10F5B884C9F0ED30D2E75E4CD9728C9BCA8BB5AB9A9422A200E934D4702E54",
+    "types":  [
+                  {
+                      "type":  "KK_QuickAccessBox.QuickAccessBox",
+                      "properties":  [
+                                         "BepInEx.Configuration.ConfigEntry`1\u003cUnityEngine.Vector2\u003e KK_QuickAccessBox.QuickAccessBox::WindowPosition()"
+                                     ],
+                      "methods":  [
+                                      {
+                                          "method":  "System.Void KK_QuickAccessBox.QuickAccessBox::OnDestroy()",
+                                          "instructions":  [
+                                                               "IL_0007: brtrue.s IL_000c",
+                                                               "IL_000c: call System.Void KK_QuickAccessBox.UI.InterfaceManager::Dispose()"
+                                                           ]
+                                      }
+                                  ]
+                  },
+                  {
+                      "type":  "KK_QuickAccessBox.UI.InterfaceManager",
+                      "properties":  [
+
+                                     ],
+                      "methods":  [
+                                      {
+                                          "method":  "System.Void KK_QuickAccessBox.UI.InterfaceManager::SetUpMainWindow(UnityEngine.RectTransform)",
+                                          "instructions":  [
+                                                               "IL_0007: call BepInEx.Configuration.ConfigEntry`1\u003cUnityEngine.Vector2\u003e KK_QuickAccessBox.QuickAccessBox::get_WindowPosition()",
+                                                               "IL_0025: callvirt UnityEngine.Vector2 UnityEngine.RectTransform::get_sizeDelta()",
+                                                               "IL_0075: callvirt System.Void UnityEngine.RectTransform::set_offsetMin(UnityEngine.Vector2)",
+                                                               "IL_0087: callvirt System.Void UnityEngine.RectTransform::set_offsetMax(UnityEngine.Vector2)"
+                                                           ]
+                                      },
+                                      {
+                                          "method":  "System.Void KK_QuickAccessBox.UI.InterfaceManager::Dispose()",
+                                          "instructions":  [
+                                                               "IL_000e: call BepInEx.Configuration.ConfigEntry`1\u003cUnityEngine.Vector2\u003e KK_QuickAccessBox.QuickAccessBox::get_WindowPosition()",
+                                                               "IL_0019: callvirt UnityEngine.Vector2 UnityEngine.RectTransform::get_offsetMin()",
+                                                               "IL_001e: callvirt System.Void BepInEx.Configuration.ConfigEntry`1\u003cUnityEngine.Vector2\u003e::set_Value(!0)"
+                                                           ]
+                                      }
+                                  ]
+                  }
+              ]
+}

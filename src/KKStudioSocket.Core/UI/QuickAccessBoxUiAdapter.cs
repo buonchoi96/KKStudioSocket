@@ -19,7 +19,7 @@ namespace KKStudioSocket.UI
     {
         private const string Guid = "KK_QuickAccessBox";
         private const BindingFlags Flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
-        private static readonly string[] Actions = { "state", "open", "close", "toolbarState", "setToolbarOpen", "addMenuState", "setAddMenuOpen", "windowGeometry", "moveWindow", "search", "filter", "results",
+        private static readonly string[] Actions = { "state", "open", "close", "toolbarState", "setToolbarOpen", "addMenuState", "setAddMenuOpen", "windowGeometry", "windowPersistenceState", "moveWindow", "search", "filter", "results",
             "focusSearch", "scrollState", "scroll", "selectVisible", "selectFirstVisible", "renderedRowState", "navigateRow", "openContext", "closeContext", "printItemInfo", "setFavorite", "setHidden", "modGroupingState", "setModGrouping", "searchCategory", "searchMod", "spawn", "spawnChild", "spawnSibling" };
         public string Id { get { return "quickAccessBox"; } }
 
@@ -69,6 +69,7 @@ namespace KKStudioSocket.UI
             switch (cmd.action)
             {
                 case "windowGeometry": return WindowGeometry(ui);
+                case "windowPersistenceState": return WindowPersistenceState(m,ui);
                 case "moveWindow": return MoveWindow(ui,cmd);
                 case "search":
                     if (cmd.search == null || cmd.search.Length > 128)
@@ -242,6 +243,21 @@ namespace KKStudioSocket.UI
             return new { pivot=new[]{p.x,p.y}, sizeDelta=new[]{size.x,size.y},
                 scale=new[]{scale.x,scale.y}, bounds=WindowBounds(rt),
                 screen=new[]{Screen.width,Screen.height} };
+        }
+        private static object WindowPersistenceState(object m,object ui)
+        {
+            if(m.GetType().Module.ModuleVersionId!=new System.Guid("07b6d7a5-c6c9-4e8a-9065-81f362a5e9b3"))
+                throw new UiCommandException("unsupported_version","Expected reviewed QuickAccessBox persistence ABI");
+            var property=m.GetType().GetProperty("WindowPosition",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Static);
+            var entry=property==null?null:property.GetValue(null,null) as BepInEx.Configuration.ConfigEntry<Vector2>;
+            if(entry==null||entry.Definition.Section!="General"||entry.Definition.Key!="Initial window position")
+                throw new UiCommandException("unsupported_layout","Native position ConfigEntry unavailable");
+            var rt=WindowRoot(ui);
+            var offset=rt.offsetMin;var saved=entry.Value;
+            return new {offsetMin=new[]{offset.x,offset.y},savedOffset=new[]{saved.x,saved.y},
+                sizeDelta=new[]{rt.sizeDelta.x,rt.sizeDelta.y},
+                pivot=new[]{rt.position.x,rt.position.y},bounds=WindowBounds(rt),
+                screen=new[]{Screen.width,Screen.height}};
         }
         private static object MoveWindow(object ui,UiCommand cmd)
         {

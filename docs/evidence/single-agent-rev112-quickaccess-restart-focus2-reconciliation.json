@@ -1,0 +1,15 @@
+﻿{
+    "session":  "single-agent-rev112-quickaccess-restart-focus2",
+    "ticket":  "2d2a124a94794cf599e2260581a844ab",
+    "runnerPid":  21720,
+    "startTicks":  "639326567478480693",
+    "matchingLiveProcesses":  0,
+    "listenerCount":  0,
+    "exactRestorationRows":  25,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "runtimeMatchedErrors":  0,
+    "unityMatchedExceptions":  0,
+    "outcome":  "reconciled-terminal-restart-failure",
+    "utc":  "2026-12-12T07:23:04.0638661Z"
+}

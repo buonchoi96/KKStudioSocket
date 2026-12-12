@@ -1,0 +1,6 @@
+QuickAccessBox first session did not close gracefully
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:555 char:83
++ ... xit(20000)){throw 'QuickAccessBox first session did not close gracefu ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (QuickAccessBox ...lose gracefully:String) [], RuntimeException
+    + FullyQualifiedErrorId : QuickAccessBox first session did not close gracefully

@@ -1,0 +1,17 @@
+Studio FIFO acquired: single-agent-rev112-quickaccess-restart-focus2 (PID 21720)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+quickaccess PASS assertions=20
+quickaccess-scroll PASS assertions=8
+quickaccess-grouping PASS assertions=7
+quickaccess-position-set PASS assertions=2
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+Restored 25 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261212-141929055
+WARNING: Studio FIFO owner retained for single-agent-rev112-quickaccess-restart-focus2; do not clear automatically.
+Inspect runner evidence and process identity.

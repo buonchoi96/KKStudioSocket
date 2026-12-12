@@ -1,0 +1,3 @@
+{"test": "native_position_disk_readback", "status": "PASS", "saved": {"x": 268.2799987792969, "y": -339.0}}
+{"test": "native_position_restart_readback", "status": "PASS", "expected": {"offsetMin": [268.28, -339.0], "savedOffset": [220.280029, -339.0], "sizeDelta": [360.0, 590.0], "pivot": [298.853333, 330.666656], "bounds": [178.853333, 134.0, 418.853333, 527.3334], "screen": [1280, 720]}, "actual": {"offsetMin": [268.280029, -339.0], "savedOffset": [268.28, -339.0], "sizeDelta": [360.000031, 590.0], "pivot": [298.853333, 330.666656], "bounds": [178.853333, 134.0, 418.853333, 527.3334], "screen": [1280, 720]}}
+{"test": "native_position_fixture_tree_unchanged", "status": "PASS", "mode": "observe"}

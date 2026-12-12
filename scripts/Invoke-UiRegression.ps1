@@ -3,6 +3,7 @@ param(
     [ValidatePattern('^[a-zA-Z0-9_-]+$')][string]$EvidencePrefix = 'ui-regression',
     [switch]$FocusGeBo,
     [switch]$VerifyNavigationRestart,
+    [switch]$VerifyQuickAccessRestart,
     [switch]$FocusSceneSettings,
     [switch]$FocusAddonLite,
     [switch]$FocusTimeline,
@@ -42,6 +43,7 @@ param(
 $ErrorActionPreference='Stop'
 if($VerifyNativePoseDat -and -not $FocusNativeRegistration){throw 'VerifyNativePoseDat requires FocusNativeRegistration'}
 if($VerifyNavigationRestart -and -not $FocusGeBo){throw 'Restart diagnostic requires FocusGeBo'}
+if($VerifyQuickAccessRestart -and (!$FocusQuickAccess -or $VerifyNavigationRestart)){throw 'QuickAccessBox restart requires FocusQuickAccess only'}
 if($FocusPostMaterial -and ($FocusGeBo -or $FocusSceneSettings -or $FocusAddonLite -or $FocusTimeline -or $FocusRenderer -or $FocusLifetime -or $FocusProjectorCatalog -or $FocusNodes -or $FocusQuickAccess -or $FocusConfig)){throw 'FocusPostMaterial is a standalone suffix diagnostic'}
 Set-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
 $root=(Get-Location).Path
@@ -544,8 +546,15 @@ try{
     Run-Test 'mask-persistence' @('tests\studio_custom_masking_persistence.py')
     Run-Test 'timeline-persistence' @('tests\timeline_persistence.py')
     }
-    if($VerifyNavigationRestart){
-        Run-Test 'gebo-camera-navigation' @('tests\gebo_camera_navigation.py','--restart-target',(Join-Path $game 'UserData\studio\StudioSceneNavigation.LastLoadedScene.data'))
+    }
+    if($VerifyNavigationRestart -or $VerifyQuickAccessRestart){
+        if($VerifyNavigationRestart){Run-Test 'gebo-camera-navigation' @('tests\gebo_camera_navigation.py','--restart-target',(Join-Path $game 'UserData\studio\StudioSceneNavigation.LastLoadedScene.data'))}
+        if($VerifyQuickAccessRestart){
+            Run-Test 'quickaccess-position-set' @('tests\quick_access_box_restart.py','set')
+            # A force-killed process is not evidence of native OnDestroy persistence.
+            Run-Test 'quickaccess-position-exit' @('tests\quick_access_box_restart.py','exit')
+            if(!$p.WaitForExit(30000) -or $p.ExitCode -ne 0){throw 'QuickAccessBox first session did not exit normally through native confirmation'}
+        }
         # Close only this runner's first process, preserve the private files and native tracking state for the second.
         Close-OwnedStudio $p
         $p=$null
@@ -566,10 +575,10 @@ try{
         $script:runnerStudioIds+=@($p.Id)
         $p.Id|Set-Content bin\agent-studio.pid
         Run-Test 'restart-smoke' @('tests\smoke.py') $p
-        Run-Test 'gebo-navigation-restart' @('tests\gebo_navigation_restart.py',(Split-Path -Leaf $navFixtureDir))
-    }else{
+        if($VerifyNavigationRestart){Run-Test 'gebo-navigation-restart' @('tests\gebo_navigation_restart.py',(Split-Path -Leaf $navFixtureDir))}
+        if($VerifyQuickAccessRestart){Run-Test 'quickaccess-position-restart' @('tests\quick_access_box_restart.py','observe',(Join-Path $evidence "$EvidencePrefix-quickaccess-position-set.jsonl"),(Join-Path $game 'BepInEx\config\KK_QuickAccessBox.cfg'))}
+    }elseif(-not $FocusSceneSettings -and -not $FocusAddonLite -and -not $FocusTimeline -and -not $FocusRenderer -and -not $FocusLifetime -and -not $FocusProjectorCatalog -and -not $FocusNodes -and -not $FocusQuickAccess -and -not $FocusConfig){
         Run-Test 'gebo-camera-navigation' @('tests\gebo_camera_navigation.py')
-    }
     }
 }
 }catch{
