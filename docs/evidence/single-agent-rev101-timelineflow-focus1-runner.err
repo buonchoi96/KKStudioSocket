@@ -1,0 +1,7 @@
+timeline-flow failed (1)
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:256 char:9
++         throw $message
++         ~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (timeline-flow failed (1):String) [], RuntimeException
+    + FullyQualifiedErrorId : timeline-flow failed (1)
+ 

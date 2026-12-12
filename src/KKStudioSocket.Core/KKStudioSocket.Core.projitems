@@ -17,6 +17,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Commands\UiCommandHandler.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\ConfigurationManagerUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\TimelineUiAdapter.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\TimelineUiAdapter.Flow.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\QuickAccessBoxUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\MaterialEditorUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\SceneFixtureUiAdapter.cs" />

@@ -208,4 +208,5 @@
 "StudioCameraTweaks","Studio Camera Tweaks","1.0","BepInEx\plugins\KK_StudioCameraObjectTweaks.dll","StudioCameraObjectTweaks.StudioCameraObjectTweaksPlugin","","CharaStudio;StudioNEOV2","OBSERVED","True","UNMAPPED"
 "StudioExtraMoveAxis","Extra move axis in bottom right corner","3.1","BepInEx\plugins\KK_StudioExtraMoveAxis.dll","StudioExtraMoveAxis.StudioExtraMoveAxisPlugin","marco.kkapi:1.20.3","CharaStudio","OBSERVED","True","UNMAPPED"
 "StudioWindowResize","KK_StudioWindowResize","1.1.1","BepInEx\plugins\KK_Plugins\KK_StudioWindowResize.dll","KK_Plugins.StudioWindowResizePlugin","marco.kkapi:1.45.1","CharaStudio","OBSERVED","True","UNMAPPED"
+"TimelineFlowControl","Timeline Flow Control Logic","1.0","BepInEx\plugins\KK_Plugins\KK_TimelineFlowControl.dll","TimelineFlowControl.FlowControlPlugin","com.joan6694.illusionplugins.timeline:1.2.0;marco.kkapi:1.38","CharaStudio","OBSERVED","True","UNMAPPED"
 "WarpToCharacters","WarpToCharacters","1.1.1","BepInEx\plugins\KK_WarpToCharacters.dll","KK_WarpToCharacters.WarpToCharactersPlugin","marco.kkapi:1.12.3","Koikatu;Koikatsu Party","NOT_LOADED","","UNMAPPED"

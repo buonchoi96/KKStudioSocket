@@ -16,7 +16,7 @@ using KKStudioSocket.Models.Requests;
 namespace KKStudioSocket.UI
 {
     // Timeline 1.6: public transport/visibility APIs first, fixed native callbacks for other controls.
-    internal sealed class TimelineUiAdapter : IUiAdapter
+    internal sealed partial class TimelineUiAdapter : IUiAdapter
     {
         private const string Guid = "com.joan6694.illusionplugins.timeline";
         private const BindingFlags Instance = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
@@ -24,7 +24,7 @@ namespace KKStudioSocket.UI
         private static readonly string[] Actions = { "state", "open", "close", "play", "pause", "stop", "seek",
             "previousFrame", "nextFrame", "setDuration", "setFrameRate", "setSpeed", "setBlockLength", "setDivisions",
             "zoomIn", "zoomOut", "help", "tracks", "filterState", "setSearch", "setAll", "visibleModels", "visibleTracks", "headers", "setHeaderExpanded", "groups", "groupTree", "nestTracks", "reparentGroup", "reparentTrack", "moveGroup", "moveGroupTrack", "groupTracks", "renameGroup", "setGroupExpanded", "ungroupTrack", "setGroupEnabled", "selectGroupTracks", "addCameraFovTrack", "selectObject", "addObjectTransformTrack", "selectTrack", "clearTrackSelection",
-            "keyframes", "addKeyframe", "removeTrack", "setTrackEnabled", "selectKeyframe", "selectKeyframes", "selectKeyframesAcrossTracks", "selectedKeyframes", "applySelectedCurvePreset", "clearKeyframeSelection", "previousKeyframe", "nextKeyframe", "moveKeyframe", "deleteKeyframe", "keyframeEditorState", "useCurrentKeyframeValue", "useCurrentKeyframeTime", "applyCurvePreset", "copyCurve", "pasteCurve", "invertCurve", "keyframeClipboard", "copyKeyframes", "cutKeyframes", "pasteKeyframes", "clearKeyframeClipboard", "trackAppearance", "setTrackAlias", "setTrackColor", "resetTrackColor", "trimState", "setTrimRange", "setTrimEdge", "trimFromSelection", "clearTrimRange", "trimPlan", "executeTrim", "selectCurvePoint", "addCurvePoint", "setCurvePoint", "removeCurvePoint" };
+            "keyframes", "addKeyframe", "removeTrack", "setTrackEnabled", "selectKeyframe", "selectKeyframes", "selectKeyframesAcrossTracks", "selectedKeyframes", "applySelectedCurvePreset", "clearKeyframeSelection", "previousKeyframe", "nextKeyframe", "moveKeyframe", "deleteKeyframe", "keyframeEditorState", "useCurrentKeyframeValue", "useCurrentKeyframeTime", "applyCurvePreset", "copyCurve", "pasteCurve", "invertCurve", "keyframeClipboard", "copyKeyframes", "cutKeyframes", "pasteKeyframes", "clearKeyframeClipboard", "trackAppearance", "setTrackAlias", "setTrackColor", "resetTrackColor", "trimState", "setTrimRange", "setTrimEdge", "trimFromSelection", "clearTrimRange", "trimPlan", "executeTrim", "selectCurvePoint", "addCurvePoint", "setCurvePoint", "removeCurvePoint", "flowState", "createFlowFixture", "setFlowFixtureLabel", "closeFlowFixtureEditor", "removeFlowFixture" };
         public string Id { get { return "timeline"; } }
         private static bool _staleLightFixInstalled;
         private static bool _staleLightReported;
@@ -95,6 +95,7 @@ namespace KKStudioSocket.UI
                 case "open": SetVisible(m, true); return State(m);
                 case "close": SetVisible(m, false); return State(m);
             }
+            if (cmd.action=="flowState")return FlowAction(m,cmd);
             if (!(bool)ReadStatic(m, "InterfaceVisible"))
                 throw new UiCommandException("window_closed", "Open Timeline first");
             switch (cmd.action)
@@ -143,6 +144,7 @@ namespace KKStudioSocket.UI
                 case "zoomOut": Call(m, "ZoomOut"); return State(m);
             }
             if (Playing(m)) throw new UiCommandException("playing", "Pause Timeline before editing or stepping");
+            if (cmd.action=="createFlowFixture"||cmd.action=="setFlowFixtureLabel"||cmd.action=="closeFlowFixtureEditor"||cmd.action=="removeFlowFixture")return FlowAction(m,cmd);
             switch (cmd.action)
             {
                 case "seek":
