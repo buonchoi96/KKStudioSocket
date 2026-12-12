@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using BepInEx;
@@ -59,8 +60,101 @@ namespace KKStudioSocket.UI
                 editorOpen=state,editorBound=bound,command=command==null?null:ReadField(command,"Command").ToString(),
                 label=command==null?null:(string)ReadField(command,"Param1"),
                 condition=command==null?null:ReadField(command,"Condition").ToString(),
+                param2=command==null?null:(string)ReadField(command,"Param2"),
+                conditionLeft=command==null?null:(string)ReadField(command,"ConditionParam1"),
+                conditionRight=command==null?null:(string)ReadField(command,"ConditionParam2"),
+                help=editor!=null&&(bool)ReadField(editor,"_showHelp"),
                 changed=bound&&(bool)ReadField(editor,"_anyChanged"),
                 commandText=command==null?null:command.ToString()};
+        }
+        // Match the v249 IMGUI field assignments, with bounded disposable inputs.
+        private static object FlowEnum(object command,string field,string name,string[] allowed)
+        {
+            FlowDemand(name!=null&&allowed.Contains(name),"invalid_value","Expected exact reviewed native enum name");
+            var f=command.GetType().GetField(field,BindingFlags.Instance|BindingFlags.Public);
+            FlowDemand(f!=null&&f.FieldType.IsEnum&&Enum.GetNames(f.FieldType).SequenceEqual(allowed),
+                "unsupported_layout","Native Flow enum changed");
+            return Enum.Parse(f.FieldType,name,false);
+        }
+        private static void FlowNumeric(Behaviour editor,string value,bool negative)
+        {
+            float parsed;
+            FlowDemand(value!=null&&value.Length<=16&&float.TryParse(value,NumberStyles.Float,CultureInfo.CurrentCulture,out parsed)&&
+                !float.IsNaN(parsed)&&!float.IsInfinity(parsed)&&Math.Abs(parsed)<=1000&&(negative||parsed>=0),
+                "invalid_value","Expected bounded finite numeric fixture parameter");
+            var valid=editor.GetType().GetMethod("IsValidNumberParam",BindingFlags.Static|BindingFlags.NonPublic,null,new[]{typeof(string),typeof(bool)},null);
+            FlowDemand(valid!=null&&(bool)valid.Invoke(null,new object[]{value,negative}),"invalid_value","Native numeric validation rejected value");
+        }
+        private static void FlowFixtureName(object command,string value)
+        {
+            FlowDemand(value=="KKStudioSocket_Flow_Label"||value=="KKStudioSocket_Flow_Restored"||value=="KKStudioSocket_Flow_Var",
+                "invalid_value","Expected reviewed fixture name");
+            var valid=command.GetType().GetMethod("IsValidLabelName",BindingFlags.Public|BindingFlags.Static);
+            FlowDemand(valid!=null&&(bool)valid.Invoke(null,new object[]{value}),"invalid_value","Native name validation rejected value");
+        }
+        private static void SetFlowCommand(Behaviour editor,object command,UiCommand cmd)
+        {
+            var type=FlowEnum(command,"Command",cmd.option,new[]{"None","MakeLabel","JumpToLabel","JumpToTimeAbsolute","JumpToTimeRelative","JumpReturn","SetValueToVariable","AddValueToVariable","SubtractValueFromVariable","PrintToScreen"});
+            bool first=true,second=false;
+            switch(cmd.option){
+                case "None": case "JumpReturn": first=false; break;
+                case "MakeLabel": case "JumpToLabel": FlowFixtureName(command,cmd.name);break;
+                case "JumpToTimeAbsolute": FlowNumeric(editor,cmd.name,false);break;
+                case "JumpToTimeRelative": FlowNumeric(editor,cmd.name,true);break;
+                case "SetValueToVariable": case "AddValueToVariable": case "SubtractValueFromVariable":
+                    FlowFixtureName(command,cmd.name);FlowNumeric(editor,cmd.search,true);second=true;break;
+                case "PrintToScreen": FlowDemand(cmd.name=="KKStudioSocket Flow fixture","invalid_value","Expected neutral fixture text");break;
+            }
+            FlowDemand((first||cmd.name==null)&&(second||cmd.search==null),"invalid_value","Unexpected inactive command parameter");
+            WriteField(command,"Command",type);
+            if(first)WriteField(command,"Param1",cmd.name);
+            if(second)WriteField(command,"Param2",cmd.search);
+            WriteField(editor,"_anyChanged",true);
+            FlowDemand(ReadField(command,"Command").Equals(type)&&(!first||(string)ReadField(command,"Param1")==cmd.name)&&
+                (!second||(string)ReadField(command,"Param2")==cmd.search),"unexpected_readback","Native command field mismatch");
+        }
+        private static void SetFlowCondition(Behaviour editor,object command,UiCommand cmd)
+        {
+            var type=FlowEnum(command,"Condition",cmd.option,new[]{"None","Equals","NotEquals","GreaterThan","LessThan"});
+            bool active=cmd.option!="None";
+            if(active){FlowNumeric(editor,cmd.name,true);FlowNumeric(editor,cmd.search,true);}
+            else FlowDemand(cmd.name==null&&cmd.search==null,"invalid_value","None condition has no visible operands");
+            WriteField(command,"Condition",type);
+            if(active){WriteField(command,"ConditionParam1",cmd.name);WriteField(command,"ConditionParam2",cmd.search);}
+            WriteField(editor,"_anyChanged",true);
+            FlowDemand(ReadField(command,"Condition").Equals(type)&&(!active||((string)ReadField(command,"ConditionParam1")==cmd.name&&
+                (string)ReadField(command,"ConditionParam2")==cmd.search)),"unexpected_readback","Native condition field mismatch");
+        }
+        private static object FlowFixtureLists(BaseUnityPlugin p,Behaviour editor,bool clear)
+        {
+            FlowDemand(editor.isActiveAndEnabled&&!(bool)ReadField(editor,"_showHelp"),
+                "control_disabled","Expected active native Flow lists instead of Help");
+            var property=p.GetType().GetProperty("StateMachine",BindingFlags.Public|BindingFlags.Static);
+            FlowDemand(property!=null,"unsupported_layout","Native Flow state machine property missing");
+            var machine=property.GetValue(null,null);
+            FlowDemand(machine!=null&&machine.GetType().FullName=="TimelineFlowControl.FlowControlStateMachine"&&machine.GetType().Assembly==p.GetType().Assembly,
+                "unsupported_layout","Native Flow state machine changed");
+            var values=ReadField(machine,"_variableValues") as IDictionary;
+            FlowDemand(values!=null,"unsupported_layout","Native Flow variable map missing");
+            FlowDemand(values.Keys.Cast<object>().All(k=>Equals(k,"KKStudioSocket_Flow_Var")),
+                "control_disabled","Refusing to touch non-fixture variables");
+            var labelsMethod=machine.GetType().GetMethod("GetAllLabelCommands",BindingFlags.Public|BindingFlags.Instance,null,new[]{typeof(bool)},null);
+            var varsMethod=machine.GetType().GetMethod("GetAllVariableValues",BindingFlags.Public|BindingFlags.Instance,null,Type.EmptyTypes,null);
+            var clearMethod=machine.GetType().GetMethod("ClearVariableValues",BindingFlags.Public|BindingFlags.Instance,null,Type.EmptyTypes,null);
+            FlowDemand(labelsMethod!=null&&varsMethod!=null&&clearMethod!=null,"unsupported_layout","Native Flow list APIs missing");
+            if(clear){
+                clearMethod.Invoke(machine,null);
+                FlowDemand(values.Count==0,"unexpected_readback","Native variable map remained populated");
+            }
+            var labels=((IEnumerable)labelsMethod.Invoke(machine,new object[]{false})).Cast<object>().Select(pair=>{
+                var type=pair.GetType();
+                return new {time=(float)type.GetProperty("Key").GetValue(pair,null),name=(string)ReadField(type.GetProperty("Value").GetValue(pair,null),"Param1")};
+            }).OrderBy(x=>x.time).ToArray();
+            var variables=((IEnumerable)varsMethod.Invoke(machine,null)).Cast<object>().Select(pair=>{
+                var type=pair.GetType();
+                return new {name=(string)type.GetProperty("Key").GetValue(pair,null),value=(float)type.GetProperty("Value").GetValue(pair,null)};
+            }).ToArray();
+            return new {labels,variables,storedCount=values.Count};
         }
         private static object FlowAction(object m,UiCommand cmd)
         {
@@ -130,6 +224,19 @@ namespace KKStudioSocket.UI
                 WriteField(editor,"_anyChanged",true);
                 FlowDemand((string)ReadField(current,"Param1")==cmd.name,"unexpected_readback","Native label mismatch");
             }
+            else if(cmd.action=="setFlowFixtureCommand"||cmd.action=="setFlowFixtureCondition"||cmd.action=="setFlowFixtureHelp")
+            {
+                FlowDemand(editor.isActiveAndEnabled,"control_disabled","Expected active native Flow editor");
+                if(cmd.action=="setFlowFixtureCommand")SetFlowCommand(editor,current,cmd);
+                else if(cmd.action=="setFlowFixtureCondition")SetFlowCondition(editor,current,cmd);
+                else {
+                    FlowDemand(cmd.option=="show"||cmd.option=="hide","invalid_value","Expected show or hide");
+                    WriteField(editor,"_showHelp",cmd.option=="show");
+                    FlowDemand((bool)ReadField(editor,"_showHelp")== (cmd.option=="show"),"unexpected_readback","Native Help visibility mismatch");
+                }
+            }
+            else if(cmd.action=="readFlowFixtureLists"||cmd.action=="clearFlowFixtureValues")
+                return FlowFixtureLists(p,editor,cmd.action=="clearFlowFixtureValues");
             else if(cmd.action=="closeFlowFixtureEditor")
             {
                 editor.enabled=false;

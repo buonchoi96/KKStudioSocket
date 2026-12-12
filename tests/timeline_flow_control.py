@@ -70,6 +70,87 @@ async def main():
             restored=await req("setFlowFixtureLabel",**key,name="KKStudioSocket_Flow_Restored")
             assert restored["label"]=="KKStudioSocket_Flow_Restored" and restored["editorBound"],restored
             passed("flow_control_native_label_edit",state=restored)
+            baseline=await req("flowState")
+            await req("setFlowFixtureCommand",**key,option="999",expect="invalid_value")
+            await req("setFlowFixtureCommand",**key,option="JumpToTimeAbsolute",name="-2",expect="invalid_value")
+            await req("setFlowFixtureCommand",**key,option="JumpToTimeRelative",name="NaN",expect="invalid_value")
+            await req("setFlowFixtureCommand",**key,option="SetValueToVariable",name="bad name",search="1",expect="invalid_value")
+            assert (await req("flowState"))==baseline
+            cases=[("None",None,None,"DO (None)"),("JumpToLabel","KKStudioSocket_Flow_Label",None,"DO (JumpToLabel KKStudioSocket_Flow_Label)"),
+                   ("JumpToTimeAbsolute","2",None,"DO (JumpToTimeAbsolute 2)"),("JumpToTimeRelative","-2",None,"DO (JumpToTimeRelative -2)"),
+                   ("JumpReturn",None,None,"DO (JumpReturn)"),
+                   ("SetValueToVariable","KKStudioSocket_Flow_Var","3","DO (SetValueToVariable KKStudioSocket_Flow_Var 3)"),
+                   ("AddValueToVariable","KKStudioSocket_Flow_Var","-4","DO (AddValueToVariable KKStudioSocket_Flow_Var -4)"),
+                   ("SubtractValueFromVariable","KKStudioSocket_Flow_Var","5","DO (SubtractValueFromVariable KKStudioSocket_Flow_Var 5)"),
+                   ("PrintToScreen","KKStudioSocket Flow fixture",None,"DO (PrintToScreen KKStudioSocket Flow fixture)"),
+                   ("MakeLabel","KKStudioSocket_Flow_Restored",None,"DO (MakeLabel KKStudioSocket_Flow_Restored)")]
+            for option,name,search,expected in cases:
+                args=dict(key,option=option)
+                if name is not None:args["name"]=name
+                if search is not None:args["search"]=search
+                state=await req("setFlowFixtureCommand",**args)
+                assert state["command"]==option and state["commandText"]==expected and state["editorBound"] and state["changed"],state
+                await asyncio.sleep(.12)
+                assert (await req("flowState"))["commandText"]==expected
+                passed("flow_control_native_command_type",command=option,commandText=expected)
+            baseline=await req("flowState")
+            await req("setFlowFixtureCondition",**key,option="Invalid",expect="invalid_value")
+            await req("setFlowFixtureCondition",**key,option="Equals",name="1",search="Infinity",expect="invalid_value")
+            assert (await req("flowState"))==baseline
+            for condition in ("Equals","NotEquals","GreaterThan","LessThan"):
+                state=await req("setFlowFixtureCondition",**key,option=condition,name="-3",search="2")
+                expected="DO (MakeLabel KKStudioSocket_Flow_Restored) IF (-3 "+condition+" 2)"
+                assert state["condition"]==condition and state["conditionLeft"]=="-3" and state["conditionRight"]=="2" and state["commandText"]==expected,state
+                await asyncio.sleep(.12)
+                assert (await req("flowState"))["commandText"]==expected
+                passed("flow_control_native_condition",condition=condition,left=state["conditionLeft"],right=state["conditionRight"])
+            state=await req("setFlowFixtureCondition",**key,option="None")
+            assert state["condition"]=="None" and state["commandText"]=="DO (MakeLabel KKStudioSocket_Flow_Restored)",state
+            prior_help=state["help"]
+            await req("setFlowFixtureHelp",**key,option="bad",expect="invalid_value")
+            for desired in (not prior_help,prior_help):
+                state=await req("setFlowFixtureHelp",**key,option="show" if desired else "hide")
+                assert state["help"]==desired and (await req("flowState"))["help"]==desired,state
+            passed("flow_control_native_help",restored=prior_help)
+            # The editor list data comes from the same native StateMachine APIs as IMGUI.
+            if prior_help:await req("setFlowFixtureHelp",**key,option="hide")
+            lists=await req("readFlowFixtureLists",**key)
+            assert lists["labels"]==[dict(time=.5,name="KKStudioSocket_Flow_Restored")] and lists["variables"]==[] and lists["storedCount"]==0,lists
+            passed("flow_control_native_label_list_readback",state=lists)
+            await req("setFlowFixtureHelp",**key,option="show")
+            await req("readFlowFixtureLists",**key,expect="control_disabled")
+            await req("clearFlowFixtureValues",**key,expect="control_disabled")
+            await req("setFlowFixtureHelp",**key,option="hide")
+            await req("setFlowFixtureCommand",**key,option="SetValueToVariable",name="KKStudioSocket_Flow_Var",search="3")
+            before=await req("readFlowFixtureLists",**key)
+            assert before["labels"]==[] and before["variables"]==[dict(name="KKStudioSocket_Flow_Var",value=0)] and before["storedCount"]==0,before
+            async def cross_key():
+                await req("seek",number=0)
+                try:
+                    await req("play")
+                    deadline=time.monotonic()+12
+                    while True:
+                        state=await req("state")
+                        if state["time"]>=.7:break
+                        assert state["playing"] and time.monotonic()<deadline,state
+                        await asyncio.sleep(.06)
+                finally:
+                    await req("pause")
+            # False condition must not populate native variables; true condition must execute.
+            await req("setFlowFixtureCondition",**key,option="GreaterThan",name="1",search="2")
+            await cross_key()
+            assert (await req("readFlowFixtureLists",**key))==before
+            await req("setFlowFixtureCondition",**key,option="LessThan",name="1",search="2")
+            await cross_key()
+            after=await req("readFlowFixtureLists",**key)
+            assert after["labels"]==[] and after["variables"]==[dict(name="KKStudioSocket_Flow_Var",value=3)] and after["storedCount"]==1,after
+            passed("flow_control_native_variable_playback",before=before,after=after)
+            cleared=await req("clearFlowFixtureValues",**key)
+            assert cleared==before and (await req("readFlowFixtureLists",**key))==before,cleared
+            passed("flow_control_native_clear_variable_values",before=after,after=cleared)
+            await req("setFlowFixtureCondition",**key,option="None")
+            await req("setFlowFixtureCommand",**key,option="MakeLabel",name="KKStudioSocket_Flow_Restored")
+            if prior_help:await req("setFlowFixtureHelp",**key,option="show")
             closed=await req("closeFlowFixtureEditor",**key)
             assert not closed["editorOpen"] and closed["editorBound"],closed
             passed("flow_control_native_editor_close")
