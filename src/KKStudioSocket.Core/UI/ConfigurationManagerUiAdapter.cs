@@ -28,7 +28,7 @@ namespace KKStudioSocket.UI
     {
         private const string Guid = "com.bepis.bepinex.configurationmanager";
         private const BindingFlags Flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
-        private static readonly string[] Actions = { "state", "open", "close", "search", "filter", "debug", "groups", "collapse", "collapseAll", "settings", "getBoolean", "setBoolean", "resetBoolean", "getScalar", "setScalar", "resetScalar", "getShortcut", "setShortcut", "clearShortcut", "resetShortcut", "getFlags", "setFlags", "resetFlags", "getString", "setString", "resetString", "scrollState", "setScroll" };
+        private static readonly string[] Actions = { "state", "open", "close", "search", "filter", "debug", "groups", "collapse", "collapseAll", "settings", "getBoolean", "setBoolean", "resetBoolean", "getScalar", "setScalar", "resetScalar", "getShortcut", "setShortcut", "clearShortcut", "resetShortcut", "getFlags", "setFlags", "resetFlags", "getString", "setString", "resetString", "scrollState", "setScroll", "windowGeometry", "moveWindow" };
         public string Id { get { return "configurationManager"; } }
 
         private static BaseUnityPlugin Manager()
@@ -63,11 +63,13 @@ namespace KKStudioSocket.UI
             {
                 case "state": return State(m);
                 case "open": Write(m, "DisplayingWindow", true); return State(m);
-                case "close": StopScrollObservation(); Write(m, "DisplayingWindow", false); return State(m);
+                case "close": StopScrollObservation(); StopGeometryObservation(); Write(m, "DisplayingWindow", false); return State(m);
             }
             if (!IsOpen(m)) throw new UiCommandException("window_closed", "Open the window first");
             switch (cmd.action)
             {
+                case "windowGeometry": return GeometryState(m);
+                case "moveWindow": return MoveWindow(m, cmd.vector);
                 case "scrollState": return ScrollState(m, null);
                 case "setScroll":
                     if (!cmd.number.HasValue) throw new UiCommandException("invalid_value", "Expected scroll position");

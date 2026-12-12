@@ -75,6 +75,7 @@ namespace KKStudioSocket.UI
 
         private static void ObserveScrollBegin(object __instance)
         {
+            ObserveGeometry(__instance);
             _scrollDrawing = _scrollArmed && ReferenceEquals(__instance, _scrollOwner) &&
                 Event.current != null && Event.current.type == EventType.Repaint;
             if (_scrollDrawing) DrawnGroups.Clear();

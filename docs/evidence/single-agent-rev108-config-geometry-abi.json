@@ -1,0 +1,83 @@
+﻿{
+    "version":  "19.1.0.0",
+    "mvid":  "3fa6c5ce-24c4-467a-8e41-436af020c540",
+    "sha256":  "143BB25E8F03ED8728224DE0B72752DE29C0962FF69D20EC685831EC7491B323",
+    "source":  "https://github.com/BepInEx/BepInEx.ConfigurationManager/blob/8a7f282b49093c1b3d31f371b30f3ae0a2e0e6d1/ConfigurationManager.Shared/ConfigurationManager.cs",
+    "fields":  [
+                   "System.Boolean ConfigurationManager.ConfigurationManager::_windowWasMoved",
+                   "System.Boolean ConfigurationManager.ConfigurationManager::_tipsWindowWasMoved",
+                   "UnityEngine.Rect ConfigurationManager.ConfigurationManager::_screenRect"
+               ],
+    "properties":  [
+                       {
+                           "property":  "UnityEngine.Rect ConfigurationManager.ConfigurationManager::SettingWindowRect()",
+                           "setter":  true
+                       },
+                       {
+                           "property":  "System.Boolean ConfigurationManager.ConfigurationManager::IsWindowFullscreen()",
+                           "setter":  false
+                       },
+                       {
+                           "property":  "System.Boolean ConfigurationManager.ConfigurationManager::DisplayingWindow()",
+                           "setter":  true
+                       }
+                   ],
+    "methods":  [
+                    {
+                        "method":  "System.Boolean ConfigurationManager.ConfigurationManager::get_IsWindowFullscreen()",
+                        "instructions":  [
+                                             "IL_0001: call System.Boolean ConfigurationManager.ConfigurationManager::get_DisplayingWindow()",
+                                             "IL_0009: ldfld System.Boolean ConfigurationManager.ConfigurationManager::_windowWasMoved"
+                                         ]
+                    },
+                    {
+                        "method":  "System.Void ConfigurationManager.ConfigurationManager::set_DisplayingWindow(System.Boolean)",
+                        "instructions":  [
+                                             "IL_0001: ldfld System.Boolean ConfigurationManager.ConfigurationManager::_displayingWindow",
+                                             "IL_000c: stfld System.Boolean ConfigurationManager.ConfigurationManager::_displayingWindow",
+                                             "IL_0017: ldfld System.Boolean ConfigurationManager.ConfigurationManager::_displayingWindow",
+                                             "IL_001f: call System.Void ConfigurationManager.ConfigurationManager::CalculateWindowRect()"
+                                         ]
+                    },
+                    {
+                        "method":  "System.Void ConfigurationManager.ConfigurationManager::CalculateWindowRect()",
+                        "instructions":  [
+                                             "IL_0062: call System.Void ConfigurationManager.ConfigurationManager::set_SettingWindowRect(UnityEngine.Rect)",
+                                             "IL_008a: call UnityEngine.Rect ConfigurationManager.ConfigurationManager::get_SettingWindowRect()",
+                                             "IL_00aa: call UnityEngine.Rect ConfigurationManager.ConfigurationManager::get_SettingWindowRect()",
+                                             "IL_00ca: stfld System.Boolean ConfigurationManager.ConfigurationManager::_windowWasMoved"
+                                         ]
+                    },
+                    {
+                        "method":  "System.Void ConfigurationManager.ConfigurationManager::OnGUI()",
+                        "instructions":  [
+                                             "IL_0001: call System.Boolean ConfigurationManager.ConfigurationManager::get_DisplayingWindow()",
+                                             "IL_0038: ldfld System.Boolean ConfigurationManager.ConfigurationManager::_windowWasMoved",
+                                             "IL_005c: call UnityEngine.Rect ConfigurationManager.ConfigurationManager::get_SettingWindowRect()",
+                                             "IL_006e: call System.Void ConfigurationManager.ConfigurationManager::set_DisplayingWindow(System.Boolean)",
+                                             "IL_0082: call UnityEngine.Rect ConfigurationManager.ConfigurationManager::get_SettingWindowRect()",
+                                             "IL_00ae: call UnityEngine.Rect ConfigurationManager.ConfigurationManager::get_SettingWindowRect()",
+                                             "IL_00ca: call UnityEngine.Rect UnityEngine.GUILayout::Window(System.Int32,UnityEngine.Rect,UnityEngine.GUI/WindowFunction,System.String,UnityEngine.GUILayoutOption[])",
+                                             "IL_00d8: call UnityEngine.Rect ConfigurationManager.ConfigurationManager::get_SettingWindowRect()",
+                                             "IL_00e6: stfld System.Boolean ConfigurationManager.ConfigurationManager::_windowWasMoved",
+                                             "IL_00ed: call System.Void ConfigurationManager.ConfigurationManager::set_SettingWindowRect(UnityEngine.Rect)",
+                                             "IL_00f4: stfld System.Boolean ConfigurationManager.ConfigurationManager::_tipsWindowWasMoved",
+                                             "IL_0101: ldfld System.Boolean ConfigurationManager.ConfigurationManager::_windowWasMoved",
+                                             "IL_0109: call UnityEngine.Rect ConfigurationManager.ConfigurationManager::get_SettingWindowRect()"
+                                         ]
+                    },
+                    {
+                        "method":  "System.Void ConfigurationManager.ConfigurationManager::SettingsWindow(System.Int32)",
+                        "instructions":  [
+                                             "IL_006e: call UnityEngine.Rect ConfigurationManager.ConfigurationManager::get_SettingWindowRect()",
+                                             "IL_01d1: brtrue.s IL_01de",
+                                             "IL_01d4: call UnityEngine.Rect ConfigurationManager.ConfigurationManager::get_SettingWindowRect()",
+                                             "IL_01de: call System.Void UnityEngine.GUI::DragWindow()"
+                                         ]
+                    }
+                ],
+    "guiUtilityMethods":  [
+                              "UnityEngine.Vector2 UnityEngine.GUIUtility::GUIToScreenPoint(UnityEngine.Vector2)",
+                              "UnityEngine.Vector2 UnityEngine.GUIUtility::ScreenToGUIPoint(UnityEngine.Vector2)"
+                          ]
+}

@@ -1,0 +1,6 @@
+{"test": "config_geometry_native_repaint", "status": "PASS", "state": {"position": [315.0, 50.0], "size": [650.0, 620.0], "screen": [1280, 720], "moved": false, "fullscreen": true, "settled": true, "repaintFrame": 1204, "guiOrigin": [315.0, 50.0]}}
+{"test": "config_geometry_bounds", "status": "PASS"}
+{"test": "config_geometry_move_native_origin", "status": "PASS", "before": {"position": [315.0, 50.0], "size": [650.0, 620.0], "screen": [1280, 720], "moved": false, "fullscreen": true, "settled": true, "repaintFrame": 1204, "guiOrigin": [315.0, 50.0]}, "after": {"position": [395.0, 75.0], "size": [650.0, 620.0], "screen": [1280, 720], "moved": true, "fullscreen": false, "settled": true, "repaintFrame": 1224, "guiOrigin": [395.0, 75.0]}, "delta": [80.0, 25.0], "measured": [80.0, 25.0]}
+{"test": "config_geometry_position_restored", "status": "PASS", "state": {"position": [315.0, 50.0], "size": [650.0, 620.0], "screen": [1280, 720], "moved": true, "fullscreen": false, "settled": true, "repaintFrame": 1226, "guiOrigin": [315.0, 50.0]}}
+{"test": "config_geometry_native_reopen_reset", "status": "PASS", "state": {"position": [315.0, 50.0], "size": [650.0, 620.0], "screen": [1280, 720], "moved": false, "fullscreen": true, "settled": true, "repaintFrame": 1230, "guiOrigin": [315.0, 50.0]}}
+{"test": "config_geometry_fixture_restored", "status": "PASS"}
