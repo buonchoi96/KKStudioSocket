@@ -28,7 +28,7 @@ async def main():
                 await asyncio.sleep(.1)
         available=await req("discover")
         hit=[a for a in available if a["id"]=="videoExport"]
-        assert len(hit)==1 and hit[0]["available"] and set(hit[0]["actions"])=={"state","open","close","captureState","setCaptureExpanded","setCaptureFps","setExportFpsSame","setExportFps"},hit
+        assert len(hit)==1 and hit[0]["available"] and {"state","open","close","captureState","setCaptureExpanded","setCaptureFps","setExportFpsSame","setExportFps"}.issubset(hit[0]["actions"]),hit
         initial=await req("state")
         assert initial["open"]==initial["toolbar"] and not any(initial[k] for k in ("recording","generating","armed")),initial
         passed("videoexport_window_discovery",state=initial)

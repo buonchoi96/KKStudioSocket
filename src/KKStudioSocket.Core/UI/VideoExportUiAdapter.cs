@@ -122,6 +122,251 @@ namespace KKStudioSocket.UI
             // WindowCaptureSection performs the native dependent export-FPS update/clamp on OnGUI.
             return CaptureState(w);
         }
+        private static void RequireWindow(Window w)
+        {
+            Demand(w.Open&&w.Toolbar&&w.Background!=null&&w.Background.gameObject.activeInHierarchy,
+                "control_disabled","Open VideoExport window first");
+            Demand(!w.Recording&&!w.Generating&&!w.Armed,"control_disabled","VideoExport is busy or armed");
+        }
+        private static bool Bool(UiCommand cmd)
+        {
+            Demand(cmd.value.HasValue,"invalid_value","Expected explicit boolean");
+            return cmd.value.Value;
+        }
+        private static int Integer(double? value,int max)
+        {
+            Demand(value.HasValue&&!double.IsNaN(value.Value)&&!double.IsInfinity(value.Value)&&
+                value.Value>=1&&value.Value<=max&&Math.Floor(value.Value)==value.Value,
+                "invalid_value","Expected positive integral value within reviewed bounds");
+            return (int)value.Value;
+        }
+        private static FieldInfo EnumField(Window w,string name,string fullName,string[] names)
+        {
+            var f=Field(w.type,name,null,I);
+            Demand(f.FieldType.IsEnum&&f.FieldType.FullName==fullName&&Enum.GetUnderlyingType(f.FieldType)==typeof(int)&&
+                string.Join("|",Enum.GetNames(f.FieldType))==string.Join("|",names),
+                "unsupported_layout","Unexpected enum layout "+name);
+            return f;
+        }
+        private static string EnumName(Window w,FieldInfo f)
+        {
+            var result=Enum.GetName(f.FieldType,f.GetValue(w.instance));
+            Demand(result!=null,"unexpected_readback","Undefined native enum");
+            return result;
+        }
+        private static void SetEnum(Window w,FieldInfo f,string name)
+        {
+            Demand(name!=null&&Array.IndexOf(Enum.GetNames(f.FieldType),name)>=0,"invalid_value","Expected exact named option");
+            var wanted=Enum.Parse(f.FieldType,name,false);
+            f.SetValue(w.instance,wanted);
+            Demand(object.Equals(f.GetValue(w.instance),wanted),"unexpected_readback","Native enum write mismatch");
+        }
+        private static readonly string[] DurationModes={"Frames","Seconds","Animation","Timeline"};
+        private static FieldInfo DurationField(Window w)
+        {
+            return EnumField(w,"_selectedLimitDuration","VideoExport.VideoExport+LimitDurationType",DurationModes);
+        }
+        private static object DurationState(Window w)
+        {
+            var mode=EnumName(w,DurationField(w));
+            float count=Read<float>(w,"_limitDurationNumber");
+            int fps=Read<int>(w,"_fps");
+            bool enabled=Read<bool>(w,"_limitDuration");
+            Demand(!float.IsNaN(count)&&!float.IsInfinity(count)&&fps>0,"unexpected_readback","Invalid native duration state");
+            return new{open=w.Open,expanded=Read<bool>(w,"_showCaptureSection"),enabled,mode,count,fps,
+                seconds=mode=="Frames"?(double?)count/fps:mode=="Seconds"?(double?)count:null,
+                frames=mode=="Seconds"?(double?)count*fps:mode=="Frames"?(double?)count:null,
+                modes=new[]{"Frames","Seconds"},animationAvailable=Read<Animator>(w,"_currentAnimator")!=null,
+                timelineAvailable=Read<bool>(w,"_timelinePresent"),
+                backgroundHeight=w.Background==null?0f:w.Background.rect.height};
+        }
+        private static object Duration(Window w,UiCommand cmd)
+        {
+            if(cmd.action=="durationState")return DurationState(w);
+            RequireWindow(w);
+            Demand(Read<bool>(w,"_showCaptureSection"),"control_disabled","Expand Capture Settings first");
+            // Validate the reviewed layout before changing a field. An unsupported
+            // duration mode can be disabled but must not be enabled through this API.
+            DurationState(w);
+            if(cmd.action=="setLimitDuration")
+            {
+                bool wanted=Bool(cmd);
+                string mode=EnumName(w,DurationField(w));
+                Demand(!wanted||mode=="Frames"||mode=="Seconds","control_disabled","Unsupported duration mode");
+                Write(w,"_limitDuration",wanted);
+            }
+            else
+            {
+                Demand(Read<bool>(w,"_limitDuration"),"control_disabled","Enable Limit By first");
+                var field=DurationField(w);
+                if(cmd.action=="setDurationMode")
+                {
+                    Demand(cmd.option=="Frames"||cmd.option=="Seconds","invalid_value","Only reviewed Frames and Seconds modes");
+                    SetEnum(w,field,cmd.option);
+                }
+                else
+                {
+                    var mode=EnumName(w,field);
+                    Demand(mode=="Frames"||mode=="Seconds","control_disabled","Select reviewed Frames or Seconds mode");
+                    float count;
+                    if(mode=="Frames")count=Integer(cmd.number,1000000);
+                    else
+                    {
+                        Demand(cmd.number.HasValue&&!double.IsNaN(cmd.number.Value)&&!double.IsInfinity(cmd.number.Value)&&
+                            cmd.number.Value>=.001&&cmd.number.Value<=10000&&
+                            Math.Abs(Math.Round(cmd.number.Value,3)-cmd.number.Value)<.0000001,
+                            "invalid_value","Seconds must be 0.001..10000 with at most three decimals");
+                        count=(float)cmd.number.Value;
+                    }
+                    Write(w,"_limitDurationNumber",count);
+                }
+            }
+            return DurationState(w);
+        }
+        private static System.Collections.IList SourceList(Window w)
+        {
+            var field=Field(w.type,"_screenshotPlugins",null,I);
+            var list=field.GetValue(w.instance) as System.Collections.IList;
+            Demand(list!=null&&list.Count>0&&list.Count<=8,"plugin_not_ready","Capture source list not initialized");
+            return list;
+        }
+        private static bool ReviewedSource(object plugin,Window w)
+        {
+            if(plugin==null||plugin.GetType().Assembly!=w.type.Assembly)return false;
+            string name=plugin.GetType().FullName;
+            return name=="VideoExport.ScreenshotPlugins.ScreencapPlugin"||name=="VideoExport.ScreenshotPlugins.Builtin";
+        }
+        private static object SourceProperty(object plugin,Window w,string name,Type expected)
+        {
+            Demand(ReviewedSource(plugin,w),"unsupported_layout","Unreviewed capture source");
+            var p=plugin.GetType().GetProperty(name,I);
+            Demand(p!=null&&(expected==null||p.PropertyType==expected)&&p.GetIndexParameters().Length==0&&
+                p.GetGetMethod()!=null,"unsupported_layout","Missing capture source property "+name);
+            return p.GetValue(plugin,null);
+        }
+        private static Vector2 SourceSize(Window w)
+        {
+            var list=SourceList(w);int index=Read<int>(w,"_selectedPlugin");
+            Demand(index>=0&&index<list.Count,"unexpected_readback","Invalid capture source index");
+            var size=(Vector2)SourceProperty(list[index],w,"currentSize",typeof(Vector2));
+            Demand(size.x>=1&&size.y>=1&&!float.IsInfinity(size.x)&&!float.IsInfinity(size.y),
+                "unexpected_readback","Invalid native capture dimensions");
+            return size;
+        }
+        private static object SourceState(Window w)
+        {
+            var list=SourceList(w);int selected=Read<int>(w,"_selectedPlugin");
+            Demand(selected>=0&&selected<list.Count,"unexpected_readback","Invalid capture source index");
+            var rows=new System.Collections.Generic.List<object>();
+            for(int i=0;i<list.Count;i++)
+            {
+                var p=list[i];
+                bool reviewed=ReviewedSource(p,w);
+                rows.Add(new{index=i,type=p==null?null:p.GetType().FullName,reviewed,
+                    name=reviewed?(string)SourceProperty(p,w,"name",typeof(string)):null});
+            }
+            var plugin=list[selected];
+            bool known=ReviewedSource(plugin,w);
+            var size=known?SourceSize(w):Vector2.zero;
+            return new{open=w.Open,expanded=Read<bool>(w,"_showCaptureSection"),selected,items=rows.ToArray(),
+                width=known?(float?)size.x:null,height=known?(float?)size.y:null,
+                format=known?SourceProperty(plugin,w,"imageFormat",null).ToString():null,
+                extension=known?(string)SourceProperty(plugin,w,"extension",typeof(string)):null};
+        }
+        private static object Source(Window w,UiCommand cmd)
+        {
+            if(cmd.action=="sourceState")return SourceState(w);
+            RequireWindow(w);
+            Demand(Read<bool>(w,"_showCaptureSection"),"control_disabled","Expand Capture Settings first");
+            var list=SourceList(w);int selected=Read<int>(w,"_selectedPlugin");
+            Demand(selected>=0&&selected<list.Count&&ReviewedSource(list[selected],w),"control_disabled","Current source must be reviewed");
+            Demand(cmd.row.HasValue&&cmd.row.Value>=0&&cmd.row.Value<list.Count,"invalid_value","Expected live source row");
+            var target=list[cmd.row.Value];
+            Demand(ReviewedSource(target,w)&&target.GetType().FullName==cmd.option,"invalid_value","Expected exact reviewed source row and type");
+            // Verify the target getter layout before switching the live selection.
+            SourceProperty(target,w,"currentSize",typeof(Vector2));
+            SourceProperty(target,w,"imageFormat",null);
+            SourceProperty(target,w,"extension",typeof(string));
+            Write(w,"_selectedPlugin",cmd.row.Value);
+            return SourceState(w);
+        }
+        private static readonly string[] Formats={"MP4","WEBM","GIF","MOV","WEBP","AVIF","MKV"};
+        private static FieldInfo FormatField(Window w)
+        {
+            var field=EnumField(w,"_selectedExtension","VideoExport.VideoExtensions.ExtensionsType",Formats);
+            var names=Read<string[]>(w,"_extensionsNames");
+            var list=Field(w.type,"_extensions",null,I).GetValue(w.instance) as System.Collections.IList;
+            Demand(names!=null&&string.Join("|",names)==string.Join("|",Formats)&&list!=null&&list.Count==Formats.Length,
+                "unsupported_layout","Unexpected native format list");
+            for(int i=0;i<Formats.Length;i++)
+                Demand(list[i]!=null&&list[i].GetType().Assembly==w.type.Assembly&&
+                    string.Equals(list[i].GetType().Name,Formats[i]+"Extension",StringComparison.OrdinalIgnoreCase),
+                    "unsupported_layout","Unexpected native extension implementation");
+            return field;
+        }
+        private static object VideoState(Window w)
+        {
+            var size=SourceSize(w);
+            return new{open=w.Open,expanded=Read<bool>(w,"_showVideoSection"),autoGenerate=Read<bool>(w,"_autoGenerateVideo"),
+                resize=Read<bool>(w,"_resize"),width=Read<int>(w,"_resizeX"),height=Read<int>(w,"_resizeY"),
+                sourceWidth=size.x,sourceHeight=size.y,format=EnumName(w,FormatField(w)),formats=Formats,
+                screenWidth=Screen.width,screenHeight=Screen.height,
+                backgroundHeight=w.Background==null?0f:w.Background.rect.height};
+        }
+        private static object Video(Window w,UiCommand cmd)
+        {
+            if(cmd.action=="videoState")return VideoState(w);
+            RequireWindow(w);
+            // Reject unsupported source/format layouts before any field mutation.
+            VideoState(w);
+            if(cmd.action=="setVideoExpanded")Write(w,"_showVideoSection",Bool(cmd));
+            else
+            {
+                Demand(Read<bool>(w,"_showVideoSection"),"control_disabled","Expand Video Settings first");
+                if(cmd.action=="setAutoGenerate")Write(w,"_autoGenerateVideo",Bool(cmd));
+                else
+                {
+                    Demand(Read<bool>(w,"_autoGenerateVideo"),"control_disabled","Enable Create Video first");
+                    if(cmd.action=="setResize")Write(w,"_resize",Bool(cmd));
+                    else if(cmd.action=="setVideoFormat")SetEnum(w,FormatField(w),cmd.option);
+                    else
+                    {
+                        Demand(Read<bool>(w,"_resize"),"control_disabled","Enable Resize first");
+                        var size=SourceSize(w);
+                        if(cmd.action=="resetResize")
+                        {
+                            // Native Default button sets screen dimensions then OnGUI clamps against capture size.
+                            Write(w,"_resizeX",Screen.width);
+                            Write(w,"_resizeY",Screen.height);
+                        }
+                        else
+                        {
+                            int x=Integer(cmd.number,(int)size.x),y=Integer(cmd.destination,(int)size.y);
+                            Write(w,"_resizeX",x);Write(w,"_resizeY",y);
+                        }
+                    }
+                }
+            }
+            return VideoState(w);
+        }
+        private static object OtherState(Window w)
+        {
+            return new{open=w.Open,expanded=Read<bool>(w,"_showOtherSection"),tooltips=Read<bool>(w,"_showTooltips"),
+                closeWhenDone=Read<bool>(w,"_closeWhenDone"),backgroundHeight=w.Background==null?0f:w.Background.rect.height};
+        }
+        private static object Other(Window w,UiCommand cmd)
+        {
+            if(cmd.action=="otherState")return OtherState(w);
+            RequireWindow(w);
+            if(cmd.action=="setOtherExpanded")Write(w,"_showOtherSection",Bool(cmd));
+            else
+            {
+                Demand(Read<bool>(w,"_showOtherSection"),"control_disabled","Expand Other Settings first");
+                // Do not expose Close Studio or arm/record controls.
+                Write(w,"_showTooltips",Bool(cmd));
+            }
+            return OtherState(w);
+        }
         private static object State(Window w)
         {
             var panel=w.Background;
@@ -133,7 +378,7 @@ namespace KKStudioSocket.UI
         public object Describe()
         {
 #if KK
-            try{Resolve();return new{id=Id,guid=Guid,available=true,actions=new[]{"state","open","close","captureState","setCaptureExpanded","setCaptureFps","setExportFpsSame","setExportFps"}};}
+            try{Resolve();return new{id=Id,guid=Guid,available=true,actions=new[]{"state","open","close","captureState","setCaptureExpanded","setCaptureFps","setExportFpsSame","setExportFps","durationState","setLimitDuration","setDurationMode","setDurationCount","sourceState","setSource","videoState","setVideoExpanded","setAutoGenerate","setResize","setVideoFormat","setResizeDimensions","resetResize","otherState","setOtherExpanded","setTooltips"}};}
             catch(UiCommandException e){return new{id=Id,guid=Guid,available=false,code=e.Code};}
 #else
             return new{id=Id,guid=Guid,available=false,code="unsupported_game"};
@@ -142,6 +387,10 @@ namespace KKStudioSocket.UI
         public object Execute(UiCommand cmd)
         {
 #if KK
+            if(cmd.action=="sourceState"||cmd.action=="setSource")return Source(Resolve(),cmd);
+            if(cmd.action=="videoState"||cmd.action=="setVideoExpanded"||cmd.action=="setAutoGenerate"||cmd.action=="setResize"||cmd.action=="setVideoFormat"||cmd.action=="setResizeDimensions"||cmd.action=="resetResize")return Video(Resolve(),cmd);
+            if(cmd.action=="otherState"||cmd.action=="setOtherExpanded"||cmd.action=="setTooltips")return Other(Resolve(),cmd);
+            if(cmd.action=="durationState"||cmd.action=="setLimitDuration"||cmd.action=="setDurationMode"||cmd.action=="setDurationCount")return Duration(Resolve(),cmd);
             if(cmd.action=="captureState"||cmd.action=="setCaptureExpanded"||cmd.action=="setCaptureFps"||
                 cmd.action=="setExportFpsSame"||cmd.action=="setExportFps")return Capture(Resolve(),cmd);
             if(cmd.action!="state"&&cmd.action!="open"&&cmd.action!="close")

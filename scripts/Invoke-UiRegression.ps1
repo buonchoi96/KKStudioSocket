@@ -376,6 +376,7 @@ try{
     if($env:KKSTUDIOSOCKET_BEPIS_EXPECTED_PAIR){Run-Test 'videoexport-compatibility' @('tests\videoexport_compatibility.py')}
     if($FocusConfig -and $env:KKSTUDIOSOCKET_BEPIS_EXPECTED_PAIR -ceq 'r21.2-compatible' -and $env:KKSTUDIOSOCKET_VERIFY_VIDEOEXPORT_WINDOW -ceq '1'){Run-Test 'videoexport-window' @('tests\videoexport_window.py')}
     if($FocusConfig -and $env:KKSTUDIOSOCKET_BEPIS_EXPECTED_PAIR -ceq 'r21.2-compatible' -and $env:KKSTUDIOSOCKET_VERIFY_VIDEOEXPORT_CAPTURE -ceq '1'){Run-Test 'videoexport-capture-settings' @('tests\videoexport_capture_settings.py')}
+    if($FocusConfig -and $env:KKSTUDIOSOCKET_BEPIS_EXPECTED_PAIR -ceq 'r21.2-compatible' -and $env:KKSTUDIOSOCKET_VERIFY_VIDEOEXPORT_SECTIONS -ceq '1'){Run-Test 'videoexport-sections' @('tests\videoexport_sections.py')}
     if($FocusConfig -and $env:KKSTUDIOSOCKET_BEPIS_EXPECTED_PAIR -ceq 'r21.2-compatible' -and $env:KKSTUDIOSOCKET_VERIFY_SCREENCAP_SETTINGS -ceq '1'){Run-Test 'screencap-resolution-config' @('tests\screencap_resolution_config.py',(Join-Path $game 'BepInEx\config\com.bepis.bepinex.screenshotmanager.cfg'))}
     if($FocusNativeExit){
         Run-Test 'native-exit' @('tests\native_exit_ui.py')
