@@ -1,0 +1,17 @@
+﻿{
+    "beforeFree":  4821078016,
+    "afterFree":  5153972224,
+    "removed":  [
+                    {
+                        "path":  "tests\\__pycache__",
+                        "files":  65,
+                        "bytes":  1513219
+                    },
+                    {
+                        "path":  "bin\\__pycache__",
+                        "files":  2,
+                        "bytes":  38672
+                    }
+                ],
+    "preserved":  "source, dependencies, runtime backups, build/deploy, evidence"
+}

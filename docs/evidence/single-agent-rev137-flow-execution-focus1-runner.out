@@ -1,0 +1,6 @@
+Studio FIFO acquired: single-agent-rev137-flow-execution-focus1 (PID 14132)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+F:\Source Projects\KKStudioSocket\src\KKStudioSocket.Core\UI\TimelineUiAdapter.cs(117,169): error CS0103: The name 'FlowExecutionAction' does not exist in the current context [F:\Source Projects\KKStudioSocket\src\KKStudioSocket.KK\KK.KKStudioSocket.csproj]
+WARNING: Studio FIFO owner retained for single-agent-rev137-flow-execution-focus1; do not clear automatically. Inspect 
+runner evidence and process identity.

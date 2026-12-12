@@ -1,0 +1,34 @@
+﻿{
+    "session":  "single-agent-rev137-flow-execution-focus1",
+    "ownerPid":  14132,
+    "ownerStartTicks":  "639327126496837384",
+    "result":  "compile failure before staging/deploy or game startup",
+    "priorCacheBaseline":  "Rev136 focus2",
+    "priorCacheRehash":  "25/25",
+    "restorationPerformed":  false,
+    "studioRunning":  false,
+    "portListening":  false,
+    "activeRunner":  false,
+    "newBackup":  false,
+    "deploymentFiles":  [
+                            {
+                                "Name":  "KK_KKStudioSocket.dll",
+                                "SHA256":  "5205C55848A79EBE20DF1018B98A38A8296727E30A5262834F9DC1A23F783856",
+                                "StageLastWriteUtc":  "\/Date(1797115296349)\/",
+                                "TargetLastWriteUtc":  "\/Date(1797115296349)\/"
+                            },
+                            {
+                                "Name":  "KKStudioSocket.Json.dll",
+                                "SHA256":  "82EA58EB6FC1B542E7956AA89782864AC8A30846619698F6943B383247AF3FD1",
+                                "StageLastWriteUtc":  "\/Date(1797115295943)\/",
+                                "TargetLastWriteUtc":  "\/Date(1797115295943)\/"
+                            },
+                            {
+                                "Name":  "websocket-sharp.dll",
+                                "SHA256":  "FB06FFCEB4F8789C893D2F292E5810927DD7266D3BAD68DF2CEDB8775500E8BE",
+                                "StageLastWriteUtc":  "\/Date(1467591126000)\/",
+                                "TargetLastWriteUtc":  "\/Date(1467591126000)\/"
+                            }
+                        ],
+    "source":  "build.ps1 Invoke-Build runs MSBuild before Stage-Deployment and Invoke-Deploy"
+}

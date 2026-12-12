@@ -1,0 +1,7 @@
+Exception calling "GetFullPath" with "1" argument(s): "The given path's format is not supported."
+At F:\Source Projects\KKStudioSocket\scripts\Measure-CoverageMatrix.ps1:45 char:5
++     $full = [IO.Path]::GetFullPath((Join-Path $evidenceDirectory $ref ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : NotSupportedException
+ 

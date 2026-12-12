@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\timeline_flow_execution.py", line 114, in <module>
+    if __name__=="__main__":asyncio.run(main(Path(sys.argv[1])))
+                            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\timeline_flow_execution.py", line 66, in main
+    before,prior,after=await forward(key,source,2)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\timeline_flow_execution.py", line 48, in forward
+    assert last is not None and last["time"]<source+.18 and state["time"]-last["time"]>.7,(last,state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ({'trackId': 845523889, 'mode': 'absolute', 'armed': False, 'time': 0.731693268, 'playing': True, 'lastJump': 0.0, 'lastPlayback': 0.3983593, 'variable': 0.0, 'storedCount': 0, 'keys': [{'time': 0.4, 'text': 'DO (JumpToTimeAbsolute 2)'}]}, {'trackId': 845523889, 'mode': 'absolute', 'armed': False, 'time': 2.03220177, 'playing': True, 'lastJump': 0.4, 'lastPlayback': 0.731693268, 'variable': 0.0, 'storedCount': 0, 'keys': [{'time': 0.4, 'text': 'DO (JumpToTimeAbsolute 2)'}]})
