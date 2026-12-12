@@ -197,6 +197,25 @@ async def main():
                     (2,"Furniture",12,"Desk",54,"Desk 2","p_koi_stu_desk02_00"),
                     (2,"Furniture",13,"Chair",70,"Dining Chair 2","p_koi_stu_isu07_00"),
                 )
+                fixtures += (
+                    (1,"Base",6,"Ground",655,"Asphalt Floor 4","o_koi_stu_cyurinyuka00_01"),
+                    (1,"Base",8,"Walls",997,"Stone Wall 4","o_koi_stu_ishirwnga00_01"),
+                    (2,"Furniture",15,"Shelves",105,"Small Shelf 3","p_koi_stu_kodana02_00"),
+                    (2,"Furniture",15,"Shelves",106,"Small Shelf 4","p_koi_stu_kodana02a_00"),
+                    (2,"Furniture",15,"Shelves",109,"Office Shelf 2","p_koi_stu_tana04_00"),
+                    (2,"Furniture",15,"Shelves",110,"Office Shelf 3","p_koi_stu_tana05_00"),
+                    (2,"Furniture",15,"Shelves",111,"Office Shelf 4","p_koi_stu_tana06_00"),
+                    (2,"Furniture",15,"Shelves",112,"Office Shelf 5","p_koi_stu_tana07_00"),
+                    (2,"Furniture",15,"Shelves",121,"Library Shelf 2","p_koi_stu_kitana00a_00"),
+                    (2,"Furniture",15,"Shelves",122,"Library Shelf 3","p_koi_stu_kitana01_00"),
+                    (2,"Furniture",15,"Shelves",123,"Library Shelf 4","p_koi_stu_kitana01a_00"),
+                    (2,"Furniture",15,"Shelves",124,"Library Shelf 5","p_koi_stu_kitana02_00"),
+                    (2,"Furniture",15,"Shelves",125,"Library Shelf 6","p_koi_stu_kitana02a_00"),
+                    (2,"Furniture",15,"Shelves",127,"Small Shelf 5","p_koi_stu_kodana04_00"),
+                    (2,"Furniture",15,"Shelves",128,"Small Shelf 6","p_koi_stu_kodana05_00"),
+                    (2,"Furniture",15,"Shelves",129,"Small Shelf 7","p_koi_stu_kodana06_00"),
+                    (2,"Furniture",15,"Shelves",130,"Office Shelf 6","p_koi_stu_tana08_00"),
+                )
                 # Review every exact live identity before any fixture creation.
                 async def ordinary_item(fixture):
                     g,gn,c,cn,i,label,asset=fixture
