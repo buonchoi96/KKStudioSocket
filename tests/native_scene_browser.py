@@ -47,8 +47,15 @@ async def main():
             await native("saveNew",itemKey=target["itemKey"],objectIds=[],expect="confirmation_required")
             await native("saveNew",itemKey="invalid",objectIds=[],value=True,expect="folder_not_found")
             furniture=os.environ.get("KKSTUDIOSOCKET_VERIFY_SCENE_FURNITURE")=="1"
-            if furniture:
-                # Use only the exact ordinary stock table already qualified by Rev103.
+            base=os.environ.get("KKSTUDIOSOCKET_VERIFY_SCENE_BASE")=="1"
+            assert not (furniture and base), "Choose one exact stock fixture"
+            stock_fixture=furniture or base
+            if base:
+                group_id,group_name,category_id,category_name,item_id,item_name,asset=1,"Base",6,"Ground",656,"Stone Floor 1","o_koi_stu_yuka_00_01"
+            elif furniture:
+                group_id,group_name,category_id,category_name,item_id,item_name,asset=2,"Furniture",12,"Desk",58,"Rectangular Table","p_koi_stu_table00_00"
+            if stock_fixture:
+                # Exact stock fixture already qualified by the native Add regression.
                 assert all(os.environ.get(k)!="1" for k in ("KKSTUDIOSOCKET_VERIFY_SCENE_MAP","KKSTUDIOSOCKET_VERIFY_SCENE_HIERARCHY","KKSTUDIOSOCKET_VERIFY_SCENE_CAMERA_LIGHT","KKSTUDIOSOCKET_VERIFY_SCENE_ROUTE"))
                 game=pathlib.Path(os.environ["KKSTUDIOSOCKET_ORDINARY_ITEM_GAME_PATH"]).resolve(strict=True)
                 bundle=game/"abdata"/"studio"/"00.unity3d"
@@ -64,37 +71,37 @@ async def main():
                 assert row["enabled"] and row["bindingVerified"],row
                 await add("setPanel",row=panels["selected"],number=row["row"])
                 groups=await add("groups",limit=200)
-                g=next(x for x in groups["items"] if x["id"]==2 and x["name"]=="Furniture" and x["enabled"])
-                await add("selectGroup",row=2,name=g["name"],number=groups["selected"],limit=200)
+                g=next(x for x in groups["items"] if x["id"]==group_id and x["name"]==group_name and x["enabled"])
+                await add("selectGroup",row=group_id,name=g["name"],number=groups["selected"],limit=200)
                 categories=await add("categories",limit=200)
-                c=next(x for x in categories["page"]["items"] if x["id"]==12 and x["name"]=="Desk" and x["enabled"])
-                await add("selectCategory",row=12,name=c["name"],number=categories["page"]["selected"],parentId=2,limit=200)
-                page=await add("items",option="provenance",search="Rectangular Table",limit=30)
-                assert [x for x in page["items"] if x["id"]==58]==[dict(id=58,name="Rectangular Table",enabled=True,manifest="studio00",bundlePath="studio/00.unity3d",fileName="p_koi_stu_table00_00")],page
-                r=await add("addItem",row=58,name="Rectangular Table",parentId=2,number=12,value=True,objectIds=[])
+                c=next(x for x in categories["page"]["items"] if x["id"]==category_id and x["name"]==category_name and x["enabled"])
+                await add("selectCategory",row=category_id,name=c["name"],number=categories["page"]["selected"],parentId=group_id,limit=200)
+                page=await add("items",option="provenance",search=item_name,limit=30)
+                assert [x for x in page["items"] if x["id"]==item_id]==[dict(id=item_id,name=item_name,enabled=True,manifest="studio00",bundlePath="studio/00.unity3d",fileName=asset)],page
+                r=await add("addItem",row=item_id,name=item_name,parentId=group_id,number=category_id,value=True,objectIds=[])
             else:
                 r=await raw(type="add",command="item",group=0,category=0,itemId=1)
             oid=r["objectId"]
             async def identity(node_id):
                 a=await ui("nativeWorkspace","readStockIdentity",objectId=node_id)
-                assert a==dict(objectId=node_id,group=2,category=12,catalogId=58,manifest="studio00",bundlePath="studio/00.unity3d",fileName="p_koi_stu_table00_00"),a
+                assert a==dict(objectId=node_id,group=group_id,category=category_id,catalogId=item_id,manifest="studio00",bundlePath="studio/00.unity3d",fileName=asset),a
                 return a
-            if furniture:
+            if stock_fixture:
                 await identity(oid)
-                passed("native_scene_furniture_identity",bundleSHA256=sha)
+                passed("native_scene_base_identity" if base else "native_scene_furniture_identity",bundleSHA256=sha)
             await menu(option="system")
             await native("saveNew",itemKey=target["itemKey"],objectIds=[],value=True,expect="selection_mismatch")
             await native("saveNew",itemKey=target["itemKey"],objectIds=[oid,oid],value=True,expect="selection_mismatch")
             assert not list(folder.iterdir())
             passed("native_scene_save_guards")
-            verify_visibility=furniture or os.environ.get("KKSTUDIOSOCKET_VERIFY_SCENE_VISIBILITY")=="1"
+            verify_visibility=stock_fixture or os.environ.get("KKSTUDIOSOCKET_VERIFY_SCENE_VISIBILITY")=="1"
             async def verify_visibility_node(node_id,visible):
                 state=await ui("nativeWorkspace","readNode",objectId=node_id)
                 assert state.get("parentId") is None and state["itemActive"] and state["rendererCount"]>0,state
                 assert state["visible"]==state["itemVisible"]==visible,state
                 assert state["enabledRenderers"]==(state["rendererCount"] if visible else 0),state
                 return state
-            verify_transform=furniture or os.environ.get("KKSTUDIOSOCKET_VERIFY_SCENE_TRANSFORM")=="1"
+            verify_transform=stock_fixture or os.environ.get("KKSTUDIOSOCKET_VERIFY_SCENE_TRANSFORM")=="1"
             transform_cases={ (1,2,3):([15,25,35],[.75,1.25,1.5]), (4,5,6):([45,10,20],[1.5,.5,2]) }
             def near(a,b):return len(a)==len(b) and all(abs(x-y)<.03 for x,y in zip(a,b))
             def near_angle(a,b):return len(a)==len(b) and all(abs((x-y+180)%360-180)<.1 for x,y in zip(a,b))
@@ -211,9 +218,9 @@ async def main():
             nodes=await until(tree,lambda n:len(n)==1 and all(abs(a-b)<.01 for a,b in zip(n[0]["objectInfo"]["transform"]["pos"],[1,2,3])))
             loaded_id=nodes[0]["objectInfo"]["id"]
             passed("native_scene_saved_file_reload",objectCount=len(nodes))
-            if furniture:
+            if stock_fixture:
                 await identity(loaded_id)
-                passed("native_scene_furniture_loaded_identity",objectId=loaded_id)
+                passed("native_scene_base_loaded_identity" if base else "native_scene_furniture_loaded_identity",objectId=loaded_id)
             if verify_visibility:
                 state=await verify_visibility_node(loaded_id,False)
                 passed("native_scene_visibility_load",visible=state["visible"],enabledRenderers=state["enabledRenderers"])
@@ -231,10 +238,10 @@ async def main():
             imported=next(n for n in nodes if n["objectInfo"]["id"]!=loaded_id)
             assert all(abs(a-b)<.01 for a,b in zip(position(imported),[4,5,6])),imported
             passed("native_scene_preview_import",objectCount=2)
-            if furniture:
+            if stock_fixture:
                 await identity(loaded_id)
                 await identity(imported["objectInfo"]["id"])
-                passed("native_scene_furniture_import_identity",preservedId=loaded_id,importedId=imported["objectInfo"]["id"])
+                passed("native_scene_base_import_identity" if base else "native_scene_furniture_import_identity",preservedId=loaded_id,importedId=imported["objectInfo"]["id"])
             if verify_visibility:
                 old=await verify_visibility_node(loaded_id,False)
                 new=await verify_visibility_node(imported["objectInfo"]["id"],True)

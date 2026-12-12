@@ -1,0 +1,16 @@
+{"test": "native_scene_base_identity", "status": "PASS", "bundleSHA256": "0CE72A22281A46ECCDD8D50BED248C830BFE8042CE7D4CE29A5FD736E8E9CCE0"}
+{"test": "native_scene_save_guards", "status": "PASS"}
+{"test": "native_scene_save_new_roundtrip_files", "status": "PASS", "sizes": [7374, 7374]}
+{"test": "native_scene_browser_open", "status": "PASS", "total": 13, "pages": 2}
+{"test": "native_scene_page_boundary", "status": "PASS", "pages": 2, "files": 13}
+{"test": "native_scene_preview_and_cancel", "status": "PASS", "pages": 2}
+{"test": "native_scene_load_identity_guards", "status": "PASS"}
+{"test": "native_scene_saved_file_reload", "status": "PASS", "objectCount": 1}
+{"test": "native_scene_base_loaded_identity", "status": "PASS", "objectId": 0}
+{"test": "native_scene_visibility_load", "status": "PASS", "visible": false, "enabledRenderers": 0}
+{"test": "native_scene_transform_load", "status": "PASS", "rotation": [15.0000019, 25.0, 34.9999962], "scale": [0.75, 1.25, 1.5]}
+{"test": "native_scene_preview_import", "status": "PASS", "objectCount": 2}
+{"test": "native_scene_base_import_identity", "status": "PASS", "preservedId": 0, "importedId": 1}
+{"test": "native_scene_visibility_import", "status": "PASS", "originalId": 0, "originalEnabledRenderers": 0, "importedEnabledRenderers": 1}
+{"test": "native_scene_transform_import", "status": "PASS", "rotation": [45.0000038, 9.999997, 20.0], "scale": [1.50000012, 0.5, 2.0], "preservedId": 0}
+{"test": "native_scene_browser_close", "status": "PASS"}

@@ -86,6 +86,14 @@ namespace KKStudioSocket.UI
             else if(g==2&&c==15&&id==104)asset="p_koi_stu_kodana01_00";
             else if(g==2&&c==15&&id==108)asset="p_koi_stu_tana03_00";
             else if(g==2&&c==15&&id==120)asset="p_koi_stu_kitana00_00";
+            else if(g==1&&c==6&&id==653)asset="o_koi_stu_yuka_03_01";
+            else if(g==1&&c==6&&id==654)asset="o_koi_stu_yuka_04_01";
+            else if(g==1&&c==6&&id==656)asset="o_koi_stu_yuka_00_01";
+            else if(g==1&&c==6&&id==658)asset="o_koi_stu_yuka_05_01";
+            else if(g==1&&c==6&&id==660)asset="o_koi_stu_yuka_08_01";
+            else if(g==1&&c==8&&id==671)asset="o_koi_stu_block01_01";
+            else if(g==1&&c==8&&id==894)asset="o_koi_stu_wall00_01";
+            else if(g==1&&c==8&&id==899)asset="o_koi_stu_kinokabe00_01";
             if(asset==null)return false;
             var catalog=global::Studio.Info.Instance.dicItemLoadInfo;
             if(catalog==null||!catalog.ContainsKey(g)||!catalog[g].ContainsKey(c)||!catalog[g][c].ContainsKey(id))return false;
