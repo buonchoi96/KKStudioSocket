@@ -16,6 +16,7 @@ namespace KKStudioSocket.UI
         private readonly Dictionary<string, string> _hashes = new Dictionary<string, string>();
         private readonly Dictionary<string, int> _counts = new Dictionary<string, int>();
         private readonly Dictionary<string, string> _shapes = new Dictionary<string, string>();
+        private readonly HashSet<string> _flowSlots=new HashSet<string>();
         public string Id { get { return "sceneFixture"; } }
 
         private bool Available()
@@ -127,12 +128,17 @@ namespace KKStudioSocket.UI
                 throw new UiCommandException("fixture_mismatch","Expected exact identified disposable objects");
             var shape=Shape(studio.dicObjectCtrl.Values.ToArray());
             if(shape==null)throw new UiCommandException("fixture_mismatch","Unsupported disposable fixture shape");
+            bool flow=cmd.category=="flow";
+            if(flow&&(shape!="cubes:1"||cmd.value!=true))throw new UiCommandException("fixture_mismatch","Confirm one exact stock cube for Flow persistence");
+            if(cmd.action=="load"&&cmd.option!=null&&_flowSlots.Contains(cmd.option)!=flow)
+                throw new UiCommandException("fixture_mismatch","Flow snapshot requires exact category");
             if (cmd.action == "save")
             {
                 if (_hashes.Count >= 26) throw new UiCommandException("fixture_limit", "At most twenty-six scene snapshots per process");
                 var slot = Guid.NewGuid().ToString("N");
                 var path = Path.Combine(_directory, slot + ".png");
                 if (File.Exists(path)) throw new UiCommandException("fixture_exists", "Refusing to overwrite a file");
+                if(flow)TimelineUiAdapter.CheckFlowFixtureSceneSave();
                 // Same preprocessing and camera export as Studio.SaveScene, with a private path.
                 foreach (var obj in studio.dicObjectCtrl.Values) obj.OnSavePreprocessing();
                 studio.sceneInfo.cameraSaveData = studio.cameraCtrl.Export();
@@ -142,6 +148,7 @@ namespace KKStudioSocket.UI
                 _hashes.Add(slot, hash);
                 _counts.Add(slot, ids.Length);
                 _shapes.Add(slot,shape);
+                if(flow){_flowSlots.Add(slot);TimelineUiAdapter.RecordFlowFixtureSceneSave(slot);}
                 return new { slot, sha256 = hash, bytes = new FileInfo(path).Length };
             }
             string expected;
@@ -151,9 +158,11 @@ namespace KKStudioSocket.UI
             var saved = Path.Combine(_directory, cmd.option + ".png");
             if (!File.Exists(saved) || (File.GetAttributes(saved) & FileAttributes.ReparsePoint) != 0 || Hash(saved) != expected)
                 throw new UiCommandException("fixture_changed", "Saved scene is missing or has changed");
+            if(flow)TimelineUiAdapter.CheckFlowFixtureSceneLoad(cmd.option);
             if (!studio.LoadScene(saved))
                 throw new UiCommandException("load_failed", "Native scene load returned false");
             if(studio.dicObjectCtrl.Count!=ids.Length)throw new UiCommandException("unexpected_readback","Native fixture count mismatch");
+            if(flow)TimelineUiAdapter.RecordFlowFixtureSceneLoad();
             return new { slot = cmd.option, objectCount = studio.dicObjectCtrl.Count };
 #else
             throw new UiCommandException("fixture_disabled", "KK runtime only");

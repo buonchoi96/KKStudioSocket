@@ -16,6 +16,13 @@ async def main():
                 return
             assert r["type"]=="success",r
             return r["data"]
+        async def scene(action,expect=None,**p):
+            r=await raw(type="ui",adapter="sceneFixture",action=action,**p)
+            if expect:
+                assert r["type"]=="error" and r["code"]==expect,r
+                return
+            assert r["type"]=="success",r
+            return r["data"]
         def passed(test,**p):
             print(json.dumps(dict(test=test,status="PASS",**p)),flush=True)
         initial=await req("state")
@@ -34,7 +41,7 @@ async def main():
         assert original["flowTrackCount"]==0 and not original["editorOpen"],original
         await req("open")
         filter_state=await req("filterState")
-        header=None; owned=None
+        header=None; owned=None; cube=None
         try:
             await req("setAll",value=True)
             await req("setSearch",search="")
@@ -145,20 +152,95 @@ async def main():
             after=await req("readFlowFixtureLists",**key)
             assert after["labels"]==[] and after["variables"]==[dict(name="KKStudioSocket_Flow_Var",value=3)] and after["storedCount"]==1,after
             passed("flow_control_native_variable_playback",before=before,after=after)
+            for op,amount,expected in (("AddValueToVariable","4",7),("SubtractValueFromVariable","2",5)):
+                await req("setFlowFixtureCommand",**key,option=op,name="KKStudioSocket_Flow_Var",search=amount)
+                await cross_key()
+                actual=await req("readFlowFixtureLists",**key)
+                assert actual["variables"]==[dict(name="KKStudioSocket_Flow_Var",value=expected)] and actual["storedCount"]==1,actual
+                passed("flow_control_native_arithmetic_playback",command=op,value=expected)
+            after=await req("readFlowFixtureLists",**key)
             cleared=await req("clearFlowFixtureValues",**key)
             assert cleared==before and (await req("readFlowFixtureLists",**key))==before,cleared
             passed("flow_control_native_clear_variable_values",before=after,after=cleared)
             await req("setFlowFixtureCondition",**key,option="None")
             await req("setFlowFixtureCommand",**key,option="MakeLabel",name="KKStudioSocket_Flow_Restored")
             if prior_help:await req("setFlowFixtureHelp",**key,option="show")
+            # Use native Use Current Value to create the original/current pair required by Undo.
+            await req("undoFlowFixture",**key,expect="control_disabled")
+            await req("reopenFlowFixtureEditor",**key,expect="control_disabled")
+            await req("setFlowFixtureCommand",**key,option="SetValueToVariable",name="KKStudioSocket_Flow_Var",search="7")
+            original=await req("setFlowFixtureCondition",**key,option="LessThan",name="-4",search="2")
+            fields=("command","label","param2","condition","conditionLeft","conditionRight","commandText")
+            snapshot={f:original[f] for f in fields}
+            await req("closeFlowFixtureEditor",**key)
+            await req("undoFlowFixture",**key,expect="control_disabled")
+            await req("reopenFlowFixtureEditor",**dict(key,number=.75),expect="selection_mismatch")
+            reopened=await req("reopenFlowFixtureEditor",**key)
+            assert reopened["editorOpen"] and reopened["editorBound"] and reopened["originalBound"] and not reopened["changed"] and not reopened["canUndo"],reopened
+            assert {f:reopened[f] for f in fields}==snapshot,reopened
+            await req("undoFlowFixture",**key,expect="control_disabled")
+            await req("setFlowFixtureCommand",**key,option="AddValueToVariable",name="KKStudioSocket_Flow_Var",search="9")
+            modified=await req("setFlowFixtureCondition",**key,option="GreaterThan",name="3",search="-1")
+            assert modified["canUndo"] and modified["originalBound"] and modified["commandText"]!=original["commandText"],modified
+            restored=await req("undoFlowFixture",**key)
+            assert restored["originalBound"] and not restored["canUndo"] and not restored["changed"] and {f:restored[f] for f in fields}==snapshot,restored
+            await asyncio.sleep(.15)
+            assert {f:(await req("flowState"))[f] for f in fields}==snapshot
+            await req("undoFlowFixture",**key,expect="control_disabled")
+            passed("flow_control_native_undo_copy",original=snapshot,modified=modified["commandText"],restored=restored["commandText"])
+            await req("setFlowFixtureCommand",**key,option="PrintToScreen",name="KKStudioSocket Flow fixture")
+            second=await req("undoFlowFixture",**key)
+            assert {f:second[f] for f in fields}==snapshot and not second["changed"],second
+            passed("flow_control_native_undo_repeat",restored=second["commandText"])
             closed=await req("closeFlowFixtureEditor",**key)
             assert not closed["editorOpen"] and closed["editorBound"],closed
             passed("flow_control_native_editor_close")
+            await req("armFlowFixturePersistence",**key)
+            async def add_cube():
+                r=await raw(type="add",command="item",group=0,category=0,itemId=1)
+                assert r["type"]=="success",r
+                return r["objectId"]
+            async def delete_cube(oid):
+                r=await raw(type="delete",id=oid)
+                assert r["type"]=="success" and (await raw(type="tree"))["data"]==[],r
+            cube=await add_cube()
+            await scene("save",objectId=cube,category="flow",expect="fixture_mismatch")
+            slot=await scene("save",objectId=cube,category="flow",value=True)
+            assert slot["bytes"]>0 and len(slot["sha256"])==64,slot
+            await delete_cube(cube);cube=None
             removed=await req("removeFlowFixture",**key)
             owned=None
             assert not removed["editorOpen"] and removed["flowTrackCount"]==0 and removed.get("ownedTrackId") is None,removed
             passed("flow_control_native_track_removed")
+            cube=await add_cube()
+            await scene("load",objectId=cube,option=slot["slot"],expect="fixture_mismatch")
+            loaded=await scene("load",objectId=cube,option=slot["slot"],category="flow",value=True)
+            assert loaded["objectCount"]==1,loaded
+            deadline=time.monotonic()+12
+            while True:
+                nodes=(await raw(type="tree"))["data"]
+                state=await req("flowState")
+                if len(nodes)==1 and state["flowTrackCount"]==1:break
+                assert time.monotonic()<deadline,(nodes,state)
+                await asyncio.sleep(.15)
+            cube=nodes[0]["objectInfo"]["id"]
+            await delete_cube(cube);cube=None
+            await req("open");await req("setAll",value=True);await req("setSearch",search="")
+            rows=(await req("tracks"))["items"]
+            assert len(rows)==1 and rows[0]["owner"]=="Flow Control" and rows[0]["model"]=="Command",rows
+            loaded_key=dict(trackId=rows[0]["trackId"],number=.5,itemKey=slot["slot"],value=True)
+            await req("readFlowFixturePersistence",**dict(loaded_key,number=.75),expect="selection_mismatch")
+            await req("removeFlowFixturePersistence",**loaded_key,expect="selection_mismatch")
+            readback=await req("readFlowFixturePersistence",**loaded_key)
+            assert {f:readback[f] for f in fields}==snapshot and readback["time"]==.5,readback
+            assert (await req("removeFlowFixturePersistence",**loaded_key))["removed"]
+            assert (await req("flowState"))["flowTrackCount"]==0
+            passed("flow_control_native_scene_persistence",sha256=slot["sha256"],bytes=slot["bytes"],state=readback)
         finally:
+            if cube is not None:
+                nodes=(await raw(type="tree"))["data"]
+                assert len(nodes)==1 and nodes[0]["objectInfo"]["id"]==cube,nodes
+                r=await raw(type="delete",id=cube);assert r["type"]=="success",r
             if owned is not None:
                 await req("removeFlowFixture",trackId=owned["ownedTrackId"],number=owned["ownedTime"],value=True)
             if header is not None:

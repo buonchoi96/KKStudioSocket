@@ -16,6 +16,12 @@ namespace KKStudioSocket.UI
         private const string FlowMvid="1c692839-bcc0-45a6-af1d-c6317b08cf25";
         private static object _ownedFlowTrack;
         private static object _ownedFlowKey;
+        private static object _ownedFlowOriginal;
+        private static object[] _flowPersistenceSnapshot;
+        private static float _flowPersistenceTime;
+        private static string _flowPersistenceSlot;
+        private static bool _flowPersistenceLoaded;
+        private static object _flowPersistenceReadTrack;
         private static float _ownedFlowTime;
 
         private static void FlowDemand(bool ok,string code,string message)
@@ -44,6 +50,11 @@ namespace KKStudioSocket.UI
         {
             return Objects(ReadField(m,"_interpolableModelsList")).Where(x=>Owner(x)=="Flow Control"&&Model(x)=="Command").ToArray();
         }
+        private static readonly string[] FlowCommandFields={"Command","Param1","Param2","Condition","ConditionParam1","ConditionParam2"};
+        private static object[] FlowCommandSnapshot(object command)
+        {
+            return FlowCommandFields.Select(f=>ReadField(command,f)).ToArray();
+        }
         private static object FlowState(object m,BaseUnityPlugin p)
         {
             var editor=FlowEditor(p);
@@ -65,6 +76,8 @@ namespace KKStudioSocket.UI
                 conditionRight=command==null?null:(string)ReadField(command,"ConditionParam2"),
                 help=editor!=null&&(bool)ReadField(editor,"_showHelp"),
                 changed=bound&&(bool)ReadField(editor,"_anyChanged"),
+                originalBound=bound&&_ownedFlowOriginal!=null&&ReferenceEquals(ReadField(editor,"_originalCommand"),_ownedFlowOriginal)&&!ReferenceEquals(command,_ownedFlowOriginal),
+                canUndo=bound&&state&&_ownedFlowOriginal!=null&&ReferenceEquals(ReadField(editor,"_originalCommand"),_ownedFlowOriginal)&&!ReferenceEquals(command,_ownedFlowOriginal)&&(bool)ReadField(editor,"_anyChanged"),
                 commandText=command==null?null:command.ToString()};
         }
         // Match the v249 IMGUI field assignments, with bounded disposable inputs.
@@ -156,6 +169,49 @@ namespace KKStudioSocket.UI
             }).ToArray();
             return new {labels,variables,storedCount=values.Count};
         }
+        internal static void CheckFlowFixtureSceneSave()
+        {
+            FlowDemand(Environment.GetEnvironmentVariable("KKSTUDIOSOCKET_VERIFY_TIMELINE_FLOW")=="1"&&
+                _flowPersistenceSnapshot!=null&&_flowPersistenceSlot==null&&!_flowPersistenceLoaded&&_ownedFlowTrack!=null&&_ownedFlowKey!=null&&
+                KeyMap(_ownedFlowTrack).Count==1&&KeyMap(_ownedFlowTrack).Contains(_flowPersistenceTime)&&
+                ReferenceEquals(KeyMap(_ownedFlowTrack)[_flowPersistenceTime],_ownedFlowKey)&&
+                FlowCommandSnapshot(ReadField(_ownedFlowKey,"value")).SequenceEqual(_flowPersistenceSnapshot),
+                "fixture_mismatch","Expected armed exact Flow command before scene save");
+        }
+        internal static void RecordFlowFixtureSceneSave(string slot) { _flowPersistenceSlot=slot; }
+        internal static void CheckFlowFixtureSceneLoad(string slot)
+        {
+            FlowDemand(Environment.GetEnvironmentVariable("KKSTUDIOSOCKET_VERIFY_TIMELINE_FLOW")=="1"&&
+                _flowPersistenceSnapshot!=null&&_flowPersistenceSlot!=null&&slot==_flowPersistenceSlot&&
+                !_flowPersistenceLoaded&&_ownedFlowTrack==null&&_ownedFlowKey==null,
+                "fixture_mismatch","Expected saved exact Flow snapshot and removed original track");
+        }
+        internal static void RecordFlowFixtureSceneLoad() { _flowPersistenceLoaded=true; }
+        private static object ReadFlowPersistence(object m,BaseUnityPlugin p,UiCommand cmd)
+        {
+            var tracks=AllTracks(m);
+            FlowDemand(_flowPersistenceLoaded&&_flowPersistenceSnapshot!=null&&cmd.itemKey==_flowPersistenceSlot&&
+                _ownedFlowTrack==null&&tracks.Count==1&&Owner(tracks[0])=="Flow Control"&&Model(tracks[0])=="Command"&&
+                cmd.trackId==tracks[0].GetHashCode()&&cmd.number.HasValue&&Math.Abs(cmd.number.Value-_flowPersistenceTime)<.00001,
+                "selection_mismatch","Expected exact reloaded disposable Flow track, slot and time");
+            var track=tracks[0];var map=KeyMap(track);
+            FlowDemand(map.Count==1&&map.Contains(_flowPersistenceTime),"unexpected_readback","Reloaded Flow key time mismatch");
+            var command=ReadField(map[_flowPersistenceTime],"value");
+            FlowDemand(command!=null&&command.GetType().FullName=="TimelineFlowControl.FlowCommand"&&command.GetType().Assembly==p.GetType().Assembly&&
+                FlowCommandSnapshot(command).SequenceEqual(_flowPersistenceSnapshot),"unexpected_readback","Native reloaded Flow command fields mismatch");
+            if(cmd.action=="removeFlowFixturePersistence")
+            {
+                FlowDemand(ReferenceEquals(track,_flowPersistenceReadTrack),"selection_mismatch","Read exact reloaded Flow track before removal");
+                Call(m,"RemoveInterpolable",new[]{track.GetType()},new[]{track});
+                FlowDemand(AllTracks(m).Count==0,"unexpected_readback","Reloaded Flow track remained");
+                _flowPersistenceSnapshot=null;_flowPersistenceSlot=null;_flowPersistenceLoaded=false;_flowPersistenceReadTrack=null;
+                return new {removed=true};
+            }
+            _flowPersistenceReadTrack=track;
+            return new {trackId=track.GetHashCode(),time=_flowPersistenceTime,command=ReadField(command,"Command").ToString(),label=(string)ReadField(command,"Param1"),
+                param2=(string)ReadField(command,"Param2"),condition=ReadField(command,"Condition").ToString(),conditionLeft=(string)ReadField(command,"ConditionParam1"),
+                conditionRight=(string)ReadField(command,"ConditionParam2"),commandText=command.ToString()};
+        }
         private static object FlowAction(object m,UiCommand cmd)
         {
             var p=FlowPlugin();
@@ -168,6 +224,7 @@ namespace KKStudioSocket.UI
             var tracks=AllTracks(m);
             var models=FlowModels(m);
             FlowDemand(models.Length==1,"plugin_not_ready","Expected unique native Flow command model");
+            if(cmd.action=="readFlowFixturePersistence"||cmd.action=="removeFlowFixturePersistence")return ReadFlowPersistence(m,p,cmd);
             if(cmd.action=="createFlowFixture")
             {
                 FlowDemand(tracks.Count==0&&_ownedFlowTrack==null,
@@ -195,7 +252,7 @@ namespace KKStudioSocket.UI
                 }catch{
                     var e=FlowEditor(p);if(e!=null)e.enabled=false;
                     if(AllTracks(m).Contains(track))Call(m,"RemoveInterpolable",new[]{track.GetType()},new[]{track});
-                    _ownedFlowTrack=null;_ownedFlowKey=null;
+                    _ownedFlowTrack=null;_ownedFlowKey=null;_ownedFlowOriginal=null;
                     throw;
                 }
             }
@@ -237,6 +294,43 @@ namespace KKStudioSocket.UI
             }
             else if(cmd.action=="readFlowFixtureLists"||cmd.action=="clearFlowFixtureValues")
                 return FlowFixtureLists(p,editor,cmd.action=="clearFlowFixtureValues");
+            else if(cmd.action=="reopenFlowFixtureEditor")
+            {
+                FlowDemand(!editor.isActiveAndEnabled,"control_disabled","Close the native editor before reopening");
+                var snapshot=FlowCommandSnapshot(current);
+                var pair=PairArray(m,_ownedFlowTime,_ownedFlowKey);
+                Call(m,"SelectKeyframes",new[]{pair.GetType()},new object[]{pair});
+                FlowDemand(Objects(ReadField(m,"_selectedKeyframes")).Count==1&&IsKeyframeSelected(m,_ownedFlowKey),
+                    "unexpected_readback","Native Flow key selection failed");
+                Call(m,"UseCurrentValue");
+                var replacement=ReadField(_ownedFlowKey,"value");
+                FlowDemand(replacement!=null&&replacement.GetType()==current.GetType()&&!ReferenceEquals(replacement,current)&&
+                    editor.isActiveAndEnabled&&ReferenceEquals(ReadField(editor,"_currentCommand"),replacement)&&
+                    ReferenceEquals(ReadField(editor,"_originalCommand"),current)&&!(bool)ReadField(editor,"_anyChanged")&&
+                    FlowCommandSnapshot(replacement).SequenceEqual(snapshot)&&FlowCommandSnapshot(current).SequenceEqual(snapshot),
+                    "unexpected_readback","Native UseCurrentValue did not bind exact independent copy");
+                _ownedFlowOriginal=current;
+            }
+            else if(cmd.action=="undoFlowFixture")
+            {
+                var original=ReadField(editor,"_originalCommand");
+                FlowDemand(editor.isActiveAndEnabled&&_ownedFlowOriginal!=null&&ReferenceEquals(original,_ownedFlowOriginal)&&
+                    !ReferenceEquals(original,current)&&original.GetType()==current.GetType()&&(bool)ReadField(editor,"_anyChanged"),
+                    "control_disabled","Native Undo has no exact pending change");
+                var snapshot=FlowCommandSnapshot(original);
+                // Same native CopyTo and changed flag as the reviewed IMGUI Undo button.
+                Call(original,"CopyTo",new[]{current.GetType()},new[]{current});
+                WriteField(editor,"_anyChanged",false);
+                FlowDemand(FlowCommandSnapshot(current).SequenceEqual(snapshot)&&FlowCommandSnapshot(original).SequenceEqual(snapshot)&&
+                    ReferenceEquals(ReadField(_ownedFlowKey,"value"),current)&&!(bool)ReadField(editor,"_anyChanged"),
+                    "unexpected_readback","Native Undo copy mismatch");
+            }
+            else if(cmd.action=="armFlowFixturePersistence")
+            {
+                FlowDemand(!editor.isActiveAndEnabled&&_flowPersistenceSnapshot==null,"control_disabled","Close editor and require no pending persistence fixture");
+                _flowPersistenceSnapshot=FlowCommandSnapshot(current);_flowPersistenceTime=_ownedFlowTime;
+                _flowPersistenceSlot=null;_flowPersistenceLoaded=false;_flowPersistenceReadTrack=null;
+            }
             else if(cmd.action=="closeFlowFixtureEditor")
             {
                 editor.enabled=false;
@@ -247,7 +341,7 @@ namespace KKStudioSocket.UI
                 editor.enabled=false;
                 Call(m,"RemoveInterpolable",new[]{_ownedFlowTrack.GetType()},new[]{_ownedFlowTrack});
                 FlowDemand(AllTracks(m).Count==0,"unexpected_readback","Native Flow track remained");
-                _ownedFlowTrack=null;_ownedFlowKey=null;
+                _ownedFlowTrack=null;_ownedFlowKey=null;_ownedFlowOriginal=null;
             }
             else throw new UiCommandException("unknown_action","Unknown Flow fixture action");
             return FlowState(m,p);
