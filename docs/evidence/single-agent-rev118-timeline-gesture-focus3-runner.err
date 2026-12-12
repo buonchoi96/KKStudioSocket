@@ -1,0 +1,7 @@
+timeline-scroll failed (1)
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:266 char:9
++         throw $message
++         ~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (timeline-scroll failed (1):String) [], RuntimeException
+    + FullyQualifiedErrorId : timeline-scroll failed (1)
+ 

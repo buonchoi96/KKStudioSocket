@@ -24,7 +24,7 @@ namespace KKStudioSocket.UI
         private const BindingFlags Static = BindingFlags.Public | BindingFlags.Static;
         private static readonly string[] Actions = { "state", "open", "close", "toolbarState", "setToolbarVisible", "play", "pause", "stop", "seek",
             "previousFrame", "nextFrame", "setDuration", "setFrameRate", "setSpeed", "setBlockLength", "setDivisions",
-            "zoomIn", "zoomOut", "help", "scrollState", "setScroll", "windowGeometry", "setWindowSize", "tracks", "filterState", "setSearch", "setAll", "visibleModels", "visibleTracks", "headers", "setHeaderExpanded", "groups", "groupTree", "nestTracks", "reparentGroup", "reparentTrack", "moveGroup", "moveGroupTrack", "groupTracks", "renameGroup", "setGroupExpanded", "ungroupTrack", "setGroupEnabled", "selectGroupTracks", "addCameraFovTrack", "selectObject", "addObjectTransformTrack", "selectTrack", "clearTrackSelection",
+            "zoomIn", "zoomOut", "help", "scrollState", "setScroll", "scrollGestureState", "dragScrollContent", "dragScrollbar", "scrollWheel", "pressScrollbarTrack", "windowGeometry", "setWindowSize", "tracks", "filterState", "setSearch", "setAll", "visibleModels", "visibleTracks", "headers", "setHeaderExpanded", "groups", "groupTree", "nestTracks", "reparentGroup", "reparentTrack", "moveGroup", "moveGroupTrack", "groupTracks", "renameGroup", "setGroupExpanded", "ungroupTrack", "setGroupEnabled", "selectGroupTracks", "addCameraFovTrack", "selectObject", "addObjectTransformTrack", "selectTrack", "clearTrackSelection",
             "keyframes", "addKeyframe", "removeTrack", "setTrackEnabled", "selectKeyframe", "selectKeyframes", "selectKeyframesAcrossTracks", "selectedKeyframes", "applySelectedCurvePreset", "clearKeyframeSelection", "previousKeyframe", "nextKeyframe", "moveKeyframe", "deleteKeyframe", "keyframeEditorState", "useCurrentKeyframeValue", "useCurrentKeyframeTime", "applyCurvePreset", "copyCurve", "pasteCurve", "invertCurve", "keyframeClipboard", "copyKeyframes", "cutKeyframes", "pasteKeyframes", "clearKeyframeClipboard", "trackAppearance", "setTrackAlias", "setTrackColor", "resetTrackColor", "trimState", "setTrimRange", "setTrimEdge", "trimFromSelection", "clearTrimRange", "trimPlan", "executeTrim", "selectCurvePoint", "addCurvePoint", "setCurvePoint", "removeCurvePoint", "flowState", "createFlowFixture", "setFlowFixtureLabel", "closeFlowFixtureEditor", "removeFlowFixture" };
         public string Id { get { return "timeline"; } }
         private static bool _staleLightFixInstalled;
@@ -110,6 +110,11 @@ namespace KKStudioSocket.UI
                 case "stop": CallStatic(m, "Stop"); return State(m);
                 case "scrollState": return TimelineScrollState(m, cmd.option);
                 case "setScroll": return SetTimelineScroll(m, cmd);
+                case "scrollGestureState": return TimelineGestureState(m, cmd.option);
+                case "dragScrollContent":
+                case "dragScrollbar":
+                case "scrollWheel": return TimelineGesture(m, cmd);
+                case "pressScrollbarTrack": return PressTimelineScrollbarTrack(m, cmd);
                 case "windowGeometry": return TimelineWindowGeometry(m);
                 case "setWindowSize": return ResizeTimelineWindow(m, cmd);
                 case "tracks": return Tracks(m, cmd);

@@ -1,0 +1,15 @@
+﻿{
+    "session":  "single-agent-rev118-timeline-gesture-focus2",
+    "ticket":  "f3af3ad36184463faaecf2983198091c",
+    "runnerPid":  12652,
+    "startTicks":  "639326681264717012",
+    "matchingLiveProcesses":  0,
+    "listenerCount":  0,
+    "exactRestorationRows":  25,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "runtimeMatchedErrors":  0,
+    "unityMatchedExceptions":  0,
+    "outcome":  "reconciled-terminal-test-failure",
+    "utc":  "2026-12-12T10:32:07.7991063Z"
+}

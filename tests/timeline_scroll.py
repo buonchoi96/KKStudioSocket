@@ -2,6 +2,7 @@
 import asyncio
 import json
 import math
+import os
 import time
 import websockets
 
@@ -30,6 +31,62 @@ async def main():
                     return s
                 assert time.monotonic()<end,s
                 await asyncio.sleep(.1)
+        async def gesture_checks(axis):
+            await req("setScroll",option=axis,number=.5)
+            before=await settle(axis,.5,True)
+            inventory=await req("scrollGestureState",option=axis)
+            print(json.dumps(dict(test="timeline_gesture_inventory",status="OBSERVED",axis=axis,state=inventory)),flush=True)
+            assert not inventory["dragging"],inventory
+            await req("dragScrollContent",option=axis,number=1.5,expect="invalid_value")
+            await req("scrollWheel",option=axis,number=4,expect="invalid_value")
+            assert near((await settle(axis,.5,True))["position"],before["position"])
+            for target in (.65,.5):
+                await req("dragScrollContent",option=axis,number=target)
+                actual=await settle(axis,target,True)
+                assert not (await req("scrollGestureState",option=axis))["dragging"],actual
+                index=0 if axis=="horizontal" else 1
+                assert near(actual["contentPosition"][index]-before["contentPosition"][index],-before["overflow"]*(target-.5),1.5),actual
+            passed("timeline_native_content_drag",axis=axis,before=before,restored=actual)
+            if inventory["scrollbarBound"] and inventory["scrollbarActive"]:
+                for target in (.65,.5):
+                    await req("dragScrollbar",option=axis,number=target)
+                    actual=await settle(axis,target,True)
+                    state=await req("scrollGestureState",option=axis)
+                    assert near(state["scrollbarValue"],target,.035),state
+                passed("timeline_native_scrollbar_drag",axis=axis,restored=actual)
+            else:
+                await req("dragScrollbar",option=axis,number=.65,expect="control_disabled")
+                print(json.dumps(dict(test="timeline_native_scrollbar_unavailable",status="OBSERVED",axis=axis,state=inventory)),flush=True)
+            base=await settle(axis,.5,True)
+            for delta in (2,-2):
+                previous=await req("scrollState",option=axis)
+                await req("scrollWheel",option=axis,number=delta)
+                index=0 if axis=="horizontal" else 1
+                shift=(1 if axis=="horizontal" else -1)*delta*inventory["sensitivity"]
+                expected=previous["position"]-shift/previous["overflow"]
+                actual=await settle(axis,expected,True)
+                assert abs(shift)>0 and near(actual["contentPosition"][index]-previous["contentPosition"][index],shift,1.5),actual
+            assert near(actual["position"],base["position"],.025),actual
+            passed("timeline_native_scroll_wheel",axis=axis,before=base,restored=actual)
+            if os.environ.get("KKSTUDIOSOCKET_VERIFY_TIMELINE_TRACK_PRESS")=="1":
+                await req("pressScrollbarTrack",option=axis,number=0,expect="invalid_value")
+                pages=[]
+                for direction in (1,-1):
+                    await req("setScroll",option=axis,number=.5)
+                    start=await settle(axis,.5,True)
+                    native=await req("scrollGestureState",option=axis)
+                    expected=max(0,min(1,start["position"]+direction*native["scrollbarSize"]))
+                    result=await req("pressScrollbarTrack",option=axis,number=direction)
+                    assert not result["scrollbarPressed"],result
+                    page=await settle(axis,expected,True)
+                    assert near(page["contentPosition"][0 if axis=="horizontal" else 1]-start["contentPosition"][0 if axis=="horizontal" else 1],-(expected-start["position"])*start["overflow"],1.5),page
+                    await asyncio.sleep(.25)
+                    released=await req("scrollGestureState",option=axis)
+                    assert not released["scrollbarPressed"] and near(released["scroll"]["position"],expected),released
+                    pages.append(dict(direction=direction,start=start,expected=expected,page=page,released=released))
+                await req("setScroll",option=axis,number=.5)
+                restored=await settle(axis,.5,True)
+                passed("timeline_native_track_page_press",axis=axis,pages=pages,restored=restored)
         initial=await req("state")
         assert initial["tracks"]==0 and not initial["playing"] and (await raw(type="tree"))["data"]==[],initial
         folders=[]; tracks=[]; before={}; old_filter=None
@@ -59,6 +116,7 @@ async def main():
             c=await settle("horizontal",.2,True)
             assert near(c["contentPosition"][0],a["contentPosition"][0],.5),(a,c)
             passed("timeline_horizontal_reverse",restored=c)
+            if os.environ.get("KKSTUDIOSOCKET_VERIFY_TIMELINE_GESTURES")=="1": await gesture_checks("horizontal")
             for i in range(10):
                 v=await settle("vertical")
                 if i>0 and v["scrollable"] and v["overflow"]>8:break
@@ -92,6 +150,7 @@ async def main():
             c=await settle("vertical",.8,True)
             assert near(c["contentPosition"][1],a["contentPosition"][1],.5),(a,c)
             passed("timeline_vertical_reverse",restored=c)
+            if os.environ.get("KKSTUDIOSOCKET_VERIFY_TIMELINE_GESTURES")=="1": await gesture_checks("vertical")
         finally:
             await req("open")
             for tid in tracks:
