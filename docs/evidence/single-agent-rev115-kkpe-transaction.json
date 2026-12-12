@@ -1,0 +1,11 @@
+﻿[
+    {
+        "Operation":  "copy",
+        "Package":  "IllusionMods/HSPlugins r2.26.1",
+        "Source":  "F:\\Source Projects\\KKStudioSocket\\bin\\updates\\KK_HSPlugins_2026-12-12\\KKPE_v2.22.1.0\\BepInEx\\plugins\\KKPE.dll",
+        "Target":  "D:\\Koikatsu.Party_LinkNeverDie.Com\\BepInEx\\plugins\\KKPE.dll",
+        "Before":  "CA2ECF78AFC907479E0BE76140D7848CC782339F6E6F42CBDD8FF103065267CF",
+        "After":  "D3B15A4857F487112FF95FEE9823C5A4243DDCB5DC4198E085D39A5B4B41F3BC",
+        "Backup":  "D:\\Koikatsu.Party_LinkNeverDie.Com\\_AgentBackups\\KKStudioSocket-transaction-rev115-kkpe2221-20261212-084200-981\\BepInEx\\plugins\\KKPE.dll"
+    }
+]

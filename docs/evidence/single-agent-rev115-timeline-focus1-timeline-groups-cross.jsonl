@@ -1,0 +1,11 @@
+{"test": "cross_track_native_selection_and_guard", "status": "PASS"}
+{"test": "native_cross_track_curve", "status": "PASS", "preset": "top", "fov": 38.75, "position": [1.75, 3.5, 5.25]}
+{"test": "native_cross_track_curve", "status": "PASS", "preset": "bottom", "fov": 31.25, "position": [0.25, 0.5, 0.75]}
+{"test": "native_cross_track_curve", "status": "PASS", "preset": "line", "fov": 35.0, "position": [1.0, 2.0, 3.0]}
+{"test": "native_group_tracks", "status": "PASS", "group": {"itemKey": "572174594", "name": "Socket Fixture Group", "expanded": true, "trackIds": [-1360497416, -1964327351], "nestedGroups": 0}}
+{"test": "native_group_rename", "status": "PASS"}
+{"test": "native_group_expand_collapse", "status": "PASS"}
+{"test": "native_group_selection", "status": "PASS"}
+{"test": "native_group_enable_disable", "status": "PASS"}
+{"test": "native_group_ungroup_and_prune", "status": "PASS"}
+{"test": "group_cross_track_fixture_cleanup", "status": "PASS"}

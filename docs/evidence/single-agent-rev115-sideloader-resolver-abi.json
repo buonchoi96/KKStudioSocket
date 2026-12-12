@@ -1,0 +1,180 @@
+﻿{
+    "oldMvid":  "5de8995b-8cfb-4285-b4b6-0f8b86e665fa",
+    "newMvid":  "be90ecca-2146-4f28-9977-beb93d5476c1",
+    "oldSHA256":  "CBC2489AECA64ED663B615B8B036CEEAD0C075B43EA231D9653D2A06F687F464",
+    "newSHA256":  "594DA3E7078082EA3FF4CBF2B80C1D27532D76FBFD09A16063C2492715A71476",
+    "methods":  [
+                    {
+                        "signature":  "System.Collections.Generic.IEnumerable`1\u003cSideloader.AutoResolver.StudioResolveInfo\u003e Sideloader.AutoResolver.UniversalAutoResolver::GetStudioResolveInfos(System.Int32,System.Boolean)",
+                        "identicalSignature":  true,
+                        "delta":  0,
+                        "currentIl":  [
+                                          "IL_0000: call System.Void Sideloader.AutoResolver.UniversalAutoResolver::UpdateLookupsIfNeeded()",
+                                          "IL_0005: ldsfld System.Collections.Generic.Dictionary`2\u003cSystem.Int32,System.Collections.Generic.List`1\u003cSideloader.AutoResolver.StudioResolveInfo\u003e\u003e Sideloader.AutoResolver.UniversalAutoResolver::StudioResolutionInfoLocalSlotLookup",
+                                          "IL_000a: ldarg.0",
+                                          "IL_000b: ldloca.s V_0",
+                                          "IL_000d: callvirt System.Boolean System.Collections.Generic.Dictionary`2\u003cSystem.Int32,System.Collections.Generic.List`1\u003cSideloader.AutoResolver.StudioResolveInfo\u003e\u003e::TryGetValue(!0,!1\u0026)",
+                                          "IL_0012: brfalse.s IL_002e",
+                                          "IL_0014: ldarg.1",
+                                          "IL_0015: brtrue.s IL_001b",
+                                          "IL_0017: ldloc.0",
+                                          "IL_0018: stloc.1",
+                                          "IL_0019: ldloc.1",
+                                          "IL_001a: ret",
+                                          "IL_001b: ldloc.0",
+                                          "IL_001c: ldnull",
+                                          "IL_001d: ldftn System.Boolean Sideloader.AutoResolver.UniversalAutoResolver::IsResolveItem(Sideloader.AutoResolver.StudioResolveInfo)",
+                                          "IL_0023: newobj System.Void System.Func`2\u003cSideloader.AutoResolver.StudioResolveInfo,System.Boolean\u003e::.ctor(System.Object,System.IntPtr)",
+                                          "IL_0028: call System.Collections.Generic.IEnumerable`1\u003c!!0\u003e System.Linq.Enumerable::Where\u003cSideloader.AutoResolver.StudioResolveInfo\u003e(System.Collections.Generic.IEnumerable`1\u003c!!0\u003e,System.Func`2\u003c!!0,System.Boolean\u003e)",
+                                          "IL_002d: ret",
+                                          "IL_002e: ldsfld System.Collections.Generic.ICollection`1\u003cSideloader.AutoResolver.StudioResolveInfo\u003e Sideloader.AutoResolver.UniversalAutoResolver::_EmptyResolveInfos",
+                                          "IL_0033: ret"
+                                      ]
+                    },
+                    {
+                        "signature":  "System.Void Sideloader.AutoResolver.UniversalAutoResolver::UpdateLookupsIfNeeded()",
+                        "identicalSignature":  true,
+                        "delta":  0,
+                        "currentIl":  [
+                                          "IL_0000: br.s IL_0022",
+                                          "IL_0002: ldsfld System.Collections.Generic.List`1\u003cSideloader.AutoResolver.StudioResolveInfo\u003e Sideloader.AutoResolver.UniversalAutoResolver::_LoadedStudioResolutionInfos",
+                                          "IL_0007: ldsfld System.Int32 Sideloader.AutoResolver.UniversalAutoResolver::_lastLoadedStudioResolutionInfoCount",
+                                          "IL_000c: callvirt !0 System.Collections.Generic.List`1\u003cSideloader.AutoResolver.StudioResolveInfo\u003e::get_Item(System.Int32)",
+                                          "IL_0011: call System.Void Sideloader.AutoResolver.UniversalAutoResolver::AddToLookups(Sideloader.AutoResolver.StudioResolveInfo)",
+                                          "IL_0016: ldsfld System.Int32 Sideloader.AutoResolver.UniversalAutoResolver::_lastLoadedStudioResolutionInfoCount",
+                                          "IL_001b: ldc.i4.1",
+                                          "IL_001c: add",
+                                          "IL_001d: stsfld System.Int32 Sideloader.AutoResolver.UniversalAutoResolver::_lastLoadedStudioResolutionInfoCount",
+                                          "IL_0022: ldsfld System.Int32 Sideloader.AutoResolver.UniversalAutoResolver::_lastLoadedStudioResolutionInfoCount",
+                                          "IL_0027: ldsfld System.Collections.Generic.List`1\u003cSideloader.AutoResolver.StudioResolveInfo\u003e Sideloader.AutoResolver.UniversalAutoResolver::_LoadedStudioResolutionInfos",
+                                          "IL_002c: callvirt System.Int32 System.Collections.Generic.List`1\u003cSideloader.AutoResolver.StudioResolveInfo\u003e::get_Count()",
+                                          "IL_0031: blt.s IL_0002",
+                                          "IL_0033: ret"
+                                      ]
+                    },
+                    {
+                        "signature":  "System.Void Sideloader.AutoResolver.UniversalAutoResolver::AddToLookups(Sideloader.AutoResolver.StudioResolveInfo)",
+                        "identicalSignature":  true,
+                        "delta":  0,
+                        "currentIl":  [
+                                          "IL_0000: ldsfld System.Collections.Generic.Dictionary`2\u003cSystem.Int32,System.Collections.Generic.List`1\u003cSideloader.AutoResolver.StudioResolveInfo\u003e\u003e Sideloader.AutoResolver.UniversalAutoResolver::StudioResolutionInfoLocalSlotLookup",
+                                          "IL_0005: ldarg.0",
+                                          "IL_0006: callvirt System.Int32 Sideloader.AutoResolver.StudioResolveInfo::get_LocalSlot()",
+                                          "IL_000b: ldloca.s V_0",
+                                          "IL_000d: callvirt System.Boolean System.Collections.Generic.Dictionary`2\u003cSystem.Int32,System.Collections.Generic.List`1\u003cSideloader.AutoResolver.StudioResolveInfo\u003e\u003e::TryGetValue(!0,!1\u0026)",
+                                          "IL_0012: brtrue.s IL_002b",
+                                          "IL_0014: newobj System.Void System.Collections.Generic.List`1\u003cSideloader.AutoResolver.StudioResolveInfo\u003e::.ctor()",
+                                          "IL_0019: stloc.0",
+                                          "IL_001a: ldsfld System.Collections.Generic.Dictionary`2\u003cSystem.Int32,System.Collections.Generic.List`1\u003cSideloader.AutoResolver.StudioResolveInfo\u003e\u003e Sideloader.AutoResolver.UniversalAutoResolver::StudioResolutionInfoLocalSlotLookup",
+                                          "IL_001f: ldarg.0",
+                                          "IL_0020: callvirt System.Int32 Sideloader.AutoResolver.StudioResolveInfo::get_LocalSlot()",
+                                          "IL_0025: ldloc.0",
+                                          "IL_0026: callvirt System.Void System.Collections.Generic.Dictionary`2\u003cSystem.Int32,System.Collections.Generic.List`1\u003cSideloader.AutoResolver.StudioResolveInfo\u003e\u003e::Add(!0,!1)",
+                                          "IL_002b: ldloc.0",
+                                          "IL_002c: ldarg.0",
+                                          "IL_002d: callvirt System.Void System.Collections.Generic.List`1\u003cSideloader.AutoResolver.StudioResolveInfo\u003e::Add(!0)",
+                                          "IL_0032: ldsfld System.Collections.Generic.Dictionary`2\u003cSystem.String,System.Collections.Generic.Dictionary`2\u003cSystem.Int32,System.Collections.Generic.List`1\u003cSideloader.AutoResolver.StudioResolveInfo\u003e\u003e\u003e Sideloader.AutoResolver.UniversalAutoResolver::StudioResolutionInfoGuidLookup",
+                                          "IL_0037: ldarg.0",
+                                          "IL_0038: callvirt System.String Sideloader.AutoResolver.StudioResolveInfo::get_GUID()",
+                                          "IL_003d: ldloca.s V_1",
+                                          "IL_003f: callvirt System.Boolean System.Collections.Generic.Dictionary`2\u003cSystem.String,System.Collections.Generic.Dictionary`2\u003cSystem.Int32,System.Collections.Generic.List`1\u003cSideloader.AutoResolver.StudioResolveInfo\u003e\u003e\u003e::TryGetValue(!0,!1\u0026)",
+                                          "IL_0044: brtrue.s IL_005d",
+                                          "IL_0046: newobj System.Void System.Collections.Generic.Dictionary`2\u003cSystem.Int32,System.Collections.Generic.List`1\u003cSideloader.AutoResolver.StudioResolveInfo\u003e\u003e::.ctor()",
+                                          "IL_004b: stloc.1",
+                                          "IL_004c: ldsfld System.Collections.Generic.Dictionary`2\u003cSystem.String,System.Collections.Generic.Dictionary`2\u003cSystem.Int32,System.Collections.Generic.List`1\u003cSideloader.AutoResolver.StudioResolveInfo\u003e\u003e\u003e Sideloader.AutoResolver.UniversalAutoResolver::StudioResolutionInfoGuidLookup",
+                                          "IL_0051: ldarg.0",
+                                          "IL_0052: callvirt System.String Sideloader.AutoResolver.StudioResolveInfo::get_GUID()",
+                                          "IL_0057: ldloc.1",
+                                          "IL_0058: callvirt System.Void System.Collections.Generic.Dictionary`2\u003cSystem.String,System.Collections.Generic.Dictionary`2\u003cSystem.Int32,System.Collections.Generic.List`1\u003cSideloader.AutoResolver.StudioResolveInfo\u003e\u003e\u003e::Add(!0,!1)",
+                                          "IL_005d: ldloc.1",
+                                          "IL_005e: ldarg.0",
+                                          "IL_005f: callvirt System.Int32 Sideloader.AutoResolver.StudioResolveInfo::get_Slot()",
+                                          "IL_0064: ldloca.s V_2",
+                                          "IL_0066: callvirt System.Boolean System.Collections.Generic.Dictionary`2\u003cSystem.Int32,System.Collections.Generic.List`1\u003cSideloader.AutoResolver.StudioResolveInfo\u003e\u003e::TryGetValue(!0,!1\u0026)",
+                                          "IL_006b: brtrue.s IL_0080",
+                                          "IL_006d: newobj System.Void System.Collections.Generic.List`1\u003cSideloader.AutoResolver.StudioResolveInfo\u003e::.ctor()",
+                                          "IL_0072: stloc.2",
+                                          "IL_0073: ldloc.1",
+                                          "IL_0074: ldarg.0",
+                                          "IL_0075: callvirt System.Int32 Sideloader.AutoResolver.StudioResolveInfo::get_Slot()",
+                                          "IL_007a: ldloc.2",
+                                          "IL_007b: callvirt System.Void System.Collections.Generic.Dictionary`2\u003cSystem.Int32,System.Collections.Generic.List`1\u003cSideloader.AutoResolver.StudioResolveInfo\u003e\u003e::Add(!0,!1)",
+                                          "IL_0080: ldloc.2",
+                                          "IL_0081: ldarg.0",
+                                          "IL_0082: callvirt System.Void System.Collections.Generic.List`1\u003cSideloader.AutoResolver.StudioResolveInfo\u003e::Add(!0)",
+                                          "IL_0087: ret"
+                                      ]
+                    },
+                    {
+                        "signature":  "System.Boolean Sideloader.AutoResolver.UniversalAutoResolver::IsResolveItem(Sideloader.AutoResolver.StudioResolveInfo)",
+                        "identicalSignature":  true,
+                        "delta":  0,
+                        "currentIl":  [
+                                          "IL_0000: ldarg.0",
+                                          "IL_0001: callvirt System.Boolean Sideloader.AutoResolver.StudioResolveInfo::get_ResolveItem()",
+                                          "IL_0006: ret"
+                                      ]
+                    },
+                    {
+                        "signature":  "System.String Sideloader.AutoResolver.StudioResolveInfo::get_GUID()",
+                        "identicalSignature":  true,
+                        "delta":  0,
+                        "currentIl":  [
+                                          "IL_0000: ldarg.0",
+                                          "IL_0001: ldfld System.String Sideloader.AutoResolver.StudioResolveInfo::_guid",
+                                          "IL_0006: ret"
+                                      ]
+                    },
+                    {
+                        "signature":  "System.Int32 Sideloader.AutoResolver.StudioResolveInfo::get_Slot()",
+                        "identicalSignature":  true,
+                        "delta":  0,
+                        "currentIl":  [
+                                          "IL_0000: ldarg.0",
+                                          "IL_0001: ldfld System.Int32 Sideloader.AutoResolver.StudioResolveInfo::\u003cSlot\u003ek__BackingField",
+                                          "IL_0006: ret"
+                                      ]
+                    },
+                    {
+                        "signature":  "System.Int32 Sideloader.AutoResolver.StudioResolveInfo::get_LocalSlot()",
+                        "identicalSignature":  true,
+                        "delta":  0,
+                        "currentIl":  [
+                                          "IL_0000: ldarg.0",
+                                          "IL_0001: ldfld System.Int32 Sideloader.AutoResolver.StudioResolveInfo::\u003cLocalSlot\u003ek__BackingField",
+                                          "IL_0006: ret"
+                                      ]
+                    },
+                    {
+                        "signature":  "System.Int32 Sideloader.AutoResolver.StudioResolveInfo::get_Group()",
+                        "identicalSignature":  true,
+                        "delta":  0,
+                        "currentIl":  [
+                                          "IL_0000: ldarg.0",
+                                          "IL_0001: ldfld System.Int32 Sideloader.AutoResolver.StudioResolveInfo::\u003cGroup\u003ek__BackingField",
+                                          "IL_0006: ret"
+                                      ]
+                    },
+                    {
+                        "signature":  "System.Int32 Sideloader.AutoResolver.StudioResolveInfo::get_Category()",
+                        "identicalSignature":  true,
+                        "delta":  0,
+                        "currentIl":  [
+                                          "IL_0000: ldarg.0",
+                                          "IL_0001: ldfld System.Int32 Sideloader.AutoResolver.StudioResolveInfo::\u003cCategory\u003ek__BackingField",
+                                          "IL_0006: ret"
+                                      ]
+                    },
+                    {
+                        "signature":  "System.Boolean Sideloader.AutoResolver.StudioResolveInfo::get_ResolveItem()",
+                        "identicalSignature":  true,
+                        "delta":  0,
+                        "currentIl":  [
+                                          "IL_0000: ldarg.0",
+                                          "IL_0001: ldfld System.Boolean Sideloader.AutoResolver.StudioResolveInfo::\u003cResolveItem\u003ek__BackingField",
+                                          "IL_0006: ret"
+                                      ]
+                    }
+                ],
+    "source":  "https://github.com/IllusionMods/BepisPlugins/blob/r21.2/src/Core_Sideloader_Studio/UniversalAutoResolver/Core.UAR.Studio.cs"
+}

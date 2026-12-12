@@ -13,7 +13,7 @@ namespace KKStudioSocket.UI
         {
             const string typeName="Sideloader.AutoResolver.UniversalAutoResolver";
             var matches=AppDomain.CurrentDomain.GetAssemblies().Select(a=>a.GetType(typeName,false)).Where(t=>t!=null).ToArray();
-            if(matches.Length!=1||matches[0].Module.ModuleVersionId!=new Guid("5de8995b-8cfb-4285-b4b6-0f8b86e665fa"))
+            if(matches.Length!=1||(matches[0].Module.ModuleVersionId!=new Guid("5de8995b-8cfb-4285-b4b6-0f8b86e665fa")&&matches[0].Module.ModuleVersionId!=new Guid("be90ecca-2146-4f28-9977-beb93d5476c1")))
                 throw new UiCommandException("unsupported_layout","Exact reviewed Sideloader resolver unavailable");
             var m=matches[0].GetMethod("GetStudioResolveInfos",BindingFlags.Static|BindingFlags.Public,null,new[]{typeof(int),typeof(bool)},null);
             if(m==null||!typeof(IEnumerable).IsAssignableFrom(m.ReturnType)||HasPatches(m))

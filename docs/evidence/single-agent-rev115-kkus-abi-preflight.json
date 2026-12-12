@@ -1,0 +1,17 @@
+﻿{
+    "oldMvid":  "ff124b89-f861-41f6-977d-21d281cab80d",
+    "newMvid":  "2b7a2674-dc51-41e5-99e6-f1de94e514e6",
+    "before":  "11CA8B4AB8F543BE93CAF4BB82072C9495DA0BD13A27DF0D3B21503EF3549591",
+    "after":  "390F2526A87CFC7981CD7B3254F307F1625C738F36F27C043C128E27D879D923",
+    "removed":  [
+
+                ],
+    "added":  [
+
+              ],
+    "transpiler":  "System.Collections.Generic.IEnumerable`1\u003cHarmonyLib.CodeInstruction\u003e HSUS.Features.ImprovedTransformOperations/GuideScale_OnDrag_Patches::Transpiler(System.Collections.Generic.IEnumerable`1\u003cHarmonyLib.CodeInstruction\u003e)",
+    "transpilerBodyDelta":  [
+
+                            ],
+    "source":  "https://github.com/IllusionMods/HSPlugins/blob/r2.26.1/UsefulStuff.Core/Features/ImprovedTransformOperations.cs"
+}

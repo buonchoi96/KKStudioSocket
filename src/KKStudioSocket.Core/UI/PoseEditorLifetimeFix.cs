@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Reflection;
 using BepInEx;
 using BepInEx.Bootstrap;
@@ -23,7 +23,11 @@ namespace KKStudioSocket.UI
             if (!Chainloader.PluginInfos.TryGetValue("com.joan6694.kkplugins.kkpe", out plugin) ||
                 plugin.Instance == null || plugin.Instance.GetType().FullName != "HSPE.HSPE") return;
             var assembly = plugin.Instance.GetType().Assembly;
-            if (assembly.GetName().Name != "KKPE" || assembly.GetName().Version != new Version(2, 22, 0, 0)) return;
+            var version = assembly.GetName().Version;
+            var mvid = assembly.ManifestModule.ModuleVersionId;
+            if (assembly.GetName().Name != "KKPE" ||
+                !((version == new Version(2, 22, 0, 0) && mvid == new Guid("af6652aa-e40a-4576-84ee-fc050706b5ea")) ||
+                  (version == new Version(2, 22, 1, 0) && mvid == new Guid("08f8db9c-a5e1-4a73-af02-05b94f282302")))) return;
             try
             {
                 var editor = assembly.GetType("HSPE.AMModules.BlendShapesEditor");
@@ -39,7 +43,7 @@ namespace KKStudioSocket.UI
                 var prefix = typeof(PoseEditorLifetimeFix).GetMethod("SkipDestroyedOwner", BindingFlags.Static | BindingFlags.NonPublic);
                 new Harmony("KKStudioSocket.KKPELifetime").Patch(method, prefix: new HarmonyMethod(prefix));
                 _installed = true;
-                KKStudioSocketPlugin.Logger.LogInfo("Installed KKPE 2.22 destroyed-owner refresh guard");
+                KKStudioSocketPlugin.Logger.LogInfo("Installed KKPE " + version + " destroyed-owner refresh guard");
             }
             catch (Exception e)
             {

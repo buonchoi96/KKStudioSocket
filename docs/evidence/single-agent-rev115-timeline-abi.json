@@ -1,0 +1,42 @@
+﻿{
+    "oldMvid":  "cc6450b1-ad5e-4cfc-b0ff-39d17d797d42",
+    "newMvid":  "78304730-e517-4c2d-897e-20a86b104fd6",
+    "before":  "1DA96D259D94E90A56C1F9CC52CB33A07195F13DDF0FD53C4A74B7978785938D",
+    "after":  "8C1A3A08ED6717837D71F6C467799335077299D0D48861640873F3C64E2AB40F",
+    "removed":  [
+
+                ],
+    "added":  [
+
+              ],
+    "toolbarClick":  [
+                         "IL_0000: ldarg.0",
+                         "IL_0001: brtrue.s IL_0051",
+                         "IL_0003: call System.Boolean Timeline.TimelineButton::AnyInterpolables()",
+                         "IL_0008: brtrue.s IL_0025",
+                         "IL_000a: ldsfld BepInEx.Logging.ManualLogSource Timeline.Timeline::Logger",
+                         "IL_000f: ldstr \"Nothing to play. Right click to open the Timeline window.\"",
+                         "IL_0014: callvirt System.Void BepInEx.Logging.ManualLogSource::LogMessage(System.Object)",
+                         "IL_0019: ldsfld BepInEx.Configuration.ConfigEntry`1\u003cSystem.Boolean\u003e Timeline.TimelineButton::_nagShown",
+                         "IL_001e: ldc.i4.1",
+                         "IL_001f: callvirt System.Void BepInEx.Configuration.ConfigEntry`1\u003cSystem.Boolean\u003e::set_Value(!0)",
+                         "IL_0024: ret",
+                         "IL_0025: ldsfld BepInEx.Configuration.ConfigEntry`1\u003cSystem.Boolean\u003e Timeline.TimelineButton::_nagShown",
+                         "IL_002a: callvirt !0 BepInEx.Configuration.ConfigEntry`1\u003cSystem.Boolean\u003e::get_Value()",
+                         "IL_002f: brtrue.s IL_004b",
+                         "IL_0031: ldsfld BepInEx.Logging.ManualLogSource Timeline.Timeline::Logger",
+                         "IL_0036: ldstr \"Right click to open the Timeline window.\"",
+                         "IL_003b: callvirt System.Void BepInEx.Logging.ManualLogSource::LogMessage(System.Object)",
+                         "IL_0040: ldsfld BepInEx.Configuration.ConfigEntry`1\u003cSystem.Boolean\u003e Timeline.TimelineButton::_nagShown",
+                         "IL_0045: ldc.i4.1",
+                         "IL_0046: callvirt System.Void BepInEx.Configuration.ConfigEntry`1\u003cSystem.Boolean\u003e::set_Value(!0)",
+                         "IL_004b: call System.Void Timeline.Timeline::Play()",
+                         "IL_0050: ret",
+                         "IL_0051: call System.Boolean Timeline.Timeline::get_InterfaceVisible()",
+                         "IL_0056: ldc.i4.0",
+                         "IL_0057: ceq",
+                         "IL_0059: call System.Void Timeline.Timeline::set_InterfaceVisible(System.Boolean)",
+                         "IL_005e: ret"
+                     ],
+    "source":  "https://github.com/IllusionMods/HSPlugins/blob/r2.26.1/Timeline.Core/TimelineButton.cs"
+}

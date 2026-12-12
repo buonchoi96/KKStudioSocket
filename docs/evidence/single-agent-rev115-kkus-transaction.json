@@ -1,0 +1,11 @@
+﻿[
+    {
+        "Operation":  "copy",
+        "Package":  "IllusionMods/HSPlugins r2.26.1",
+        "Source":  "F:\\Source Projects\\KKStudioSocket\\bin\\updates\\KK_HSPlugins_2026-12-12\\KKUS_v1.15.0.1\\BepInEx\\plugins\\KKUS.dll",
+        "Target":  "D:\\Koikatsu.Party_LinkNeverDie.Com\\BepInEx\\plugins\\KKUS.dll",
+        "Before":  "11CA8B4AB8F543BE93CAF4BB82072C9495DA0BD13A27DF0D3B21503EF3549591",
+        "After":  "390F2526A87CFC7981CD7B3254F307F1625C738F36F27C043C128E27D879D923",
+        "Backup":  "D:\\Koikatsu.Party_LinkNeverDie.Com\\_AgentBackups\\KKStudioSocket-transaction-rev115-kkus115-20261212-083429-969\\BepInEx\\plugins\\KKUS.dll"
+    }
+]

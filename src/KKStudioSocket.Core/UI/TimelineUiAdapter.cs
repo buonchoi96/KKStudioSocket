@@ -275,7 +275,7 @@ namespace KKStudioSocket.UI
         {
             var type=m.GetType();
             var field=type.GetField("_toolbarButton",BindingFlags.Static|BindingFlags.NonPublic);
-            if(type.Module.ModuleVersionId!=new Guid("cc6450b1-ad5e-4cfc-b0ff-39d17d797d42")||
+            if((type.Module.ModuleVersionId!=new Guid("cc6450b1-ad5e-4cfc-b0ff-39d17d797d42")&&type.Module.ModuleVersionId!=new Guid("78304730-e517-4c2d-897e-20a86b104fd6"))||
                 field==null||field.DeclaringType!=type||field.FieldType.FullName!="Timeline.TimelineButton")
                 throw new UiCommandException("unsupported_layout","Expected reviewed Timeline toolbar assembly");
             var toolbar=field.GetValue(null);

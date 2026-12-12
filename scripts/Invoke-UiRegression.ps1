@@ -469,6 +469,15 @@ try{
     if($FocusTimeline -and $env:KKSTUDIOSOCKET_VERIFY_TIMELINE_FLOW -ceq '1'){Run-Test 'timeline-flow' @('tests\timeline_flow_control.py')}
     if($FocusTimeline -and $env:KKSTUDIOSOCKET_VERIFY_TIMELINE_ROOT_EDITOR -ceq '1'){Run-Test 'timeline-root-editor' @('tests\timeline_root_editor.py')}
     if($FocusTimeline){Run-Test 'timeline-clipboard' @('tests\timeline_clipboard.py');Run-Test 'timeline-nested' @('tests\timeline_nested_groups.py');Run-Test 'timeline-trim' @('tests\timeline_appearance_trim.py');Run-Test 'timeline-persistence' @('tests\timeline_persistence.py')}
+    if($FocusTimeline -and $env:KKSTUDIOSOCKET_VERIFY_TIMELINE_RELEASE -ceq '1'){
+        Run-Test 'timeline' @('tests\timeline_ui.py')
+        Run-Test 'transform' @('tests\timeline_root_transform.py')
+        Run-Test 'editor' @('tests\timeline_keyframe_editor.py')
+        Run-Test 'timeline-filter' @('tests\timeline_filter_ui.py')
+        Run-Test 'curve-points' @('tests\timeline_curve_points.py')
+        Run-Test 'timeline-multi-speed' @('tests\timeline_multi_speed.py')
+        Run-Test 'timeline-groups-cross' @('tests\timeline_groups_cross_tracks.py')
+    }
     if(-not $FocusSceneSettings -and -not $FocusAddonLite -and -not $FocusTimeline -and -not $FocusRenderer -and -not $FocusLifetime -and -not $FocusProjectorCatalog -and -not $FocusNodes -and -not $FocusQuickAccess -and -not $FocusConfig){
     if(-not $FocusPostMaterial){
     Run-Test 'gebo-config' @('tests\gebo_scene_config.py')

@@ -80,6 +80,7 @@ namespace KKStudioSocket.UI
         private const string DragKeyType="StudioKeybinds.StudioKeybinds";
         private const string DragKeyMvid="85138efa-518c-41f9-85d7-c439ebdfa0c8";
         private const string DragKkusMvid="ff124b89-f861-41f6-977d-21d281cab80d";
+        private const string DragKkusR2261Mvid="2b7a2674-dc51-41e5-99e6-f1de94e514e6";
         private const BindingFlags DragStatic=BindingFlags.Static|BindingFlags.Public|BindingFlags.NonPublic;
 
         private static Type DragPluginType(string name,string mvid)
@@ -145,7 +146,8 @@ namespace KKStudioSocket.UI
             if(p.Prefixes.Count!=0||p.Postfixes.Count!=0||p.Transpilers.Count!=1)return false;
             var transpiler=p.Transpilers[0];
             if(key=="Studio.GuideScale::OnDrag")
-                return DragPatchMatches(transpiler,"com.joan6694.illusionplugins.kkus","HSUS.Features.ImprovedTransformOperations+GuideScale_OnDrag_Patches","Transpiler",DragKkusMvid);
+                return DragPatchMatches(transpiler,"com.joan6694.illusionplugins.kkus","HSUS.Features.ImprovedTransformOperations+GuideScale_OnDrag_Patches","Transpiler",DragKkusMvid)
+                    || DragPatchMatches(transpiler,"com.joan6694.illusionplugins.kkus","HSUS.Features.ImprovedTransformOperations+GuideScale_OnDrag_Patches","Transpiler",DragKkusR2261Mvid);
             if(key=="Studio.GuideMove::AxisMove")
             {
                 // The installed Harmony compatibility shim wraps this exact transpiler.

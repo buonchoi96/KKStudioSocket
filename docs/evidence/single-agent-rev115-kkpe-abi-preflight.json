@@ -1,0 +1,22 @@
+﻿{
+    "oldMvid":  "af6652aa-e40a-4576-84ee-fc050706b5ea",
+    "newMvid":  "08f8db9c-a5e1-4a73-af02-05b94f282302",
+    "before":  "CA2ECF78AFC907479E0BE76140D7848CC782339F6E6F42CBDD8FF103065267CF",
+    "after":  "D3B15A4857F487112FF95FEE9823C5A4243DDCB5DC4198E085D39A5B4B41F3BC",
+    "removed":  [
+
+                ],
+    "added":  [
+                  "System.Boolean HSPE.AMModules.DynamicBonesEditor/DebugDynamicBone::_lastActive"
+              ],
+    "refreshMethods":  [
+                           {
+                               "signature":  "System.Void HSPE.AMModules.BlendShapesEditor::RefreshSkinnedMeshRendererList()",
+                               "delta":  0,
+                               "deltaDetail":  [
+
+                                               ]
+                           }
+                       ],
+    "ownerField":  "HSPE.PoseController HSPE.AMModules.AdvancedModeModule::_parent"
+}
