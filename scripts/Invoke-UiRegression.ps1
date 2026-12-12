@@ -468,7 +468,12 @@ try{
     if($FocusTimeline -and $env:KKSTUDIOSOCKET_VERIFY_TIMELINE_TOOLBAR -ceq '1'){Run-Test 'timeline-toolbar' @('tests\timeline_toolbar.py')}
     if($FocusTimeline -and $env:KKSTUDIOSOCKET_VERIFY_TIMELINE_FLOW -ceq '1'){Run-Test 'timeline-flow' @('tests\timeline_flow_control.py')}
     if($FocusTimeline -and $env:KKSTUDIOSOCKET_VERIFY_TIMELINE_ROOT_EDITOR -ceq '1'){Run-Test 'timeline-root-editor' @('tests\timeline_root_editor.py')}
+    if($FocusTimeline -and $env:KKSTUDIOSOCKET_VERIFY_TIMELINE_SCROLL -ceq '1'){Run-Test 'timeline-scroll' @('tests\timeline_scroll.py')}
     if($FocusTimeline){Run-Test 'timeline-clipboard' @('tests\timeline_clipboard.py');Run-Test 'timeline-nested' @('tests\timeline_nested_groups.py');Run-Test 'timeline-trim' @('tests\timeline_appearance_trim.py');Run-Test 'timeline-persistence' @('tests\timeline_persistence.py')}
+    if($FocusTimeline -and $env:KKSTUDIOSOCKET_VERIFY_TIMELINE_LIGHT_LIFETIME -ceq '1'){
+        Run-Test 'native-lighting' @('tests\native_lighting_ui.py')
+        Run-Test 'native-light-persistence' @('tests\native_lighting_persistence.py')
+    }
     if($FocusTimeline -and $env:KKSTUDIOSOCKET_VERIFY_TIMELINE_RELEASE -ceq '1'){
         Run-Test 'timeline' @('tests\timeline_ui.py')
         Run-Test 'transform' @('tests\timeline_root_transform.py')

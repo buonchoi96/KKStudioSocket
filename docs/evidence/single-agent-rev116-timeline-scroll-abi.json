@@ -1,0 +1,72 @@
+﻿{
+    "source":  "https://github.com/IllusionMods/HSPlugins/blob/r2.26.1/Timeline.Core/Timeline.cs",
+    "sourceLines":  [
+                        "902-916",
+                        "1015",
+                        "1144-1148",
+                        "2505-2510"
+                    ],
+    "mvid":  "78304730-e517-4c2d-897e-20a86b104fd6",
+    "sha256":  "8C1A3A08ED6717837D71F6C467799335077299D0D48861640873F3C64E2AB40F",
+    "fields":  [
+                   "UnityEngine.Canvas Timeline.Timeline::_ui",
+                   "UnityEngine.UI.ScrollRect Timeline.Timeline::_verticalScrollView",
+                   "UnityEngine.UI.ScrollRect Timeline.Timeline::_horizontalScrollView",
+                   "UnityEngine.RectTransform Timeline.Timeline::_keyframesContainer",
+                   "UnityEngine.RectTransform Timeline.Timeline::_miscContainer"
+               ],
+    "methods":  [
+                    {
+                        "signature":  "System.Void Timeline.Timeline::Init()",
+                        "instructions":  [
+                                             "IL_0548: ldstr \"Timeline Window/Main Container/Timeline/Interpolables\"",
+                                             "IL_0557: stfld UnityEngine.UI.ScrollRect Timeline.Timeline::_verticalScrollView",
+                                             "IL_0568: ldstr \"Timeline Window/Main Container/Timeline/Scroll View\"",
+                                             "IL_0577: stfld UnityEngine.UI.ScrollRect Timeline.Timeline::_horizontalScrollView",
+                                             "IL_0588: ldstr \"Timeline Window/Main Container/Timeline/Interpolables/Top/All\"",
+                                             "IL_05d9: ldstr \"Timeline Window/Main Container/Timeline/Scroll View/Viewport/Content/Grid Container\"",
+                                             "IL_05f9: ldstr \"Timeline Window/Main Container/Timeline/Scroll View/Viewport/Content/Grid Container/Grid/Viewport/Background\"",
+                                             "IL_0634: ldstr \"Timeline Window/Main Container/Timeline/Scroll View/Viewport/Content/Grid Container/Texts/Background\"",
+                                             "IL_0654: ldstr \"Timeline Window/Main Container/Timeline/Scroll View/Viewport/Content/Grid Container/Cursor\"",
+                                             "IL_0734: ldstr \"Timeline Window/Main Container/Timeline/Scroll View/Viewport/Content/Grid Container/Texts\"",
+                                             "IL_0754: ldstr \"Timeline Window/Main Container/Timeline/Scroll View/Viewport/Content/Grid Container/Grid/Viewport/Content\"",
+                                             "IL_0763: stfld UnityEngine.RectTransform Timeline.Timeline::_keyframesContainer",
+                                             "IL_0774: ldstr \"Timeline Window/Main Container/Timeline/Scroll View/Viewport/Content/Grid Container/Grid/Viewport/Content/Selection\"",
+                                             "IL_0794: ldstr \"Timeline Window/Main Container/Timeline/Scroll View/Viewport/Content/Grid Container/Grid/Viewport/Misc Content\"",
+                                             "IL_07a3: stfld UnityEngine.RectTransform Timeline.Timeline::_miscContainer",
+                                             "IL_0a99: ldfld UnityEngine.RectTransform Timeline.Timeline::_keyframesContainer",
+                                             "IL_0b61: ldfld UnityEngine.UI.ScrollRect Timeline.Timeline::_verticalScrollView",
+                                             "IL_0b66: callvirt UnityEngine.UI.ScrollRect/ScrollRectEvent UnityEngine.UI.ScrollRect::get_onValueChanged()",
+                                             "IL_0b6c: ldftn System.Void Timeline.Timeline::ScrollKeyframes(UnityEngine.Vector2)",
+                                             "IL_0b7d: ldfld UnityEngine.RectTransform Timeline.Timeline::_keyframesContainer",
+                                             "IL_0b9e: ldfld UnityEngine.RectTransform Timeline.Timeline::_keyframesContainer"
+                                         ]
+                    },
+                    {
+                        "signature":  "System.Void Timeline.Timeline::ScrollKeyframes(UnityEngine.Vector2)",
+                        "instructions":  [
+                                             "IL_0001: ldfld UnityEngine.RectTransform Timeline.Timeline::_keyframesContainer",
+                                             "IL_0007: ldfld UnityEngine.RectTransform Timeline.Timeline::_keyframesContainer",
+                                             "IL_0017: ldfld UnityEngine.UI.ScrollRect Timeline.Timeline::_verticalScrollView",
+                                             "IL_001c: callvirt UnityEngine.RectTransform UnityEngine.UI.ScrollRect::get_content()",
+                                             "IL_0030: callvirt System.Void UnityEngine.RectTransform::set_anchoredPosition(UnityEngine.Vector2)",
+                                             "IL_0036: ldfld UnityEngine.RectTransform Timeline.Timeline::_miscContainer",
+                                             "IL_003c: ldfld UnityEngine.RectTransform Timeline.Timeline::_miscContainer",
+                                             "IL_004c: ldfld UnityEngine.UI.ScrollRect Timeline.Timeline::_verticalScrollView",
+                                             "IL_0051: callvirt UnityEngine.RectTransform UnityEngine.UI.ScrollRect::get_content()",
+                                             "IL_0065: callvirt System.Void UnityEngine.RectTransform::set_anchoredPosition(UnityEngine.Vector2)"
+                                         ]
+                    },
+                    {
+                        "signature":  "System.Void Timeline.Timeline::UpdateGrid()",
+                        "instructions":  [
+                                             "IL_003d: ldfld UnityEngine.UI.ScrollRect Timeline.Timeline::_horizontalScrollView",
+                                             "IL_0042: callvirt UnityEngine.RectTransform UnityEngine.UI.ScrollRect::get_content()",
+                                             "IL_0061: ldfld UnityEngine.UI.ScrollRect Timeline.Timeline::_horizontalScrollView",
+                                             "IL_0066: callvirt UnityEngine.RectTransform UnityEngine.UI.ScrollRect::get_content()",
+                                             "IL_007a: callvirt System.Void UnityEngine.RectTransform::set_sizeDelta(UnityEngine.Vector2)",
+                                             "IL_01d2: callvirt System.Void UnityEngine.RectTransform::set_anchoredPosition(UnityEngine.Vector2)"
+                                         ]
+                    }
+                ]
+}
