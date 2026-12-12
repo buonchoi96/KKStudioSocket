@@ -45,12 +45,18 @@ namespace KKStudioSocket.UI
             Demand(v!=null&&v.GetIndexParameters().Length==0,"unsupported_layout","Missing config Value getter");
             return v.GetValue(entry,null);
         }
-        private static object Probe()
+        internal static bool RequireReviewedPair(out Assembly video,out Assembly screen)
         {
-            var video=Loaded(VideoGuid);var screen=Loaded(ScreenGuid);
+            video=Loaded(VideoGuid);screen=Loaded(ScreenGuid);
             var vh=Hash(video);var sh=Hash(screen);
             bool old=vh==OldVideo&&sh==OldScreen,updated=vh==NewVideo&&sh==NewScreen;
             Demand(old||updated,"unsupported_version","Exact reviewed VideoExport/Screencap pair required");
+            return old;
+        }
+        private static object Probe()
+        {
+            Assembly video,screen;
+            bool old=RequireReviewedPair(out video,out screen);
             var t=video.GetType("VideoExport.ScreenshotPlugins.ScreencapPlugin",false);
             var provider=screen.GetType("Screencap.ScreenshotManager",false);
             Demand(t!=null&&provider!=null,"unsupported_layout","Expected exact types");
