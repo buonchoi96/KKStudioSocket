@@ -1,0 +1,16 @@
+﻿{
+    "session":  "single-agent-rev129-timeline-single-hold-focus1",
+    "reason":  "Empty fixture directories created during failed run, confirmed by creation UTC interval and no existing contents",
+    "directories":  [
+                        {
+                            "path":  "D:\\Koikatsu.Party_LinkNeverDie.Com\\BepInEx\\plugins\\Timeline\\Single Files",
+                            "createdUtc":  "2026-12-12T15:57:35.4878373Z"
+                        },
+                        {
+                            "path":  "D:\\Koikatsu.Party_LinkNeverDie.Com\\BepInEx\\plugins\\Timeline",
+                            "createdUtc":  "2026-12-12T15:57:35.4878373Z"
+                        }
+                    ],
+    "removedOnlyEmptyDirectories":  true,
+    "bothAbsent":  true
+}

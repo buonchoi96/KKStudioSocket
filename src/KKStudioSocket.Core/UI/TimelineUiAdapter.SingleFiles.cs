@@ -113,7 +113,7 @@ namespace KKStudioSocket.UI
         {
             var scroll=SingleFileScroll(b);
             if (cmd.action=="singleFileScrollState") return SingleFileScrollState(m,b,scroll);
-            if (cmd.action=="singleFileScrollWheel" || cmd.action=="dragSingleFileContent" || cmd.action=="dragSingleFileScrollbar" || cmd.action=="pressSingleFileScrollbarTrack") return SingleFileGesture(m,b,scroll,cmd);
+            if (cmd.action=="singleFileScrollWheel" || cmd.action=="dragSingleFileContent" || cmd.action=="dragSingleFileScrollbar" || cmd.action=="pressSingleFileScrollbarTrack" || cmd.action=="holdSingleFileScrollbarTrack") return SingleFileGesture(m,b,scroll,cmd);
             if (!cmd.number.HasValue || double.IsNaN(cmd.number.Value) || double.IsInfinity(cmd.number.Value) || cmd.number.Value<0 || cmd.number.Value>1)
                 throw new UiCommandException("invalid_value", "Expected normalized vertical position 0..1");
             var view=TimelineViewport(scroll);
@@ -144,8 +144,11 @@ namespace KKStudioSocket.UI
             float number=(float)cmd.number.Value;
             if (initial<.05f || initial>.95f) throw new UiCommandException("invalid_value","Expected interior scroll position");
             float expected;
-            if (cmd.action=="dragSingleFileScrollbar" || cmd.action=="pressSingleFileScrollbarTrack")
-                expected=SingleFileBarGesture(b,scroll,cmd,initial,number);
+            if (cmd.action=="dragSingleFileScrollbar" || cmd.action=="pressSingleFileScrollbarTrack" || cmd.action=="holdSingleFileScrollbarTrack")
+            {
+                expected=SingleFileBarGesture(m,b,scroll,cmd,initial,number);
+                if (cmd.action=="holdSingleFileScrollbarTrack") return ScrollbarHoldState((BepInEx.BaseUnityPlugin)m);
+            }
             else if (cmd.action=="singleFileScrollWheel")
             {
                 expected=initial+number*scroll.scrollSensitivity/overflow;
@@ -182,7 +185,7 @@ namespace KKStudioSocket.UI
             return SingleFileScrollState(m,b,scroll);
         }
 
-        private static float SingleFileBarGesture(SingleFilesBinding b,ScrollRect scroll,UiCommand cmd,float initial,float number)
+        private static float SingleFileBarGesture(object m,SingleFilesBinding b,ScrollRect scroll,UiCommand cmd,float initial,float number)
         {
             var bar=scroll.verticalScrollbar;
             if (bar==null || bar.GetType()!=typeof(Scrollbar) || !bar.isActiveAndEnabled || !bar.IsInteractable() ||
@@ -191,7 +194,7 @@ namespace KKStudioSocket.UI
                 throw new UiCommandException("control_disabled","Expected idle continuous native file scrollbar");
             var handle=bar.handleRect;
             var container=ReadField(bar,"m_ContainerRect") as RectTransform;
-            if (!bar.transform.IsChildOf(b.panel.transform) || bar.direction!=Scrollbar.Direction.BottomToTop ||
+            if (bar.transform!=b.panel.transform.Find("Main Container/Scroll View/Scrollbar Vertical") || bar.direction!=Scrollbar.Direction.BottomToTop ||
                 container==null || container!=bar.transform.Find("Sliding Area") || handle==null || handle!=container.Find("Handle"))
                 throw new UiCommandException("unsupported_layout","Expected exact native file scrollbar hierarchy: "+GesturePath(bar.transform));
             var begin=(Vector2)container.InverseTransformPoint(handle.TransformPoint(handle.rect.center));
@@ -227,6 +230,18 @@ namespace KKStudioSocket.UI
                 throw new UiCommandException("control_disabled","No exposed native file track at requested side");
             var selected=es.currentSelectedGameObject;
             var pointer=new PointerEventData(es) { button=PointerEventData.InputButton.Left, position=point };
+            if (cmd.action=="holdSingleFileScrollbarTrack")
+            {
+                int frames=cmd.holdFrames??3;
+                if (frames<3 || frames>12) throw new UiCommandException("invalid_value","Expected holdFrames 3..12");
+                var owner=(BepInEx.BaseUnityPlugin)m;
+                var hold=new TimelineScrollbarHold { owner=owner, scroll=scroll, bar=bar, events=es,
+                    pointer=pointer, previousSelection=selected, axis="singleFiles", direction=number, initial=initial,
+                    size=bar.size, requestedFrames=frames, pending=true, reason="holding" };
+                activeScrollbarHold=hold;
+                owner.StartCoroutine(RunScrollbarHold(hold));
+                return expected;
+            }
             Coroutine repeat=null;
             scroll.StopMovement();
             try { bar.OnPointerDown(pointer); repeat=ReadField(bar,"m_PointerDownRepeat") as Coroutine; }
@@ -376,7 +391,7 @@ namespace KKStudioSocket.UI
             }
             if (!b.panel.activeInHierarchy || !b.name.isActiveAndEnabled || !b.name.IsInteractable() || b.name.isFocused)
                 throw new UiCommandException("control_disabled", "Open native single files panel and release name focus");
-            if (cmd.action=="setSingleFileScroll" || cmd.action=="singleFileScrollWheel" || cmd.action=="dragSingleFileContent" || cmd.action=="dragSingleFileScrollbar" || cmd.action=="pressSingleFileScrollbarTrack") return SingleFileScrollAction(m,b,cmd);
+            if (cmd.action=="setSingleFileScroll" || cmd.action=="singleFileScrollWheel" || cmd.action=="dragSingleFileContent" || cmd.action=="dragSingleFileScrollbar" || cmd.action=="pressSingleFileScrollbarTrack" || cmd.action=="holdSingleFileScrollbarTrack") return SingleFileScrollAction(m,b,cmd);
             if (cmd.action=="selectSingleFileRow") return SelectSingleFileRow(m,b,cmd);
             if (cmd.action=="setSingleFileName")
             {

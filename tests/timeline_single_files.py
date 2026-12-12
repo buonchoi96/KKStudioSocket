@@ -273,6 +273,79 @@ async def main():
                                     assert abs(stable["position"]-expected)<.025 and not stable["scrollbarPressed"],stable
                                     pages.append(dict(direction=direction,before=previous,after=state,stable=stable))
                                 passed("timeline_single_file_native_track_page_press",pages=pages)
+                                if os.environ.get("KKSTUDIOSOCKET_VERIFY_TIMELINE_SINGLE_HOLD")=="1":
+                                    # At least two native page-size changes must fit before the edge.
+                                    for i in range(36):
+                                        previous=await req("singleFileScrollState")
+                                        if previous["scrollbarSize"]<.30:break
+                                        filename=name+"_h%02d"%i
+                                        path=root/(filename+".xml")
+                                        assert not path.exists()
+                                        extra_files.append(path)
+                                        await req("setSingleFileName",name=filename)
+                                        await req("saveSingleTrackFile",name=filename,objectId=other)
+                                        assert path.is_file()
+                                        await asyncio.sleep(.05)
+                                    base=await req("singleFileScrollState")
+                                    assert .01<base["scrollbarSize"]<.30,base
+                                    async def settled_hold(start,held):
+                                        assert held["axis"]=="singleFiles" and not held["pending"] and not held["nativePressed"],held
+                                        await asyncio.sleep(.25)
+                                        actual=await req("singleFileScrollState")
+                                        assert not actual["scrollbarPressed"] and not actual["dragging"] and abs(actual["velocity"])<.01,actual
+                                        assert abs(actual["position"]-held["final"])<.025,actual
+                                        assert abs((actual["contentY"]-start["contentY"])+(held["final"]-start["position"])*start["overflow"])<1.5,(start,held,actual)
+                                        assert actual["name"]==start["name"] and actual["rows"]==start["rows"],actual
+                                        return actual
+                                    runs=[]
+                                    for direction,position in ((1,.10),(-1,.90)):
+                                        hold_start=await scroll_at(position)
+                                        first=await req("holdSingleFileScrollbarTrack",number=direction,holdFrames=3)
+                                        assert first["pending"] and first["nativePressed"] and first["axis"]=="singleFiles",first
+                                        deadline=time.monotonic()+5
+                                        while True:
+                                            held=await req("scrollbarHoldState")
+                                            if not held["pending"]:break
+                                            assert time.monotonic()<deadline,held
+                                            await asyncio.sleep(.025)
+                                        assert held["reason"]=="completed" and len(held["samples"])==4 and len(set(held["frames"]))==4,held
+                                        values=[hold_start["position"]]+held["samples"]
+                                        diffs=[direction*(b-a) for a,b in zip(values,values[1:])]
+                                        assert min(diffs)>-.01 and sum(d>.05 for d in diffs)>=2,(held,diffs)
+                                        assert all(abs(d-held["size"])<.025 or abs(d)<.025 or abs(v-(1 if direction>0 else 0))<.025 for d,v in zip(diffs,values[1:])),(held,diffs)
+                                        actual=await settled_hold(hold_start,held)
+                                        runs.append(dict(direction=direction,hold=held,actual=actual))
+                                    passed("timeline_single_file_native_held_repeat",runs=runs)
+                                    cases=[]
+                                    for mode in ("cancel","panel","window"):
+                                        hold_start=await scroll_at(.10)
+                                        await req("holdSingleFileScrollbarTrack",number=1,holdFrames=13,expect="invalid_value")
+                                        first=await req("holdSingleFileScrollbarTrack",number=1,holdFrames=12)
+                                        assert first["pending"] and first["nativePressed"],first
+                                        if mode=="cancel":
+                                            await req("setSingleFileScroll",number=.5,expect="control_disabled")
+                                            ended=await req("cancelScrollbarHold")
+                                            assert ended["reason"]=="cancelled",ended
+                                        elif mode=="panel":
+                                            closed=await req("setSingleFilesVisible",value=False)
+                                            assert not closed["open"],closed
+                                            ended=await req("scrollbarHoldState")
+                                            assert ended["reason"]=="panel_closed",ended
+                                            await req("setSingleFilesVisible",value=True)
+                                        else:
+                                            closed=await req("close")
+                                            assert not closed["open"],closed
+                                            ended=await req("scrollbarHoldState")
+                                            assert ended["reason"]=="window_closed",ended
+                                            await req("open")
+                                        assert ended["frames"][0]<=ended["releaseFrame"]<ended["frames"][0]+12,ended
+                                        assert ended["final"]>hold_start["position"],ended
+                                        actual=await settled_hold(hold_start,ended)
+                                        again=await req("cancelScrollbarHold")
+                                        assert again["reason"]==ended["reason"] and abs(again["final"]-ended["final"])<.025,again
+                                        cases.append(dict(mode=mode,hold=ended,actual=actual))
+                                    passed("timeline_single_file_native_held_cancellation",case=cases[0])
+                                    passed("timeline_single_file_native_held_close",cases=cases[1:])
                             await scroll_at(1)
         finally:
             if owned and target.is_file():target.unlink()
