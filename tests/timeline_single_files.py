@@ -3,6 +3,7 @@ import asyncio
 import hashlib
 import json
 import os
+import math
 import pathlib
 import sys
 import time
@@ -24,6 +25,7 @@ async def main():
     tid=None
     other=None
     loaded_id=None
+    extra_files=[]
     async with websockets.connect("ws://127.0.0.1:8765/ws",open_timeout=3) as ws:
         async def raw(**p):
             await ws.send(json.dumps(p))
@@ -121,8 +123,78 @@ async def main():
                 await req("loadSinglePositionTrackFile",name=name,objectId=other,expect="track_exists")
                 assert target.read_bytes()==data
                 passed("timeline_single_file_native_reader_remap",values=values,distinctTracks=2,sourcePreserved=True,fileUnchanged=True)
+                if os.environ.get("KKSTUDIOSOCKET_VERIFY_TIMELINE_SINGLE_TRANSFORMS")=="1":
+                    def close_values(a,b):
+                        return len(a)==len(b) and all(math.isclose(x,y,abs_tol=1e-5) for x,y in zip(a,b))
+                    for option,model,prop,inputs,expected in (
+                        ("scale","guideObjectScale","scale",[[1,2,3],[2,3,4]],[[1,2,3],[2,3,4]]),
+                        ("rotation","guideObjectRot","rot",[[0,0,0],[0,90,0]],[[0,0,0,1],[0,math.sqrt(.5),0,math.sqrt(.5)]]),
+                    ):
+                        await req("removeTrack",trackId=loaded_id);loaded_id=None
+                        await req("removeTrack",trackId=tid);tid=None
+                        await req("selectObject",objectId=oid)
+                        end=time.monotonic()+6
+                        while (await req("state"))["selectedObjectId"]!=oid:
+                            assert time.monotonic()<end
+                            await asyncio.sleep(.1)
+                        tid=(await req("addObjectTransformTrack",objectId=oid,option=option))["trackId"]
+                        for t,v in zip((0,2),inputs):
+                            updated=await raw(type="update",command="transform",id=oid,**{prop:v})
+                            assert updated["type"]=="success",updated
+                            await req("addKeyframe",trackId=tid,number=t)
+                        filename=name+"_"+option
+                        path=root/(filename+".xml")
+                        assert not path.exists()
+                        extra_files.append(path)
+                        await req("setSingleFileName",name=filename)
+                        await req("saveSingleTrackFile",name=filename,objectId=oid)
+                        binary=path.read_bytes()
+                        xml=ET.fromstring(binary)
+                        rows=xml.findall("interpolable")
+                        assert len(rows)==1 and rows[0].attrib["id"]==model and rows[0].attrib["guideObjectPath"]=="",binary
+                        keys2=rows[0].findall("keyframe")
+                        xml_values=[[float(k.attrib["value"+axis]) for axis in ("XYZW" if option=="rotation" else "XYZ")] for k in keys2]
+                        assert [float(k.attrib["time"]) for k in keys2]==[0,2] and all(close_values(a,b) for a,b in zip(xml_values,expected)),(xml_values,expected)
+                        await req("selectObject",objectId=other)
+                        end=time.monotonic()+6
+                        while (await req("state"))["selectedObjectId"]!=other:
+                            assert time.monotonic()<end
+                            await asyncio.sleep(.1)
+                        await req("loadSinglePositionTrackFile",name=filename,objectId=other,expect="unsupported_file")
+                        await req("loadSingleTransformTrackFile",option="invalid",name=filename,objectId=other,expect="invalid_value")
+                        await req("loadSingleTransformTrackFile",option="rotation" if option=="scale" else "scale",name=filename,objectId=other,expect="unsupported_file")
+                        loaded=await req("loadSingleTransformTrackFile",option=option,name=filename,objectId=other)
+                        loaded_id=loaded["trackId"]
+                        assert loaded["objectId"]==other and loaded["model"]==model and loaded["writable"],loaded
+                        actual=(await req("keyframes",trackId=loaded_id))["items"]
+                        source=(await req("keyframes",trackId=tid))["items"]
+                        assert [k["time"] for k in actual]==[0,2] and all(close_values(k["value"],v) for k,v in zip(actual,expected)),actual
+                        assert [k["time"] for k in source]==[0,2] and all(close_values(k["value"],v) for k,v in zip(source,expected)),source
+                        assert (await req("state"))["tracks"]==2 and path.read_bytes()==binary
+                        passed("timeline_single_file_native_transform_reader",option=option,xml=xml_values,actual=[k["value"] for k in actual],sourcePreserved=True,fileUnchanged=True)
+                    if os.environ.get("KKSTUDIOSOCKET_VERIFY_TIMELINE_SINGLE_ROWS")=="1":
+                        expected_names=[name,name+"_scale",name+"_rotation"]
+                        page=await req("singleFilesState",limit=100)
+                        candidates={r["name"]:r["row"] for r in page["items"] if r["name"] in expected_names}
+                        assert set(candidates)==set(expected_names),page
+                        original_name=page["name"]
+                        await req("selectSingleFileRow",row=-1,name=name,expect="invalid_value")
+                        await req("selectSingleFileRow",row=candidates[name],name=name+"_scale",expect="selection_mismatch")
+                        await req("selectSingleFileRow",row=candidates[name],name=name,limit=0,expect="invalid_pagination")
+                        assert (await req("singleFilesState"))["name"]==original_name
+                        checks=[]
+                        for filename in expected_names:
+                            index=candidates[filename]
+                            selected=await req("selectSingleFileRow",row=index,name=filename,offset=index,limit=1)
+                            assert selected["name"]==filename and selected["items"]==[{"row":index,"name":filename,"selected":True}],selected
+                            full=await req("singleFilesState",limit=100)
+                            assert [r["name"] for r in full["items"] if r["selected"]]==[filename],full
+                            checks.append(dict(name=filename,row=index))
+                        passed("timeline_single_file_native_row_toggle",checks=checks,exclusive=True,staleAndInvalidGuards=True)
         finally:
             if owned and target.is_file():target.unlink()
+            for path in extra_files:
+                if path.is_file():path.unlink()
             if loaded_id is not None:await req("removeTrack",trackId=loaded_id)
             if other is not None:
                 deleted=await raw(type="delete",id=other)

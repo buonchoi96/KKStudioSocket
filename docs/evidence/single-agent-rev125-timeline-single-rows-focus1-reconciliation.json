@@ -1,0 +1,15 @@
+﻿{
+    "session":  "single-agent-rev125-timeline-single-rows-focus1",
+    "ticket":  "abf36c41dbfe45da8ffd33c022d09028",
+    "runnerPid":  23340,
+    "startTicks":  "639326723135555231",
+    "matchingLiveProcesses":  0,
+    "listenerCount":  0,
+    "exactRestorationRows":  25,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "runtimeMatchedErrors":  0,
+    "unityMatchedExceptions":  0,
+    "outcome":  "reconciled-terminal-test-failure",
+    "utc":  "2026-12-12T11:40:25.6925641Z"
+}

@@ -1,0 +1,8 @@
+{"test": "timeline_single_files_panel_and_name_guards", "status": "PASS", "opened": true, "invalidNames": 4}
+{"test": "timeline_single_file_native_save", "status": "PASS", "trackModel": "guideObjectPos", "times": [0, 2], "bytes": 566, "sha256": "6d3551d6ccb11282b3a9c951f4d614f617ca129968565a55403994f28650e4ac"}
+{"test": "timeline_single_file_selection_no_overwrite", "status": "PASS", "selected": true, "unchanged": true}
+{"test": "timeline_single_file_xml_numeric_values", "status": "PASS", "times": [0, 2], "values": [[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]]}
+{"test": "timeline_single_file_native_reader_remap", "status": "PASS", "values": [[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]], "distinctTracks": 2, "sourcePreserved": true, "fileUnchanged": true}
+{"test": "timeline_single_file_native_transform_reader", "status": "PASS", "option": "scale", "xml": [[1.0, 2.0, 3.0], [2.0, 3.0, 4.0]], "actual": [[1.0, 2.0, 3.0], [2.0, 3.0, 4.0]], "sourcePreserved": true, "fileUnchanged": true}
+{"test": "timeline_single_file_native_transform_reader", "status": "PASS", "option": "rotation", "xml": [[0.0, 0.0, 0.0, 1.0], [0.0, 0.707106769, 0.0, 0.707106769]], "actual": [[0.0, 0.0, 0.0, 1.0], [0.0, 0.707106769, 0.0, 0.707106769]], "sourcePreserved": true, "fileUnchanged": true}
+{"test": "timeline_single_files_restoration", "status": "PASS", "files": 0, "directoryRestored": true}
