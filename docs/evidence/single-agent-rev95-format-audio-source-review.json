@@ -1,0 +1,96 @@
+﻿{
+    "AssemblySHA256":  "6C272456190971344081AF0EAC8E9B9A18CC44D5599EB7D6E19EC3E2B82C69BA",
+    "SourceCommit":  "ecff1b4143fd47a20dcd66d0f592965da8a8a336",
+    "Methods":  [
+                    {
+                        "Method":  "System.Boolean VideoExport.VideoExtensions.WEBMExtension::ValidateBitrate(System.String)",
+                        "CalledMembers":  [
+                                              "System.Boolean System.String::IsNullOrEmpty(System.String)",
+                                              "System.Boolean System.Text.RegularExpressions.Regex::IsMatch(System.String,System.String)"
+                                          ]
+                    },
+                    {
+                        "Method":  "System.Void VideoExport.VideoExtensions.WEBMExtension::GetArguments(System.String,System.String,System.String,System.String,System.Byte,System.Int32,System.Boolean,System.Boolean,System.Int32,System.Int32,System.String,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026)",
+                        "CalledMembers":  [
+                                              "System.String System.String::Format(System.String,System.Object[])",
+                                              "System.String VideoExport.VideoExtensions.AFFMPEGBasedExtension::CompileFilters(System.Boolean,System.Int32,System.Int32,System.String,System.String)",
+                                              "System.Void VideoExport.VideoExtensions.AFFMPEGBasedExtension::BuildCommonArgs(System.String,System.Int32,System.String,System.String,System.String,System.String,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026,System.Boolean)"
+                                          ]
+                    },
+                    {
+                        "Method":  "System.String VideoExport.VideoExtensions.GIFExtension::GetArgumentsPaletteGen(System.String,System.String,System.String,System.String,System.Byte,System.Int32,System.Boolean,System.Boolean,System.Int32,System.Int32,System.Int32,System.Int32,System.String)",
+                        "CalledMembers":  [
+                                              "System.String System.String::Concat(System.String,System.String)",
+                                              "System.String System.String::Concat(System.String,System.String,System.String)",
+                                              "System.String System.String::Concat(System.String,System.String,System.String,System.String)",
+                                              "System.String System.String::Concat(System.String[])",
+                                              "System.String System.String::Format(System.String,System.Object)",
+                                              "System.String System.String::Format(System.String,System.Object,System.Object)",
+                                              "System.String System.String::Format(System.String,System.Object[])"
+                                          ]
+                    },
+                    {
+                        "Method":  "System.Void VideoExport.VideoExtensions.GIFExtension::GetArguments(System.String,System.String,System.String,System.String,System.Byte,System.Int32,System.Boolean,System.Boolean,System.Int32,System.Int32,System.String,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026)",
+                        "CalledMembers":  [
+                                              "System.String System.String::Concat(System.String,System.String)",
+                                              "System.String System.String::Concat(System.String,System.String,System.String,System.String)",
+                                              "System.String VideoExport.VideoExtensions.AFFMPEGBasedExtension::CompileFilters(System.Boolean,System.Int32,System.Int32,System.String,System.String)",
+                                              "System.Void VideoExport.VideoExtensions.AFFMPEGBasedExtension::BuildCommonArgs(System.String,System.Int32,System.String,System.String,System.String,System.String,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026,System.Boolean)"
+                                          ]
+                    },
+                    {
+                        "Method":  "System.Void VideoExport.VideoExtensions.MOVExtension::GetArguments(System.String,System.String,System.String,System.String,System.Byte,System.Int32,System.Boolean,System.Boolean,System.Int32,System.Int32,System.String,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026)",
+                        "CalledMembers":  [
+                                              "System.Boolean System.String::op_Equality(System.String,System.String)",
+                                              "System.String System.String::Concat(System.String,System.String)",
+                                              "System.String System.String::Concat(System.String,System.String,System.String,System.String)",
+                                              "System.String VideoExport.VideoExtensions.AFFMPEGBasedExtension::CompileFilters(System.Boolean,System.Int32,System.Int32,System.String,System.String)",
+                                              "System.Void VideoExport.VideoExtensions.AFFMPEGBasedExtension::BuildCommonArgs(System.String,System.Int32,System.String,System.String,System.String,System.String,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026,System.Boolean)"
+                                          ]
+                    },
+                    {
+                        "Method":  "System.Void VideoExport.VideoExtensions.WEBPExtension::GetArguments(System.String,System.String,System.String,System.String,System.Byte,System.Int32,System.Boolean,System.Boolean,System.Int32,System.Int32,System.String,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026)",
+                        "CalledMembers":  [
+                                              "System.String System.String::Concat(System.String[])",
+                                              "System.String System.String::Format(System.String,System.Object)",
+                                              "System.String VideoExport.VideoExtensions.AFFMPEGBasedExtension::CompileFilters(System.Boolean,System.Int32,System.Int32,System.String,System.String)",
+                                              "System.Void VideoExport.VideoExtensions.AFFMPEGBasedExtension::BuildCommonArgs(System.String,System.Int32,System.String,System.String,System.String,System.String,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026,System.Boolean)"
+                                          ]
+                    },
+                    {
+                        "Method":  "System.Void VideoExport.VideoExtensions.AVIFExtension::GetArguments(System.String,System.String,System.String,System.String,System.Byte,System.Int32,System.Boolean,System.Boolean,System.Int32,System.Int32,System.String,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026)",
+                        "CalledMembers":  [
+                                              "System.String System.String::Concat(System.String,System.String)",
+                                              "System.String System.String::Concat(System.String[])",
+                                              "System.String System.String::Format(System.String,System.Object)",
+                                              "System.String VideoExport.VideoExtensions.AFFMPEGBasedExtension::CompileFilters(System.Boolean,System.Int32,System.Int32,System.String,System.String)",
+                                              "System.Void VideoExport.VideoExtensions.AFFMPEGBasedExtension::BuildCommonArgs(System.String,System.Int32,System.String,System.String,System.String,System.String,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026,System.Boolean)"
+                                          ]
+                    },
+                    {
+                        "Method":  "System.Void VideoExport.VideoExtensions.MKVExtension::GetArguments(System.String,System.String,System.String,System.String,System.Byte,System.Int32,System.Boolean,System.Boolean,System.Int32,System.Int32,System.String,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026)",
+                        "CalledMembers":  [
+                                              "System.String System.String::Concat(System.String,System.String)",
+                                              "System.String System.String::Concat(System.String,System.String,System.String,System.String)",
+                                              "System.String System.String::Format(System.String,System.Object,System.Object)",
+                                              "System.String VideoExport.VideoExtensions.AFFMPEGBasedExtension::CompileFilters(System.Boolean,System.Int32,System.Int32,System.String,System.String)",
+                                              "System.Void VideoExport.VideoExtensions.AFFMPEGBasedExtension::BuildCommonArgs(System.String,System.Int32,System.String,System.String,System.String,System.String,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026,System.String\u0026,System.Boolean)"
+                                          ]
+                    },
+                    {
+                        "Method":  "System.Boolean VideoExport.VideoExport::ContainerSupportsAudio(VideoExport.VideoExtensions.ExtensionsType)",
+                        "CalledMembers":  [
+                                              "System.Boolean System.Collections.Generic.Dictionary`2\u003cVideoExport.VideoExtensions.ExtensionsType,System.Collections.Generic.HashSet`1\u003cVideoExport.AudioCodecs.AudioCodecType\u003e\u003e::TryGetValue(!0,!1\u0026)",
+                                              "System.Int32 System.Collections.Generic.HashSet`1\u003cVideoExport.AudioCodecs.AudioCodecType\u003e::get_Count()"
+                                          ]
+                    },
+                    {
+                        "Method":  "System.Boolean VideoExport.VideoExport::CodecCompatibleWithContainer(VideoExport.VideoExtensions.ExtensionsType,VideoExport.AudioCodecs.AudioCodecType)",
+                        "CalledMembers":  [
+                                              "System.Boolean System.Collections.Generic.Dictionary`2\u003cVideoExport.VideoExtensions.ExtensionsType,System.Collections.Generic.HashSet`1\u003cVideoExport.AudioCodecs.AudioCodecType\u003e\u003e::TryGetValue(!0,!1\u0026)",
+                                              "System.Boolean System.Collections.Generic.HashSet`1\u003cVideoExport.AudioCodecs.AudioCodecType\u003e::Contains(!0)"
+                                          ]
+                    }
+                ],
+    "Scope":  "Installed IL call inventory; inert placeholders only, native audio compatibility readback, no encoder/provider invocation"
+}

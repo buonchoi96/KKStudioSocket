@@ -1,0 +1,29 @@
+Studio FIFO acquired: single-agent-rev95-videoexport-audio-focus2 (PID 26812)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+videoexport-compatibility PASS assertions=13
+videoexport-window PASS assertions=7
+videoexport-capture-settings PASS assertions=12
+videoexport-sections PASS assertions=24
+videoexport-source-settings PASS assertions=19
+videoexport-mp4-settings PASS assertions=24
+videoexport-format-settings PASS assertions=83
+videoexport-audio-settings PASS assertions=13
+screencap-resolution-config PASS assertions=17
+config PASS assertions=16
+scalar PASS assertions=13
+shortcut PASS assertions=7
+flags-string PASS assertions=12
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+Restored 36 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261212-074600977
+Studio running: False
+Port listening: False
+Matched errors: 0
+Unity matched exceptions: 0
+Studio FIFO released: single-agent-rev95-videoexport-audio-focus2

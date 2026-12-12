@@ -1,0 +1,7 @@
+{"test": "videoexport_window_discovery", "status": "PASS", "state": {"open": false, "toolbar": false, "backgroundPresent": false, "backgroundActive": false, "recording": false, "generating": false, "armed": false}}
+{"test": "videoexport_native_window_open", "status": "PASS", "state": {"open": true, "toolbar": true, "backgroundPresent": true, "backgroundActive": true, "recording": false, "generating": false, "armed": false}}
+{"test": "videoexport_window_open_idempotent", "status": "PASS"}
+{"test": "videoexport_window_unsupported_action_guard", "status": "PASS"}
+{"test": "videoexport_native_window_close", "status": "PASS", "state": {"open": false, "toolbar": false, "backgroundPresent": true, "backgroundActive": false, "recording": false, "generating": false, "armed": false}}
+{"test": "videoexport_window_close_idempotent", "status": "PASS"}
+{"test": "videoexport_window_original_visibility_restored", "status": "PASS", "state": {"open": false, "toolbar": false, "backgroundPresent": true, "backgroundActive": false, "recording": false, "generating": false, "armed": false}}

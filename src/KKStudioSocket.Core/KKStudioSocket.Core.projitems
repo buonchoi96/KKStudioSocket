@@ -28,6 +28,8 @@
     <Compile Include="$(MSBuildThisFileDirectory)UI\VideoExportUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\VideoExportUiAdapter.SourceSettings.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\VideoExportUiAdapter.Mp4Settings.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\VideoExportUiAdapter.FormatSettings.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\VideoExportUiAdapter.AudioSettings.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\StudioCustomMaskingUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\LightingTweaksUiAdapter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NativeLightingUiAdapter.cs" />

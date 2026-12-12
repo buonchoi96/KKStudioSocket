@@ -1,0 +1,25 @@
+{"test": "videoexport_source_discovery", "status": "PASS", "items": [{"index": 0, "type": "VideoExport.ScreenshotPlugins.ScreencapPlugin", "reviewed": true, "name": "Screenshot Manager"}, {"index": 1, "type": "VideoExport.ScreenshotPlugins.Builtin", "reviewed": true, "name": "Built-in"}], "selected": 0}
+{"test": "videoexport_source_native_readback", "status": "PASS", "type": "VideoExport.ScreenshotPlugins.Builtin", "width": 1280.0, "height": 720.0, "format": "BMP"}
+{"test": "videoexport_source_native_readback", "status": "PASS", "type": "VideoExport.ScreenshotPlugins.ScreencapPlugin", "width": 1920.0, "height": 1080.0, "format": "PNG"}
+{"test": "videoexport_source_invalid_guard_and_restore", "status": "PASS"}
+{"test": "videoexport_video_discovery", "status": "PASS", "formats": ["MP4", "WEBM", "GIF", "MOV", "WEBP", "AVIF", "MKV"], "sourceWidth": 1920.0, "sourceHeight": 1080.0}
+{"test": "videoexport_video_section_geometry", "status": "PASS", "expandedHeight": 919.9999, "collapsedHeight": 652.4999}
+{"test": "videoexport_create_video_dependencies", "status": "PASS", "onHeight": 919.9999, "offHeight": 641.6666}
+{"test": "videoexport_format_selection", "status": "PASS", "format": "MP4"}
+{"test": "videoexport_format_selection", "status": "PASS", "format": "WEBM"}
+{"test": "videoexport_format_selection", "status": "PASS", "format": "GIF"}
+{"test": "videoexport_format_selection", "status": "PASS", "format": "MOV"}
+{"test": "videoexport_format_selection", "status": "PASS", "format": "WEBP"}
+{"test": "videoexport_format_selection", "status": "PASS", "format": "AVIF"}
+{"test": "videoexport_format_selection", "status": "PASS", "format": "MKV"}
+{"test": "videoexport_resize_dimensions", "status": "PASS", "width": 640, "height": 360}
+{"test": "videoexport_resize_invalid_guard", "status": "PASS"}
+{"test": "videoexport_resize_native_default", "status": "PASS", "width": 1280, "height": 720}
+{"test": "videoexport_other_section_geometry", "status": "PASS", "expandedHeight": 919.9999, "collapsedHeight": 884.9999}
+{"test": "videoexport_tooltips_toggle_and_guard", "status": "PASS"}
+{"test": "videoexport_duration_enable_native_geometry", "status": "PASS", "before": 919.9999, "after": 997.4999, "count": 1.0}
+{"test": "videoexport_duration_frames", "status": "PASS", "state": {"open": true, "expanded": true, "enabled": true, "mode": "Frames", "count": 120.0, "fps": 60, "seconds": 2.0, "frames": 120.0, "modes": ["Frames", "Seconds"], "animationAvailable": false, "timelineAvailable": true, "backgroundHeight": 997.4999}}
+{"test": "videoexport_duration_seconds", "status": "PASS", "state": {"open": true, "expanded": true, "enabled": true, "mode": "Seconds", "count": 2.125, "fps": 60, "seconds": 2.125, "frames": 127.5, "modes": ["Frames", "Seconds"], "animationAvailable": false, "timelineAvailable": true, "backgroundHeight": 997.4999}}
+{"test": "videoexport_duration_invalid_guards", "status": "PASS"}
+{"test": "videoexport_duration_zero_sentinel", "status": "OBSERVED", "initial": 0.0, "disposableRuntime": 120.0, "restore": "runner exact config snapshot"}
+{"test": "videoexport_section_visibility_and_supported_values_restored", "status": "PASS"}
