@@ -1,5 +1,9 @@
 using System;
 using System.IO;
+using System.Collections;
+using System.Collections.Generic;
+using System.Security.Cryptography;
+using System.Xml;
 using System.Linq;
 using System.Text.RegularExpressions;
 using UnityEngine;
@@ -69,6 +73,96 @@ namespace KKStudioSocket.UI
                 !Regex.IsMatch(name,@"\A(CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9])\z",RegexOptions.IgnoreCase);
         }
 
+        // Only files created by this process through the guarded native save are
+        // eligible. Never feed an arbitrary external file to the plugin parser.
+        private static readonly Dictionary<string,string> OwnedPositionFiles = new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
+        private static string Digest(byte[] bytes)
+        {
+            using (var sha=SHA256.Create()) return BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "");
+        }
+
+        private static float PositionXmlFloat(XmlElement element,string attribute)
+        {
+            float v;
+            if (!element.HasAttribute(attribute)) throw new UiCommandException("unsupported_file", "Missing required XML coordinate or curve field");
+            try { v=XmlConvert.ToSingle(element.GetAttribute(attribute)); }
+            catch (FormatException) { throw new UiCommandException("unsupported_file", "Invalid numeric XML field"); }
+            if (float.IsNaN(v) || float.IsInfinity(v)) throw new UiCommandException("unsupported_file", "Expected finite numeric XML field");
+            return v;
+        }
+
+        private static object LoadOwnedPositionTrack(object m,SingleFilesBinding b,UiCommand cmd)
+        {
+            if (!SafeSingleFileName(cmd.name) || b.name.text!=cmd.name) throw new UiCommandException("invalid_value", "Select exact safe native filename before load");
+            if (!cmd.objectId.HasValue || SelectedObjectId(m)!=cmd.objectId || !(FindObject(cmd) is Studio.OCIFolder))
+                throw new UiCommandException("unsupported_object", "Expected selected ordinary folder");
+            var target=FindObject(cmd);
+            if (AllTracks(m).Any(t=>ObjectId(t)==cmd.objectId)) throw new UiCommandException("track_exists", "Target folder must have no tracks");
+            var file=Path.Combine(b.directory,cmd.name+".xml");
+            string digest;
+            if (!OwnedPositionFiles.TryGetValue(file,out digest)) throw new UiCommandException("unsupported_file", "Expected position file saved by this runtime");
+            var info=new FileInfo(file);
+            if (!info.Exists || info.Length<1 || info.Length>65536 || (info.Attributes&FileAttributes.ReparsePoint)!=0)
+                throw new UiCommandException("unsupported_file", "Expected bounded ordinary XML file");
+            var bytes=File.ReadAllBytes(file);
+            if (bytes.Length>65536 || Digest(bytes)!=digest) throw new UiCommandException("file_changed", "Saved file bytes differ");
+            var document=new XmlDocument { XmlResolver=null };
+            using (var stream=new MemoryStream(bytes,false))
+            using (var reader=XmlReader.Create(stream,new XmlReaderSettings { ProhibitDtd=true, XmlResolver=null })) document.Load(reader);
+            var root=document.DocumentElement;
+            if (root==null || root.Name!="root" || root.Attributes.Count!=0 || root.ChildNodes.Count!=1)
+                throw new UiCommandException("unsupported_file", "Expected ungrouped ordinary folder XML");
+            var row=root.FirstChild as XmlElement;
+            if (row==null || row.Name!="interpolable" || row.GetAttribute("owner")!="Timeline" || row.GetAttribute("id")!="guideObjectPos" || !row.HasAttribute("guideObjectPath") || row.GetAttribute("guideObjectPath")!="" || row.ChildNodes.Count<1 || row.ChildNodes.Count>128)
+                throw new UiCommandException("unsupported_file", "Expected one populated root position track");
+            var expected=new Dictionary<float,Vector3>();
+            foreach (XmlNode node in row.ChildNodes)
+            {
+                var key=node as XmlElement;
+                if (key==null || key.Name!="keyframe" || key.ChildNodes.Count>64) throw new UiCommandException("unsupported_file", "Unexpected keyframe XML");
+                var time=PositionXmlFloat(key,"time");
+                if (time<0 || expected.ContainsKey(time)) throw new UiCommandException("unsupported_file", "Expected unique nonnegative key times");
+                expected.Add(time,new Vector3(PositionXmlFloat(key,"valueX"),PositionXmlFloat(key,"valueY"),PositionXmlFloat(key,"valueZ")));
+                foreach (XmlNode child in key.ChildNodes)
+                {
+                    var curve=child as XmlElement;
+                    if (curve==null || curve.Name!="curveKeyframe" || curve.HasChildNodes) throw new UiCommandException("unsupported_file", "Unexpected curve XML");
+                    foreach (var field in new[]{"time","value","inTangent","outTangent"}) PositionXmlFloat(curve,field);
+                }
+            }
+            var guides=ReadField(m,"_allGuideObjects") as IDictionary;
+            if (guides==null || !guides.Contains(target.guideObject.transformTarget) || !ReferenceEquals(guides[target.guideObject.transformTarget],target.guideObject))
+                throw new UiCommandException("control_disabled", "Native root guide not registered yet");
+            // The reviewed LoadSingle wrapper unconditionally reads missing
+            // character animation attributes even for a folder. Reuse its exact
+            // native track reader on already validated, session-owned XML instead.
+            var asm=m.GetType().Assembly;
+            var group=asm.GetType("Timeline.GroupNode`1",true).MakeGenericType(asm.GetType("Timeline.Timeline+InterpolableGroup",true));
+            var dic=Studio.Studio.Instance.dicObjectCtrl.OrderBy(x=>x.Key).ToList();
+            var prior=AllTracks(m);
+            try
+            {
+                Call(m,"ReadInterpolableTree",new[]{typeof(XmlNode),dic.GetType(),typeof(Studio.ObjectCtrlInfo),group},new object[]{root,dic,target,null});
+                Call(m,"UpdateInterpolablesView");
+                var added=AllTracks(m).Where(t=>!prior.Contains(t)).ToList();
+                if (added.Count!=1 || !SupportedTrack(added[0]) || Model(added[0])!="guideObjectPos" || ObjectId(added[0])!=cmd.objectId || KeyMap(added[0]).Count!=expected.Count || prior.Any(t=>!AllTracks(m).Contains(t)))
+                    throw new UiCommandException("unexpected_readback", "Native load did not create exactly one target position track");
+                foreach (var kv in expected)
+                {
+                    var map=KeyMap(added[0]);
+                    if (!map.Contains(kv.Key) || !(ReadField(map[kv.Key],"value") is Vector3) || ((Vector3)ReadField(map[kv.Key],"value")-kv.Value).sqrMagnitude>0.000001f)
+                        throw new UiCommandException("unexpected_readback", "Native position keyframe value differs from XML");
+                }
+                return DescribeTrack(m,added[0]);
+            }
+            catch
+            {
+                foreach (var track in AllTracks(m).Where(t=>!prior.Contains(t) && ObjectId(t)==cmd.objectId).ToArray())
+                    Call(m,"RemoveInterpolable",new[]{track.GetType()},new[]{track});
+                Call(m,"UpdateInterpolablesView");
+                throw;
+            }
+        }
         private static object SingleFilesAction(object m, UiCommand cmd)
         {
             var b=BindSingleFiles(m);
@@ -92,6 +186,7 @@ namespace KKStudioSocket.UI
                 if (b.name.text!=cmd.name) throw new UiCommandException("unexpected_readback", "Native filename differs");
                 return SingleFilesState(m,b,cmd);
             }
+            if (cmd.action=="loadSinglePositionTrackFile") return LoadOwnedPositionTrack(m,b,cmd);
             if (cmd.action!="saveSingleTrackFile") throw new UiCommandException("unknown_action", "Unknown single files action");
             if (!SafeSingleFileName(cmd.name) || b.name.text!=cmd.name) throw new UiCommandException("invalid_value", "Set exact safe native filename before save");
             if (!cmd.objectId.HasValue || SelectedObjectId(m)!=cmd.objectId || !(FindObject(cmd) is Studio.OCIFolder))
@@ -106,6 +201,8 @@ namespace KKStudioSocket.UI
             var info=new FileInfo(file);
             if (!info.Exists || info.Length==0 || (info.Attributes & FileAttributes.ReparsePoint)!=0)
                 throw new UiCommandException("unexpected_readback", "Native save did not create expected ordinary XML file");
+            if (tracks.Count==1 && Model(tracks[0])=="guideObjectPos" && info.Length<=65536 && OwnedPositionFiles.Count<64)
+                OwnedPositionFiles[file]=Digest(File.ReadAllBytes(file));
             return SingleFilesState(m,b,cmd);
         }
     }

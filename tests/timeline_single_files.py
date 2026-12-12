@@ -2,6 +2,7 @@
 import asyncio
 import hashlib
 import json
+import os
 import pathlib
 import sys
 import time
@@ -21,6 +22,8 @@ async def main():
     owned=False
     oid=None
     tid=None
+    other=None
+    loaded_id=None
     async with websockets.connect("ws://127.0.0.1:8765/ws",open_timeout=3) as ws:
         async def raw(**p):
             await ws.send(json.dumps(p))
@@ -86,8 +89,44 @@ async def main():
             selected=await req("setSingleFileName",name=name,limit=100)
             assert any(r["name"]==name and r["selected"] for r in selected["items"]),selected
             passed("timeline_single_file_selection_no_overwrite",selected=True,unchanged=True)
+            if os.environ.get("KKSTUDIOSOCKET_VERIFY_TIMELINE_SINGLE_LOAD")=="1":
+                values=[[float(k.attrib["value"+axis]) for axis in "XYZ"] for k in keys]
+                assert values==[[1,2,3],[4,5,6]],(values,data)
+                assert tracks[0].attrib["guideObjectPath"]=="",data
+                passed("timeline_single_file_xml_numeric_values",times=[0,2],values=values)
+                await req("loadSinglePositionTrackFile",name=name,objectId=oid,expect="track_exists")
+                added=await raw(type="add",command="folder",name="SingleFileLoadFixture")
+                assert added["type"]=="success",added
+                other=added["objectId"]
+                await req("selectObject",objectId=other)
+                end=time.monotonic()+6
+                while (await req("state"))["selectedObjectId"]!=other:
+                    assert time.monotonic()<end
+                    await asyncio.sleep(.1)
+                await req("setSingleFileName",name="NotOwned")
+                await req("loadSinglePositionTrackFile",name="NotOwned",objectId=other,expect="unsupported_file")
+                await req("setSingleFileName",name=name)
+                try:
+                    target.write_bytes(data+b" ")
+                    await req("loadSinglePositionTrackFile",name=name,objectId=other,expect="file_changed")
+                finally:target.write_bytes(data)
+                assert (await req("state"))["tracks"]==1
+                loaded=await req("loadSinglePositionTrackFile",name=name,objectId=other)
+                loaded_id=loaded["trackId"]
+                assert loaded["objectId"]==other and loaded["model"]=="guideObjectPos" and loaded["keyframes"]==2 and loaded["writable"],loaded
+                actual=(await req("keyframes",trackId=loaded_id))["items"]
+                source=(await req("keyframes",trackId=tid))["items"]
+                assert [k["time"] for k in actual]==[0,2] and [k["value"] for k in actual]==values,actual
+                assert [k["value"] for k in source]==values and (await req("state"))["tracks"]==2,source
+                await req("loadSinglePositionTrackFile",name=name,objectId=other,expect="track_exists")
+                assert target.read_bytes()==data
+                passed("timeline_single_file_native_reader_remap",values=values,distinctTracks=2,sourcePreserved=True,fileUnchanged=True)
         finally:
             if owned and target.is_file():target.unlink()
+            if loaded_id is not None:await req("removeTrack",trackId=loaded_id)
+            if other is not None:
+                deleted=await raw(type="delete",id=other)
+                assert deleted["type"]=="success",deleted
             if tid is not None:await req("removeTrack",trackId=tid)
             if oid is not None:
                 deleted=await raw(type="delete",id=oid)
