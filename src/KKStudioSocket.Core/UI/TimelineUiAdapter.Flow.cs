@@ -100,7 +100,7 @@ namespace KKStudioSocket.UI
         }
         private static void FlowFixtureName(object command,string value)
         {
-            FlowDemand(value=="KKStudioSocket_Flow_Label"||value=="KKStudioSocket_Flow_Restored"||value=="KKStudioSocket_Flow_Var",
+            FlowDemand(value=="KKStudioSocket_Flow_Label"||value=="KKStudioSocket_Flow_Restored"||value=="KKStudioSocket_Flow_Var"||IsFlowListFixtureName(value),
                 "invalid_value","Expected reviewed fixture name");
             var valid=command.GetType().GetMethod("IsValidLabelName",BindingFlags.Public|BindingFlags.Static);
             FlowDemand(valid!=null&&(bool)valid.Invoke(null,new object[]{value}),"invalid_value","Native name validation rejected value");

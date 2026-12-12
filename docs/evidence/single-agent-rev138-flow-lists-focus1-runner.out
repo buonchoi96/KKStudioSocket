@@ -1,0 +1,40 @@
+Studio FIFO acquired: single-agent-rev138-flow-lists-focus1 (PID 3608)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+timeline-flow PASS assertions=30
+{"test": "flow_native_window_geometry", "status": "PASS", "before": [527.0, -17.0, 400.0, 449.0], "after": [559.0, 8.0, 500.0, 400.0], "beforeOrigin": [527.0, -17.0], "afterOrigin": [559.0, 8.0]}
+{"test": "flow_native_overflow_scroll", "status": "PASS", "axis": "labels", "before": {"fresh": true, "frame": 365, "calls": 1, "error": false, "rows": ["KKStudioSocket_Flow_Label_A", "KKStudioSocket_Flow_Label_B", "KKStudioSocket_Flow_Label_C", "KKStudioSocket_Flow_Label_D", "KKStudioSocket_Flow_Label_E", "KKStudioSocket_Flow_Label_F", "KKStudioSocket_Flow_Label_G", "KKStudioSocket_Flow_Label_H", "KKStudioSocket_Flow_Label_I", "KKStudioSocket_Flow_Label_J", "KKStudioSocket_Flow_Label_K", "KKStudioSocket_Flow_Label_L", "KKStudioSocket_Flow_Label_M", "KKStudioSocket_Flow_Label_N", "KKStudioSocket_Flow_Label_O", "KKStudioSocket_Flow_Label_P", "KKStudioSocket_Flow_Label_Q", "KKStudioSocket_Flow_Label_R", "KKStudioSocket_Flow_Label_S", "KKStudioSocket_Flow_Label_T"], "visible": ["KKStudioSocket_Flow_Label_A", "KKStudioSocket_Flow_Label_B", "KKStudioSocket_Flow_Label_C"], "viewport": [262.0, 122.0], "content": [246.0, 804.0], "overflow": 682.0, "scroll": [0.0, 0.0]}, "bottom": {"fresh": true, "frame": 369, "calls": 1, "error": false, "rows": ["KKStudioSocket_Flow_Label_A", "KKStudioSocket_Flow_Label_B", "KKStudioSocket_Flow_Label_C", "KKStudioSocket_Flow_Label_D", "KKStudioSocket_Flow_Label_E", "KKStudioSocket_Flow_Label_F", "KKStudioSocket_Flow_Label_G", "KKStudioSocket_Flow_Label_H", "KKStudioSocket_Flow_Label_I", "KKStudioSocket_Flow_Label_J", "KKStudioSocket_Flow_Label_K", "KKStudioSocket_Flow_Label_L", "KKStudioSocket_Flow_Label_M", "KKStudioSocket_Flow_Label_N", "KKStudioSocket_Flow_Label_O", "KKStudioSocket_Flow_Label_P", "KKStudioSocket_Flow_Label_Q", "KKStudioSocket_Flow_Label_R", "KKStudioSocket_Flow_Label_S", "KKStudioSocket_Flow_Label_T"], "visible": ["KKStudioSocket_Flow_Label_R", "KKStudioSocket_Flow_Label_S", "KKStudioSocket_Flow_Label_T"], "viewport": [262.0, 122.0], "content": [246.0, 804.0], "overflow": 682.0, "scroll": [0.0, 682.0]}, "restored": {"fresh": true, "frame": 371, "calls": 1, "error": false, "rows": ["KKStudioSocket_Flow_Label_A", "KKStudioSocket_Flow_Label_B", "KKStudioSocket_Flow_Label_C", "KKStudioSocket_Flow_Label_D", "KKStudioSocket_Flow_Label_E", "KKStudioSocket_Flow_Label_F", "KKStudioSocket_Flow_Label_G", "KKStudioSocket_Flow_Label_H", "KKStudioSocket_Flow_Label_I", "KKStudioSocket_Flow_Label_J", "KKStudioSocket_Flow_Label_K", "KKStudioSocket_Flow_Label_L", "KKStudioSocket_Flow_Label_M", "KKStudioSocket_Flow_Label_N", "KKStudioSocket_Flow_Label_O", "KKStudioSocket_Flow_Label_P", "KKStudioSocket_Flow_Label_Q", "KKStudioSocket_Flow_Label_R", "KKStudioSocket_Flow_Label_S", "KKStudioSocket_Flow_Label_T"], "visible": ["KKStudioSocket_Flow_Label_A", "KKStudioSocket_Flow_Label_B", "KKStudioSocket_Flow_Label_C"], "viewport": [262.0, 122.0], "content": [246.0, 804.0], "overflow": 682.0, "scroll": [0.0, 0.0]}}
+{"test": "flow_native_overflow_scroll", "status": "PASS", "axis": "variables", "before": {"fresh": true, "frame": 372, "calls": 1, "error": false, "rows": ["KKStudioSocket_Flow_Var_A", "KKStudioSocket_Flow_Var_B", "KKStudioSocket_Flow_Var_C", "KKStudioSocket_Flow_Var_D", "KKStudioSocket_Flow_Var_E", "KKStudioSocket_Flow_Var_F", "KKStudioSocket_Flow_Var_G", "KKStudioSocket_Flow_Var_H", "KKStudioSocket_Flow_Var_I", "KKStudioSocket_Flow_Var_J", "KKStudioSocket_Flow_Var_K", "KKStudioSocket_Flow_Var_L", "KKStudioSocket_Flow_Var_M", "KKStudioSocket_Flow_Var_N", "KKStudioSocket_Flow_Var_O", "KKStudioSocket_Flow_Var_P", "KKStudioSocket_Flow_Var_Q", "KKStudioSocket_Flow_Var_R", "KKStudioSocket_Flow_Var_S", "KKStudioSocket_Flow_Var_T"], "visible": ["KKStudioSocket_Flow_Var_A", "KKStudioSocket_Flow_Var_B", "KKStudioSocket_Flow_Var_C"], "viewport": [206.0, 97.0], "content": [190.0, 804.0], "overflow": 707.0, "scroll": [0.0, 0.0]}, "bottom": {"fresh": true, "frame": 376, "calls": 1, "error": false, "rows": ["KKStudioSocket_Flow_Var_A", "KKStudioSocket_Flow_Var_B", "KKStudioSocket_Flow_Var_C", "KKStudioSocket_Flow_Var_D", "KKStudioSocket_Flow_Var_E", "KKStudioSocket_Flow_Var_F", "KKStudioSocket_Flow_Var_G", "KKStudioSocket_Flow_Var_H", "KKStudioSocket_Flow_Var_I", "KKStudioSocket_Flow_Var_J", "KKStudioSocket_Flow_Var_K", "KKStudioSocket_Flow_Var_L", "KKStudioSocket_Flow_Var_M", "KKStudioSocket_Flow_Var_N", "KKStudioSocket_Flow_Var_O", "KKStudioSocket_Flow_Var_P", "KKStudioSocket_Flow_Var_Q", "KKStudioSocket_Flow_Var_R", "KKStudioSocket_Flow_Var_S", "KKStudioSocket_Flow_Var_T"], "visible": ["KKStudioSocket_Flow_Var_R", "KKStudioSocket_Flow_Var_S", "KKStudioSocket_Flow_Var_T"], "viewport": [206.0, 97.0], "content": [190.0, 804.0], "overflow": 707.0, "scroll": [0.0, 707.0]}, "restored": {"fresh": true, "frame": 378, "calls": 1, "error": false, "rows": ["KKStudioSocket_Flow_Var_A", "KKStudioSocket_Flow_Var_B", "KKStudioSocket_Flow_Var_C", "KKStudioSocket_Flow_Var_D", "KKStudioSocket_Flow_Var_E", "KKStudioSocket_Flow_Var_F", "KKStudioSocket_Flow_Var_G", "KKStudioSocket_Flow_Var_H", "KKStudioSocket_Flow_Var_I", "KKStudioSocket_Flow_Var_J", "KKStudioSocket_Flow_Var_K", "KKStudioSocket_Flow_Var_L", "KKStudioSocket_Flow_Var_M", "KKStudioSocket_Flow_Var_N", "KKStudioSocket_Flow_Var_O", "KKStudioSocket_Flow_Var_P", "KKStudioSocket_Flow_Var_Q", "KKStudioSocket_Flow_Var_R", "KKStudioSocket_Flow_Var_S", "KKStudioSocket_Flow_Var_T"], "visible": ["KKStudioSocket_Flow_Var_A", "KKStudioSocket_Flow_Var_B", "KKStudioSocket_Flow_Var_C"], "viewport": [206.0, 97.0], "content": [190.0, 804.0], "overflow": 707.0, "scroll": [0.0, 0.0]}}
+{"test": "flow_native_list_fixture_restored", "status": "PASS"}
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\timeline_flow_lists.py", line 83, in <module>
+    if __name__=="__main__":asyncio.run(main())
+                            ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\timeline_flow_lists.py", line 68, in main
+    await req("setFlowListGeometry",**key,vector=rect)
+  File "F:\Source Projects\KKStudioSocket\tests\timeline_flow_lists.py", line 17, in req
+    assert r["type"]=="success",r
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'type': 'error', 'command': 'ui', 'adapter': 'timeline', 'action': 'setFlowListGeometry', 'code': 'invalid_value', 'message': 'Expected finite in-screen fixture rect of at least 350 pixels'}
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+Restored 25 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261213-061938673
+Studio running: False
+Port listening: False
+Matched errors: 0
+Unity matched exceptions: 0
+Studio FIFO released after verified terminal test failure: single-agent-rev138-flow-lists-focus1

@@ -82,6 +82,7 @@ namespace KKStudioSocket.UI
         private static void FlowExecCleanup(object m,BaseUnityPlugin p,object machine)
         {
             var editor=FlowEditor(p);if(editor!=null){editor.enabled=false;WriteField(editor,"_showHelp",_flowExecInitialHelp);}
+            if(_flowExecMode=="lists")FlowListRestore(editor);
             FlowExecSelect(m,Array.CreateInstance(PairType(m),0));
             if(_flowExecTrack!=null&&AllTracks(m).Any(t=>ReferenceEquals(t,_flowExecTrack)))
                 Call(m,"RemoveInterpolable",new[]{_flowExecTrack.GetType()},new[]{_flowExecTrack});
@@ -101,12 +102,13 @@ namespace KKStudioSocket.UI
             var tracks=AllTracks(m);var models=FlowModels(m);
             if(cmd.action=="createFlowExecutionFixture")
             {
-                FlowDemand(new[]{"absolute","relative","label","return","print"}.Contains(cmd.option),"invalid_value","Expected exact bounded execution fixture mode");
+                FlowDemand(new[]{"absolute","relative","label","return","print","lists"}.Contains(cmd.option),"invalid_value","Expected exact bounded execution fixture mode");
                 FlowDemand(tracks.Count==0&&_flowExecTrack==null&&_ownedFlowTrack==null&&_flowPersistenceSnapshot==null&&models.Length==1&&
                     Duration(m)>=4&&FlowExecValues(machine).Count==0,"control_disabled","Expected no tracks, no variables and duration at least four seconds");
                 var prior=FlowEditor(p);FlowDemand(prior==null||!prior.isActiveAndEnabled,"control_disabled","Close existing Flow editor");
                 _flowExecInitialHelp=prior!=null&&(bool)ReadField(prior,"_showHelp");_flowExecInitialJump=(float)ReadField(machine,"_lastJumpTime");
                 _flowExecMode=cmd.option;_flowExecReturnArmed=false;
+                if(cmd.option=="lists")FlowListPrepare(prior);
                 _flowExecTrack=Call(m,"AddInterpolable",new[]{m.GetType().Assembly.GetType("Timeline.InterpolableModel")},new[]{models[0]});
                 try
                 {
@@ -120,6 +122,7 @@ namespace KKStudioSocket.UI
                         case "label":FlowExecEdit(m,p,.8f,"JumpToLabel","KKStudioSocket_Flow_Label");FlowExecEdit(m,p,2f,"MakeLabel","KKStudioSocket_Flow_Label");break;
                         case "return":FlowExecEdit(m,p,.5f,"JumpToTimeAbsolute","2");FlowExecEdit(m,p,1.25f,"SetValueToVariable",FlowExecVariable,"1");FlowExecEdit(m,p,2.8f,"None");break;
                         case "print":FlowExecEdit(m,p,.5f,"PrintToScreen","KKStudioSocket Flow fixture");break;
+                        case "lists":FlowListCreate(m,p);break;
                     }
                     return FlowExecRead(m,machine);
                 }
@@ -129,6 +132,7 @@ namespace KKStudioSocket.UI
                 cmd.option==_flowExecMode&&KeyMap(_flowExecTrack).Count==FlowExecKeys.Count&&FlowExecKeys.All(x=>KeyMap(_flowExecTrack).Contains(x.Key)&&ReferenceEquals(KeyMap(_flowExecTrack)[x.Key],x.Value)),
                 "selection_mismatch","Expected exact owned execution track and keys");
             if(cmd.action=="flowExecutionState")return FlowExecRead(m,machine);
+            if(cmd.action=="flowListState"||cmd.action=="setFlowListScroll"||cmd.action=="setFlowListGeometry")return FlowListAction(p,cmd);
             if(cmd.action=="armFlowReturn")
             {
                 FlowDemand(_flowExecMode=="return"&&!_flowExecReturnArmed&&Math.Abs((float)ReadField(machine,"_lastJumpTime")-.5f)<.00001f&&

@@ -258,7 +258,7 @@ function Run-Test([string]$name,[string[]]$testArgs,[Diagnostics.Process]$studio
             ($FocusNativeMapPanel -and $name -ceq 'native-map-panel') -or
             ($FocusNativeAdd -and $name -ceq 'native-add-catalog' -and ($env:KKSTUDIOSOCKET_VERIFY_STOCK_PRIMITIVES -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_STOCK_MAPS -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_ORDINARY_ITEMS -ceq '1')) -or
             ($FocusNative -and $name -ceq 'native-scene-browser' -and ($env:KKSTUDIOSOCKET_VERIFY_SCENE_HIERARCHY -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_SCENE_MAP -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_SCENE_TRANSFORM -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_SCENE_VISIBILITY -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_SCENE_CAMERA_LIGHT -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_SCENE_ROUTE -ceq '1')) -or
-            ($FocusNativeItemVanilla -and $name -ceq 'native-item-vanilla') -or ($FocusNativeAdd -and $env:KKSTUDIOSOCKET_VERIFY_MATERIAL_LISTS -ceq '1' -and $name -ceq 'material-lists') -or ($FocusTimeline -and $env:KKSTUDIOSOCKET_VERIFY_TIMELINE_FLOW -ceq '1' -and $env:KKSTUDIOSOCKET_VERIFY_FLOW_EXECUTION -ceq '1' -and $name -ceq 'flow-execution')
+            ($FocusNativeItemVanilla -and $name -ceq 'native-item-vanilla') -or ($FocusNativeAdd -and $env:KKSTUDIOSOCKET_VERIFY_MATERIAL_LISTS -ceq '1' -and $name -ceq 'material-lists') -or ($FocusTimeline -and $env:KKSTUDIOSOCKET_VERIFY_TIMELINE_FLOW -ceq '1' -and $env:KKSTUDIOSOCKET_VERIFY_FLOW_EXECUTION -ceq '1' -and $name -ceq 'flow-execution') -or ($FocusTimeline -and $env:KKSTUDIOSOCKET_VERIFY_TIMELINE_FLOW -ceq '1' -and $env:KKSTUDIOSOCKET_VERIFY_FLOW_LISTS -ceq '1' -and $name -ceq 'flow-lists')
         if($eligible -and
             $proc.HasExited -and $proc.ExitCode -eq 1 -and
             (Get-Content -LiteralPath $err -Raw) -match '(?m)^AssertionError:'){
@@ -470,6 +470,7 @@ try{
     if($FocusTimeline -and $env:KKSTUDIOSOCKET_VERIFY_TIMELINE_TOOLBAR -ceq '1'){Run-Test 'timeline-toolbar' @('tests\timeline_toolbar.py')}
     if($FocusTimeline -and $env:KKSTUDIOSOCKET_VERIFY_TIMELINE_FLOW -ceq '1'){Run-Test 'timeline-flow' @('tests\timeline_flow_control.py')}
     if($FocusTimeline -and $env:KKSTUDIOSOCKET_VERIFY_TIMELINE_FLOW -ceq '1' -and $env:KKSTUDIOSOCKET_VERIFY_FLOW_EXECUTION -ceq '1'){Run-Test 'flow-execution' @('tests\timeline_flow_execution.py',(Join-Path $game 'BepInEx\LogOutput.log'))}
+    if($FocusTimeline -and $env:KKSTUDIOSOCKET_VERIFY_TIMELINE_FLOW -ceq '1' -and $env:KKSTUDIOSOCKET_VERIFY_FLOW_LISTS -ceq '1'){Run-Test 'flow-lists' @('tests\timeline_flow_lists.py')}
     if($FocusTimeline -and $env:KKSTUDIOSOCKET_VERIFY_TIMELINE_ROOT_EDITOR -ceq '1'){Run-Test 'timeline-root-editor' @('tests\timeline_root_editor.py')}
     if($FocusTimeline -and $env:KKSTUDIOSOCKET_VERIFY_TIMELINE_SCROLL -ceq '1'){Run-Test 'timeline-scroll' @('tests\timeline_scroll.py')}
     if($FocusTimeline -and $env:KKSTUDIOSOCKET_VERIFY_TIMELINE_RESIZE -ceq '1'){Run-Test 'timeline-resize' @('tests\timeline_resize.py')}

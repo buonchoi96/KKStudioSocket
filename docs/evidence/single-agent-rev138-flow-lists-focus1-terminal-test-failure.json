@@ -1,0 +1,21 @@
+﻿{
+    "session":  "single-agent-rev138-flow-lists-focus1",
+    "outcome":  "verified-terminal-test-failure",
+    "test":  {
+                 "test":  "flow-lists",
+                 "pid":  20748,
+                 "startTicks":  "639327144465469422",
+                 "exitCode":  1,
+                 "message":  "flow-lists failed (1)"
+             },
+    "ownedTestCount":  3,
+    "ownedStudioCount":  1,
+    "matchingLiveProcesses":  0,
+    "portListening":  false,
+    "restorationRows":  25,
+    "cardHashes":  null,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "matchedErrors":  0,
+    "unityErrors":  0
+}
