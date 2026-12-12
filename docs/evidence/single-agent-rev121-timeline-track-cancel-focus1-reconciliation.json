@@ -1,0 +1,15 @@
+﻿{
+    "session":  "single-agent-rev121-timeline-track-cancel-focus1",
+    "ticket":  "032e3423a37f4f45ae40e8934342056d",
+    "runnerPid":  27672,
+    "startTicks":  "639326700940678853",
+    "matchingLiveProcesses":  0,
+    "listenerCount":  0,
+    "exactRestorationRows":  25,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "runtimeMatchedErrors":  0,
+    "unityMatchedExceptions":  0,
+    "outcome":  "reconciled-terminal-test-failure",
+    "utc":  "2026-12-12T11:05:46.5930757Z"
+}

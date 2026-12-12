@@ -118,6 +118,43 @@ async def main():
                 await req("setScroll",option=axis,number=.5)
                 restored=await settle(axis,.5,True)
                 passed("timeline_native_track_held_repeat",axis=axis,holds=holds,restored=restored)
+            if os.environ.get("KKSTUDIOSOCKET_VERIFY_TIMELINE_TRACK_CANCEL")=="1":
+                cases=[]
+                for close in (False,True):
+                    await req("setScroll",option=axis,number=.05)
+                    start=await settle(axis,.05,True)
+                    await req("holdScrollbarTrack",option=axis,number=1,holdFrames=13,expect="invalid_value")
+                    first=await req("holdScrollbarTrack",option=axis,number=1,holdFrames=12)
+                    assert first["pending"] and first["nativePressed"] and first["requestedFrames"]==12,first
+                    if close:
+                        closed=await req("close")
+                        assert not closed["open"],closed
+                        ended=await req("scrollbarHoldState")
+                        assert ended["reason"]=="window_closed",ended
+                        await req("open")
+                    else:
+                        await req("setScroll",option=axis,number=.5,expect="control_disabled")
+                        ended=await req("cancelScrollbarHold")
+                        assert ended["reason"]=="cancelled",ended
+                    assert not ended["pending"] and not ended["nativePressed"],ended
+                    assert ended["frames"][0]<=ended["releaseFrame"]<ended["frames"][0]+12,ended
+                    assert ended["final"]>start["position"],ended
+                    actual=await settle(axis,ended["final"],True)
+                    assert near(actual["contentPosition"][0 if axis=="horizontal" else 1]-start["contentPosition"][0 if axis=="horizontal" else 1],-(ended["final"]-start["position"])*start["overflow"],1.5),actual
+                    await asyncio.sleep(.25)
+                    stable=await req("scrollGestureState",option=axis)
+                    assert not stable["scrollbarPressed"] and near(stable["scroll"]["position"],ended["final"]),stable
+                    again=await req("cancelScrollbarHold")
+                    assert again["reason"]==ended["reason"] and near(again["final"],ended["final"]),again
+                    cases.append(dict(close=close,start=start,hold=ended,stable=stable))
+                await req("setScroll",option=axis,number=.5)
+                await settle(axis,.5,True)
+                size=(await req("scrollGestureState",option=axis))["scrollbarSize"]
+                await req("pressScrollbarTrack",option=axis,number=-1)
+                await settle(axis,.5-size,True)
+                await req("setScroll",option=axis,number=.5)
+                restored=await settle(axis,.5,True)
+                passed("timeline_native_track_hold_interruption",axis=axis,cases=cases,restored=restored)
         initial=await req("state")
         assert initial["tracks"]==0 and not initial["playing"] and (await raw(type="tree"))["data"]==[],initial
         folders=[]; tracks=[]; before={}; old_filter=None

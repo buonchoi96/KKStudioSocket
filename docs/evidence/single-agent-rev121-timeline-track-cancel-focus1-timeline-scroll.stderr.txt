@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\timeline_scroll.py", line 247, in <module>
+    if __name__=="__main__":asyncio.run(main())
+                            ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\timeline_scroll.py", line 221, in main
+    if os.environ.get("KKSTUDIOSOCKET_VERIFY_TIMELINE_GESTURES")=="1": await gesture_checks("vertical")
+                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\timeline_scroll.py", line 142, in gesture_checks
+    actual=await settle(axis,ended["final"],True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\timeline_scroll.py", line 32, in settle
+    assert time.monotonic()<end,s
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'axis': 'vertical', 'position': 0.7182692, 'viewportSize': [223.0, 278.0], 'contentSize': [223.000031, 832.0], 'contentPosition': [0.0, 156.078888], 'overflow': 554.0, 'scrollable': True, 'keyframesY': 341.189453, 'miscY': 341.189453, 'synced': False, 'velocity': [0.0, 0.0]}

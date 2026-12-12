@@ -94,18 +94,21 @@ namespace KKStudioSocket.UI
             var ev = new PointerEventData(es) { button = PointerEventData.InputButton.Left, position = point };
             if (cmd.action == "holdScrollbarTrack")
             {
+                int frames = cmd.holdFrames ?? 3;
+                if (frames < 3 || frames > 12) throw new UiCommandException("invalid_value", "Expected holdFrames 3..12");
                 var hold = new TimelineScrollbarHold { owner = m, scroll = scroll, bar = bar, events = es,
                     pointer = ev, previousSelection = selected, axis = cmd.option, direction = direction, initial = position,
-                    size = bar.size, pending = true, reason = "holding" };
+                    size = bar.size, requestedFrames = frames, pending = true, reason = "holding" };
                 activeScrollbarHold = hold;
                 m.StartCoroutine(RunScrollbarHold(hold));
                 return ScrollbarHoldState(m);
             }
             scroll.StopMovement();
-            try { bar.OnPointerDown(ev); }
+            Coroutine repeat = null;
+            try { bar.OnPointerDown(ev); repeat = ReadField(bar, "m_PointerDownRepeat") as Coroutine; }
             finally
             {
-                bar.OnPointerUp(ev);
+                ReleaseNativeScrollbarPress(bar, ev, repeat);
                 scroll.StopMovement();
                 if (es.currentSelectedGameObject == bar.gameObject && selected != bar.gameObject) es.SetSelectedGameObject(selected);
             }

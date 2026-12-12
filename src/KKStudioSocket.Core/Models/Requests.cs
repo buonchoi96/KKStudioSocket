@@ -37,6 +37,7 @@ namespace KKStudioSocket.Models.Requests
         public string renderer;
         public float[] vector;
         public double? destination;
+        public int? holdFrames;
         public int offset = 0;
         public int limit = 50;
     }

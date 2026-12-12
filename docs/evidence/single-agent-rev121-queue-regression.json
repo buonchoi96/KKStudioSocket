@@ -1,0 +1,90 @@
+﻿[
+    {
+        "test":  "helper-parses",
+        "status":  "PASS"
+    },
+    {
+        "test":  "helper-function-definitions-unique",
+        "status":  "PASS"
+    },
+    {
+        "test":  "persistent-owner",
+        "status":  "PASS"
+    },
+    {
+        "test":  "relative-path-resolves-same-owner",
+        "status":  "PASS"
+    },
+    {
+        "test":  "fifo-enqueue-order",
+        "status":  "PASS"
+    },
+    {
+        "test":  "wrong-ticket-rejected",
+        "status":  "PASS"
+    },
+    {
+        "test":  "timeout-only-removes-own-ticket",
+        "status":  "PASS"
+    },
+    {
+        "test":  "owner-retained-during-wait",
+        "status":  "PASS"
+    },
+    {
+        "test":  "fifo-terminal-order",
+        "status":  "PASS"
+    },
+    {
+        "test":  "queue-empty-after-release",
+        "status":  "PASS"
+    },
+    {
+        "test":  "terminal-test-failure-is-not-pass",
+        "status":  "PASS"
+    },
+    {
+        "test":  "abandoned-owner-fails-closed",
+        "status":  "PASS"
+    },
+    {
+        "test":  "runner-system-console-not-test-child",
+        "status":  "PASS"
+    },
+    {
+        "test":  "owned-test-and-descendant-block",
+        "status":  "PASS"
+    },
+    {
+        "test":  "unverified-console-path-blocks",
+        "status":  "PASS"
+    },
+    {
+        "test":  "console-with-descendant-blocks",
+        "status":  "PASS"
+    },
+    {
+        "test":  "tracked-console-blocks",
+        "status":  "PASS"
+    },
+    {
+        "test":  "stale-owner-with-verified-cleanup-recovers",
+        "status":  "PASS"
+    },
+    {
+        "test":  "reused-pid-with-different-start-time-recovers",
+        "status":  "PASS"
+    },
+    {
+        "test":  "live-owner-process-rejected",
+        "status":  "PASS"
+    },
+    {
+        "test":  "active-listener-rejected",
+        "status":  "PASS"
+    },
+    {
+        "test":  "restoration-hash-mismatch-rejected",
+        "status":  "PASS"
+    }
+]
