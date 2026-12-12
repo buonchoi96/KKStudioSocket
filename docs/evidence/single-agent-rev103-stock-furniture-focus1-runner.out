@@ -1,0 +1,69 @@
+Studio FIFO acquired: single-agent-rev103-stock-furniture-focus1 (PID 22096)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+{"test": "native_add_panels_inventory", "status": "OBSERVED", "state": {"selected": -1, "panels": [{"row": 0, "id": "character:1", "name": "00_Female", "active": false, "visible": false, "enabled": true, "bindingVerified": true}, {"row": 1, "id": "character:0", "name": "01_Male", "active": false, "visible": false, "enabled": true, "bindingVerified": true}, {"row": 2, "id": "item", "name": "02_Item", "active": false, "visible": false, "enabled": true, "bindingVerified": true}, {"row": 3, "id": "map", "name": "03_Map", "active": false, "visible": false, "enabled": true, "bindingVerified": true}, {"row": 4, "id": "light", "name": "04_Light", "active": false, "visible": false, "enabled": true, "bindingVerified": true}, {"row": 5, "id": "05_Background", "name": "05_Background", "active": false, "visible": false, "enabled": true, "bindingVerified": true}, {"row": 6, "id": "06_Frame", "name": "06_Frame", "active": false, "visible": false, "enabled": true, "bindingVerified": true}]}}
+{"test": "native_add_panel", "status": "PASS", "control": "character:1", "row": 0}
+{"test": "native_add_panel", "status": "PASS", "control": "character:0", "row": 1}
+{"test": "native_add_panel", "status": "PASS", "control": "item", "row": 2}
+{"test": "native_add_panel", "status": "PASS", "control": "map", "row": 3}
+{"test": "native_add_panel", "status": "PASS", "control": "light", "row": 4}
+{"test": "native_add_panel", "status": "PASS", "control": "05_Background", "row": 5}
+{"test": "native_add_panel", "status": "PASS", "control": "06_Frame", "row": 6}
+{"test": "native_add_panel_close", "status": "PASS"}
+{"test": "native_add_groups_inventory", "status": "OBSERVED", "state": {"selected": -1, "total": 60, "items": [{"id": 0, "name": "Models", "selected": false, "enabled": true, "green": false}, {"id": 1, "name": "Base", "selected": false, "enabled": true, "green": false}, {"id": 2, "name": "Furniture", "selected": false, "enabled": true, "green": false}]}}
+{"test": "native_add_item_group", "status": "PASS"}
+{"test": "native_add_categories_inventory", "status": "OBSERVED", "state": {"group": 0, "page": {"selected": -1, "total": 3, "items": [{"id": 0, "name": "General", "selected": false, "enabled": true, "green": false}, {"id": 1, "name": "Character", "selected": false, "enabled": true, "green": false}, {"id": 65535, "name": "MOD", "selected": false, "enabled": true, "green": false}]}}}
+{"test": "native_add_item_category", "status": "PASS"}
+{"test": "native_add_items_inventory", "status": "OBSERVED", "group": 0, "category": 0, "total": 86, "items": [{"id": 0, "name": "Sphere (General)", "selected": false, "enabled": true, "green": false}, {"id": 1, "name": "Cube (General)", "selected": false, "enabled": true, "green": false}, {"id": 2, "name": "Pyramid (General)", "selected": false, "enabled": true, "green": false}, {"id": 3, "name": "Cone (General)", "selected": false, "enabled": true, "green": false}, {"id": 4, "name": "Cylinder (General)", "selected": false, "enabled": true, "green": false}, {"id": 5, "name": "Diamond (General)", "selected": false, "enabled": true, "green": false}, {"id": 6, "name": "Ring (General)", "selected": false, "enabled": true, "green": false}, {"id": 405, "name": "Star 1 (General)", "selected": false, "enabled": true, "green": false}]}
+{"test": "native_add_item_discovery", "status": "PASS"}
+{"test": "native_item_model_inventory", "status": "OBSERVED", "inventory": {"scope": "native_model", "total": 60, "categoryCount": 267, "itemCount": 4003, "items": [{"id": 0, "categoryCount": 3, "itemCount": 234}, {"id": 1, "categoryCount": 10, "itemCount": 100}, {"id": 2, "categoryCount": 7, "itemCount": 131}, {"id": 3, "categoryCount": 11, "itemCount": 158}, {"id": 4, "categoryCount": 2, "itemCount": 39}, {"id": 5, "categoryCount": 7, "itemCount": 152}, {"id": 6, "categoryCount": 19, "itemCount": 311}, {"id": 7, "categoryCount": 4, "itemCount": 126}, {"id": 9, "categoryCount": 3, "itemCount": 124}, {"id": 10, "categoryCount": 2, "itemCount": 40}, {"id": 11, "categoryCount": 66, "itemCount": 1258}, {"id": 12, "categoryCount": 10, "itemCount": 65}, {"id": 13, "categoryCount": 2, "itemCount": 45}, {"id": 14, "categoryCount": 2, "itemCount": 27}, {"id": 15, "categoryCount": 3, "itemCount": 21}, {"id": 133, "categoryCount": 2, "itemCount": 5}, {"id": 444, "categoryCount": 1, "itemCount": 2}, {"id": 501, "categoryCount": 2, "itemCount": 18}, {"id": 503, "categoryCount": 2, "itemCount": 22}, {"id": 861, "categoryCount": 4, "itemCount": 75}, {"id": 899, "categoryCount": 1, "itemCount": 1}, {"id": 1000, "categoryCount": 1, "itemCount": 18}, {"id": 1001, "categoryCount": 1, "itemCount": 3}, {"id": 1015, "categoryCount": 13, "itemCount": 61}, {"id": 1551, "categoryCount": 5, "itemCount": 24}, {"id": 1555, "categoryCount": 10, "itemCount": 99}, {"id": 1975, "categoryCount": 1, "itemCount": 3}, {"id": 1997, "categoryCount": 1, "itemCount": 31}, {"id": 2052, "categoryCount": 1, "itemCount": 31}, {"id": 2090, "categoryCount": 2, "itemCount": 6}, {"id": 2200, "categoryCount": 6, "itemCount": 62}, {"id": 2204, "categoryCount": 1, "itemCount": 1}, {"id": 2501, "categoryCount": 1, "itemCount": 4}, {"id": 3351, "categoryCount": 1, "itemCount": 5}, {"id": 3352, "categoryCount": 1, "itemCount": 1}, {"id": 3614, "categoryCount": 1, "itemCount": 7}, {"id": 5740, "categoryCount": 1, "itemCount": 1}, {"id": 6001, "categoryCount": 2, "itemCount": 12}, {"id": 6106, "categoryCount": 2, "itemCount": 7}, {"id": 7001, "categoryCount": 1, "itemCount": 1}, {"id": 7020, "categoryCount": 11, "itemCount": 165}, {"id": 7364, "categoryCount": 3, "itemCount": 41}, {"id": 7769, "categoryCount": 1, "itemCount": 9}, {"id": 9000, "categoryCount": 2, "itemCount": 6}, {"id": 9113, "categoryCount": 3, "itemCount": 11}, {"id": 9664, "categoryCount": 1, "itemCount": 3}, {"id": 9998, "categoryCount": 1, "itemCount": 2}, {"id": 20208, "categoryCount": 1, "itemCount": 1}, {"id": 74014, "categoryCount": 1, "itemCount": 28}, {"id": 83860, "categoryCount": 10, "itemCount": 46}, {"id": 88620, "categoryCount": 1, "itemCount": 8}, {"id": 90009, "categoryCount": 1, "itemCount": 25}, {"id": 92111, "categoryCount": 5, "itemCount": 10}, {"id": 98754, "categoryCount": 1, "itemCount": 1}, {"id": 123456, "categoryCount": 1, "itemCount": 1}, {"id": 131313, "categoryCount": 1, "itemCount": 2}, {"id": 407300, "categoryCount": 2, "itemCount": 23}, {"id": 739555, "categoryCount": 2, "itemCount": 246}, {"id": 847209, "categoryCount": 1, "itemCount": 2}, {"id": 7772306, "categoryCount": 3, "itemCount": 42}]}, "group0": {"scope": "native_model", "group": 0, "total": 3, "itemCount": 234, "items": [{"id": 0, "itemCount": 86}, {"id": 1, "itemCount": 86}, {"id": 65535, "itemCount": 62}]}, "visibleGroups": 60}
+{"test": "native_item_model_inventory_counts", "status": "PASS"}
+{"test": "native_add_item_create", "status": "PASS", "catalogId": 1, "rendererCount": 1}
+{"test": "native_ordinary_stock_visibility", "status": "PASS", "group": 1, "category": 6, "catalogId": 652, "renderers": 1}
+{"test": "native_add_ordinary_stock_item", "status": "PASS", "group": 1, "category": 6, "catalogId": 652, "name": "Asphalt Floor 1", "asset": "o_koi_stu_asufaruto00_01", "bundleSHA256": "0CE72A22281A46ECCDD8D50BED248C830BFE8042CE7D4CE29A5FD736E8E9CCE0", "renderers": 1, "enabledRenderers": 1}
+{"test": "native_ordinary_stock_visibility", "status": "PASS", "group": 1, "category": 8, "catalogId": 670, "renderers": 1}
+{"test": "native_add_ordinary_stock_item", "status": "PASS", "group": 1, "category": 8, "catalogId": 670, "name": "Block Wall 1", "asset": "o_koi_stu_block00_01", "bundleSHA256": "0CE72A22281A46ECCDD8D50BED248C830BFE8042CE7D4CE29A5FD736E8E9CCE0", "renderers": 1, "enabledRenderers": 1}
+{"test": "native_ordinary_stock_visibility", "status": "PASS", "group": 2, "category": 12, "catalogId": 58, "renderers": 1}
+{"test": "native_add_ordinary_stock_item", "status": "PASS", "group": 2, "category": 12, "catalogId": 58, "name": "Rectangular Table", "asset": "p_koi_stu_table00_00", "bundleSHA256": "0CE72A22281A46ECCDD8D50BED248C830BFE8042CE7D4CE29A5FD736E8E9CCE0", "renderers": 1, "enabledRenderers": 1}
+{"test": "native_ordinary_stock_visibility", "status": "PASS", "group": 2, "category": 12, "catalogId": 53, "renderers": 1}
+{"test": "native_add_ordinary_stock_item", "status": "PASS", "group": 2, "category": 12, "catalogId": 53, "name": "Desk 1", "asset": "p_koi_stu_desk00_00", "bundleSHA256": "0CE72A22281A46ECCDD8D50BED248C830BFE8042CE7D4CE29A5FD736E8E9CCE0", "renderers": 1, "enabledRenderers": 1}
+{"test": "native_ordinary_stock_visibility", "status": "PASS", "group": 2, "category": 13, "catalogId": 67, "renderers": 1}
+{"test": "native_add_ordinary_stock_item", "status": "PASS", "group": 2, "category": 13, "catalogId": 67, "name": "Chair 1", "asset": "p_koi_stu_isu00_00", "bundleSHA256": "0CE72A22281A46ECCDD8D50BED248C830BFE8042CE7D4CE29A5FD736E8E9CCE0", "renderers": 1, "enabledRenderers": 1}
+{"test": "native_ordinary_stock_visibility", "status": "PASS", "group": 2, "category": 15, "catalogId": 103, "renderers": 1}
+{"test": "native_add_ordinary_stock_item", "status": "PASS", "group": 2, "category": 15, "catalogId": 103, "name": "Small Shelf 1", "asset": "p_koi_stu_kodana00_00", "bundleSHA256": "0CE72A22281A46ECCDD8D50BED248C830BFE8042CE7D4CE29A5FD736E8E9CCE0", "renderers": 1, "enabledRenderers": 1}
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\native_add_catalog.py", line 440, in <module>
+    if __name__=="__main__":asyncio.run(main())
+                            ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_add_catalog.py", line 210, in main
+    state=await workspace("setVisible",objectId=q["objectId"],value=visible)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_add_catalog.py", line 15, in workspace
+    async def workspace(action,**p):return await raw(type="ui",adapter="nativeWorkspace",action=action,**p)
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\native_add_catalog.py", line 12, in raw
+    assert r["type"]=="success",r
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'type': 'error', 'command': 'ui', 'adapter': 'nativeWorkspace', 'action': 'setVisible', 'code': 'unsupported_object', 'message': 'Visibility requires an independent reviewed stock item leaf'}
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+Restored 25 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261212-110847030
+Studio running: False
+Port listening: False
+Matched errors: 0
+Unity matched exceptions: 0
+Studio FIFO released after verified terminal test failure: single-agent-rev103-stock-furniture-focus1

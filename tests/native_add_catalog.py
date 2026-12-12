@@ -172,6 +172,12 @@ async def main():
                     (2,"Furniture",12,"Desk",53,"Desk 1","p_koi_stu_desk00_00"),
                     (2,"Furniture",13,"Chair",67,"Chair 1","p_koi_stu_isu00_00"),
                     (2,"Furniture",15,"Shelves",103,"Small Shelf 1","p_koi_stu_kodana00_00"),
+                    (2,"Furniture",13,"Chair",68,"Chair 2","p_koi_stu_isu03_00"),
+                    (2,"Furniture",13,"Chair",69,"Dining Chair 1","p_koi_stu_isu06_00"),
+                    (2,"Furniture",13,"Chair",72,"Wooden Chair","p_koi_stu_isu05_00"),
+                    (2,"Furniture",15,"Shelves",104,"Small Shelf 2","p_koi_stu_kodana01_00"),
+                    (2,"Furniture",15,"Shelves",108,"Office Shelf 1","p_koi_stu_tana03_00"),
+                    (2,"Furniture",15,"Shelves",120,"Library Shelf 1","p_koi_stu_kitana00_00"),
                 )
                 # Review every exact live identity before any fixture creation.
                 async def ordinary_item(fixture):
