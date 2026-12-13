@@ -5,6 +5,7 @@ using System.Linq;
 using System.Reflection;
 using BepInEx;
 using BepInEx.Bootstrap;
+using BepInEx.Configuration;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
@@ -18,7 +19,7 @@ namespace KKStudioSocket.UI
         private const string Guid = "com.deathweasel.bepinex.materialeditor.studio";
         private const BindingFlags I = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
         private const BindingFlags S = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static;
-        private static readonly string[] Actions = { "state", "open", "close", "search", "showLists", "scrollState", "scroll", "focusSearch",
+        private static readonly string[] Actions = { "state", "open", "close", "search", "showLists", "scrollState", "scroll", "focusSearch", "persistSearchState", "setPersistSearch",
             "renderers", "materials", "selectRenderer", "selectMaterial", "filterRenderers", "filterMaterials",
             "rows", "readProperty", "setProperty", "resetProperty", "shaderOptions", "readShader", "setShader", "resetShader", "readTexture", "importTexturePng", "resetTexture", "copyEdits", "pasteEdits", "clipboardState", "duplicateMaterial", "removeMaterialCopy", "openRename", "renameState", "renameRenderers", "renameSelectRenderer", "renameText", "renameApply", "closeRename", "openCharacter", "characterState", "characterScopes", "selectCharacterScope", "characterRows", "characterRenderers", "characterSearch" };
         public string Id { get { return "materialEditor"; } }
@@ -94,6 +95,7 @@ namespace KKStudioSocket.UI
                     searchInput.Select();
                     return new { focused = EventSystem.current.currentSelectedGameObject == searchInput.gameObject };
                 case "scrollState": case "scroll": return ScrollAction(m, cmd);
+                case "persistSearchState": case "setPersistSearch": return PersistSearchAction(m, cmd);
                 case "showLists":
                     if (!cmd.value.HasValue) throw new UiCommandException("invalid_value", "Expected boolean");
                     if ((bool)StaticField(m, "RenameListVisible")) throw new UiCommandException("control_disabled", "Close rename panel first");
@@ -370,6 +372,38 @@ namespace KKStudioSocket.UI
         private static Type UiType(object m) { return m.GetType().Assembly.GetType("MaterialEditorAPI.MaterialEditorUI"); }
         private static bool Visible(object m) { return (bool)UiType(m).GetProperty("Visible", S).GetValue(null, null); }
         private static void SetVisible(object m, bool value) { UiType(m).GetProperty("Visible", S).SetValue(null, value, null); }
+        // Material Editor 4.1 creates the PersistSearch toggle under the exact native DragPanel.
+        // Its own onValueChanged listener updates the BepInEx setting; never write the config directly.
+        private static object PersistSearchAction(object m, UiCommand cmd)
+        {
+            var header = StaticField(m, "DragPanel") as Image;
+            var panel = StaticField(m, "MaterialEditorMainPanel") as Image;
+            var filter = StaticField(m, "FilterInputField") as InputField;
+            if (header == null || panel == null || header.transform.parent != panel.transform || filter == null || filter.transform.parent != header.transform)
+                throw new UiCommandException("unsupported_layout", "Native Material Editor header layout changed");
+            var matching = header.GetComponentsInChildren<Toggle>(true).Where(t => t.name == "PersistSearch" && t.transform.parent == header.transform).ToArray();
+            if (matching.Length != 1) throw new UiCommandException("unsupported_layout", "Expected exactly one native PersistSearch toggle");
+            var toggle = matching[0];
+            var baseType = m.GetType().Assembly.GetType("MaterialEditorAPI.MaterialEditorPluginBase");
+            if (baseType == null || baseType.BaseType != typeof(BaseUnityPlugin) || m.GetType().BaseType != UiType(m))
+                throw new UiCommandException("unsupported_layout", "Native Material Editor base type changed");
+            var property = baseType.GetProperty("PersistFilter", S | BindingFlags.DeclaredOnly);
+            var entry = property == null ? null : property.GetValue(null, null) as ConfigEntry<bool>;
+            if (entry == null || entry.Definition.Section != "Config" || entry.Definition.Key != "Persist Filter")
+                throw new UiCommandException("unsupported_layout", "Native PersistFilter config ABI changed");
+            bool available = toggle.isActiveAndEnabled && toggle.IsInteractable();
+            if (toggle.isOn != entry.Value) throw new UiCommandException("unexpected_readback", "Native toggle and persisted filter setting disagree");
+            if (cmd.action == "setPersistSearch")
+            {
+                if (!cmd.value.HasValue) throw new UiCommandException("invalid_value", "Expected boolean");
+                if (!available) throw new UiCommandException("control_disabled", "Native PersistSearch toggle unavailable");
+                toggle.isOn = cmd.value.Value;
+                if (toggle.isOn != cmd.value.Value || entry.Value != cmd.value.Value)
+                    throw new UiCommandException("unexpected_readback", "Native PersistSearch listener did not update config");
+            }
+            return new { enabled = toggle.isOn, configured = entry.Value, interactable = available, search = (string)StaticField(m, "CurrentFilter"), input = filter.text };
+        }
+
         private static object State(object m)
         {
             var go = Field(m, "CurrentGameObject") as GameObject;

@@ -1,0 +1,38 @@
+Studio FIFO acquired: single-agent-rev147-material-persist-search-focus1 (PID 11672)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+native-add-catalog PASS assertions=35
+{"test": "material_persist_search_cleanup", "status": "PASS"}
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\material_editor_persist_search.py", line 105, in <module>
+    if __name__=="__main__":asyncio.run(main())
+                            ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\material_editor_persist_search.py", line 54, in main
+    original=await req("persistSearchState",objectId=source)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\material_editor_persist_search.py", line 21, in req
+    assert r["type"]=="success",r
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'type': 'error', 'command': 'ui', 'adapter': 'materialEditor', 'action': 'persistSearchState', 'code': 'unsupported_layout', 'message': 'Native Material Editor base type changed'}
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+Restored 25 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261213-115410674
+Studio running: False
+Port listening: False
+Matched errors: 0
+Unity matched exceptions: 0
+Studio FIFO released after verified terminal test failure: single-agent-rev147-material-persist-search-focus1

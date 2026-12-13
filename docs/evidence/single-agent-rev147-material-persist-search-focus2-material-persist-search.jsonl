@@ -1,0 +1,5 @@
+{"test": "material_persist_search_disabled", "status": "PASS", "filtered": {"enabled": false, "configured": false, "interactable": true, "search": "KKSS_ABSENT_PERSIST_SEARCH_147", "input": "KKSS_ABSENT_PERSIST_SEARCH_147"}, "after": {"enabled": false, "configured": false, "interactable": true, "search": "", "input": ""}, "counts": [54, 0, 54], "disk": false}
+{"test": "material_persist_search_enabled", "status": "PASS", "after": {"enabled": true, "configured": true, "interactable": true, "search": "KKSS_ABSENT_PERSIST_SEARCH_147", "input": "KKSS_ABSENT_PERSIST_SEARCH_147"}, "counts": [54, 0, 54], "disk": true}
+{"test": "material_persist_search_native_guards_and_idempotence", "status": "PASS"}
+{"test": "material_persist_search_restore", "status": "PASS", "restored": {"enabled": false, "configured": false, "interactable": true, "search": "", "input": ""}, "disk": false}
+{"test": "material_persist_search_cleanup", "status": "PASS"}

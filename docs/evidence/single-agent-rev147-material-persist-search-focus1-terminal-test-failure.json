@@ -1,0 +1,21 @@
+﻿{
+    "session":  "single-agent-rev147-material-persist-search-focus1",
+    "outcome":  "verified-terminal-test-failure",
+    "test":  {
+                 "test":  "material-persist-search",
+                 "pid":  12080,
+                 "startTicks":  "639327345068492622",
+                 "exitCode":  1,
+                 "message":  "material-persist-search failed (1)"
+             },
+    "ownedTestCount":  3,
+    "ownedStudioCount":  1,
+    "matchingLiveProcesses":  0,
+    "portListening":  false,
+    "restorationRows":  25,
+    "cardHashes":  null,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "matchedErrors":  0,
+    "unityErrors":  0
+}
