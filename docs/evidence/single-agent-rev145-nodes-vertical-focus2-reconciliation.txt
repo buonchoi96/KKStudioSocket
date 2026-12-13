@@ -1,0 +1,6 @@
+﻿Build failed with CS0246 before deployment, backup creation or Studio startup. No runtime or new restoration occurred. Rehashed all 25 original Focus1 restoration rows, unchanged.
+Restored 25 exact preference/cache file states; backup: prior Focus1 reconciled baseline (reverified after compile-only failure).
+Studio running: False
+Port listening: False
+Matched errors: not applicable (no runtime launched)
+Unity matched exceptions: not applicable (no runtime launched)

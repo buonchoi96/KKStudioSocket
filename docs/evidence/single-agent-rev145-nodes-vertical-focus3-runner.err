@@ -1,0 +1,7 @@
+nodes-geometry failed (1)
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:780 char:9
++         throw $script:knownTestFailure.message
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (nodes-geometry failed (1):String) [], RuntimeException
+    + FullyQualifiedErrorId : nodes-geometry failed (1)
+ 

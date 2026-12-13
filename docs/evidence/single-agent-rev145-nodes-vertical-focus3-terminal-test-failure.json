@@ -1,0 +1,21 @@
+﻿{
+    "session":  "single-agent-rev145-nodes-vertical-focus3",
+    "outcome":  "verified-terminal-test-failure",
+    "test":  {
+                 "test":  "nodes-geometry",
+                 "pid":  23032,
+                 "startTicks":  "639327333847018703",
+                 "exitCode":  1,
+                 "message":  "nodes-geometry failed (1)"
+             },
+    "ownedTestCount":  5,
+    "ownedStudioCount":  1,
+    "matchingLiveProcesses":  0,
+    "portListening":  false,
+    "restorationRows":  25,
+    "cardHashes":  null,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "matchedErrors":  0,
+    "unityErrors":  0
+}

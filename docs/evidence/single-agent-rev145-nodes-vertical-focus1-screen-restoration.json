@@ -1,0 +1,41 @@
+﻿{
+    "before":  {
+                   "value":  [
+                                 {
+                                     "Name":  "Screenmanager Is Fullscreen mode_h3981298716",
+                                     "Value":  0,
+                                     "Kind":  "DWord"
+                                 },
+                                 {
+                                     "Name":  "Screenmanager Resolution Height_h2627697771",
+                                     "Value":  720,
+                                     "Kind":  "DWord"
+                                 },
+                                 {
+                                     "Name":  "Screenmanager Resolution Width_h182942802",
+                                     "Value":  1280,
+                                     "Kind":  "DWord"
+                                 }
+                             ],
+                   "Count":  3
+               },
+    "after":  [
+                  {
+                      "Name":  "Screenmanager Is Fullscreen mode_h3981298716",
+                      "Value":  0,
+                      "Kind":  "DWord"
+                  },
+                  {
+                      "Name":  "Screenmanager Resolution Height_h2627697771",
+                      "Value":  720,
+                      "Kind":  "DWord"
+                  },
+                  {
+                      "Name":  "Screenmanager Resolution Width_h182942802",
+                      "Value":  1280,
+                      "Kind":  "DWord"
+                  }
+              ],
+    "restored":  true,
+    "recovery":  "Already exactly equal; no registry write required"
+}

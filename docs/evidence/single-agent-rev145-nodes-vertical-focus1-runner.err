@@ -1,0 +1,7 @@
+Exception calling "SetValue" with "3" argument(s): "Cannot write to the registry key."
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:653 char:44
++ ... reenBefore){$key.SetValue($row.Name,[int]$row.Value,[Microsoft.Win32. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : UnauthorizedAccessException
+ 

@@ -3,6 +3,7 @@ using System.Linq;
 using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
+using KKStudioSocket.Models.Requests;
 
 namespace KKStudioSocket.UI
 {
@@ -137,6 +138,21 @@ namespace KKStudioSocket.UI
                 repaintSize = settled ? new[] { _observedWindow.width, _observedWindow.height } : null,
                 observedScreen = new[] { _windowScreen.x, _windowScreen.y },
                 observationAge = Time.realtimeSinceStartup - _windowObservedAt };
+        }
+
+        private static bool _verticalFixturePrepared;
+        private static object PrepareVerticalFixture(object m, UiCommand cmd)
+        {
+            if (Environment.GetEnvironmentVariable("KKSTUDIOSOCKET_VERIFY_NODES_VERTICAL") != "1" ||
+                Environment.GetEnvironmentVariable("KKSTUDIOSOCKET_VERIFY_NODES_GEOMETRY") != "1" || cmd.value != true ||
+                _verticalFixturePrepared || Studio.Studio.Instance == null || Studio.Studio.Instance.dicObjectCtrl.Count != 0 || List(m).Count != 0)
+                throw new UiCommandException("fixture_mismatch", "Expected one disposable empty-scene geometry fixture");
+            NativeWindowRect(m);
+            var original = new[] { Screen.width, Screen.height };
+            if (Screen.fullScreen) throw new UiCommandException("fixture_mismatch", "Expected windowed Studio runtime");
+            Screen.SetResolution(1280, 820, false);
+            _verticalFixturePrepared = true;
+            return new { original, requested = new[] { 1280, 820 } };
         }
 
         private static object MoveWindow(object m, float[] position)

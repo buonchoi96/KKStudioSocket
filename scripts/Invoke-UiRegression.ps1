@@ -56,6 +56,8 @@ if($env:KKSTUDIOSOCKET_VERIFY_FK_ITEM -ceq '1'){
     if(!(Test-Path -LiteralPath (Join-Path $game 'CharaStudio.exe'))){throw 'FK fixture game path is not a Studio installation'}
     $env:KKSTUDIOSOCKET_FK_ITEM_GAME_PATH=$game
 }
+$nodesVertical=$env:KKSTUDIOSOCKET_VERIFY_NODES_VERTICAL -ceq '1'
+if($nodesVertical -and (!$FocusNodes -or $env:KKSTUDIOSOCKET_VERIFY_NODES_GEOMETRY -cne '1' -or $ShowStartupDialog -or $VerifyNavigationRestart -or $VerifyQuickAccessRestart)){throw 'Vertical geometry fixture requires non-restarting FocusNodes with geometry opt-in'}
 . (Join-Path $PSScriptRoot 'StudioRuntimeQueue.ps1')
 if($env:KKSTUDIOSOCKET_VERIFY_MATERIAL_LISTS -ceq '1'){if(!$FocusNativeAdd){throw 'Material lists require FocusNativeAdd'};$env:KKSTUDIOSOCKET_MATERIAL_LIST_GAME_PATH=$game}
 $queueDirectory=Join-Path $root 'docs\agent-reports\runtime-queue'
@@ -264,7 +266,7 @@ function Run-Test([string]$name,[string[]]$testArgs,[Diagnostics.Process]$studio
             ($FocusNativeMapPanel -and $name -ceq 'native-map-panel') -or
             ($FocusNativeAdd -and $name -ceq 'native-add-catalog' -and ($env:KKSTUDIOSOCKET_VERIFY_STOCK_PRIMITIVES -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_STOCK_MAPS -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_ORDINARY_ITEMS -ceq '1')) -or
             ($FocusNative -and $name -ceq 'native-scene-browser' -and ($env:KKSTUDIOSOCKET_VERIFY_SCENE_HIERARCHY -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_SCENE_MAP -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_SCENE_TRANSFORM -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_SCENE_VISIBILITY -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_SCENE_CAMERA_LIGHT -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_SCENE_ROUTE -ceq '1')) -or
-            ($FocusNativeItemVanilla -and $name -ceq 'native-item-vanilla') -or ($FocusNativeAdd -and $env:KKSTUDIOSOCKET_VERIFY_MATERIAL_LISTS -ceq '1' -and $name -ceq 'material-lists') -or ($FocusNativeAdd -and $env:KKSTUDIOSOCKET_VERIFY_MATERIAL_CLIPBOARD_EXTENDED -ceq '1' -and $name -ceq 'material-clipboard-extended') -or ($FocusTimeline -and $env:KKSTUDIOSOCKET_VERIFY_TIMELINE_FLOW -ceq '1' -and $env:KKSTUDIOSOCKET_VERIFY_FLOW_EXECUTION -ceq '1' -and $name -ceq 'flow-execution') -or ($FocusTimeline -and $env:KKSTUDIOSOCKET_VERIFY_TIMELINE_FLOW -ceq '1' -and $env:KKSTUDIOSOCKET_VERIFY_FLOW_LISTS -ceq '1' -and $name -ceq 'flow-lists') -or ($FocusConfig -and $env:KKSTUDIOSOCKET_VERIFY_RUE_VISIBILITY -ceq '1' -and $env:KKSTUDIOSOCKET_VERIFY_RUE_SEARCH -ceq '1' -and $name -ceq 'rue-search') -or ($FocusConfig -and $env:KKSTUDIOSOCKET_VERIFY_CONFIG_DOUBLE -ceq '1' -and $name -ceq 'config-double')
+            ($FocusNativeItemVanilla -and $name -ceq 'native-item-vanilla') -or ($FocusNativeAdd -and $env:KKSTUDIOSOCKET_VERIFY_MATERIAL_LISTS -ceq '1' -and $name -ceq 'material-lists') -or ($FocusNativeAdd -and $env:KKSTUDIOSOCKET_VERIFY_MATERIAL_CLIPBOARD_EXTENDED -ceq '1' -and $name -ceq 'material-clipboard-extended') -or ($FocusTimeline -and $env:KKSTUDIOSOCKET_VERIFY_TIMELINE_FLOW -ceq '1' -and $env:KKSTUDIOSOCKET_VERIFY_FLOW_EXECUTION -ceq '1' -and $name -ceq 'flow-execution') -or ($FocusTimeline -and $env:KKSTUDIOSOCKET_VERIFY_TIMELINE_FLOW -ceq '1' -and $env:KKSTUDIOSOCKET_VERIFY_FLOW_LISTS -ceq '1' -and $name -ceq 'flow-lists') -or ($FocusConfig -and $env:KKSTUDIOSOCKET_VERIFY_RUE_VISIBILITY -ceq '1' -and $env:KKSTUDIOSOCKET_VERIFY_RUE_SEARCH -ceq '1' -and $name -ceq 'rue-search') -or ($FocusConfig -and $env:KKSTUDIOSOCKET_VERIFY_CONFIG_DOUBLE -ceq '1' -and $name -ceq 'config-double') -or ($FocusNodes -and $nodesVertical -and $name -ceq 'nodes-geometry')
         if($eligible -and
             $proc.HasExited -and $proc.ExitCode -eq 1 -and
             (Get-Content -LiteralPath $err -Raw) -match '(?m)^AssertionError:'){
@@ -326,6 +328,19 @@ function Audio-Manifest {
 $audioBefore=if($audioEnabled){Audio-Manifest}else{@()}
 $previousCardId=$env:KKSTUDIOSOCKET_CARD_FIXTURE_ID
 $p=$null
+$screenBefore=$null
+$screenRegistryPath='HKCU:\Software\illusion\Koikatu\CharaStudio'
+function Get-NodesScreenPreferences {
+    $key=Get-Item -LiteralPath $screenRegistryPath -ErrorAction Stop
+    try{
+        $items=@($key.GetValueNames()|Where-Object {$_ -like 'Screenmanager *'}|Sort-Object|ForEach-Object {
+            if($key.GetValueKind($_) -ne [Microsoft.Win32.RegistryValueKind]::DWord){throw 'Unexpected Screenmanager registry value kind'}
+            [pscustomobject]@{Name=$_;Value=[int]$key.GetValue($_);Kind='DWord'}
+        })
+        if($items.Count -lt 3){throw 'Expected existing native Screenmanager preferences'}
+        return $items
+    }finally{$key.Close()}
+}
 try{
     if($FocusNativeMedia -or @($PSBoundParameters.Keys|Where-Object {$_ -like 'Focus*'}).Count -eq 0){
     Add-Type -AssemblyName System.Drawing
@@ -394,6 +409,10 @@ try{
     $previousBetterSceneFixture=$env:KKSTUDIOSOCKET_BETTER_SCENE_FIXTURE
     if($env:KKSTUDIOSOCKET_VERIFY_BETTER_SCENE_FIXTURE -ceq '1'){$env:KKSTUDIOSOCKET_BETTER_SCENE_FIXTURE=$nativeFixtureDir}
     $env:KKSTUDIOSOCKET_FIXTURE_DIR=$fixtureDir
+    if($nodesVertical){
+        $screenBefore=@(Get-NodesScreenPreferences)
+        $screenBefore|ConvertTo-Json -Depth 3|Set-Content -LiteralPath (Join-Path $backup 'nodes-screen-preferences.json') -Encoding UTF8
+    }
     try{if($ShowStartupDialog){$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -ArgumentList '-show-screen-selector' -WorkingDirectory $game -PassThru}else{$p=Start-Process -FilePath (Join-Path $game 'CharaStudio.exe') -WorkingDirectory $game -PassThru}}finally{$env:KKSTUDIOSOCKET_FIXTURE_DIR=$previousFixtureDir;$env:KKSTUDIOSOCKET_NAV_FIXTURE_DIR=$previousNavFixtureDir;$env:KKSTUDIOSOCKET_BETTER_SCENE_FIXTURE=$previousBetterSceneFixture}
     $script:runnerStudioIds+=@($p.Id)
     $p.Id|Set-Content bin\agent-studio.pid
@@ -698,6 +717,23 @@ try{
     if(($sceneBefore -join '|') -cne ($sceneAfter -join '|')){throw 'User scene file manifest changed unexpectedly; inspect manifests'}
     Write-Host "Unchanged user scene hashes: $($sceneAfter.Count)"
     Write-Host "Restored $($restored.Count) exact preference/cache file states; backup: $backup"
+    if($null -ne $screenBefore){
+        $screenAfter=@(Get-NodesScreenPreferences)
+        if(($screenBefore|ConvertTo-Json -Compress) -cne ($screenAfter|ConvertTo-Json -Compress)){
+            $key=[Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Software\illusion\Koikatu\CharaStudio',$true)
+            if(!$key){throw 'Cannot open native Screenmanager preferences for restoration'}
+            try{
+                foreach($name in @($key.GetValueNames()|Where-Object {$_ -like 'Screenmanager *'})){
+                    if($name -cnotin @($screenBefore.Name)){$key.DeleteValue($name,$false)}
+                }
+                foreach($row in $screenBefore){$key.SetValue($row.Name,[int]$row.Value,[Microsoft.Win32.RegistryValueKind]::DWord)}
+            }finally{$key.Close()}
+            $screenAfter=@(Get-NodesScreenPreferences)
+        }
+        if(($screenBefore|ConvertTo-Json -Compress) -cne ($screenAfter|ConvertTo-Json -Compress)){throw 'Screenmanager exact restoration mismatch'}
+        [pscustomobject]@{before=$screenBefore;after=$screenAfter;restored=$true}|ConvertTo-Json -Depth 5|Set-Content -LiteralPath (Join-Path $evidence "$EvidencePrefix-screen-restoration.json") -Encoding UTF8
+        Write-Host "Restored $($screenBefore.Count) exact native Screenmanager values"
+    }
 }
 $studioRunning=[bool](Get-LiveGameProcesses)
 $portListening=[bool](Get-NetTCPConnection -LocalPort 8765 -State Listen -ErrorAction SilentlyContinue)

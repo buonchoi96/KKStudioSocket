@@ -1,0 +1,6 @@
+Studio FIFO acquired: single-agent-rev145-nodes-vertical-focus2 (PID 14316)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+F:\Source Projects\KKStudioSocket\src\KKStudioSocket.Core\UI\NodesConstraintsUiAdapter.Geometry.cs(143,64): error CS0246: The type or namespace name 'UiCommand' could not be found (are you missing a using directive or an assembly reference?) [F:\Source Projects\KKStudioSocket\src\KKStudioSocket.KK\KK.KKStudioSocket.csproj]
+WARNING: Studio FIFO owner retained for single-agent-rev145-nodes-vertical-focus2; do not clear automatically. Inspect 
+runner evidence and process identity.

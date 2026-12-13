@@ -62,6 +62,7 @@ namespace KKStudioSocket.UI
             switch (cmd.action)
             {
                 case "windowGeometry": return WindowGeometry(m);
+                case "prepareVerticalFixture": return PrepareVerticalFixture(m, cmd);
                 case "moveWindow": return MoveWindow(m, cmd.vector);
                 case "search":
                     if (cmd.search == null || cmd.search.Length > 128) throw new UiCommandException("invalid_search", "Expected search of at most 128 characters");

@@ -1,5 +1,5 @@
 """Verify exact NodesConstraints position using native GUI Repaint readback."""
-import asyncio,json,time
+import asyncio,json,os,time
 import websockets
 
 def near(a,b,tol=.25):
@@ -26,8 +26,21 @@ async def main():
                 assert time.monotonic()<end,s
                 await asyncio.sleep(.1)
         initial=await req("state")
+        vertical_fixture=os.environ.get("KKSTUDIOSOCKET_VERIFY_NODES_VERTICAL")=="1"
         await req("open")
+        if vertical_fixture:
+            await req("prepareVerticalFixture",value=False,expect="fixture_mismatch")
+            prepared=await req("prepareVerticalFixture",value=True)
+            assert prepared["requested"]==[1280,820],prepared
+            await req("prepareVerticalFixture",value=True,expect="fixture_mismatch")
         before=await settle()
+        if vertical_fixture:
+            deadline=time.monotonic()+10
+            while before["screen"]!=prepared["requested"]:
+                assert time.monotonic()<deadline,(prepared,before)
+                await asyncio.sleep(.15)
+                before=await settle()
+            passed("nodes_geometry_fixture_resolution",request=prepared,state=before)
         try:
             await req("moveWindow",vector=[-1,0],expect="invalid_value")
             await req("moveWindow",vector=[0],expect="invalid_value")
@@ -50,6 +63,23 @@ async def main():
             same=await settle()
             assert near(same["position"],target) and near(same["size"],before["size"]),same
             passed("nodes_geometry_idempotent")
+            if vertical_fixture:
+                x,y=after["position"];sw,sh=after["screen"]
+                extent=max(after["size"][1],after["repaintSize"][1])
+                assert y+extent<=sh,("Insufficient baseline vertical fixture extent",after)
+                dy=next((d for d in (16,-16) if 0<=y+d and y+d+extent<=sh),None)
+                assert dy is not None,("Insufficient positive vertical fixture extent",after)
+                vertical=[x,y+dy]
+                await req("moveWindow",vector=vertical)
+                moved=await settle()
+                assert near(moved["position"],vertical) and near(moved["size"],after["size"]) and near(moved["repaintSize"],after["repaintSize"]),moved
+                assert near([a-b for a,b in zip(moved["guiOrigin"],after["guiOrigin"])],[0,dy]),(after,moved)
+                assert moved["repaintFrame"]>after["repaintFrame"] and moved["repaintFrame"]==moved["rectFrame"],moved
+                await req("moveWindow",vector=target)
+                reversed_state=await settle()
+                assert near(reversed_state["position"],after["position"]) and near(reversed_state["guiOrigin"],after["guiOrigin"]),reversed_state
+                assert reversed_state["repaintFrame"]>moved["repaintFrame"],reversed_state
+                passed("nodes_geometry_vertical",before=after,after=moved,reversed=reversed_state)
             await req("close")
             await req("windowGeometry",expect="window_closed")
             await req("moveWindow",vector=target,expect="window_closed")

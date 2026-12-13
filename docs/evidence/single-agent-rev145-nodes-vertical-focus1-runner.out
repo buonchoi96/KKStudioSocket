@@ -1,0 +1,34 @@
+Studio FIFO acquired: single-agent-rev145-nodes-vertical-focus1 (PID 9168)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+nodes-lookat PASS assertions=6
+nodes-lifecycle PASS assertions=24
+nodes-channel PASS assertions=11
+{"test": "nodes_geometry_guard", "status": "PASS", "state": {"position": [440.0, 110.0], "size": [486.0, 575.0], "screen": [1280, 720], "settled": true, "repaintFrame": 4139, "rectFrame": 4139, "guiOrigin": [440.0, 110.0], "observationPending": false, "repaintSize": [486.0, 703.0], "observedScreen": [1280.0, 720.0], "observationAge": 0.108192444}}
+{"test": "nodes_geometry_move", "status": "PASS", "before": {"position": [440.0, 110.0], "size": [486.0, 575.0], "screen": [1280, 720], "settled": true, "repaintFrame": 4139, "rectFrame": 4139, "guiOrigin": [440.0, 110.0], "observationPending": false, "repaintSize": [486.0, 703.0], "observedScreen": [1280.0, 720.0], "observationAge": 0.108192444}, "after": {"position": [464.0, 110.0], "size": [486.0, 575.0], "screen": [1280, 720], "settled": true, "repaintFrame": 4159, "rectFrame": 4159, "guiOrigin": [464.0, 110.0], "observationPending": false, "repaintSize": [486.0, 703.0], "observedScreen": [1280.0, 720.0], "observationAge": 0.001449585}}
+{"test": "nodes_geometry_idempotent", "status": "PASS"}
+{"test": "nodes_geometry_restore", "status": "PASS", "state": {"position": [440.0, 110.0], "size": [486.0, 575.0], "screen": [1280, 720], "settled": true, "repaintFrame": 4165, "rectFrame": 4165, "guiOrigin": [440.0, 110.0], "observationPending": false, "repaintSize": [486.0, 703.0], "observedScreen": [1280.0, 720.0], "observationAge": 0.0011138916}}
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\nodes_constraints_geometry.py", line 85, in <module>
+    if __name__=="__main__":asyncio.run(main())
+                            ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\nodes_constraints_geometry.py", line 56, in main
+    assert y+extent+16<=sh,("Insufficient positive vertical fixture extent",after)
+           ^^^^^^^^^^^^^^^
+AssertionError: ('Insufficient positive vertical fixture extent', {'position': [464.0, 110.0], 'size': [486.0, 575.0], 'screen': [1280, 720], 'settled': True, 'repaintFrame': 4159, 'rectFrame': 4159, 'guiOrigin': [464.0, 110.0], 'observationPending': False, 'repaintSize': [486.0, 703.0], 'observedScreen': [1280.0, 720.0], 'observationAge': 0.001449585})
+WARNING: Studio FIFO owner retained for single-agent-rev145-nodes-vertical-focus1; do not clear automatically. Inspect 
+runner evidence and process identity.

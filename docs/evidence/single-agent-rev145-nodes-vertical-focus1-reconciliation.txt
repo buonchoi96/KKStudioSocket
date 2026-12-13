@@ -1,0 +1,9 @@
+﻿Failed vertical fixture, no coverage credit. Registry restoration initially failed on read-only handle; before/after 3 exact DWord values equal without mutation.
+Removed two verified run-created empty directories.
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+Restored 25 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261213-112545900
+Studio running: False
+Port listening: False
+Matched errors: 0
+Unity matched exceptions: 0
