@@ -1,0 +1,34 @@
+﻿[
+    {
+        "channel":  "rotation",
+        "test":  "nodes_factor_disabled_persistence",
+        "slot":  "3aeb466a1f1a431faa019b2be8da381b",
+        "sha256":  "03973E0509D7B5BE8FA7EBEBCB6E126DDA6A80EBC96B634FAACB5E34B9CD5E9E",
+        "bytes":  10098,
+        "verified":  true
+    },
+    {
+        "channel":  "rotation",
+        "test":  "nodes_factor_enabled_persistence",
+        "slot":  "d91a736c4cab476ca67564a99159bf74",
+        "sha256":  "72C16CE25F6356F404B054899FB214584CEC57B3CBA3DB25ECBC93C6E1A77803",
+        "bytes":  10097,
+        "verified":  true
+    },
+    {
+        "channel":  "scale",
+        "test":  "nodes_factor_disabled_persistence",
+        "slot":  "4df124532b1a4f309557dae9d95b290b",
+        "sha256":  "500C723B4042B6A29C64833FD8EF66C9C009E8DBAAC01C50D9843F95994D5DEB",
+        "bytes":  10093,
+        "verified":  true
+    },
+    {
+        "channel":  "scale",
+        "test":  "nodes_factor_enabled_persistence",
+        "slot":  "0549fa3d749c467382de1cdda154ecb1",
+        "sha256":  "88A2358F633348C8B38DCB0778B50DD7EF80785766E3F62DD6FE8BEC509434CB",
+        "bytes":  11608,
+        "verified":  true
+    }
+]
