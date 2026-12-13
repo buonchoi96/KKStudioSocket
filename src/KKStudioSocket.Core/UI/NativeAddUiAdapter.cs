@@ -218,7 +218,7 @@ namespace KKStudioSocket.UI
         public object Describe()
         {
 #if KK
-            return new{id=Id,available=Studio()!=null,actions=new[]{"panels","setPanel","groups","selectGroup","categories","selectCategory","items","itemInventory","addItem","lights","addLight","maps","mapState","setMap","mapPanelState","setMapPanel","setMapOption","setMapTransform","setMapSunLight","setMapDrag","directButtons","directBindingInventory","addDirect","viewportCameraState","mediaCatalog","mediaState","setMedia","characterCatalog","characterState","selectCharacter","previewCharacter","sortCharacter","refreshCharacter","loadCharacter","changeCharacter","changeCharacters","characterObjectState"}};
+            return new{id=Id,available=Studio()!=null,actions=new[]{"panels","setPanel","groups","selectGroup","categories","selectCategory","items","itemInventory","addItem","lights","addLight","maps","mapState","setMap","mapPanelState","setMapPanel","setMapOption","setMapTransform","setMapSunLight","setMapDrag","directButtons","directBindingInventory","addDirect","viewportCameraState","catalogGeometry","mediaCatalog","mediaState","setMedia","characterCatalog","characterState","selectCharacter","previewCharacter","sortCharacter","refreshCharacter","loadCharacter","changeCharacter","changeCharacters","characterObjectState"}};
 #else
             return new{id=Id,available=false,code="unsupported_game"};
 #endif
@@ -234,6 +234,7 @@ namespace KKStudioSocket.UI
             if(cmd.action=="mapPanelState")return MapPanelState(ReadMapPanel());
             if(cmd.action=="directButtons")return DirectButtons();
             if(cmd.action=="viewportCameraState")return ViewportCameraState();
+            if(cmd.action=="catalogGeometry")return CatalogGeometry(cmd.option);
             if(cmd.action=="directBindingInventory")return DirectBindingInventory();
             if(cmd.action=="characterObjectState")return CharacterObjectState(FindCharacter(cmd.objectId));
             if(cmd.action=="ordinaryAccessoryFixtureCatalog")return OrdinaryAccessoryFixtureCatalog(cmd);

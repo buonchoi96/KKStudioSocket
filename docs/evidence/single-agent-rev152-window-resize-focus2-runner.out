@@ -1,0 +1,55 @@
+Studio FIFO acquired: single-agent-rev152-window-resize-focus2 (PID 15136)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\studio_window_resize.py", line 105, in main
+    rows=await observe()
+         ^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\studio_window_resize.py", line 81, in observe
+    out+=await add("catalogGeometry",option=kind)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\studio_window_resize.py", line 48, in add
+    async def add(action,**p):return await req("nativeAdd",action,**p)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\studio_window_resize.py", line 45, in req
+    assert r["type"]=="success",r
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'type': 'error', 'command': 'ui', 'adapter': 'nativeAdd', 'action': 'catalogGeometry', 'code': 'window_closed', 'message': 'Open the native catalog: item'}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\studio_window_resize.py", line 143, in <module>
+    if __name__=="__main__":asyncio.run(main())
+                            ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\studio_window_resize.py", line 136, in main
+    await cfg("search",search=initial_ui["search"])
+  File "F:\Source Projects\KKStudioSocket\tests\studio_window_resize.py", line 47, in cfg
+    async def cfg(action,**p):return await req("configurationManager",action,**p)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\studio_window_resize.py", line 45, in req
+    assert r["type"]=="success",r
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'type': 'error', 'command': 'ui', 'adapter': 'configurationManager', 'action': 'search', 'code': 'window_closed', 'message': 'Open the window first'}
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+Restored 26 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261213-125811990
+Studio running: False
+Port listening: False
+Matched errors: 0
+Unity matched exceptions: 0
+Studio FIFO released after verified terminal test failure: single-agent-rev152-window-resize-focus2

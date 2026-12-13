@@ -1,0 +1,21 @@
+﻿{
+    "session":  "single-agent-rev152-window-resize-focus2",
+    "outcome":  "verified-terminal-test-failure",
+    "test":  {
+                 "test":  "studio-window-resize-baseline",
+                 "pid":  6680,
+                 "startTicks":  "639327383333757991",
+                 "exitCode":  1,
+                 "message":  "studio-window-resize-baseline failed (1)"
+             },
+    "ownedTestCount":  2,
+    "ownedStudioCount":  1,
+    "matchingLiveProcesses":  0,
+    "portListening":  false,
+    "restorationRows":  26,
+    "cardHashes":  null,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "matchedErrors":  0,
+    "unityErrors":  0
+}

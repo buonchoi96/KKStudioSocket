@@ -1,0 +1,7 @@
+studio-window-resize-baseline failed (1)
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:816 char:9
++         throw $script:knownTestFailure.message
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (studio-window-resize-baseline failed (1):String) [], RuntimeException
+    + FullyQualifiedErrorId : studio-window-resize-baseline failed (1)
+ 

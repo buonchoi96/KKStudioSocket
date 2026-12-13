@@ -1,0 +1,23 @@
+Studio FIFO acquired: single-agent-rev152-window-resize-focus3 (PID 20452)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+studio-window-resize-baseline PASS assertions=1
+Resize phase baseline closed; matched errors 0/0
+restart-smoke-baseline PASS assertions=2
+studio-window-resize-disabled PASS assertions=1
+Resize phase disabled closed; matched errors 0/0
+restart-smoke-disabled PASS assertions=2
+studio-window-resize-changed PASS assertions=1
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+Restored 26 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261213-130013147
+Studio running: False
+Port listening: False
+Matched errors: 0
+Unity matched exceptions: 0
+Studio FIFO released: single-agent-rev152-window-resize-focus3

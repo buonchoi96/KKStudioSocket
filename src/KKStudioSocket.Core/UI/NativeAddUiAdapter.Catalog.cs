@@ -94,6 +94,42 @@ namespace KKStudioSocket.UI
                 return new{group=g,category=r.id,page=Page(DynamicRows(item,false),-1,cmd)};
             }
         }
+        // Exact native Add catalog paths from StudioWindowResize 1.1.1; read only.
+        // The plugin changes these native controls at startup, not on ConfigEntry mutation.
+        private static object CatalogGeometry(string panel)
+        {
+            string[] paths;
+            switch (panel)
+            {
+                case "item": paths = new[] { "02_Item/Scroll View Group", "02_Item/Scroll View Category", "02_Item/Scroll View Item" }; break;
+                case "map": paths = new[] { "03_Map" }; break;
+                default: throw new UiCommandException("invalid_value", "Choose item or map catalog geometry");
+            }
+            var root = Studio().transform.Find("Canvas Main Menu/01_Add");
+            if (root == null || !root.gameObject.activeInHierarchy)
+                throw new UiCommandException("window_closed", "Open the native Add menu");
+            return paths.Select(path => {
+                var t = root.Find(path);
+                if (t == null) throw new UiCommandException("unsupported_layout", "Native catalog path missing: " + path);
+                if (!t.gameObject.activeInHierarchy) throw new UiCommandException("window_closed", "Open the native catalog path: " + path);
+                var matches = t.GetComponents<ScrollRect>();
+                var rt = t as RectTransform;
+                if (matches.Length != 1 || rt == null || matches[0].viewport == null || matches[0].verticalScrollbar == null ||
+                    !matches[0].viewport.IsChildOf(t) || !matches[0].verticalScrollbar.transform.IsChildOf(t))
+                    throw new UiCommandException("unsupported_layout", "Native catalog ScrollRect hierarchy changed: " + path);
+                var sr = matches[0];
+                var vp = sr.viewport;
+                var sb = sr.verticalScrollbar.transform as RectTransform;
+                var image = t.GetComponent<Image>();
+                if (sb == null || image == null) throw new UiCommandException("unsupported_layout", "Native catalog geometry unavailable");
+                return new { path, offsetMin = new[] { rt.offsetMin.x, rt.offsetMin.y }, offsetMax = new[] { rt.offsetMax.x, rt.offsetMax.y },
+                    size = new[] { rt.rect.width, rt.rect.height }, viewportSize = new[] { vp.rect.width, vp.rect.height },
+                    viewportAnchorMin = new[] { vp.anchorMin.x, vp.anchorMin.y }, viewportAnchorMax = new[] { vp.anchorMax.x, vp.anchorMax.y },
+                    scrollbarAnchorMin = new[] { sb.anchorMin.x, sb.anchorMin.y }, scrollbarAnchorMax = new[] { sb.anchorMax.x, sb.anchorMax.y },
+                    imageType = image.type.ToString() };
+            }).ToArray();
+        }
+
         private static object ObjectState(global::Studio.ObjectCtrlInfo o)
         {
             var item=o as global::Studio.OCIItem;var light=o as global::Studio.OCILight;
