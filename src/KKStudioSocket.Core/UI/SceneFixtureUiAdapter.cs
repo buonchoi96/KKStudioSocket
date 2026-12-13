@@ -17,6 +17,11 @@ namespace KKStudioSocket.UI
         private readonly Dictionary<string, int> _counts = new Dictionary<string, int>();
         private readonly Dictionary<string, string> _shapes = new Dictionary<string, string>();
         private readonly HashSet<string> _flowSlots=new HashSet<string>();
+#if KK
+        private readonly HashSet<string> _lightTrackerSlots=new HashSet<string>();
+        private Studio.OCIChar _lightFixtureActor;
+        private Studio.OCILight _lightFixtureSpot;
+#endif
         public string Id { get { return "sceneFixture"; } }
 
         private bool Available()
@@ -87,6 +92,37 @@ namespace KKStudioSocket.UI
             return item!=null&&item.treeNodeObject!=null&&item.treeNodeObject.parent==null&&
                 item.itemInfo.group==0&&item.itemInfo.category==0&&item.itemInfo.no==1;
         }
+        private static bool LightTrackerPair(Studio.ObjectCtrlInfo[] objects,out Studio.OCIChar actor,out Studio.OCILight spot)
+        {
+            actor=objects.OfType<Studio.OCIChar>().ToArray().SingleOrDefaultSafe();
+            spot=objects.OfType<Studio.OCILight>().ToArray().SingleOrDefaultSafe();
+            return objects.Length==2&&actor!=null&&spot!=null&&actor.treeNodeObject!=null&&actor.treeNodeObject.parent==null&&
+                spot.treeNodeObject!=null&&spot.treeNodeObject.parent==null&&spot.light!=null&&spot.lightType==UnityEngine.LightType.Spot&&
+                spot.lightInfo.no==2&&spot.lightTarget.ToString()=="All"&&actor.oiCharInfo.sex==0&&actor.charInfo!=null&&
+                actor.charInfo.objBody!=null&&actor.charInfo.chaFile!=null&&actor.charInfo.chaFile.parameter.fullname=="KKSS Fixture Alpha";
+        }
+        private string LightTrackerShape(Studio.ObjectCtrlInfo[] objects,UiCommand cmd)
+        {
+            Studio.OCIChar actor;Studio.OCILight spot;
+            if(Environment.GetEnvironmentVariable("KKSTUDIOSOCKET_VERIFY_LIGHT_PERSISTENCE")!="1"||cmd.value!=true||
+                !LightTrackerPair(objects,out actor,out spot)||cmd.objectId!=spot.objectInfo.dicKey||cmd.parentId!=actor.objectInfo.dicKey)
+                throw new UiCommandException("fixture_mismatch","Confirm exact disposable stock actor and spot light");
+            if(_lightFixtureActor==null&&_lightFixtureSpot==null)
+            {
+                var id=Environment.GetEnvironmentVariable("KKSTUDIOSOCKET_CARD_FIXTURE_ID");
+                var name=id+"_male_0.png";
+                var source=Path.Combine(_directory,name);
+                var destination=Path.Combine(Path.Combine(Path.Combine(UserData.Path,"chara"),"male"),name);
+                if(cmd.action!="save"||string.IsNullOrEmpty(id)||!System.Text.RegularExpressions.Regex.IsMatch(id,"^KKStudioSocket_Fixture_[a-f0-9]{32}$")||
+                    Path.GetFileName(actor.charInfo.chaFile.charaFileName)!=name||!File.Exists(source)||!File.Exists(destination)||
+                    (File.GetAttributes(source)&FileAttributes.ReparsePoint)!=0||(File.GetAttributes(destination)&FileAttributes.ReparsePoint)!=0||Hash(source)!=Hash(destination))
+                    throw new UiCommandException("fixture_mismatch","Expected runner-generated stock card with matching hash");
+                _lightFixtureActor=actor;_lightFixtureSpot=spot;
+            }
+            if(!ReferenceEquals(_lightFixtureActor,actor)||!ReferenceEquals(_lightFixtureSpot,spot))
+                throw new UiCommandException("fixture_mismatch","Expected exact owned light tracker scene pair");
+            return "lightTrackerPair";
+        }
         private static string Shape(Studio.ObjectCtrlInfo[] objects)
         {
             if(objects.Length>=1&&objects.Length<=2&&objects.All(Cube))return "cubes:"+objects.Length;
@@ -126,12 +162,15 @@ namespace KKStudioSocket.UI
             if(ids.Any(id=>!id.HasValue)||ids.Distinct().Count()!=ids.Length||studio.dicObjectCtrl.Count!=ids.Length||
                 studio.dicObjectCtrl.Values.Any(o=>!ids.Contains((int?)o.objectInfo.dicKey)))
                 throw new UiCommandException("fixture_mismatch","Expected exact identified disposable objects");
-            var shape=Shape(studio.dicObjectCtrl.Values.ToArray());
+            bool lightTracker=cmd.category=="lightTracker";
+            var shape=lightTracker?LightTrackerShape(studio.dicObjectCtrl.Values.ToArray(),cmd):Shape(studio.dicObjectCtrl.Values.ToArray());
             if(shape==null)throw new UiCommandException("fixture_mismatch","Unsupported disposable fixture shape");
             bool flow=cmd.category=="flow";
             if(flow&&(shape!="cubes:1"||cmd.value!=true))throw new UiCommandException("fixture_mismatch","Confirm one exact stock cube for Flow persistence");
             if(cmd.action=="load"&&cmd.option!=null&&_flowSlots.Contains(cmd.option)!=flow)
                 throw new UiCommandException("fixture_mismatch","Flow snapshot requires exact category");
+            if(cmd.action=="load"&&cmd.option!=null&&_hashes.ContainsKey(cmd.option)&&_lightTrackerSlots.Contains(cmd.option)!=lightTracker)
+                throw new UiCommandException("fixture_mismatch","Light tracker snapshot requires exact category");
             if (cmd.action == "save")
             {
                 if (_hashes.Count >= 26) throw new UiCommandException("fixture_limit", "At most twenty-six scene snapshots per process");
@@ -149,6 +188,7 @@ namespace KKStudioSocket.UI
                 _counts.Add(slot, ids.Length);
                 _shapes.Add(slot,shape);
                 if(flow){_flowSlots.Add(slot);TimelineUiAdapter.RecordFlowFixtureSceneSave(slot);}
+                if(lightTracker)_lightTrackerSlots.Add(slot);
                 return new { slot, sha256 = hash, bytes = new FileInfo(path).Length };
             }
             string expected;
@@ -163,6 +203,14 @@ namespace KKStudioSocket.UI
                 throw new UiCommandException("load_failed", "Native scene load returned false");
             if(studio.dicObjectCtrl.Count!=ids.Length)throw new UiCommandException("unexpected_readback","Native fixture count mismatch");
             if(flow)TimelineUiAdapter.RecordFlowFixtureSceneLoad();
+            if(lightTracker)
+            {
+                Studio.OCIChar actor;Studio.OCILight spot;
+                if(!LightTrackerPair(studio.dicObjectCtrl.Values.ToArray(),out actor,out spot)||ReferenceEquals(actor,_lightFixtureActor)||ReferenceEquals(spot,_lightFixtureSpot))
+                    throw new UiCommandException("unexpected_readback","Expected independently loaded light tracker fixture pair");
+                _lightFixtureActor=actor;_lightFixtureSpot=spot;
+                return new {slot=cmd.option,objectCount=studio.dicObjectCtrl.Count,actorId=actor.objectInfo.dicKey,spotId=spot.objectInfo.dicKey};
+            }
             return new { slot = cmd.option, objectCount = studio.dicObjectCtrl.Count };
 #else
             throw new UiCommandException("fixture_disabled", "KK runtime only");

@@ -2,6 +2,7 @@
 import asyncio
 import hashlib
 import json
+import os
 import pathlib
 import shutil
 import sys
@@ -147,6 +148,49 @@ async def main(fixture_id, stage, game):
             final=await light("read",objectId=spot)
             assert not final["tracking"] and near(final["forward"],detached["forward"]),final
             passed("light_manager_native_detach",before=detached,after=final)
+            if os.environ.get("KKSTUDIOSOCKET_VERIFY_LIGHT_PERSISTENCE")=="1":
+                async def scene(action,**p):return await ui("sceneFixture",action,**p)
+                def pair():return dict(objectId=spot,parentId=actor,category="lightTracker",value=True)
+                await work("select",objectIds=[actor,spot])
+                attached=await light("applyTarget",objectId=spot,parentId=actor,number=7.5)
+                assert attached["targetBound"] and attached["rotationSpeed"]==7.5,attached
+                await scene("save",**dict(pair(),value=False),expect="fixture_mismatch")
+                active=await scene("save",**pair())
+                assert active["bytes"]>0 and len(active["sha256"])==64,active
+                await light("select",objectId=spot)
+                assert not (await light("clearTarget",objectId=spot))["tracking"]
+                await scene("load",**pair(),option="not-a-slot",expect="unknown_fixture")
+                loaded=await scene("load",**pair(),option=active["slot"])
+                actor,spot=loaded["actorId"],loaded["spotId"]
+                assert loaded["objectCount"]==2,loaded
+                restored=await settle(lambda s:s["tracking"] and s["targetBound"] and s["targetId"]==actor and s["alignment"]>.99)
+                assert restored["rotationSpeed"]==7.5,restored
+                await light("select",objectId=spot)
+                stopped=await light("setSpeed",objectId=spot,number=0)
+                await raw(type="update",command="transform",id=actor,pos=[-4,0,-3])
+                await settle(lambda s:s["targetPosition"][0]<-3)
+                await asyncio.sleep(.35)
+                moved=await light("read",objectId=spot)
+                assert near(moved["forward"],stopped["forward"]) and moved["alignment"]<.3,moved
+                await light("setSpeed",objectId=spot,number=7.5)
+                realigned=await settle(lambda s:s["alignment"]>.99)
+                passed("light_manager_native_tracker_reload",slot=active,loaded=loaded,restored=restored,realigned=realigned)
+                await light("select",objectId=spot)
+                assert not (await light("clearTarget",objectId=spot))["tracking"]
+                empty=await scene("save",**pair())
+                assert empty["sha256"]!=active["sha256"],empty
+                await work("select",objectIds=[actor,spot])
+                assert (await light("applyTarget",objectId=spot,parentId=actor,number=4))["tracking"]
+                loaded=await scene("load",**pair(),option=empty["slot"])
+                actor,spot=loaded["actorId"],loaded["spotId"]
+                await light("select",objectId=spot)
+                cleared=await light("read",objectId=spot)
+                assert not cleared["tracking"] and cleared.get("targetId") is None and cleared["targetText"]=="None",cleared
+                await raw(type="update",command="transform",id=actor,pos=[4,0,3])
+                await asyncio.sleep(.5)
+                after=await light("read",objectId=spot)
+                assert not after["tracking"] and near(cleared["forward"],after["forward"]),after
+                passed("light_manager_native_empty_reload",slot=empty,loaded=loaded,before=cleared,after=after)
         finally:
             if spot is not None:await raw(type="delete",id=spot)
             if actor is not None:await raw(type="delete",id=actor)

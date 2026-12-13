@@ -52,6 +52,7 @@ namespace KKStudioSocket
                 {
                     this._studio = Studio.Studio.instance;
                     UI.ItemLayerEditUiAdapter.InstallPersistenceFix();
+                    UI.LightManagerUiAdapter.InstallPersistenceFix();
                     UI.TimelineUiAdapter.InstallStaleLightFix();
                     UI.StudioSceneNavigationUiAdapter.InstallResumeFix();
                     UI.PoseEditorLifetimeFix.Install();

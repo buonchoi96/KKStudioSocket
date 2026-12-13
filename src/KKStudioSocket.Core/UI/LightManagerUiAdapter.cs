@@ -1,5 +1,7 @@
 using System;
 using System.Linq;
+using System.Collections;
+using HarmonyLib;
 using System.Reflection;
 using System.Globalization;
 using BepInEx;
@@ -17,6 +19,58 @@ namespace KKStudioSocket.UI
         private const string Guid="keelhauled.lightmanager";
         private const BindingFlags I=BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;
         public string Id {get{return "lightManager";}}
+        private static bool _persistenceFixInstalled;
+        internal static void InstallPersistenceFix()
+        {
+            if(_persistenceFixInstalled)return;
+            PluginInfo info;
+            if(!Chainloader.PluginInfos.TryGetValue(Guid,out info)||info.Instance==null||
+                info.Metadata.Version.ToString()!="1.0.2.1"||info.Instance.GetType().FullName!="LightManager.Koikatu.LightManagerPlugin")return;
+            try
+            {
+                var type=info.Instance.GetType().Assembly.GetType("LightManager.Koikatu.SceneDataController");
+                var method=type==null?null:type.GetMethod("OnSceneSave",I,null,Type.EmptyTypes,null);
+                if(method==null||method.DeclaringType!=type)throw new InvalidOperationException("Unexpected Light Manager scene save ABI");
+                var postfix=typeof(LightManagerUiAdapter).GetMethod("ClearStaleSavedLights",BindingFlags.Static|BindingFlags.NonPublic);
+                new Harmony("KKStudioSocket.LightManagerPersistence").Patch(method,postfix:new HarmonyMethod(postfix));
+                _persistenceFixInstalled=true;
+                KKStudioSocketPlugin.Logger.LogInfo("Installed Light Manager 1.0.2.1 empty-save compatibility fix");
+            }
+            catch(Exception e){KKStudioSocketPlugin.Logger.LogWarning("Light Manager persistence fix unavailable: "+e.GetBaseException().Message);}
+        }
+        private static void ClearStaleSavedLights(object __instance)
+        {
+            // Match the pinned upstream OnSceneSave predicate, without touching valid live trackers or other keys.
+            try
+            {
+                var type=__instance.GetType();var baseType=type.BaseType;
+                var id=baseType.GetProperty("ExtendedDataId",I);
+                if(id==null||(string)id.GetValue(__instance,null)!=Guid||Studio.Studio.Instance==null)return;
+                var trackerType=type.Assembly.GetType("LightManager.Core.TrackTransform");
+                var targetKey=trackerType==null?null:trackerType.GetField("targetKey",I);
+                if(targetKey==null||targetKey.FieldType!=typeof(int))return;
+                var objects=Studio.Studio.Instance.dicObjectCtrl;
+                foreach(var light in objects.Values.OfType<OCILight>())
+                {
+                    if(light.light==null)return;
+                    var tracker=light.light.gameObject.GetComponent(trackerType);
+                    if(tracker!=null&&objects.ContainsKey((int)targetKey.GetValue(tracker)))return;
+                }
+                var get=baseType.GetMethod("GetExtendedData",I,null,Type.EmptyTypes,null);
+                if(get==null)return;
+                var data=get.Invoke(__instance,null);if(data==null)return;
+                var field=data.GetType().GetField("data",I);
+                var records=field==null?null:field.GetValue(data) as IDictionary;
+                if(records==null||!records.Contains("SavedLights"))return;
+                var set=baseType.GetMethod("SetExtendedData",I,null,new[]{data.GetType()},null);
+                if(set==null)return;
+                records.Remove("SavedLights");
+                set.Invoke(__instance,new[]{records.Count==0?null:data});
+                KKStudioSocketPlugin.Logger.LogInfo("Cleared stale Light Manager SavedLights record");
+            }
+            catch(Exception e){KKStudioSocketPlugin.Logger.LogWarning("Light Manager empty-save fix failed: "+e.GetBaseException().Message);}
+        }
+
         private static BaseUnityPlugin Plugin()
         {
             PluginInfo p;

@@ -1,0 +1,41 @@
+Studio FIFO acquired: single-agent-rev140-light-persistence-focus2 (PID 14924)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+{"test": "light_manager_stock_target", "status": "PASS", "cardHash": "C24A84043EA925DBBA29252A8E237812D05F0645196B3939B3655B8612240C83", "actor": 0}
+{"test": "light_manager_native_attach", "status": "PASS", "state": {"objectId": 143, "kind": "Spot", "selected": true, "panelVisible": false, "targetText": "KKSS Fixture Alpha", "speedText": "0", "tracking": true, "targetId": 0, "targetAlive": true, "targetBound": true, "rotationSpeed": 0.0, "lightPosition": [0.0, 2.0, 0.0], "forward": [0.0, 0.0, 1.0], "targetPosition": [5.0, 0.0, 0.0], "alignment": 0.0}, "frozen": {"objectId": 143, "kind": "Spot", "selected": true, "panelVisible": false, "targetText": "KKSS Fixture Alpha", "speedText": "0", "tracking": true, "targetId": 0, "targetAlive": true, "targetBound": true, "rotationSpeed": 0.0, "lightPosition": [0.0, 2.0, 0.0], "forward": [0.0, 0.0, 1.0], "targetPosition": [5.0, 0.0, 0.0], "alignment": 0.0}}
+{"test": "light_manager_native_speed_rotation", "status": "PASS", "before": {"objectId": 143, "kind": "Spot", "selected": true, "panelVisible": true, "targetText": "KKSS Fixture Alpha", "speedText": "12", "tracking": true, "targetId": 0, "targetAlive": true, "targetBound": true, "rotationSpeed": 12.0, "lightPosition": [0.0, 2.0, 0.0], "forward": [0.928476751, -0.371390671, -5.58793545e-08], "targetPosition": [5.0, 0.0, 0.0], "alignment": 1.0}, "stopped": {"objectId": 143, "kind": "Spot", "selected": true, "panelVisible": true, "targetText": "KKSS Fixture Alpha", "speedText": "0", "tracking": true, "targetId": 0, "targetAlive": true, "targetBound": true, "rotationSpeed": 0.0, "lightPosition": [0.0, 2.0, 0.0], "forward": [0.928476751, -0.371390671, -5.58793545e-08], "targetPosition": [5.0, 0.0, 0.0], "alignment": 1.0}, "zeroSpeed": {"objectId": 143, "kind": "Spot", "selected": true, "panelVisible": true, "targetText": "KKSS Fixture Alpha", "speedText": "0", "tracking": true, "targetId": 0, "targetAlive": true, "targetBound": true, "rotationSpeed": 0.0, "lightPosition": [0.0, 2.0, 0.0], "forward": [0.928476751, -0.371390671, -5.58793545e-08], "targetPosition": [-5.0, 0.0, 0.0], "alignment": -0.724137962}, "after": {"objectId": 143, "kind": "Spot", "selected": true, "panelVisible": true, "targetText": "KKSS Fixture Alpha", "speedText": "12", "tracking": true, "targetId": 0, "targetAlive": true, "targetBound": true, "rotationSpeed": 12.0, "lightPosition": [0.0, 2.0, 0.0], "forward": [-0.927357733, -0.3713907, 0.04556999], "targetPosition": [-5.0, 0.0, 0.0], "alignment": 0.9989611}}
+{"test": "light_manager_native_detach", "status": "PASS", "before": {"objectId": 143, "kind": "Spot", "selected": true, "panelVisible": true, "targetText": "None", "speedText": "12", "tracking": false, "targetAlive": false, "targetBound": false, "lightPosition": [0.0, 2.0, 0.0], "forward": [-0.9276809, -0.3713907, 0.0384337269]}, "after": {"objectId": 143, "kind": "Spot", "selected": true, "panelVisible": true, "targetText": "None", "speedText": "12", "tracking": false, "targetAlive": false, "targetBound": false, "lightPosition": [0.0, 2.0, 0.0], "forward": [-0.9276809, -0.3713907, 0.0384337269]}}
+{"test": "light_manager_native_tracker_reload", "status": "PASS", "slot": {"slot": "ecca13411852479bb098ce1b71e243f5", "sha256": "9712CF1E3B5D64523D866F7982F0003D866D352284EA93B369EB9F7DEBF32148", "bytes": 212208}, "loaded": {"slot": "ecca13411852479bb098ce1b71e243f5", "objectCount": 2, "actorId": 0, "spotId": 143}, "restored": {"objectId": 143, "kind": "Spot", "selected": false, "panelVisible": false, "targetText": "None", "speedText": "7.5", "tracking": true, "targetId": 0, "targetAlive": true, "targetBound": true, "rotationSpeed": 7.5, "lightPosition": [0.0, 2.0, 0.0], "forward": [0.0, -0.37139073, 0.9284767], "targetPosition": [0.0, 0.0, 5.0], "alignment": 1.0}, "realigned": {"objectId": 143, "kind": "Spot", "selected": true, "panelVisible": true, "targetText": "KKSS Fixture Alpha", "speedText": "7.5", "tracking": true, "targetId": 0, "targetAlive": true, "targetBound": true, "rotationSpeed": 7.5, "lightPosition": [0.0, 2.0, 0.0], "forward": [-0.8089789, -0.371390671, -0.455655843], "targetPosition": [-4.0, 0.0, -3.0], "alignment": 0.992665}}
+{"test": "light_manager_tracker_fixture_cleanup", "status": "PASS"}
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\light_manager_tracker.py", line 206, in <module>
+    if __name__=="__main__":asyncio.run(main(*sys.argv[1:]))
+                            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\light_manager_tracker.py", line 188, in main
+    assert not cleared["tracking"] and cleared.get("targetId") is None and cleared["targetText"]=="None",cleared
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'objectId': 143, 'kind': 'Spot', 'selected': True, 'panelVisible': True, 'targetText': 'KKSS Fixture Alpha', 'speedText': '7.5', 'tracking': True, 'targetId': 0, 'targetAlive': True, 'targetBound': True, 'rotationSpeed': 7.5, 'lightPosition': [0.0, 2.0, 0.0], 'forward': [-0.742781341, -0.371390671, -0.557086], 'targetPosition': [-4.0, 0.0, -3.0], 'alignment': 1.0}
+Unchanged user card hashes: 82
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+Restored 25 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261213-093824734
+Studio running: False
+Port listening: False
+Matched errors: 1
+Unity matched exceptions: 0
+WARNING: Studio FIFO owner retained for single-agent-rev140-light-persistence-focus2; do not clear automatically. 
+Inspect runner evidence and process identity.
