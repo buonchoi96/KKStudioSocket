@@ -44,6 +44,22 @@ namespace KKStudioSocket.UI
             }
             return rows.ToArray();
         }
+        // CameraCtrl.targetPos is the orbit target, not the viewport camera world pose.
+        // Read the actual native camera consumed by the camera-object creation hook.
+        private static object ViewportCameraState()
+        {
+            var camera = Camera.main;
+            if (camera == null || !camera.isActiveAndEnabled || !camera.gameObject.scene.IsValid() || !camera.gameObject.scene.isLoaded)
+                throw new UiCommandException("plugin_not_ready", "Native viewport camera unavailable");
+            var s = Studio();
+            if (s.dicObjectCtrl.Values.OfType<global::Studio.OCICamera>().Any(c => c.cameraInfo.active))
+                throw new UiCommandException("control_disabled", "Read viewport pose in free camera mode");
+            var tr = camera.transform;
+            var pos = tr.position;
+            var rot = tr.rotation.eulerAngles;
+            return new { position = new[] { pos.x, pos.y, pos.z }, rotation = new[] { rot.x, rot.y, rot.z }, frame = Time.frameCount };
+        }
+
         private static object DirectButtons()
         {
             return DirectRows().Select(x=>new{row=x.button.GetInstanceID(),name=x.button.gameObject.name,method=x.method,enabled=Enabled(x.button)}).ToArray();

@@ -1,0 +1,93 @@
+﻿{
+    "assembly":  "StudioCameraObjectTweaks",
+    "version":  "1.0.0.0",
+    "sha256":  "9B4A8AC711D93EE8DBEAFD4B0545C60F1944A2D6F89D9855C0B5C74599018297",
+    "mvid":  "75cb9558-8260-4616-b72c-034094592248",
+    "methods":  [
+                    {
+                        "name":  "System.Void StudioCameraObjectTweaks.StudioCameraObjectTweaksPlugin::Awake()",
+                        "attributes":  [
+
+                                       ],
+                        "instructions":  [
+                                             "IL_0000: ldarg.0",
+                                             "IL_0001: call BepInEx.Configuration.ConfigFile BepInEx.BaseUnityPlugin::get_Config()",
+                                             "IL_0006: ldstr \"Camera Object\"",
+                                             "IL_000b: ldstr \"Spawn at current camera position\"",
+                                             "IL_0010: ldc.i4.1",
+                                             "IL_0011: ldstr \"Should clicking the Camera button in Workspace window spawn the new camera at the current viewport camera position?\nThe deafault is to spawn the new camera object at either origin point or current cursor position.\"",
+                                             "IL_0016: callvirt BepInEx.Configuration.ConfigEntry`1\u003c!!0\u003e BepInEx.Configuration.ConfigFile::Bind\u003cSystem.Boolean\u003e(System.String,System.String,!!0,System.String)",
+                                             "IL_001b: stsfld BepInEx.Configuration.ConfigEntry`1\u003cSystem.Boolean\u003e StudioCameraObjectTweaks.StudioCameraObjectTweaksPlugin::_spawnAtMaincam",
+                                             "IL_0020: ldarg.0",
+                                             "IL_0021: call BepInEx.Configuration.ConfigFile BepInEx.BaseUnityPlugin::get_Config()",
+                                             "IL_0026: ldstr \"Camera Object\"",
+                                             "IL_002b: ldstr \"Hide newly created camera objects\"",
+                                             "IL_0030: ldc.i4.1",
+                                             "IL_0031: ldstr \"Automatically disable newly spawned camera objects in the workspace.\nThis will cause their gizmo to not appear, but they will still function normally.\nUseful when spawning at current camera position to not obscure the view.\"",
+                                             "IL_0036: callvirt BepInEx.Configuration.ConfigEntry`1\u003c!!0\u003e BepInEx.Configuration.ConfigFile::Bind\u003cSystem.Boolean\u003e(System.String,System.String,!!0,System.String)",
+                                             "IL_003b: stsfld BepInEx.Configuration.ConfigEntry`1\u003cSystem.Boolean\u003e StudioCameraObjectTweaks.StudioCameraObjectTweaksPlugin::_turnOffByDefault",
+                                             "IL_0040: ldtoken StudioCameraObjectTweaks.StudioCameraObjectTweaksPlugin",
+                                             "IL_0045: call System.Type System.Type::GetTypeFromHandle(System.RuntimeTypeHandle)",
+                                             "IL_004a: ldnull",
+                                             "IL_004b: call HarmonyLib.Harmony HarmonyLib.Harmony::CreateAndPatchAll(System.Type,System.String)",
+                                             "IL_0050: pop",
+                                             "IL_0051: ret"
+                                         ]
+                    },
+                    {
+                        "name":  "System.Void StudioCameraObjectTweaks.StudioCameraObjectTweaksPlugin::AddCameraHook1(Studio.OCICamera)",
+                        "attributes":  [
+                                           "Mono.Cecil.CustomAttribute",
+                                           "Mono.Cecil.CustomAttribute"
+                                       ],
+                        "instructions":  [
+                                             "IL_0000: ldarg.0",
+                                             "IL_0001: stsfld Studio.OCICamera StudioCameraObjectTweaks.StudioCameraObjectTweaksPlugin::_lastCamera",
+                                             "IL_0006: ret"
+                                         ]
+                    },
+                    {
+                        "name":  "System.Void StudioCameraObjectTweaks.StudioCameraObjectTweaksPlugin::AddCameraHook2()",
+                        "attributes":  [
+                                           "Mono.Cecil.CustomAttribute",
+                                           "Mono.Cecil.CustomAttribute"
+                                       ],
+                        "instructions":  [
+                                             "IL_0000: ldsfld BepInEx.Configuration.ConfigEntry`1\u003cSystem.Boolean\u003e StudioCameraObjectTweaks.StudioCameraObjectTweaksPlugin::_spawnAtMaincam",
+                                             "IL_0005: callvirt !0 BepInEx.Configuration.ConfigEntry`1\u003cSystem.Boolean\u003e::get_Value()",
+                                             "IL_000a: brfalse.s IL_0063",
+                                             "IL_000c: ldsfld Studio.OCICamera StudioCameraObjectTweaks.StudioCameraObjectTweaksPlugin::_lastCamera",
+                                             "IL_0011: ldfld Studio.ObjectInfo Studio.ObjectCtrlInfo::objectInfo",
+                                             "IL_0016: callvirt Studio.ChangeAmount Studio.ObjectInfo::get_changeAmount()",
+                                             "IL_001b: stloc.0",
+                                             "IL_001c: call UnityEngine.Camera UnityEngine.Camera::get_main()",
+                                             "IL_0021: callvirt UnityEngine.Transform UnityEngine.Component::get_transform()",
+                                             "IL_0026: stloc.1",
+                                             "IL_0027: ldloc.0",
+                                             "IL_0028: ldloc.1",
+                                             "IL_0029: callvirt UnityEngine.Vector3 UnityEngine.Transform::get_position()",
+                                             "IL_002e: callvirt System.Void Studio.ChangeAmount::set_pos(UnityEngine.Vector3)",
+                                             "IL_0033: ldloc.0",
+                                             "IL_0034: ldloc.1",
+                                             "IL_0035: callvirt UnityEngine.Quaternion UnityEngine.Transform::get_rotation()",
+                                             "IL_003a: stloc.2",
+                                             "IL_003b: ldloca.s V_2",
+                                             "IL_003d: call UnityEngine.Vector3 UnityEngine.Quaternion::get_eulerAngles()",
+                                             "IL_0042: callvirt System.Void Studio.ChangeAmount::set_rot(UnityEngine.Vector3)",
+                                             "IL_0047: ldsfld BepInEx.Configuration.ConfigEntry`1\u003cSystem.Boolean\u003e StudioCameraObjectTweaks.StudioCameraObjectTweaksPlugin::_turnOffByDefault",
+                                             "IL_004c: callvirt !0 BepInEx.Configuration.ConfigEntry`1\u003cSystem.Boolean\u003e::get_Value()",
+                                             "IL_0051: brfalse.s IL_0063",
+                                             "IL_0053: ldsfld Studio.OCICamera StudioCameraObjectTweaks.StudioCameraObjectTweaksPlugin::_lastCamera",
+                                             "IL_0058: ldfld Studio.TreeNodeObject Studio.ObjectCtrlInfo::treeNodeObject",
+                                             "IL_005d: ldc.i4.0",
+                                             "IL_005e: callvirt System.Void Studio.TreeNodeObject::SetVisible(System.Boolean)",
+                                             "IL_0063: ret"
+                                         ]
+                    }
+                ],
+    "reference":  {
+                      "blob":  "36d60aa72a93b7131a970aeb94d32d93575eb093",
+                      "commit":  "e5605b90f2b245c23dd3f399829678fd5606fbf0",
+                      "repository":  "ManlyMarco/KoikatuGameplayMods"
+                  }
+}
