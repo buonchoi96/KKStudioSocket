@@ -88,6 +88,12 @@ if($env:KKSTUDIOSOCKET_VERIFY_ITEM_LAYER_SHORTCUT -ceq '1'){
     if(!$FocusConfig){throw 'Item Layer Edit shortcut requires FocusConfig'}
     $paths+='BepInEx\config\keelhauled.itemlayeredit.cfg'
 }
+if($env:KKSTUDIOSOCKET_VERIFY_CONFIG_DOUBLE -ceq '1'){
+    if(!$FocusConfig){throw 'Double fixture requires FocusConfig'}
+    $doubleCfg=Join-Path $game 'BepInEx\config\KKStudioSocket.cfg'
+    if((Test-Path -LiteralPath $doubleCfg) -and (Select-String -LiteralPath $doubleCfg -Pattern '^\[KKSS E2E Double Fixture\]' -Quiet)){throw 'Preexisting Double fixture config; refuse to overwrite'}
+    $paths+='BepInEx\config\KKStudioSocket.cfg'
+}
 if($env:KKSTUDIOSOCKET_VERIFY_RUE_VISIBILITY -ceq '1'){
     if(!$FocusConfig){throw 'Runtime Unity Editor visibility requires FocusConfig'}
     $paths+='BepInEx\config\RuntimeUnityEditor.cfg'
@@ -258,7 +264,7 @@ function Run-Test([string]$name,[string[]]$testArgs,[Diagnostics.Process]$studio
             ($FocusNativeMapPanel -and $name -ceq 'native-map-panel') -or
             ($FocusNativeAdd -and $name -ceq 'native-add-catalog' -and ($env:KKSTUDIOSOCKET_VERIFY_STOCK_PRIMITIVES -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_STOCK_MAPS -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_ORDINARY_ITEMS -ceq '1')) -or
             ($FocusNative -and $name -ceq 'native-scene-browser' -and ($env:KKSTUDIOSOCKET_VERIFY_SCENE_HIERARCHY -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_SCENE_MAP -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_SCENE_TRANSFORM -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_SCENE_VISIBILITY -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_SCENE_CAMERA_LIGHT -ceq '1' -or $env:KKSTUDIOSOCKET_VERIFY_SCENE_ROUTE -ceq '1')) -or
-            ($FocusNativeItemVanilla -and $name -ceq 'native-item-vanilla') -or ($FocusNativeAdd -and $env:KKSTUDIOSOCKET_VERIFY_MATERIAL_LISTS -ceq '1' -and $name -ceq 'material-lists') -or ($FocusTimeline -and $env:KKSTUDIOSOCKET_VERIFY_TIMELINE_FLOW -ceq '1' -and $env:KKSTUDIOSOCKET_VERIFY_FLOW_EXECUTION -ceq '1' -and $name -ceq 'flow-execution') -or ($FocusTimeline -and $env:KKSTUDIOSOCKET_VERIFY_TIMELINE_FLOW -ceq '1' -and $env:KKSTUDIOSOCKET_VERIFY_FLOW_LISTS -ceq '1' -and $name -ceq 'flow-lists') -or ($FocusConfig -and $env:KKSTUDIOSOCKET_VERIFY_RUE_VISIBILITY -ceq '1' -and $env:KKSTUDIOSOCKET_VERIFY_RUE_SEARCH -ceq '1' -and $name -ceq 'rue-search')
+            ($FocusNativeItemVanilla -and $name -ceq 'native-item-vanilla') -or ($FocusNativeAdd -and $env:KKSTUDIOSOCKET_VERIFY_MATERIAL_LISTS -ceq '1' -and $name -ceq 'material-lists') -or ($FocusTimeline -and $env:KKSTUDIOSOCKET_VERIFY_TIMELINE_FLOW -ceq '1' -and $env:KKSTUDIOSOCKET_VERIFY_FLOW_EXECUTION -ceq '1' -and $name -ceq 'flow-execution') -or ($FocusTimeline -and $env:KKSTUDIOSOCKET_VERIFY_TIMELINE_FLOW -ceq '1' -and $env:KKSTUDIOSOCKET_VERIFY_FLOW_LISTS -ceq '1' -and $name -ceq 'flow-lists') -or ($FocusConfig -and $env:KKSTUDIOSOCKET_VERIFY_RUE_VISIBILITY -ceq '1' -and $env:KKSTUDIOSOCKET_VERIFY_RUE_SEARCH -ceq '1' -and $name -ceq 'rue-search') -or ($FocusConfig -and $env:KKSTUDIOSOCKET_VERIFY_CONFIG_DOUBLE -ceq '1' -and $name -ceq 'config-double')
         if($eligible -and
             $proc.HasExited -and $proc.ExitCode -eq 1 -and
             (Get-Content -LiteralPath $err -Raw) -match '(?m)^AssertionError:'){
@@ -459,6 +465,7 @@ try{
     if($FocusNodes -and $env:KKSTUDIOSOCKET_VERIFY_NODES_RELEASE -ceq '1'){Run-Test 'nodes' @('tests\nodes_constraints_ui.py');Run-Test 'nodes-draft' @('tests\nodes_constraints_draft.py');Run-Test 'nodes-advanced' @('tests\nodes_constraints_advanced.py');Run-Test 'nodes-persistence' @('tests\nodes_constraints_persistence.py')}
     if($FocusProjectorCatalog){Run-Test 'projector-catalog' @('tests\renderer_projector_catalog.py')}
     if($FocusConfig){Run-Test 'config' @('tests\configuration_manager_ui.py',(Join-Path $game 'BepInEx\config\MarC0.FPSCounter.cfg'));Run-Test 'scalar' @('tests\configuration_manager_scalar.py',(Join-Path $game 'BepInEx\config'));Run-Test 'shortcut' @('tests\configuration_manager_shortcut.py',(Join-Path $game 'BepInEx\config\MarC0.FPSCounter.cfg'));Run-Test 'flags-string' @('tests\configuration_manager_flags_string.py',(Join-Path $game 'BepInEx\config\com.bepis.bepinex.screenshotmanager.cfg'))}
+    if($FocusConfig -and $env:KKSTUDIOSOCKET_VERIFY_CONFIG_DOUBLE -ceq '1'){Run-Test 'config-double' @('tests\configuration_manager_double.py',(Join-Path $game 'BepInEx\config\KKStudioSocket.cfg'))}
     if($FocusConfig -and $env:KKSTUDIOSOCKET_VERIFY_CONFIG_SCROLL -ceq '1'){Run-Test 'config-scroll' @('tests\configuration_manager_scroll.py')}
     if($FocusConfig -and $env:KKSTUDIOSOCKET_VERIFY_CONFIG_GEOMETRY -ceq '1'){Run-Test 'config-geometry' @('tests\configuration_manager_geometry.py')}
     if($FocusConfig -and $env:KKSTUDIOSOCKET_VERIFY_RUE_VISIBILITY -ceq '1'){Run-Test 'rue-visibility' @('tests\runtime_unity_editor_visibility.py')}

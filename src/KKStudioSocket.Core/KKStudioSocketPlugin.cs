@@ -61,6 +61,10 @@ namespace KKStudioSocket
                     _serverBindAddress = Config.Bind("Server", "BindAddress", DefaultBindAddress, "IP address for the WebSocket server to bind to");
                     _serverPort = Config.Bind("Server", "Port", DefaultPort, "WebSocket server port number");
                     _enableServer = Config.Bind("Server", "Enable", true, "Enable WebSocket server");
+                    // Opt-in test fixture only: the runner owns the config snapshot and restores it exactly.
+                    if (Environment.GetEnvironmentVariable("KKSTUDIOSOCKET_VERIFY_CONFIG_DOUBLE") == "1")
+                        Config.Bind<double>("KKSS E2E Double Fixture", "Precision", 0.125d,
+                            new ConfigDescription("Disposable native Double setting for UI qualification", new AcceptableValueRange<double>(0d, 1d)));
 
                     if (_enableServer.Value)
                     {

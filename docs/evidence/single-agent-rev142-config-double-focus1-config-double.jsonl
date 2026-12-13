@@ -1,0 +1,5 @@
+{"test": "config_double_native_discovery", "status": "PASS", "row": {"category": "KKSS E2E Double Fixture", "name": "Precision", "kind": "Double", "booleanWritable": false, "scalarWritable": true, "shortcutWritable": false, "flagsWritable": false, "stringWritable": false}, "native": {"guid": "KKStudioSocket", "category": "KKSS E2E Double Fixture", "name": "Precision", "kind": "number", "value": 0.125, "defaultValue": 0.125, "min": 0.0, "max": 1.0}, "disk": "0.125"}
+{"test": "config_double_precision_readback", "status": "PASS", "expected": 0.12345678901234, "native": 0.12345678901234, "disk": "0.12345678901234"}
+{"test": "config_double_range_guards", "status": "PASS"}
+{"test": "config_double_native_reset", "status": "PASS", "native": 0.125, "disk": "0.125"}
+{"test": "config_double_window_restored", "status": "PASS"}
