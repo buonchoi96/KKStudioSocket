@@ -195,6 +195,7 @@
 "Plugin","orange.spork.advikplugin","AdvIKPlugin","1.7.1","","","","OBSERVED","UNMAPPED","plugin-inventory-current.csv"
 "Plugin","orange.spork.moarcamzplugin","MoarCamz","1.0.8","","","","OBSERVED","UNMAPPED","plugin-inventory-current.csv"
 "Plugin","org.njaecha.plugins.selectnewobjectoncopy","StudioSelectNewObjectOnCopy","1.0.0","","","","OBSERVED","UNMAPPED","plugin-inventory-current.csv"
+"Plugin","org.njaecha.plugins.selectnewobjectoncopy","StudioSelectNewObjectOnCopy","1.0.0","Configuration / native duplicate","Select new object on copy","Native typed plugin-enabled toggle, independent disk readback, false/true/false A/B/A on stock cube duplicate: original selected when disabled, clone selected when enabled, exact tree and guide readback, original config restored","NATIVE_RUNTIME_READBACK","PASS","evidence/single-agent-rev150-copy-selection-focus1-studio-copy-selection.jsonl; evidence/single-agent-rev150-copy-selection-focus1-runner.out; evidence/single-agent-rev150-copy-selection-abi.json"
 "Plugin","org.njaecha.plugins.studiokeybinds","KK_StudioKeybinds","1.0.1","","","","OBSERVED","UNMAPPED","plugin-inventory-current.csv"
 "Plugin","org.njaecha.plugins.timelinevmdsync","Timeline VMD Sync","1.0.2","","","","OBSERVED","UNMAPPED","plugin-inventory-current.csv"
 "Plugin","org.njaecha.plugins.treenodenaming","TreeNodeNaming","1.2.0","","","","OBSERVED","UNMAPPED","plugin-inventory-current.csv"

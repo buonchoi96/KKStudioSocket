@@ -1,0 +1,2 @@
+{"test": "copy_selection_boolean_ab_a", "status": "PASS", "results": [{"enabled": false, "source": 0, "clone": 10, "selection": [0], "guide": [0]}, {"enabled": true, "source": 0, "clone": 10, "selection": [10], "guide": [10]}, {"enabled": false, "source": 0, "clone": 10, "selection": [0], "guide": [0]}]}
+{"test": "copy_selection_cleanup", "status": "PASS", "original": true}
