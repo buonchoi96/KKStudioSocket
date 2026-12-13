@@ -19,7 +19,7 @@ namespace KKStudioSocket.UI
         private const string Guid = "com.deathweasel.bepinex.materialeditor.studio";
         private const BindingFlags I = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
         private const BindingFlags S = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static;
-        private static readonly string[] Actions = { "state", "open", "close", "search", "showLists", "scrollState", "scroll", "focusSearch", "persistSearchState", "setPersistSearch", "windowGeometry",
+        private static readonly string[] Actions = { "state", "open", "close", "search", "showLists", "scrollState", "scroll", "focusSearch", "persistSearchState", "setPersistSearch", "windowGeometry", "moveWindow",
             "renderers", "materials", "selectRenderer", "selectMaterial", "filterRenderers", "filterMaterials",
             "rows", "readProperty", "setProperty", "resetProperty", "shaderOptions", "readShader", "setShader", "resetShader", "readTexture", "importTexturePng", "resetTexture", "copyEdits", "pasteEdits", "clipboardState", "duplicateMaterial", "removeMaterialCopy", "openRename", "renameState", "renameRenderers", "renameSelectRenderer", "renameText", "renameApply", "closeRename", "openCharacter", "characterState", "characterScopes", "selectCharacterScope", "characterRows", "characterRenderers", "characterSearch" };
         public string Id { get { return "materialEditor"; } }
@@ -97,6 +97,7 @@ namespace KKStudioSocket.UI
                 case "scrollState": case "scroll": return ScrollAction(m, cmd);
                 case "persistSearchState": case "setPersistSearch": return PersistSearchAction(m, cmd);
                 case "windowGeometry": return WindowGeometry(m);
+                case "moveWindow": return MoveWindow(m, cmd.vector);
                 case "showLists":
                     if (!cmd.value.HasValue) throw new UiCommandException("invalid_value", "Expected boolean");
                     if ((bool)StaticField(m, "RenameListVisible")) throw new UiCommandException("control_disabled", "Close rename panel first");
@@ -434,6 +435,54 @@ namespace KKStudioSocket.UI
                 headerRect = new[] { hp.Min(v => v.x), hp.Min(v => v.y), hp.Max(v => v.x)-hp.Min(v => v.x), hp.Max(v => v.y)-hp.Min(v => v.y) },
                 referenceResolution = new[] { scaler.referenceResolution.x, scaler.referenceResolution.y },
                 canvasScale = canvas.scaleFactor, screen = new[] { Screen.width, Screen.height }, frame = Time.frameCount };
+        }
+
+        private static Rect ScreenBounds(RectTransform rt)
+        {
+            var corners = new Vector3[4];
+            rt.GetWorldCorners(corners);
+            var points = corners.Select(v => RectTransformUtility.WorldToScreenPoint(null, v)).ToArray();
+            return Rect.MinMaxRect(points.Min(v => v.x), points.Min(v => v.y), points.Max(v => v.x), points.Max(v => v.y));
+        }
+
+        // Move the exact native draggable target, in bottom-left screen pixels.
+        // This is programmatic positioning, not a simulated physical drag gesture.
+        private static object MoveWindow(object m, float[] position)
+        {
+            if (position == null || position.Length != 2 || position.Any(v => float.IsNaN(v) || float.IsInfinity(v)))
+                throw new UiCommandException("invalid_value", "Expected finite two-element bottom-left screen position");
+            WindowGeometry(m); // Validate the visible canvas and native hierarchy first.
+            var panel = (Image)StaticField(m, "MaterialEditorMainPanel");
+            var header = (Image)StaticField(m, "DragPanel");
+            if ((bool)StaticField(m, "ListsVisible") || (bool)StaticField(m, "RenameListVisible"))
+                throw new UiCommandException("control_disabled", "Close Material Editor side panels before moving the main window");
+            var type = m.GetType().Assembly.GetType("UILib.MovableWindow");
+            var matches = header.GetComponents<Component>().Where(c => c != null && c.GetType() == type).ToArray();
+            if (type == null || matches.Length != 1 || !(matches[0] is Behaviour) || !((Behaviour)matches[0]).isActiveAndEnabled)
+                throw new UiCommandException("unsupported_layout", "Native MovableWindow unavailable");
+            var targetField = type.GetField("ToDrag", I | BindingFlags.DeclaredOnly);
+            var busyField = type.GetField("PointerDownCalled", I | BindingFlags.DeclaredOnly);
+            var rt = panel.rectTransform;
+            if (targetField == null || targetField.FieldType != typeof(RectTransform) || !ReferenceEquals(targetField.GetValue(matches[0]), rt) ||
+                busyField == null || busyField.FieldType != typeof(bool))
+                throw new UiCommandException("unsupported_layout", "Native draggable target ABI changed");
+            if ((bool)busyField.GetValue(matches[0])) throw new UiCommandException("control_disabled", "Native drag is active");
+            var before = ScreenBounds(rt);
+            if (before.width <= 0 || before.height <= 0 || position[0] < 0 || position[1] < 0 ||
+                position[0] + before.width > Screen.width + .01f || position[1] + before.height > Screen.height + .01f)
+                throw new UiCommandException("invalid_value", "Requested main panel must fit entirely on screen");
+            var previous = rt.position;
+            var delta = new Vector3(position[0] - before.x, position[1] - before.y, 0);
+            try
+            {
+                rt.position = previous + delta;
+                var after = ScreenBounds(rt);
+                if (Mathf.Abs(after.x - position[0]) > .5f || Mathf.Abs(after.y - position[1]) > .5f ||
+                    Mathf.Abs(after.width - before.width) > .5f || Mathf.Abs(after.height - before.height) > .5f)
+                    throw new UiCommandException("unexpected_readback", "Native target position or size mismatch");
+                return WindowGeometry(m);
+            }
+            catch { rt.position = previous; throw; }
         }
 
         private static object State(object m)

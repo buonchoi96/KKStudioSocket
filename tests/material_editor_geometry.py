@@ -139,6 +139,16 @@ async def main():
             assert x>=0 and y>=0 and x+rw<=sw+.8 and y+rh<=sh+.8,restored
             drift=[restored["screenRect"][i]-initial["screenRect"][i] for i in range(2)]
             passed("material_geometry_ui_scale",baseline=initial,changed=g,reopened=reopened,restored=restored,configured=alternate,originDrift=drift,positionRestorationClaim=False)
+            # Native scale callback does not restore origin. Use the separately
+            # qualified position API and verify the entire original screen rect.
+            await req("showLists",objectId=oid,value=False)
+            repaired=await req("moveWindow",objectId=oid,vector=initial["screenRect"][:2])
+            assert near(repaired["screenRect"],initial["screenRect"],.5),repaired
+            await req("close")
+            await req("open",objectId=oid)
+            final=await settle(w,h,scale)
+            assert near(final["screenRect"],initial["screenRect"],.5) and near(final["referenceResolution"],initial["referenceResolution"],.1),final
+            passed("material_geometry_scale_position_recovery",baseline=initial,drifted=restored,recovered=repaired,reopened=final,explicitMoveRequired=True)
         finally:
             for name in ("UI Width", "UI Height", "UI Scale"):
                 if name in original:
@@ -148,6 +158,8 @@ async def main():
             if not ci["open"]:
                 await cfg("close")
             assert await cfg("state") == ci
+            if oid is not None and (await req("state"))["open"]:
+                await req("showLists",objectId=oid,value=mi["lists"])
             await req("close")
             if oid is not None:
                 r = await raw(type="delete", id=oid)
