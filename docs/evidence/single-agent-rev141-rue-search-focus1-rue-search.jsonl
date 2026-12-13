@@ -1,0 +1,1 @@
+{"test": "rue_native_search_guards", "status": "PASS", "baseline": {"visible": true, "query": "", "filterQuery": "", "searching": false, "names": true, "components": true, "properties": false, "busy": false, "settled": true, "observationPending": false, "repaintFrame": 852, "rootCount": 31, "exactNameMatches": 0}}

@@ -1,0 +1,7 @@
+rue-search failed (1)
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:737 char:9
++         throw $script:knownTestFailure.message
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (rue-search failed (1):String) [], RuntimeException
+    + FullyQualifiedErrorId : rue-search failed (1)
+ 

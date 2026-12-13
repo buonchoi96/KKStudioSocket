@@ -1,0 +1,16 @@
+{"test": "adapter_discovery", "status": "PASS"}
+{"test": "native_open", "status": "PASS", "groups": 93}
+{"test": "search_filtered_group", "status": "PASS", "group": {"guid": "MarC0.FPSCounter", "name": "FPS Counter", "collapsed": false, "settings": 8}}
+{"test": "disabled_controls", "status": "PASS"}
+{"test": "settings_discovery_and_read", "status": "PASS", "key": {"guid": "MarC0.FPSCounter", "category": "General", "name": "Enable"}, "original": false}
+{"test": "set_boolean_independent_config_readback", "status": "PASS", "value": true}
+{"test": "reset_boolean_independent_config_readback", "status": "PASS", "value": false}
+{"test": "filter_normal", "status": "PASS", "changed": false, "restored": true}
+{"test": "filter_shortcuts", "status": "PASS", "changed": false, "restored": true}
+{"test": "filter_advanced", "status": "PASS", "changed": true, "restored": false}
+{"test": "collapse_expand_native_group", "status": "PASS"}
+{"test": "pagination_and_validation", "status": "PASS"}
+{"test": "collapse_expand_all", "status": "PASS", "groups": 93}
+{"test": "debug_toggle_and_list_rebuild", "status": "PASS", "groups": 93}
+{"test": "all_group_states_restored", "status": "PASS"}
+{"test": "native_close_and_restore", "status": "PASS"}

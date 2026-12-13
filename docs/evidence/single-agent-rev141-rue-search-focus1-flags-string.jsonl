@@ -1,0 +1,12 @@
+{"test": "flags_native_discovery", "status": "PASS", "options": {"None": 0, "Framing": 1, "GridThirds": 2, "GridPhi": 4, "Border": 8, "CrossOut": 16, "SideV": 32, "CenterLines": 64}}
+{"test": "flags_combination_disk_readback", "status": "PASS", "mask": 72}
+{"test": "flags_invalid_values_no_mutation", "status": "PASS"}
+{"test": "flags_clear_native", "status": "PASS"}
+{"test": "flags_reset_native", "status": "PASS"}
+{"test": "string_native_discovery", "status": "PASS"}
+{"test": "string_edit_disk_readback", "status": "PASS", "fixture": "KKStudioSocket_test-tag"}
+{"test": "string_scope_and_invalid_guard", "status": "PASS"}
+{"test": "string_reset_native", "status": "PASS"}
+{"test": "string_original_restored", "status": "PASS"}
+{"test": "flags_original_restored", "status": "PASS"}
+{"test": "typed_window_restored", "status": "PASS"}

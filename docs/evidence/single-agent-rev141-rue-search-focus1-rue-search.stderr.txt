@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\runtime_unity_editor_search.py", line 46, in main
+    assert found["exactNameMatches"]>=1 and 0<found["rootCount"]<baseline["rootCount"] and found["repaintFrame"]>baseline["repaintFrame"],(baseline,found)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ({'visible': True, 'query': '', 'filterQuery': '', 'searching': False, 'names': True, 'components': True, 'properties': False, 'busy': False, 'settled': True, 'observationPending': False, 'repaintFrame': 852, 'rootCount': 31, 'exactNameMatches': 0}, {'visible': True, 'query': 'BepInEx_Manager', 'filterQuery': 'bepinex_manager', 'searching': True, 'names': True, 'components': True, 'properties': False, 'busy': False, 'settled': True, 'observationPending': False, 'repaintFrame': 860, 'rootCount': 0, 'exactNameMatches': 0})
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\runtime_unity_editor_search.py", line 72, in <module>
+    if __name__=="__main__":asyncio.run(main())
+                            ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\runtime_unity_editor_search.py", line 60, in main
+    restored=await settle(before["query"])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Source Projects\KKStudioSocket\tests\runtime_unity_editor_search.py", line 25, in settle
+    assert time.monotonic()<deadline,s
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'visible': True, 'query': '', 'filterQuery': '', 'searching': True, 'names': True, 'components': True, 'properties': False, 'busy': False, 'settled': False, 'observationPending': True, 'repaintFrame': -1}

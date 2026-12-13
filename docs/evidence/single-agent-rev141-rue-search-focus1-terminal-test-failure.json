@@ -1,0 +1,21 @@
+﻿{
+    "session":  "single-agent-rev141-rue-search-focus1",
+    "outcome":  "verified-terminal-test-failure",
+    "test":  {
+                 "test":  "rue-search",
+                 "pid":  9052,
+                 "startTicks":  "639327274326115929",
+                 "exitCode":  1,
+                 "message":  "rue-search failed (1)"
+             },
+    "ownedTestCount":  7,
+    "ownedStudioCount":  1,
+    "matchingLiveProcesses":  0,
+    "portListening":  false,
+    "restorationRows":  26,
+    "cardHashes":  null,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "matchedErrors":  0,
+    "unityErrors":  0
+}

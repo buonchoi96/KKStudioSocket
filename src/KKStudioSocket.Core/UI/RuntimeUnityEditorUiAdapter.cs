@@ -9,7 +9,7 @@ using KKStudioSocket.Models.Requests;
 namespace KKStudioSocket.UI
 {
     // Narrow official visibility API. Never expose arbitrary inspection or invocation.
-    internal sealed class RuntimeUnityEditorUiAdapter : IUiAdapter
+    internal sealed partial class RuntimeUnityEditorUiAdapter : IUiAdapter
     {
         private const string PluginGuid = "RuntimeUnityEditor";
         private const string HookId = "KKStudioSocket.RuntimeUnityEditorVisibility";
@@ -135,7 +135,7 @@ namespace KKStudioSocket.UI
             {
                 object bar;
                 Core(out bar);
-                return new { id = Id, guid = PluginGuid, available = true, actions = new[] { "state", "setVisible" } };
+                return new { id = Id, guid = PluginGuid, available = true, actions = new[] { "state", "setVisible", "searchState", "setSearch" } };
             }
             catch (UiCommandException e) { return new { id = Id, guid = PluginGuid, available = false, code = e.Code }; }
         }
@@ -144,6 +144,7 @@ namespace KKStudioSocket.UI
             object bar;
             var core = Core(out bar);
             if (cmd.action == "state") return State(core, bar);
+            if (cmd.action == "searchState" || cmd.action == "setSearch") return SearchAction(core, cmd);
             if (cmd.action != "setVisible") throw new UiCommandException("unknown_action", "Unsupported editor action");
             if (!cmd.value.HasValue) throw new UiCommandException("invalid_value", "Expected boolean visibility");
             EnsureHook(core, bar);
@@ -152,7 +153,7 @@ namespace KKStudioSocket.UI
                 var p = Property(core.GetType(), "Show", typeof(bool));
                 if (p.GetSetMethod(true) == null) throw new UiCommandException("unsupported_layout", "Native visibility setter missing");
                 p.SetValue(core, cmd.value.Value, null);
-                _observedFrame = _drawFrame = -1; _armed = false;
+                _observedFrame = _drawFrame = -1; _armed = false; _searchRepaint=-1; _searchPending=false; _searchDrawing=false;
                 if (Show(core) != cmd.value.Value || Enabled(bar) != cmd.value.Value)
                     throw new UiCommandException("unexpected_readback", "Native taskbar visibility mismatch");
             }
