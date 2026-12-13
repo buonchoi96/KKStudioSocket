@@ -1,0 +1,37 @@
+Studio FIFO acquired: single-agent-rev148-material-geometry-focus2 (PID 4704)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  KK.KKStudioSocket -> F:\Source Projects\KKStudioSocket\bin\KK_KKStudioSocket.dll
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Staged isolated deployment: F:\Source Projects\KKStudioSocket\bin\deploy\kk
+Deployed and verified: D:\Koikatsu.Party_LinkNeverDie.Com\BepInEx\plugins\KKStudioSocket
+smoke PASS assertions=2
+native-add-catalog PASS assertions=35
+{"test": "material_geometry_ui_width", "status": "PASS", "baseline": {"size": [521.142944, 293.142883], "parentSize": [1097.143, 617.1429], "anchorMin": [0.05, 0.05], "anchorMax": [0.525000036, 0.525000036], "offsetMin": [-3.05175781e-05, 0.0], "offsetMax": [-3.05175781e-05, 0.0], "screenRect": [63.99994, 36.0, 608.000061, 342.000031], "headerRect": [63.99994, 354.6667, 608.000061, 23.3333435], "referenceResolution": [1097.14282, 617.1429], "canvasScale": 1.16666663, "screen": [1280, 720], "frame": 337}, "changed": {"size": [444.342865, 293.142883], "parentSize": [1097.143, 617.1429], "anchorMin": [0.05, 0.05], "anchorMax": [0.454999983, 0.525000036], "offsetMin": [38.40001, 0.0], "offsetMax": [38.40001, 0.0], "screenRect": [108.799988, 36.0, 518.399963, 342.000031], "headerRect": [108.799988, 354.6667, 518.399963, 23.3333435], "referenceResolution": [1097.14282, 617.1429], "canvasScale": 1.16666663, "screen": [1280, 720], "frame": 340}, "reopened": {"size": [444.342865, 293.142883], "parentSize": [1097.143, 617.1429], "anchorMin": [0.05, 0.05], "anchorMax": [0.454999983, 0.525000036], "offsetMin": [38.40001, 0.0], "offsetMax": [38.40001, 0.0], "screenRect": [108.799988, 36.0, 518.399963, 342.000031], "headerRect": [108.799988, 354.6667, 518.399963, 23.3333435], "referenceResolution": [1097.14282, 617.1429], "canvasScale": 1.16666663, "screen": [1280, 720], "frame": 345}, "restored": {"size": [521.142944, 293.142883], "parentSize": [1097.143, 617.1429], "anchorMin": [0.05, 0.05], "anchorMax": [0.525000036, 0.525000036], "offsetMin": [-4.57763672e-05, 0.0], "offsetMax": [-4.57763672e-05, 0.0], "screenRect": [63.99994, 36.0, 608.000061, 342.000031], "headerRect": [63.99994, 354.6667, 608.000061, 23.3333435], "referenceResolution": [1097.14282, 617.1429], "canvasScale": 1.16666663, "screen": [1280, 720], "frame": 347}, "configured": 0.26}
+{"test": "material_geometry_ui_height", "status": "PASS", "baseline": {"size": [521.142944, 293.142883], "parentSize": [1097.143, 617.1429], "anchorMin": [0.05, 0.05], "anchorMax": [0.525000036, 0.525000036], "offsetMin": [-3.05175781e-05, 0.0], "offsetMax": [-3.05175781e-05, 0.0], "screenRect": [63.99994, 36.0, 608.000061, 342.000031], "headerRect": [63.99994, 354.6667, 608.000061, 23.3333435], "referenceResolution": [1097.14282, 617.1429], "canvasScale": 1.16666663, "screen": [1280, 720], "frame": 337}, "changed": {"size": [521.142944, 249.942841], "parentSize": [1097.143, 617.1429], "anchorMin": [0.05, 0.05], "anchorMax": [0.525000036, 0.454999983], "offsetMin": [-4.57763672e-05, 21.6000214], "offsetMax": [-4.57763672e-05, 21.6000214], "screenRect": [63.99994, 61.2000427, 608.000061, 291.599976], "headerRect": [63.99994, 329.466675, 608.000061, 23.3333435], "referenceResolution": [1097.14282, 617.1429], "canvasScale": 1.16666663, "screen": [1280, 720], "frame": 349}, "reopened": {"size": [521.142944, 249.942841], "parentSize": [1097.143, 617.1429], "anchorMin": [0.05, 0.05], "anchorMax": [0.525000036, 0.454999983], "offsetMin": [-4.57763672e-05, 21.6000366], "offsetMax": [-4.57763672e-05, 21.6000366], "screenRect": [63.99994, 61.2000427, 608.000061, 291.599976], "headerRect": [63.99994, 329.466675, 608.000061, 23.3333435], "referenceResolution": [1097.14282, 617.1429], "canvasScale": 1.16666663, "screen": [1280, 720], "frame": 354}, "restored": {"size": [521.142944, 293.142883], "parentSize": [1097.143, 617.1429], "anchorMin": [0.05, 0.05], "anchorMax": [0.525000036, 0.525000036], "offsetMin": [-4.57763672e-05, 1.52587891e-05], "offsetMax": [-4.57763672e-05, 1.52587891e-05], "screenRect": [63.99994, 36.0, 608.000061, 342.000031], "headerRect": [63.99994, 354.6667, 608.000061, 23.3333435], "referenceResolution": [1097.14282, 617.1429], "canvasScale": 1.16666663, "screen": [1280, 720], "frame": 356}, "configured": 0.26}
+{"test": "material_geometry_cleanup", "status": "PASS"}
+Traceback (most recent call last):
+  File "F:\Source Projects\KKStudioSocket\tests\material_editor_geometry.py", line 152, in <module>
+    asyncio.run(main())
+    ~~~~~~~~~~~^^^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\Python 3.14.7\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "F:\Source Projects\KKStudioSocket\tests\material_editor_geometry.py", line 132, in main
+    assert near(restored["screenRect"],initial["screenRect"],.8) and near(restored["referenceResolution"],initial["referenceResolution"],.1),restored
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'size': [521.142944, 293.142883], 'parentSize': [1097.143, 617.1429], 'anchorMin': [0.05, 0.05], 'anchorMax': [0.525000036, 0.525000036], 'offsetMin': [-6.85720825, -3.857132], 'offsetMax': [-6.85720825, -3.857132], 'screenRect': [55.9998779, 31.50003, 608.0001, 342.000031], 'headerRect': [55.9998779, 350.166718, 608.0001, 23.3333435], 'referenceResolution': [1097.14282, 617.1429], 'canvasScale': 1.16666663, 'screen': [1280, 720], 'frame': 365}
+Unchanged user media hashes: 17
+Unchanged user scene hashes: 130
+Restored 25 exact preference/cache file states; backup: F:\Source Projects\KKStudioSocket\bin\ui-regression-pretest-20261213-120921328
+Studio running: False
+Port listening: False
+Matched errors: 0
+Unity matched exceptions: 0
+Studio FIFO released after verified terminal test failure: single-agent-rev148-material-geometry-focus2

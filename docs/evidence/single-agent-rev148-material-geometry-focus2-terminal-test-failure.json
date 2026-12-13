@@ -1,0 +1,21 @@
+﻿{
+    "session":  "single-agent-rev148-material-geometry-focus2",
+    "outcome":  "verified-terminal-test-failure",
+    "test":  {
+                 "test":  "material-geometry",
+                 "pid":  10000,
+                 "startTicks":  "639327354156308636",
+                 "exitCode":  1,
+                 "message":  "material-geometry failed (1)"
+             },
+    "ownedTestCount":  3,
+    "ownedStudioCount":  1,
+    "matchingLiveProcesses":  0,
+    "portListening":  false,
+    "restorationRows":  25,
+    "cardHashes":  null,
+    "mediaHashes":  17,
+    "sceneHashes":  130,
+    "matchedErrors":  0,
+    "unityErrors":  0
+}

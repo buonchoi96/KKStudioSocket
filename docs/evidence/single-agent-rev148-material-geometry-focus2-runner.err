@@ -1,0 +1,7 @@
+material-geometry failed (1)
+At F:\Source Projects\KKStudioSocket\scripts\Invoke-UiRegression.ps1:781 char:9
++         throw $script:knownTestFailure.message
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (material-geometry failed (1):String) [], RuntimeException
+    + FullyQualifiedErrorId : material-geometry failed (1)
+ 

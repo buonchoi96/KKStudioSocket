@@ -19,7 +19,7 @@ namespace KKStudioSocket.UI
         private const string Guid = "com.deathweasel.bepinex.materialeditor.studio";
         private const BindingFlags I = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
         private const BindingFlags S = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static;
-        private static readonly string[] Actions = { "state", "open", "close", "search", "showLists", "scrollState", "scroll", "focusSearch", "persistSearchState", "setPersistSearch",
+        private static readonly string[] Actions = { "state", "open", "close", "search", "showLists", "scrollState", "scroll", "focusSearch", "persistSearchState", "setPersistSearch", "windowGeometry",
             "renderers", "materials", "selectRenderer", "selectMaterial", "filterRenderers", "filterMaterials",
             "rows", "readProperty", "setProperty", "resetProperty", "shaderOptions", "readShader", "setShader", "resetShader", "readTexture", "importTexturePng", "resetTexture", "copyEdits", "pasteEdits", "clipboardState", "duplicateMaterial", "removeMaterialCopy", "openRename", "renameState", "renameRenderers", "renameSelectRenderer", "renameText", "renameApply", "closeRename", "openCharacter", "characterState", "characterScopes", "selectCharacterScope", "characterRows", "characterRenderers", "characterSearch" };
         public string Id { get { return "materialEditor"; } }
@@ -96,6 +96,7 @@ namespace KKStudioSocket.UI
                     return new { focused = EventSystem.current.currentSelectedGameObject == searchInput.gameObject };
                 case "scrollState": case "scroll": return ScrollAction(m, cmd);
                 case "persistSearchState": case "setPersistSearch": return PersistSearchAction(m, cmd);
+                case "windowGeometry": return WindowGeometry(m);
                 case "showLists":
                     if (!cmd.value.HasValue) throw new UiCommandException("invalid_value", "Expected boolean");
                     if ((bool)StaticField(m, "RenameListVisible")) throw new UiCommandException("control_disabled", "Close rename panel first");
@@ -402,6 +403,37 @@ namespace KKStudioSocket.UI
                     throw new UiCommandException("unexpected_readback", "Native PersistSearch listener did not update config");
             }
             return new { enabled = toggle.isOn, configured = entry.Value, interactable = available, search = (string)StaticField(m, "CurrentFilter"), input = filter.text };
+        }
+
+        // Read the native UGUI panel rather than inferring geometry from configuration values.
+        // Width and height are controlled by the plugin's existing UISettingChanged listener.
+        private static object WindowGeometry(object m)
+        {
+            var canvas = StaticField(m, "MaterialEditorWindow") as Canvas;
+            var panel = StaticField(m, "MaterialEditorMainPanel") as Image;
+            var header = StaticField(m, "DragPanel") as Image;
+            if (canvas == null || panel == null || header == null || canvas.renderMode != RenderMode.ScreenSpaceOverlay ||
+                panel.transform.parent != canvas.transform || header.transform.parent != panel.transform ||
+                !canvas.isActiveAndEnabled || !panel.isActiveAndEnabled || !header.isActiveAndEnabled)
+                throw new UiCommandException("unsupported_layout", "Native Material Editor window geometry changed");
+            var scaler = canvas.GetComponent<CanvasScaler>();
+            var parent = canvas.transform as RectTransform;
+            if (scaler == null || parent == null) throw new UiCommandException("unsupported_layout", "Native canvas layout unavailable");
+            var rt = panel.rectTransform;
+            var corners = new Vector3[4];
+            rt.GetWorldCorners(corners);
+            var points = corners.Select(v => RectTransformUtility.WorldToScreenPoint(null, v)).ToArray();
+            float left = points.Min(v => v.x), right = points.Max(v => v.x), bottom = points.Min(v => v.y), top = points.Max(v => v.y);
+            var hr = header.rectTransform;
+            hr.GetWorldCorners(corners);
+            var hp = corners.Select(v => RectTransformUtility.WorldToScreenPoint(null, v)).ToArray();
+            return new { size = new[] { rt.rect.width, rt.rect.height }, parentSize = new[] { parent.rect.width, parent.rect.height },
+                anchorMin = new[] { rt.anchorMin.x, rt.anchorMin.y }, anchorMax = new[] { rt.anchorMax.x, rt.anchorMax.y },
+                offsetMin = new[] { rt.offsetMin.x, rt.offsetMin.y }, offsetMax = new[] { rt.offsetMax.x, rt.offsetMax.y },
+                screenRect = new[] { left, bottom, right-left, top-bottom },
+                headerRect = new[] { hp.Min(v => v.x), hp.Min(v => v.y), hp.Max(v => v.x)-hp.Min(v => v.x), hp.Max(v => v.y)-hp.Min(v => v.y) },
+                referenceResolution = new[] { scaler.referenceResolution.x, scaler.referenceResolution.y },
+                canvasScale = canvas.scaleFactor, screen = new[] { Screen.width, Screen.height }, frame = Time.frameCount };
         }
 
         private static object State(object m)
